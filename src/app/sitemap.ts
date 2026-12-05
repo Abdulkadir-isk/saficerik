@@ -1,0 +1,95 @@
+import type { MetadataRoute } from "next";
+import {
+  getAllBrands,
+  getAllCategories,
+  getAllIngredients,
+} from "@/lib/data";
+
+const BASE_URL = "https://saficerik.com.tr";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: BASE_URL,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${BASE_URL}/katalog`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/kiyasla`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/muadil`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/rutin`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/rafim`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/sozluk`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/semboller`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+  ];
+
+  const ingredientRoutes: MetadataRoute.Sitemap = getAllIngredients().map(
+    (ingredient) => ({
+      url: `${BASE_URL}/icerik/${ingredient.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })
+  );
+
+  const brandRoutes: MetadataRoute.Sitemap = getAllBrands().map((brand) => ({
+    url: `${BASE_URL}/marka/${brand.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const categoryRoutes: MetadataRoute.Sitemap = getAllCategories().map(
+    (category) => ({
+      url: `${BASE_URL}/kategori/${category.slug}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    })
+  );
+
+  return [
+    ...staticRoutes,
+    ...ingredientRoutes,
+    ...brandRoutes,
+    ...categoryRoutes,
+  ];
+}

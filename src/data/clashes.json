@@ -1,0 +1,198 @@
+[
+  {
+    "pair": ["Retinol", "Benzoil Peroksit"],
+    "status": "danger",
+    "title": "Karşılıklı Etkisizleşme ve Şiddetli Tahriş",
+    "description": "Benzoil peroksit güçlü bir oksitleyicidir; aynı rutinde üst üste uygulandığında retinol molekülünü okside ederek etkisini sıfırlar ve cilt bariyerinde yoğun kızarıklık, yanma ve soyulma başlatır.",
+    "tip": "Benzoil Peroksit'i sabah temizliğinde veya gündüz lokal olarak, Retinol'ü ise gece tamamen kuru ciltte kullanın."
+  },
+  {
+    "pair": ["Retinol", "AHA"],
+    "status": "danger",
+    "title": "Aşırı Eksfoliasyon ve Bariyer Hasarı Riski",
+    "description": "Hem AHA (glikolik/laktik asit) hem de retinol hücre döngüsünü hızlandırır. Aynı gece üst üste sürmek cildin koruyucu lipit tabakasını yıpratarak hassasiyet, batma ve pullanmaya yol açar.",
+    "tip": "Dönüşümlü gece rutini (Skin Cycling) uygulayın: 1. gece AHA, 2. gece Retinol, 3. ve 4. gece sadece onarıcı nemlendirici."
+  },
+  {
+    "pair": ["Retinol", "BHA"],
+    "status": "danger",
+    "title": "Yoğun Kuruluk ve Soyulma Çakışması",
+    "description": "Yağda çözünen salisilik asit (BHA) ile retinolün aynı anda kullanımı sebum dengesini aşırı düşürerek ciltte gerginlik, kızarıklık ve bariyer zayıflaması yaratır.",
+    "tip": "BHA tonik/serumunuzu sabah (ardından SPF 50 ile) veya retinol sürmediğiniz ayrı bir gece kullanın."
+  },
+  {
+    "pair": ["Saf C Vitamini", "Benzoil Peroksit"],
+    "status": "danger",
+    "title": "Anında Oksidasyon — C Vitamini Etkisizleşir",
+    "description": "Benzoil peroksit, antioksidan yapıdaki saf C vitaminini (L-Askorbik Asit) cilt yüzeyinde anında okside ederek hem leke açıcı hem de serbest radikal koruyucu etkisini yok eder.",
+    "tip": "Sabah rutininde Saf C Vitamini + Güneş Kremi, akşam rutininde Benzoil Peroksit uygulayın."
+  },
+  {
+    "pair": ["AHA", "Benzoil Peroksit"],
+    "status": "danger",
+    "title": "Yüksek Kimyasal Tahriş ve Kızarıklık",
+    "description": "Yüzey soyucu AHA asitlerinin ardından benzoil peroksit sürmek cildin tolerans eşiğini aşarak kimyasal yanık benzeri kızarıklık ve aşırı kuruluğa neden olabilir.",
+    "tip": "İki güçlü aktifi aynı gün üst üste getirmeyin; farklı günlerde ve bol bariyer destekleyici kremle kullanın."
+  },
+  {
+    "pair": ["AHA", "Peptitler"],
+    "status": "danger",
+    "title": "Düşük pH Nedeniyle Peptit Bağları Bozulabilir",
+    "description": "Glikolik ve laktik asit gibi düşük pH'lı (pH 3.0–3.8) direkt asitler, hassas peptit zincirlerinin (özellikle bakır peptitlerin) hidrolize olmasına ve sıkılaştırıcı etkinliğini kaybetmesine yol açar.",
+    "tip": "Peptit serumunuzu sabah veya asit kullanmadığınız gecelerde, AHA ürününüzü ise ayrı bir gece rutinine yerleştirin."
+  },
+  {
+    "pair": ["AHA", "BHA"],
+    "status": "warn",
+    "title": "Çift Asit Yükü — Hassasiyet Dikkat Gerektirir",
+    "description": "Tek şişede özel olarak dengelenmiş hazır AHA+BHA formülleri dışında, iki ayrı asit ürününü üst üste katmanlamak cildi aşırı inceltebilir ve batma hissi yaratabilir.",
+    "tip": "Ayrı ürünler kullanıyorsanız haftada en fazla 1–2 kez ve farklı günlerde uygulayın; ertesi sabah mutlaka SPF 50 sürün."
+  },
+  {
+    "pair": ["Retinol", "Saf C Vitamini"],
+    "status": "warn",
+    "title": "pH Farkı ve Hassasiyet Potansiyeli",
+    "description": "Saf C vitamini asidik (düşük pH), retinol ise nötr/hafif bazik ortamda optimum çalışır. Aynı rutinde birleştirmek hassas ciltlerde kızarıklık ve irritasyon riskini artırır.",
+    "tip": "En verimli ayrım: Sabah Saf C Vitamini (güneş korumasını güçlendirir), gece Retinol (gece onarımını destekler)."
+  },
+  {
+    "pair": ["Saf C Vitamini", "AHA"],
+    "status": "warn",
+    "title": "Düşük pH Birikimi ve Batma Riski",
+    "description": "İkisi de düşük pH seviyesinde çalışan güçlü asidik içeriklerdir. Arka arkaya sürüldüklerinde ciltte yanma, kızarıklık ve bariyer yorgunluğu oluşturabilirler.",
+    "tip": "C vitaminini sabah rutinine, AHA eksfoliasyonunu ise akşam rutinine ayırarak iki içerikten de maksimum verim alın."
+  },
+  {
+    "pair": ["Saf C Vitamini", "BHA"],
+    "status": "warn",
+    "title": "Asidik Katmanlama Hassasiyeti",
+    "description": "Salisilik asit ve saf askorbik asidin aynı anda uygulanması özellikle karma ve hassas ciltlerde gerginlik, kuruluk ve geçici kızarıklık tetikleyebilir.",
+    "tip": "Sabah C vitamini, akşam BHA şeklinde ayırın veya aralarında gün bırakın."
+  },
+  {
+    "pair": ["BHA", "Benzoil Peroksit"],
+    "status": "warn",
+    "title": "Aşırı Kurutucu Akne Kombinasyonu",
+    "description": "Sivilce bakımında ikisi de etkili olsa da aynı anda üst üste sürüldüklerinde ciltte şiddetli pullanma, gerginlik ve reaktif yağlanma yapabilirler.",
+    "tip": "Birini yüz yıkama jeli (durulanan form) olarak seçin ya da sabah/akşam şeklinde ayırıp yağsız nemlendiriciyle destekleyin."
+  },
+  {
+    "pair": ["BHA", "Peptitler"],
+    "status": "warn",
+    "title": "Asidik Ortam Peptit Verimini Azaltabilir",
+    "description": "Salisilik asidin düşük pH yapısı, hemen üzerine sürülen peptit serumlarının stabilitesini ve cilde verdiği sinyali zayıflatabilir.",
+    "tip": "BHA ve peptitleri sabah/akşam olarak ayırın veya BHA kuruduktan en az 20–30 dakika sonra peptit uygulayın."
+  },
+  {
+    "pair": ["Saf C Vitamini", "Peptitler"],
+    "status": "warn",
+    "title": "Saf Askorbik Asit ve Bakır Peptit Uyumsuzluğu",
+    "description": "Düşük pH'lı saf C vitamini özellikle bakır peptitlerle (Copper Tripeptide-1) reaksiyona girerek iki bileşenin de antioksidan ve onarıcı gücünü düşürebilir.",
+    "tip": "Sabah Saf C Vitamini, akşam Peptit serumu kullanmak en güvenli ve etkili yöntemdir."
+  },
+  {
+    "pair": ["Benzoil Peroksit", "Peptitler"],
+    "status": "warn",
+    "title": "Oksidasyon Nedeniyle Peptit Performansı Düşebilir",
+    "description": "Benzoil peroksidin güçlü oksitleyici doğası, hassas antioksidan ve sinyal peptitlerinin yapısını olumsuz etkileyebilir.",
+    "tip": "Benzoil peroksiti sivilceli bölgelere lokal uygulayın, peptit serumunu ise farklı bir öğünde tüm yüze sürün."
+  },
+  {
+    "pair": ["Retinol", "Niacinamide"],
+    "status": "safe",
+    "title": "Altın Standart Sinerji — Bariyer ve Yenilenme",
+    "description": "Niasinamid ciltte seramid sentezini artırarak retinolün neden olabileceği kuruluk, kızarıklık ve soyulma yan etkilerini belirgin biçimde azaltır.",
+    "tip": "Önce Niacinamide serum uygulayıp birkaç dakika sonra Retinol sürerek konforlu bir tampon oluşturabilirsiniz."
+  },
+  {
+    "pair": ["Retinol", "Hyaluronik Asit"],
+    "status": "safe",
+    "title": "Mükemmel Uyum — Kuruluk Karşıtı Nem Desteği",
+    "description": "Hyaluronik asit, retinolün hızlandırdığı hücre yenilenmesi sırasında cildin kaybettiği nemi geri kazandırır ve tahriş riskini düşürür.",
+    "tip": "Temiz ve hafif nemli cilde Hyaluronik Asit sürüp tamamen kuruduktan sonra Retinol ve nemlendirici uygulayın."
+  },
+  {
+    "pair": ["Retinol", "Peptitler"],
+    "status": "safe",
+    "title": "Güçlü Yaşlanma Karşıtı İkili",
+    "description": "Retinol hücre yenilenmesini uyarırken peptitler bariyer onarımını ve elastikiyet sinyallerini destekler; birlikte çok uyumlu çalışırlar.",
+    "tip": "Gece rutininde önce su bazlı Peptit serumu, ardından Retinol ve besleyici krem sıralamasını izleyebilirsiniz."
+  },
+  {
+    "pair": ["AHA", "Niacinamide"],
+    "status": "safe",
+    "title": "Uyumlu Kullanım — pH Aralığına Kısa Mola Verin",
+    "description": "Niasinamid, AHA eksfoliasyonu sonrasında cilt bariyerini yatıştırmaya yardımcı olur; yalnızca çok peş peşe sürüldüğünde hassas ciltte hafif kızarıklık görülebilir.",
+    "tip": "AHA tonik/serumdan sonra cildin pH dengesi için 10–15 dakika bekleyip ardından Niacinamide uygulayın."
+  },
+  {
+    "pair": ["AHA", "Hyaluronik Asit"],
+    "status": "safe",
+    "title": "İdeal İkili — Soyma Sonrası Yoğun Nem",
+    "description": "AHA ölü deri tabakasını arındırdıktan sonra hyaluronik asit alt katmanlara çok daha verimli tutunur ve cildi dolgunlaştırır.",
+    "tip": "Önce AHA ürününüzü uygulayın, birkaç dakika emilmesini bekleyip üzerine Hyaluronik Asit serum sürün."
+  },
+  {
+    "pair": ["BHA", "Niacinamide"],
+    "status": "safe",
+    "title": "Gözenek ve Sebum Kontrolünde Yıldız İkili",
+    "description": "BHA gözenek içini yağdan arındırırken Niacinamide sebum üretimini dengeler ve gözenek duvarının sıkı görünmesine yardımcı olur.",
+    "tip": "Yağlı ve karma ciltlerde önce BHA, 5–10 dakika sonra Niacinamide serum şeklinde güvenle katmanlanabilir."
+  },
+  {
+    "pair": ["BHA", "Hyaluronik Asit"],
+    "status": "safe",
+    "title": "Ağırlık Yapmayan Arındırma ve Nem Dengesi",
+    "description": "Salisilik asidin yaratabileceği gerginlik hissini hyaluronik asit gözenek tıkamadan anında dengeler.",
+    "tip": "BHA uygulamasının ardından Hyaluronik Asit ve su bazlı jel nemlendirici ile rutini tamamlayın."
+  },
+  {
+    "pair": ["Saf C Vitamini", "Niacinamide"],
+    "status": "safe",
+    "title": "Leke Karşıtı Güçlü Sinerji",
+    "description": "Eski yıllardaki 'birlikte kullanılmaz' iddiası oda sıcaklığındaki modern formüller için geçerli değildir; ikisi farklı mekanizmalarla leke görünümünü azaltır.",
+    "tip": "Çok hassas bir cildiniz varsa saf C vitamininden sonra 2–3 dakika bekleyip Niacinamide sürmek geçici kızarıklığı önler."
+  },
+  {
+    "pair": ["Saf C Vitamini", "Hyaluronik Asit"],
+    "status": "safe",
+    "title": "Sabah Rutininin Parlaklık ve Nem İkilisi",
+    "description": "C vitamini ışıltı ve antioksidan kalkan sunarken hyaluronik asit cildi nemle dolgunlaştırır; her cilt tipinde çok iyi anlaşırlar.",
+    "tip": "Sabah temiz cilde önce Saf C Vitamini, ardından Hyaluronik Asit ve en üste SPF 50 güneş kremi sürün."
+  },
+  {
+    "pair": ["Niacinamide", "Hyaluronik Asit"],
+    "status": "safe",
+    "title": "Evrensel Uyum — Her Cilt Tipine Uygun",
+    "description": "İkisi de su bazlı, pH uyumlu ve bariyer dostudur; nemlendirme, kızarıklık yatıştırma ve sebum dengesinde sıfır çakışma ile çalışırlar.",
+    "tip": "Sabah ve akşam rutinlerinde dilediğiniz sırayla (genellikle inceden kalına doğru) birlikte kullanabilirsiniz."
+  },
+  {
+    "pair": ["Niacinamide", "Benzoil Peroksit"],
+    "status": "safe",
+    "title": "Akne Bakımında Yatıştırıcı Destek",
+    "description": "Niasinamid, benzoil peroksidin oksidatif yapısından etkilenmez; aksine kuruluk ve kızarıklık yan etkisini hafifletip leke kalmasını önlemeye yardım eder.",
+    "tip": "Niacinamide içeren bariyer dostu bir serum veya nemlendiriciyi Benzoil Peroksit ile aynı rutinde güvenle kullanabilirsiniz."
+  },
+  {
+    "pair": ["Niacinamide", "Peptitler"],
+    "status": "safe",
+    "title": "Bariyer, Sıkılık ve Ton Eşitleme Uyumu",
+    "description": "Benzer nötr pH aralıklarında çalıştıkları için birbirlerinin yapısını bozmazlar; ince çizgi ve bariyer güçlendirmede birbirini tamamlarlar.",
+    "tip": "Sabah veya akşam rutininde arka arkaya güvenle katmanlayabilirsiniz."
+  },
+  {
+    "pair": ["Hyaluronik Asit", "Benzoil Peroksit"],
+    "status": "safe",
+    "title": "Kuruluk Önleyici Tampon Kombinasyon",
+    "description": "Benzoil peroksit sivilceyi kuruturken çevredeki sağlıklı deriyi de gerebilir; hyaluronik asit yağ eklemeden su desteğini korur.",
+    "tip": "Önce Hyaluronik Asit ile cildi nemlendirin, kuruduktan sonra sivilceli bölgeye Benzoil Peroksit uygulayın."
+  },
+  {
+    "pair": ["Hyaluronik Asit", "Peptitler"],
+    "status": "safe",
+    "title": "Dolgunlaştırıcı ve Onarıcı Tam Uyum",
+    "description": "Nem tutucu hyaluronik asit ile amino asit türevi peptitler çoğu formülde zaten bir arada bulunur; cilde anında esneklik ve konfor verirler.",
+    "tip": "Sabah/akşam hiçbir kısıtlama olmadan birlikte kullanabilirsiniz."
+  }
+]

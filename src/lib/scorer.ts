@@ -1,0 +1,566 @@
+import { normalizeInciKey, parseInci } from "./parser";
+import type {
+  BlacklistEntry,
+  IngredientGroup,
+  ParsedIngredientItem,
+  RiskLevel,
+  ScoredIngredientItem,
+  ScoreOptions,
+  ScoreResult,
+  ScoreWarning,
+} from "./types";
+
+const BENEFICIAL_CATEGORIES = new Set([
+  "Aktif Bileşen",
+  "Nemlendirici",
+  "Bariyer Onarıcı",
+  "Yatıştırıcı",
+  "Antioksidan",
+  "Eksfoliyan",
+  "UV Filtresi",
+]);
+
+const OILY_SYNERGY_SLUGS = new Set([
+  "niacinamide",
+  "salicylic-acid",
+  "zinc-pca",
+  "azelaic-acid",
+  "centella-asiatica-extract",
+]);
+
+const DRY_SENSITIVE_SYNERGY_SLUGS = new Set([
+  "ceramide-np",
+  "ceramide-ap",
+  "panthenol",
+  "squalane",
+  "centella-asiatica-extract",
+  "beta-glucan",
+  "allantoin",
+  "bisabolol",
+  "glycerin",
+  "butyrospermum-parkii-butter",
+]);
+
+const COMBO_SYNERGY_SLUGS = new Set([
+  "niacinamide",
+  "sodium-hyaluronate",
+  "panthenol",
+  "zinc-pca",
+  "squalane",
+  "centella-asiatica-extract",
+]);
+
+const STRONG_ACTIVES_FOR_SENSITIVE = new Set([
+  "retinol",
+  "glycolic-acid",
+  "salicylic-acid",
+  "benzoyl-peroxide",
+  "sodium-lauryl-sulfate",
+  "melaleuca-alternifolia-leaf-oil",
+]);
+
+function escalateRisk(current: RiskLevel, target: RiskLevel): RiskLevel {
+  const rank: Record<RiskLevel, number> = { low: 0, med: 1, high: 2 };
+  return rank[target] > rank[current] ? target : current;
+}
+
+function getVerdictLabel(score: number): string {
+  if (score >= 85) return "Yüksek Cilt Uyumu";
+  if (score >= 75) return "İyi Uyum";
+  if (score >= 55) return "Orta Uyum — Dikkat Gerektirir";
+  return "Düşük Uyum — Temiz Alternatif Önerilir";
+}
+
+function isFragranceBlacklistRule(entry: BlacklistEntry): boolean {
+  if (entry.id === "preset-parfum" || entry.slug === "parfum") {
+    return true;
+  }
+  return entry.terms.some((term) => {
+    const key = normalizeInciKey(term);
+    return key === "parfum" || key === "fragrance" || key === "aroma";
+  });
+}
+
+function formatMatchedItemName(item: ParsedIngredientItem): string {
+  const trimmedRaw = item.raw.trim();
+  const ing = item.ingredient;
+  if (!ing) {
+    return trimmedRaw;
+  }
+  if (normalizeInciKey(trimmedRaw) === normalizeInciKey(ing.inci)) {
+    return ing.inci;
+  }
+  return trimmedRaw || ing.inci;
+}
+
+/**
+ * Ayrıştırılmış bir bileşenin kullanıcının kişisel kara listesiyle eşleşip eşleşmediğini denetler.
+ */
+function findMatchingBlacklistEntry(
+  item: ParsedIngredientItem,
+  blacklist: BlacklistEntry[]
+): BlacklistEntry | null {
+  if (blacklist.length === 0) return null;
+
+  const ing = item.ingredient;
+  const candidateKeys: string[] = [];
+
+  if (item.cleaned) {
+    candidateKeys.push(item.cleaned);
+  }
+  if (ing) {
+    candidateKeys.push(normalizeInciKey(ing.inci));
+    candidateKeys.push(normalizeInciKey(ing.trName));
+    for (const alias of ing.aliases) {
+      candidateKeys.push(normalizeInciKey(alias));
+    }
+  }
+
+  for (const entry of blacklist) {
+    if (isFragranceBlacklistRule(entry) && ing?.fragrance) {
+      return entry;
+    }
+
+    if (entry.slug && ing?.slug === entry.slug) {
+      return entry;
+    }
+
+    if (entry.id === "preset-alcohol-denat" && ing?.dryingAlcohol) {
+      return entry;
+    }
+
+    if (
+      entry.id === "preset-sulfate" &&
+      (ing?.slug === "sodium-lauryl-sulfate" ||
+        ing?.slug === "sodium-laureth-sulfate")
+    ) {
+      return entry;
+    }
+
+    for (const rawTerm of entry.terms) {
+      const termKey = normalizeInciKey(rawTerm);
+      if (!termKey) continue;
+
+      // Genel "alkol / alcohol" kelimesi faydalı yağ alkollerini (cetearyl alcohol) yanlışlıkla yakalamasın
+      if (
+        ing?.slug === "cetearyl-alcohol" &&
+        (termKey === "alkol" || termKey === "alcohol")
+      ) {
+        continue;
+      }
+
+      for (const candidate of candidateKeys) {
+        if (candidate === termKey) {
+          return entry;
+        }
+        if (termKey.length >= 4 && candidate.includes(termKey)) {
+          return entry;
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+interface AggregatedBlacklistHit {
+  entry: BlacklistEntry;
+  matchedNames: string[];
+  seenNameKeys: Set<string>;
+  hasCore: boolean;
+  firstSlug?: string;
+}
+
+/**
+ * 4 cilt profili (oily, dry_sensitive, combo, pregnant), fragranceFree tercihi ve
+ * kişisel kara listeye (saficerik_blacklist) göre 0–100 cilt uyum skoru, öne çıkan uyarı
+ * listesi, faydalı/temel/dikkat sayımları ve ilk 5 sıra için isCore: true bilgisini hesaplar.
+ */
+export function scoreIngredients(
+  input: string | ParsedIngredientItem[],
+  options: ScoreOptions = { profile: "combo", fragranceFree: false }
+): ScoreResult {
+  const { profile, fragranceFree = false } = options;
+  const activeBlacklist = options.blacklist ?? [];
+  const hasFragranceBlacklistRule = activeBlacklist.some(
+    isFragranceBlacklistRule
+  );
+  const parsedItems = typeof input === "string" ? parseInci(input) : input;
+
+  if (parsedItems.length === 0) {
+    return {
+      score: 0,
+      verdict: "İçerik Listesi Boş",
+      suggestAlternatives: false,
+      profile,
+      fragranceFree,
+      counts: {
+        total: 0,
+        matched: 0,
+        unmatched: 0,
+        core: 0,
+        beneficial: 0,
+        base: 0,
+        caution: 0,
+        faydali: 0,
+        temel: 0,
+        dikkat: 0,
+      },
+      warnings: [],
+      items: [],
+    };
+  }
+
+  let rawScore = 82;
+  let totalPositiveBonus = 0;
+  const warnings: ScoreWarning[] = [];
+  const seenWarningKeys = new Set<string>();
+
+  // Aynı kara liste kuralı birden fazla maddeyle eşleşse bile yalnızca 1 kez -20 düşmek ve tek kartta toplamak için
+  const blacklistHitsByRule = new Map<string, AggregatedBlacklistHit>();
+
+  const recordBlacklistHit = (
+    entry: BlacklistEntry,
+    item: ParsedIngredientItem,
+    isCore: boolean
+  ) => {
+    const displayItemName = formatMatchedItemName(item);
+    const nameKey = normalizeInciKey(displayItemName) || displayItemName.toLowerCase();
+
+    const existing = blacklistHitsByRule.get(entry.id);
+    if (!existing) {
+      // Kural başına yalnızca 1 kez -20 puan düşülür
+      rawScore -= 20;
+      blacklistHitsByRule.set(entry.id, {
+        entry,
+        matchedNames: [displayItemName],
+        seenNameKeys: new Set([nameKey]),
+        hasCore: isCore,
+        firstSlug: item.ingredient?.slug,
+      });
+    } else {
+      if (!existing.seenNameKeys.has(nameKey)) {
+        existing.seenNameKeys.add(nameKey);
+        existing.matchedNames.push(displayItemName);
+      }
+      if (isCore) {
+        existing.hasCore = true;
+      }
+      if (!existing.firstSlug && item.ingredient?.slug) {
+        existing.firstSlug = item.ingredient.slug;
+      }
+    }
+  };
+
+  const addWarning = (key: string, warning: ScoreWarning) => {
+    if (!seenWarningKeys.has(key)) {
+      seenWarningKeys.add(key);
+      warnings.push(warning);
+    }
+  };
+
+  const scoredItems: ScoredIngredientItem[] = parsedItems.map((item, idx) => {
+    const isCore = idx < 5;
+    const ing = item.ingredient;
+    const matchedBlacklist = findMatchingBlacklistEntry(item, activeBlacklist);
+
+    // Sözlük dışı bileşen kontrolü
+    if (!ing) {
+      if (matchedBlacklist) {
+        recordBlacklistHit(matchedBlacklist, item, isCore);
+
+        return {
+          ...item,
+          isCore,
+          group: "caution",
+          effectiveRisk: "high",
+          reasons: [`Kişisel kara listenizde (${matchedBlacklist.label})`],
+          blacklisted: true,
+          blacklistLabel: matchedBlacklist.label,
+        };
+      }
+
+      return {
+        ...item,
+        isCore,
+        group: "base",
+        effectiveRisk: "low",
+        reasons: [],
+      };
+    }
+
+    let effectiveRisk: RiskLevel = ing.risk;
+    const reasons: string[] = [];
+    const coreWeight = isCore ? 1.35 : 1;
+
+    // 0. Kişisel Kara Liste Kontrolü (Kural başına tek -20 ceza, tüm eşleşen satırlarda rozet)
+    if (matchedBlacklist) {
+      effectiveRisk = "high";
+      recordBlacklistHit(matchedBlacklist, item, isCore);
+      reasons.push(`Kişisel kara listenizde (${matchedBlacklist.label})`);
+    }
+
+    // 1. Genel baz risk cezası
+    if (ing.risk === "high") {
+      rawScore -= 14 * coreWeight;
+      reasons.push("Yüksek dikkat gerektiren bileşen");
+      addWarning(`high-${ing.slug}`, {
+        severity: "high",
+        title: `${ing.trName} — Yüksek Dikkat`,
+        description: ing.note,
+        ingredientSlug: ing.slug,
+        ingredientName: ing.trName,
+        isCore,
+      });
+    } else if (ing.risk === "med") {
+      rawScore -= 5 * coreWeight;
+    }
+
+    // 2. Parfümsüz (fragranceFree) tercihi kontrolü
+    // Kullanıcı hem Parfümsüz anahtarını açmış hem de kara listeye Parfüm eklemişse çift ceza uygulanmaz
+    if (ing.fragrance) {
+      const coveredByBlacklist =
+        Boolean(matchedBlacklist) || hasFragranceBlacklistRule;
+
+      if (fragranceFree && !coveredByBlacklist) {
+        effectiveRisk = escalateRisk(effectiveRisk, "high");
+        rawScore -= 15;
+        reasons.push("Parfümsüz filtre tercihinize aykırı koku bileşeni");
+        addWarning(`frag-pref-${ing.slug}`, {
+          severity: "high",
+          title: `Parfüm / Koku Alerjeni Tespit Edildi (${ing.trName})`,
+          description:
+            "Parfümsüz seçeneği aktif: Bu formül sentetik koku veya beyan zorunlu koku alerjeni içeriyor.",
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      } else if (!coveredByBlacklist) {
+        reasons.push("Koku bileşeni / hassasiyet potansiyeli");
+      }
+    }
+
+    // 3. Cilt profiline özel kurallar
+    if (profile === "pregnant") {
+      if (!ing.pregnancySafe) {
+        effectiveRisk = "high";
+        rawScore -= 26 * coreWeight;
+        reasons.push("Hamilelik ve emzirme döneminde önerilmez / doktora danışılmalı");
+        addWarning(`preg-${ing.slug}`, {
+          severity: "high",
+          title: `Hamilelik / Emzirme Uyarısı: ${ing.trName}`,
+          description: `${ing.trName} (${ing.inci}) hamilelik veya emzirme rutininde kaçınılması ya da hekim onayıyla kullanılması önerilen bir bileşendir.`,
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+    }
+
+    if (profile === "oily") {
+      if (ing.comedogenic >= 4) {
+        effectiveRisk = escalateRisk(effectiveRisk, "high");
+        rawScore -= isCore ? 20 : 15;
+        reasons.push(`Gözenek tıkama riski yüksek (Komedojenik: ${ing.comedogenic}/5)`);
+        addWarning(`comedo-${ing.slug}`, {
+          severity: "high",
+          title: `Gözenek Tıkama Riski: ${ing.trName} (${ing.comedogenic}/5)`,
+          description: `Yağlı ve akneye yatkın ciltlerde komedojenik değeri yüksek (${ing.comedogenic}/5) bileşenler siyah nokta ve kapalı komedon oluşturabilir.`,
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      } else if (ing.comedogenic === 3) {
+        effectiveRisk = escalateRisk(effectiveRisk, "med");
+        rawScore -= isCore ? 10 : 7;
+        reasons.push("Orta düzey komedojenik potansiyel (3/5)");
+        addWarning(`comedo-med-${ing.slug}`, {
+          severity: "med",
+          title: `Orta Komedojenik Değer: ${ing.trName} (3/5)`,
+          description:
+            "Sivilceye çok yatkın bölgelerde yoğun kullanımda gözenekleri ağırlaştırabilir.",
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+
+      if (OILY_SYNERGY_SLUGS.has(ing.slug) && !matchedBlacklist) {
+        totalPositiveBonus += isCore ? 4 : 2.5;
+      }
+    }
+
+    if (profile === "dry_sensitive") {
+      if (ing.dryingAlcohol) {
+        effectiveRisk = escalateRisk(effectiveRisk, "high");
+        rawScore -= isCore ? 20 : 13;
+        reasons.push("Kuru ve hassas cilt bariyerini kurutabilen uçucu alkol");
+        addWarning(`alcohol-${ing.slug}`, {
+          severity: isCore ? "high" : "med",
+          title: `Kurutucu Alkol Uyarısı: ${ing.trName}`,
+          description: isCore
+            ? "İlk 5 ana bileşen arasında yer alan denatüre alkol, kuru ve hassas ciltlerde nem kaybını ve gerginliği artırabilir."
+            : "Formülde uçucu alkol bulunuyor; bariyeri hassas ciltlerde nemlendiriciyle desteklenmelidir.",
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+
+      if (ing.fragrance) {
+        effectiveRisk = escalateRisk(effectiveRisk, "med");
+        rawScore -= 9;
+        addWarning(`sens-frag-${ing.slug}`, {
+          severity: "med",
+          title: `Hassas Ciltte Koku Uyarısı: ${ing.trName}`,
+          description:
+            "Kuru ve hassas cilt tipinde parfüm ve koku alerjenleri kızarıklık veya batma tetikleyebilir.",
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+
+      if (STRONG_ACTIVES_FOR_SENSITIVE.has(ing.slug)) {
+        effectiveRisk = escalateRisk(effectiveRisk, "med");
+        rawScore -= 7;
+        reasons.push("Hassas ciltte kademeli alıştırma gerektirir");
+        addWarning(`sens-active-${ing.slug}`, {
+          severity: "med",
+          title: `Güçlü Aktif / Yüzey Aktif: ${ing.trName}`,
+          description:
+            "Hassas ciltlerde güçlü soyucu veya arındırıcı bileşenler haftada 1–2 kez düşük sıklıkla denenmelidir.",
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+
+      if (DRY_SENSITIVE_SYNERGY_SLUGS.has(ing.slug) && !matchedBlacklist) {
+        totalPositiveBonus += isCore ? 3.5 : 2;
+      }
+    }
+
+    if (profile === "combo") {
+      if (ing.comedogenic >= 4) {
+        effectiveRisk = escalateRisk(effectiveRisk, "med");
+        rawScore -= isCore ? 12 : 8;
+        reasons.push(`T bölgesinde gözenek tıkayabilir (${ing.comedogenic}/5)`);
+        addWarning(`combo-comedo-${ing.slug}`, {
+          severity: "med",
+          title: `Karma Cilt T Bölgesi Uyarısı: ${ing.trName}`,
+          description: `Komedojenik skoru yüksek (${ing.comedogenic}/5) olduğu için yağlı T bölgesinde parlama ve tıkanıklık yapabilir.`,
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+
+      if (ing.dryingAlcohol && isCore) {
+        effectiveRisk = escalateRisk(effectiveRisk, "med");
+        rawScore -= 10;
+        reasons.push("İlk 5 sırada uçucu alkol yanak bölgesini kurutabilir");
+        addWarning(`combo-alc-${ing.slug}`, {
+          severity: "med",
+          title: `Ana Bileşenlerde Uçucu Alkol (${ing.trName})`,
+          description:
+            "İlk 5 sırada bulunan denatüre alkol karma cildin kuru bölgelerinde gerginlik yaratabilir.",
+          ingredientSlug: ing.slug,
+          ingredientName: ing.trName,
+          isCore,
+        });
+      }
+
+      if (COMBO_SYNERGY_SLUGS.has(ing.slug) && !matchedBlacklist) {
+        totalPositiveBonus += isCore ? 3 : 2;
+      }
+    }
+
+    // 4. Grup sınıflandırması (faydalı / temel / dikkat) ve pozitif katkı
+    let group: IngredientGroup = "base";
+    if (
+      matchedBlacklist ||
+      effectiveRisk === "high" ||
+      effectiveRisk === "med" ||
+      reasons.length > 0
+    ) {
+      group = "caution";
+    } else if (BENEFICIAL_CATEGORIES.has(ing.category)) {
+      group = "beneficial";
+      totalPositiveBonus += isCore ? 3.5 : 1.5;
+    }
+
+    return {
+      ...item,
+      isCore,
+      group,
+      effectiveRisk,
+      reasons,
+      blacklisted: Boolean(matchedBlacklist),
+      blacklistLabel: matchedBlacklist?.label,
+    };
+  });
+
+  // Toplanan kara liste eşleşmelerini kural başına tek bir kırmızı uyarı kartı olarak ekle
+  for (const [ruleId, hit] of blacklistHitsByRule.entries()) {
+    const joinedNames = hit.matchedNames.join(", ");
+    addWarning(`blacklist-rule-${ruleId}`, {
+      severity: "high",
+      isBlacklist: true,
+      title: `Kişisel Kara Listende (${hit.entry.label}): ${joinedNames}`,
+      description:
+        hit.matchedNames.length > 1
+          ? `Kara listenizdeki "${hit.entry.label}" kuralıyla eşleşen ${hit.matchedNames.length} bileşen tespit edildi; skordan toplam 1 kez -20 puan düşüldü.`
+          : `Kara listenize eklediğiniz "${hit.entry.label}" bileşeni formülde tespit edildi; skordan -20 puan düşüldü.`,
+      ingredientSlug: hit.firstSlug,
+      ingredientName: joinedNames,
+      isCore: hit.hasCore,
+    });
+  }
+
+  // Pozitif katkıyı üst sınırla (max +18) ekle ki gerçek risk cezaları maskelenmesin
+  rawScore += Math.min(18, totalPositiveBonus);
+
+  const finalScore = Math.max(0, Math.min(100, Math.round(rawScore)));
+
+  // Kara liste uyarılarını en üste, ardından high -> med -> info olarak sırala
+  const severityOrder: Record<ScoreWarning["severity"], number> = {
+    high: 0,
+    med: 1,
+    info: 2,
+  };
+  warnings.sort((a, b) => {
+    if (Boolean(a.isBlacklist) !== Boolean(b.isBlacklist)) {
+      return a.isBlacklist ? -1 : 1;
+    }
+    return severityOrder[a.severity] - severityOrder[b.severity];
+  });
+
+  const beneficialCount = scoredItems.filter((i) => i.group === "beneficial").length;
+  const baseCount = scoredItems.filter((i) => i.group === "base").length;
+  const cautionCount = scoredItems.filter((i) => i.group === "caution").length;
+  const matchedCount = scoredItems.filter((i) => i.matched).length;
+  const coreCount = scoredItems.filter((i) => i.isCore).length;
+
+  return {
+    score: finalScore,
+    verdict: getVerdictLabel(finalScore),
+    suggestAlternatives: finalScore < 75,
+    profile,
+    fragranceFree,
+    counts: {
+      total: scoredItems.length,
+      matched: matchedCount,
+      unmatched: scoredItems.length - matchedCount,
+      core: coreCount,
+      beneficial: beneficialCount,
+      base: baseCount,
+      caution: cautionCount,
+      faydali: beneficialCount,
+      temel: baseCount,
+      dikkat: cautionCount,
+    },
+    warnings,
+    items: scoredItems,
+  };
+}

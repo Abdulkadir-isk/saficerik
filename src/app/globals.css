@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-porcelain: #FAF5F2;
+  --bg-surface: #FFFFFF;
+  --border-rose: #E8C5C8;
+  --badge-warm: #F4E7E6;
+  --badge-blush: #FDF0F2;
+  --text-plum: #3D1E2E;
+  --text-muted-plum: #6E495A;
+  --accent-raspberry: #C94A6A;
+  --accent-berry: #9B2242;
+}
+
+@layer base {
+  html {
+    background-color: #FAF5F2;
+    color: #3D1E2E;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF5F2;
+    color: #3D1E2E;
+    overflow-x: clip;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    color: #3D1E2E;
+  }
+
+  ::selection {
+    background-color: #FDF0F2;
+    color: #9B2242;
+  }
+}

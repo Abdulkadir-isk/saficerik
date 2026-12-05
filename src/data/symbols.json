@@ -1,0 +1,83 @@
+[
+  {
+    "id": "pao-6m",
+    "slug": "pao-6m-acik-kavanoz",
+    "title": "PAO — Açık Kavanoz (6M)",
+    "shortLabel": "6M",
+    "meaning": "Kapak ilk kez açıldıktan sonra C vitamini, retinol veya yoğun aktif içeren ürünün tazeliğini koruması için 6 ay içinde tüketilmesi gerektiğini gösterir.",
+    "whatToDo": "Şişeyi ilk açtığınız tarihi not edin; 6 ay sonunda rengi koyulaşan, oksitlenen veya kokusu değişen serumları cildinize sürmeyin.",
+    "category": "Raf Ömrü & Saklama"
+  },
+  {
+    "id": "pao-12m",
+    "slug": "pao-12m-acik-kavanoz",
+    "title": "PAO — Açık Kavanoz (12M)",
+    "shortLabel": "12M",
+    "meaning": "Kapak ilk kez açıldıktan ve ürün havayla temas ettikten sonra uygun saklama koşullarında 12 ay boyunca güvenle kullanılabileceğini gösterir.",
+    "whatToDo": "Ürünü doğrudan güneş ışığından ve banyo neminden uzakta saklayın; 12 aylık süre dolduğunda yapısında ayrışma varsa yenisiyle değiştirin.",
+    "category": "Raf Ömrü & Saklama"
+  },
+  {
+    "id": "hourglass",
+    "slug": "kum-saati",
+    "title": "Kum Saati (Minimum Dayanma Tarihi)",
+    "shortLabel": "Son Tarih",
+    "meaning": "Toplam raf ömrü 30 aydan kısa olan ürünlerde, ambalaj hiç açılmasa bile ürünün hangi tarihe kadar stabil kalacağını belirtir.",
+    "whatToDo": "Kum saati sembolünün hemen yanında yazan ay/yıl (SKT / EXP) tarihini kontrol edin; tarihi geçmiş ürünleri açılmamış olsa dahi kullanmayın.",
+    "category": "Raf Ömrü & Saklama"
+  },
+  {
+    "id": "booklet",
+    "slug": "kitapcik-ve-el",
+    "title": "Kitapçık & El İşareti",
+    "shortLabel": "Ek Uyarı",
+    "meaning": "Şişe veya tüp üzerinde yeterli alan olmadığından, kullanım talimatı, uyarılar veya içindekiler listesinin dış kutuda ya da katlı etikette yer aldığını gösterir.",
+    "whatToDo": "Özellikle asit, retinol ve güneş koruyucularda dış kutuyu atmadan önce kullanım sıklığı ve uyarı notlarını mutlaka okuyun.",
+    "category": "Kullanım & Güvenlik"
+  },
+  {
+    "id": "e-mark",
+    "slug": "e-isareti",
+    "title": "\"e\" İşareti (Nominal Dolum Miktarı)",
+    "shortLabel": "e Standart",
+    "meaning": "Ürünün Avrupa Birliği ve Türkiye metroloji standartlarına uygun olarak, ambalajda yazan mililitre/gram miktarında hassas biçimde doldurulduğunu belgeler.",
+    "whatToDo": "Bu işaret ürünün organik ya da doğal olduğu anlamına gelmez; yalnızca gramaj/hacim ölçüm güvencesi sunduğunu bilin.",
+    "category": "Yasal Standart"
+  },
+  {
+    "id": "cruelty-free",
+    "slug": "cruelty-free",
+    "title": "Hayvanlar Üzerinde Test Edilmez (Cruelty-Free)",
+    "shortLabel": "Cruelty-Free",
+    "meaning": "Bitmiş ürünün ve formül geliştirme aşamalarının hayvanlar üzerinde test edilmediğini ifade eden tavşan sembolüdür.",
+    "whatToDo": "Cruelty-Free etiketi ürünün bitkisel veya vegan olduğu anlamına gelmez; balmumu veya lanolin gibi hayvansal içerikler için ayrıca Vegan işaretine bakın.",
+    "category": "Etik & İçerik"
+  },
+  {
+    "id": "vegan",
+    "slug": "vegan-formul",
+    "title": "Vegan Formül",
+    "shortLabel": "Vegan",
+    "meaning": "Formülde balmumu, bal, lanolin, salyangoz özü, kolajen veya karmin gibi hiçbir hayvansal kökenli ya da türevi bileşen bulunmadığını gösterir.",
+    "whatToDo": "Vegan olması bir ürünün otomatik olarak hipoalerjenik olduğu anlamına gelmez; uçucu yağ ve parfüm varlığını yine INCI listesinden kontrol edin.",
+    "category": "Etik & İçerik"
+  },
+  {
+    "id": "uva-circle",
+    "slug": "daire-icinde-uva",
+    "title": "Daire İçinde UVA",
+    "shortLabel": "UVA Kalkanı",
+    "meaning": "Güneş kreminin leke ve yaşlanma karşıtı UVA korumasının, üzerinde yazan UVB (SPF) korumasının en az üçte biri (1/3) oranında olduğunu gösteren AB standardıdır.",
+    "whatToDo": "Leke, rozasea veya anti-aging amacıyla güneş kremi seçerken yalnızca SPF 50 yazısına değil, daire içinde UVA logosuna da dikkat edin.",
+    "category": "Güneş Koruması"
+  },
+  {
+    "id": "recycle",
+    "slug": "geri-donusum-mobius",
+    "title": "Geri Dönüşüm (Möbius Döngüsü)",
+    "shortLabel": "Geri Dönüşüm",
+    "meaning": "Ürünün şişe, tüp veya karton dış ambalajının geri dönüştürülebilir malzemeden üretildiğini ifade eder.",
+    "whatToDo": "Ürün bittiğinde ambalaj içini kısaca çalkalayıp pompa/kapak parçalarını ayırarak plastik, cam veya kâğıt geri dönüşüm kutusuna atın.",
+    "category": "Çevre & Ambalaj"
+  }
+]
