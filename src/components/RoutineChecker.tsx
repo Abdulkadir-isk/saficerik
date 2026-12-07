@@ -1,16 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  CheckCircle2,
-  FlaskConical,
-  Moon,
-  ShieldAlert,
-  Sparkles,
-  Sun,
-} from "lucide-react";
+import { ArrowLeftRight, Moon, Sun } from "lucide-react";
 import { normalizeInciKey } from "@/lib/parser";
 import {
   ROUTINE_ACTIVES,
@@ -64,34 +55,28 @@ const ACTIVE_SUBTITLES: Record<RoutineActiveName, string> = {
   Peptitler: "Kolajen & Bariyer Desteği",
 };
 
-function getStatusBadgeMeta(status: ClashStatus) {
+function getClashSemanticStyle(status: ClashStatus) {
   if (status === "danger") {
     return {
       badgeLabel: "Aynı Anda Kullanma",
-      badgeClass: "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]",
-      cardBorderClass: "border-[#C94A6A]/60",
-      headerBgClass: "bg-[#FDF0F2]/80",
-      Icon: ShieldAlert,
-      iconClass: "text-[#9B2242]",
+      lineClass: "border-risk",
+      dotClass: "bg-risk",
+      pillClass: "bg-risk-wash text-risk",
     };
   }
   if (status === "warn") {
     return {
       badgeLabel: "Farklı Saatlerde Kullan",
-      badgeClass: "border-amber-300 bg-amber-50 text-amber-900",
-      cardBorderClass: "border-amber-300",
-      headerBgClass: "bg-amber-50/60",
-      Icon: AlertTriangle,
-      iconClass: "text-amber-700",
+      lineClass: "border-caution",
+      dotClass: "bg-caution",
+      pillClass: "bg-caution-wash text-caution",
     };
   }
   return {
     badgeLabel: "Uyumlu Kombinasyon",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    cardBorderClass: "border-emerald-200",
-    headerBgClass: "bg-emerald-50/50",
-    Icon: CheckCircle2,
-    iconClass: "text-emerald-700",
+    lineClass: "border-safe",
+    dotClass: "bg-safe",
+    pillClass: "bg-safe-wash text-safe",
   };
 }
 
@@ -128,7 +113,6 @@ function buildDayNightPlan(
     };
   }
 
-  // danger veya warn durumunda ayrıştırma planı
   if (hasRetinol && hasAHA) {
     return {
       morning:
@@ -215,74 +199,72 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
   }, [productOne, productTwo, matchedRule]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      {/* Başlık */}
-      <div className="text-center">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-3.5 py-1 text-xs font-semibold text-[#C94A6A]">
-          <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Aktif Bileşen Etkileşim Rehberi</span>
-        </div>
-
-        <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#3D1E2E] sm:text-5xl">
-          Rutin Çakışma Kontrolü
-        </h1>
-
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6E495A] sm:text-base">
-          Aynı cilt bakım rutininde kullanmayı düşündüğünüz iki güçlü etken
-          maddeyi seçin; birlikte sürülüp sürülemeyeceğini ve doğru sabah-akşam
-          sıralamasını öğrenin.
-        </p>
-      </div>
-
-      {/* Sık Sorulan 4 Hazır Kombinasyon */}
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6E495A]">
-          <Sparkles className="h-3.5 w-3.5 text-[#C94A6A]" aria-hidden="true" />
-          Sık Sorulanlar:
+    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      {/* 1. Editöryal Başlık Şeridi & 4 Sık Sorulan Kombinasyon */}
+      <header className="border-b border-hairline pb-7 sm:pb-9">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+          Aktif Bileşen Etkileşim Rehberi
         </span>
 
-        {POPULAR_COMBINATIONS.map((preset) => {
-          const isCurrent =
-            (productOne === preset.first && productTwo === preset.second) ||
-            (productOne === preset.second && productTwo === preset.first);
+        <div className="mt-2.5 max-w-3xl">
+          <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+            Rutin Çakışma Kontrolü
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
+            Aynı cilt bakım rutininde kullanmayı düşündüğünüz iki güçlü etken
+            maddeyi seçin; birlikte katmanlanıp katmanlanamayacağını ve doğru
+            sabah-akşam sırasını öğrenin.
+          </p>
+        </div>
 
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => handleSelectPreset(preset)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                isCurrent
-                  ? "border-[#C94A6A] bg-[#FDF0F2] text-[#C94A6A]"
-                  : "border-[#E8C5C8] bg-[#FFFFFF] text-[#3D1E2E] hover:border-[#C94A6A]/60 hover:bg-[#FDF0F2]"
-              }`}
-            >
-              {preset.label}
-            </button>
-          );
-        })}
-      </div>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs font-medium text-stone">
+            Sık sorulan kombinasyonlar:
+          </span>
 
-      {/* Ürün 1 & Ürün 2 Seçici Kartı */}
+          {POPULAR_COMBINATIONS.map((preset) => {
+            const isCurrent =
+              (productOne === preset.first && productTwo === preset.second) ||
+              (productOne === preset.second && productTwo === preset.first);
+
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => handleSelectPreset(preset)}
+                className={`rounded-full px-3.5 py-1.5 text-xs transition-colors ${
+                  isCurrent
+                    ? "bg-botanical font-semibold text-surface"
+                    : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* 2. Keten 2 Etken Madde Seçici Alanı (İç Çerçevesiz) */}
       <section
         aria-label="Etken madde seçimi"
-        className="mt-6 rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm sm:p-7"
+        className="mt-8 rounded-2xl bg-linen/80 p-5 sm:p-7"
       >
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-11 lg:items-start">
-          {/* Ürün 1 */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-11 lg:items-center">
+          {/* 1. Etken Madde */}
           <div className="lg:col-span-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#6E495A]">
-                1. Etken Madde (Ürün 1)
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                1. Etken Madde
               </span>
-              <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#C94A6A]">
+              <span className="font-mono text-xs font-semibold text-botanical">
                 {productOne}
               </span>
             </div>
 
             <div
               role="radiogroup"
-              aria-label="Ürün 1 etken madde seçimi"
+              aria-label="1. etken madde seçimi"
               className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"
             >
               {ROUTINE_ACTIVES.map((active) => {
@@ -294,10 +276,10 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => handleSelectFirst(active)}
-                    className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    className={`rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
-                        ? "border-[#C94A6A] bg-[#C94A6A] text-[#FFFFFF] shadow-sm"
-                        : "border-[#E8C5C8] bg-[#FAF5F2]/80 text-[#3D1E2E] hover:border-[#C94A6A]/60 hover:bg-[#FDF0F2]"
+                        ? "bg-botanical text-surface"
+                        : "bg-surface/85 text-ink hover:bg-surface"
                     }`}
                   >
                     <div className="text-xs font-semibold sm:text-sm">
@@ -305,7 +287,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     </div>
                     <div
                       className={`mt-0.5 text-[11px] ${
-                        selected ? "text-[#FFFFFF]/85" : "text-[#6E495A]"
+                        selected ? "text-surface/80" : "text-stone"
                       }`}
                     >
                       {ACTIVE_SUBTITLES[active]}
@@ -316,33 +298,33 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
             </div>
           </div>
 
-          {/* Orta Değiştirme (Swap) İkonu */}
-          <div className="flex items-center justify-center lg:col-span-1 lg:pt-16">
+          {/* Orta Yer Değiştir Butonu */}
+          <div className="flex items-center justify-center lg:col-span-1">
             <button
               type="button"
               onClick={handleSwap}
-              aria-label="Ürün 1 ve Ürün 2 seçimlerini yer değiştir"
+              aria-label="İki etken madde seçimini yer değiştir"
               title="Seçimleri yer değiştir"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C5C8] bg-[#FAF5F2] text-[#C94A6A] transition-colors hover:border-[#C94A6A] hover:bg-[#FDF0F2] hover:text-[#9B2242]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash"
             >
               <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Ürün 2 */}
+          {/* 2. Etken Madde */}
           <div className="lg:col-span-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#6E495A]">
-                2. Etken Madde (Ürün 2)
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                2. Etken Madde
               </span>
-              <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#C94A6A]">
+              <span className="font-mono text-xs font-semibold text-botanical">
                 {productTwo}
               </span>
             </div>
 
             <div
               role="radiogroup"
-              aria-label="Ürün 2 etken madde seçimi"
+              aria-label="2. etken madde seçimi"
               className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"
             >
               {ROUTINE_ACTIVES.map((active) => {
@@ -354,10 +336,10 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => handleSelectSecond(active)}
-                    className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    className={`rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
-                        ? "border-[#C94A6A] bg-[#C94A6A] text-[#FFFFFF] shadow-sm"
-                        : "border-[#E8C5C8] bg-[#FAF5F2]/80 text-[#3D1E2E] hover:border-[#C94A6A]/60 hover:bg-[#FDF0F2]"
+                        ? "bg-botanical text-surface"
+                        : "bg-surface/85 text-ink hover:bg-surface"
                     }`}
                   >
                     <div className="text-xs font-semibold sm:text-sm">
@@ -365,7 +347,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     </div>
                     <div
                       className={`mt-0.5 text-[11px] ${
-                        selected ? "text-[#FFFFFF]/85" : "text-[#6E495A]"
+                        selected ? "text-surface/80" : "text-stone"
                       }`}
                     >
                       {ACTIVE_SUBTITLES[active]}
@@ -378,95 +360,86 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
         </div>
       </section>
 
-      {/* Çakışma Sonuç Kartı */}
+      {/* 3. border-l-2 Anlamsal Sonuç Şeridi (#1E6B4B / #9A5B13 / #B42318) & Sabah-Akşam Planı */}
       {matchedRule && (
         <section
           aria-live="polite"
           aria-label="Çakışma analiz sonucu"
-          className={`mt-7 overflow-hidden rounded-2xl border bg-[#FFFFFF] shadow-sm ${
-            getStatusBadgeMeta(matchedRule.status).cardBorderClass
-          }`}
+          className="mt-10"
         >
           {(() => {
-            const meta = getStatusBadgeMeta(matchedRule.status);
-            const StatusIcon = meta.Icon;
+            const meta = getClashSemanticStyle(matchedRule.status);
 
             return (
-              <>
+              <div>
                 <div
-                  className={`border-b border-[#E8C5C8]/70 px-6 py-5 sm:px-8 ${meta.headerBgClass}`}
+                  className={`border-l-2 py-1 pl-5 sm:pl-7 ${meta.lineClass}`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#6E495A]">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-xs font-medium uppercase tracking-wider text-stone">
                       {productOne} + {productTwo}
                     </span>
 
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold ${meta.badgeClass}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold ${meta.pillClass}`}
                     >
-                      <StatusIcon className="h-4 w-4" aria-hidden="true" />
-                      {meta.badgeLabel}
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`}
+                      />
+                      <span>{meta.badgeLabel}</span>
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-serif text-2xl font-semibold text-[#3D1E2E] sm:text-3xl">
+                  <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
                     {matchedRule.title}
                   </h2>
-                </div>
 
-                <div className="space-y-6 p-6 sm:p-8">
-                  {/* Sade Türkçe Gerekçe */}
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E495A]">
-                      Bilimsel Gerekçe (Sade Türkçe)
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#3D1E2E] sm:text-base">
-                      {matchedRule.description}
-                    </p>
-                  </div>
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone sm:text-base">
+                    {matchedRule.description}
+                  </p>
 
-                  {/* Uzman İpucu */}
-                  <div className="rounded-xl border border-[#E8C5C8] bg-[#FDF0F2]/70 p-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#C94A6A]">
-                      Uygulama Önerisi
+                  <div className="mt-5 max-w-3xl">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
+                      Uygulama Notu
                     </span>
-                    <p className="mt-1 text-sm font-medium leading-relaxed text-[#3D1E2E]">
+                    <p className="mt-1 text-sm font-medium leading-relaxed text-ink">
                       {matchedRule.tip}
                     </p>
                   </div>
-
-                  {/* Sabah - Akşam Uygulama Planı */}
-                  {schedule && (
-                    <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
-                      <div className="rounded-xl border border-[#E8C5C8] bg-[#FAF5F2] p-4">
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3D1E2E]">
-                          <Sun
-                            className="h-4 w-4 text-[#C94A6A]"
-                            aria-hidden="true"
-                          />
-                          <span>Sabah Rutini (Gündüz)</span>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-[#6E495A] sm:text-sm">
-                          {schedule.morning}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-[#E8C5C8] bg-[#FAF5F2] p-4">
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3D1E2E]">
-                          <Moon
-                            className="h-4 w-4 text-[#9B2242]"
-                            aria-hidden="true"
-                          />
-                          <span>Akşam Rutini (Gece)</span>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-[#6E495A] sm:text-sm">
-                          {schedule.evening}
-                        </p>
-                      </div>
-                    </div>
-                  )}
                 </div>
-              </>
+
+                {/* Sabah - Akşam Uygulama Planı (Kutu Yok — İnce Çizgili 2 Sütun) */}
+                {schedule && (
+                  <div className="mt-9 grid grid-cols-1 divide-y divide-hairline border-b border-t border-hairline py-6 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                    <div className="pb-5 sm:pb-0 sm:pr-8">
+                      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <Sun
+                          className="h-4 w-4 text-caution"
+                          aria-hidden="true"
+                        />
+                        <span>Sabah Rutini (Gündüz)</span>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-stone">
+                        {schedule.morning}
+                      </p>
+                    </div>
+
+                    <div className="pt-5 sm:pl-8 sm:pt-0">
+                      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <Moon
+                          className="h-4 w-4 text-botanical"
+                          aria-hidden="true"
+                        />
+                        <span>Akşam Rutini (Gece)</span>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-stone">
+                        {schedule.evening}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
             );
           })()}
         </section>

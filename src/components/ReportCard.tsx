@@ -1,13 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  Ban,
-  CheckCircle2,
-  Info,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   SKIN_PROFILE_LABELS,
   type ScoredIngredientItem,
@@ -19,71 +14,75 @@ interface ReportCardProps {
   sourceTitle?: string | null;
 }
 
-function getScoreBadgeConfig(score: number) {
-  if (score >= 85) {
-    return {
-      ringColor: "#2E7D5B",
-      badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
-      scoreTextClass: "text-emerald-800",
-      Icon: ShieldCheck,
-    };
-  }
+type FilterMode = "all" | "core" | "caution";
+
+function getScoreTone(score: number) {
   if (score >= 75) {
     return {
-      ringColor: "#4C8C64",
-      badgeClass: "border-emerald-200/80 bg-emerald-50/70 text-emerald-800",
-      scoreTextClass: "text-[#3D1E2E]",
-      Icon: CheckCircle2,
+      scoreTextClass: "text-safe",
+      dotClass: "bg-safe",
+      pillClass: "bg-safe-wash text-safe",
     };
   }
   if (score >= 55) {
     return {
-      ringColor: "#C97A2B",
-      badgeClass: "border-amber-300 bg-amber-50 text-amber-900",
-      scoreTextClass: "text-amber-800",
-      Icon: AlertTriangle,
+      scoreTextClass: "text-caution",
+      dotClass: "bg-caution",
+      pillClass: "bg-caution-wash text-caution",
     };
   }
   return {
-    ringColor: "#9B2242",
-    badgeClass: "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]",
-    scoreTextClass: "text-[#9B2242]",
-    Icon: ShieldAlert,
+    scoreTextClass: "text-risk",
+    dotClass: "bg-risk",
+    pillClass: "bg-risk-wash text-risk",
   };
 }
 
-function getItemRiskBadge(item: ScoredIngredientItem) {
+function getItemStatusMeta(item: ScoredIngredientItem) {
+  if (item.blacklisted) {
+    return {
+      label: "Kara Listende",
+      dotClass: "bg-risk",
+      textClass: "text-risk",
+    };
+  }
+
   if (!item.matched || !item.ingredient) {
     return {
-      label: "Veritabanı Dışı",
-      className: "border-[#E8C5C8] bg-[#FAF5F2] text-[#6E495A]",
+      label: "Sözlük Dışı",
+      dotClass: "bg-stone/40",
+      textClass: "text-stone",
     };
   }
 
   if (item.effectiveRisk === "high") {
     return {
       label: "Yüksek Dikkat",
-      className: "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]",
+      dotClass: "bg-risk",
+      textClass: "text-risk",
     };
   }
 
   if (item.effectiveRisk === "med" || item.group === "caution") {
     return {
       label: "Orta Dikkat",
-      className: "border-amber-300 bg-amber-50 text-amber-900",
+      dotClass: "bg-caution",
+      textClass: "text-caution",
     };
   }
 
   if (item.group === "beneficial") {
     return {
-      label: "Faydalı • Düşük Risk",
-      className: "border-emerald-200 bg-emerald-50 text-emerald-800",
+      label: "Faydalı",
+      dotClass: "bg-safe",
+      textClass: "text-safe",
     };
   }
 
   return {
-    label: "Temel • Güvenli",
-    className: "border-[#E8C5C8] bg-[#F4E7E6] text-[#3D1E2E]",
+    label: "Temel Baz",
+    dotClass: "bg-[#B8B2A6]",
+    textClass: "text-stone",
   };
 }
 
@@ -99,495 +98,489 @@ function formatFallbackTitle(raw: string): string {
     .join(" ");
 }
 
+function formatPosition(pos: number): string {
+  return pos < 10 ? `#0${pos}` : `#${pos}`;
+}
+
 export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
+  const [filterMode, setFilterMode] = useState<FilterMode>("all");
+
   const { score, verdict, profile, fragranceFree, counts, warnings, items } =
     result;
 
   if (counts.total === 0 || items.length === 0) {
     return (
-      <section className="rounded-2xl border border-dashed border-[#E8C5C8] bg-[#FFFFFF] p-8 text-center shadow-sm">
-        <p className="font-serif text-lg font-semibold text-[#3D1E2E]">
+      <section className="border-l-2 border-hairline py-6 pl-6">
+        <p className="font-serif text-xl font-medium text-ink">
           Ayrıştırılabilir bir içerik maddesi bulunamadı
         </p>
-        <p className="mt-1 text-sm text-[#6E495A]">
-          Lütfen virgül veya satır sonuyla ayrılmış geçerli bir INCI listesi girip tekrar deneyin.
+        <p className="mt-1.5 text-sm leading-relaxed text-stone">
+          Lütfen virgül veya satır sonuyla ayrılmış geçerli bir INCI listesi
+          girip tekrar deneyin.
         </p>
       </section>
     );
   }
 
-  const badgeConfig = getScoreBadgeConfig(score);
-  const VerdictIcon = badgeConfig.Icon;
-
-  // SVG Halka (Donut) Grafiği Hesaplamaları
-  const radius = 44;
-  const circumference = 2 * Math.PI * radius;
+  const tone = getScoreTone(score);
   const safeTotal = Math.max(counts.total, 1);
-
-  const beneficialLen = (counts.beneficial / safeTotal) * circumference;
-  const baseLen = (counts.base / safeTotal) * circumference;
-  const cautionLen = (counts.caution / safeTotal) * circumference;
 
   const beneficialPct = Math.round((counts.beneficial / safeTotal) * 100);
   const basePct = Math.round((counts.base / safeTotal) * 100);
   const cautionPct = Math.round((counts.caution / safeTotal) * 100);
 
+  const beneficialWidth = (counts.beneficial / safeTotal) * 100;
+  const baseWidth = (counts.base / safeTotal) * 100;
+  const cautionWidth = (counts.caution / safeTotal) * 100;
+
+  const filteredItems = items.filter((item) => {
+    if (filterMode === "core") return item.isCore;
+    if (filterMode === "caution") return item.group === "caution";
+    return true;
+  });
+
   return (
-    <section
-      aria-label="İçerik Analiz Raporu"
-      className="space-y-5"
-    >
-      {/* Üst Özet Kartı: 0-100 Skor + SVG Dağılım Halkası */}
-      <div className="rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm sm:p-7">
+    <section aria-label="İçerik Analiz Raporu" className="space-y-9">
+      {/* 1. Üst Kaynak Satırı & Monograf Skor Başlığı */}
+      <div>
         {sourceTitle && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E8C5C8]/70 pb-4">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#6E495A]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C94A6A]" aria-hidden="true" />
-              <span>Analiz Edilen İçerik:</span>
-              <strong className="font-semibold text-[#3D1E2E]">
-                {sourceTitle}
-              </strong>
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline pb-3.5">
+            <div className="min-w-0 text-xs text-stone">
+              <span className="font-semibold uppercase tracking-[0.12em] text-stone">
+                İncelenen Formül:
+              </span>{" "}
+              <strong className="font-medium text-ink">{sourceTitle}</strong>
             </div>
-            <span className="font-mono text-xs text-[#6E495A]">
-              {counts.matched}/{counts.total} madde eşleşti
+            <span className="font-mono text-xs text-stone">
+              {counts.matched}/{counts.total} bileşen sözlükte eşleşti
             </span>
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
-          {/* Sol: 0-100 Cilt Uyum Skoru */}
-          <div className="flex flex-col justify-between gap-4 md:col-span-6 md:border-r md:border-[#E8C5C8]/70 md:pr-6">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#6E495A]">
-                Cilt Uyum Skoru
-              </span>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
+          {/* Sol: Büyük JetBrains Mono 0-100 Skor & Durum Etiketi */}
+          <div className="md:col-span-6">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+              Cilt Uyum Skoru
+            </span>
 
-              <div className="mt-2 flex flex-wrap items-baseline gap-3">
-                <div className="flex items-baseline">
-                  <span
-                    className={`font-mono text-5xl font-bold tracking-tight sm:text-6xl ${badgeConfig.scoreTextClass}`}
-                  >
-                    {score}
-                  </span>
-                  <span className="ml-1 font-mono text-lg text-[#6E495A]">
-                    /100
-                  </span>
-                </div>
-
+            <div className="mt-2 flex flex-wrap items-baseline gap-3.5">
+              <div className="flex items-baseline">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${badgeConfig.badgeClass}`}
+                  className={`font-mono text-6xl font-semibold tracking-tight sm:text-7xl ${tone.scoreTextClass}`}
                 >
-                  <VerdictIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  {verdict}
+                  {score}
+                </span>
+                <span className="ml-1.5 font-mono text-lg text-stone">
+                  /100
                 </span>
               </div>
+
+              <span
+                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold ${tone.pillClass}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${tone.dotClass}`}
+                />
+                <span>{verdict}</span>
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-3 py-1 text-xs font-medium text-[#3D1E2E]">
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-stone">
+              <span className="rounded-full bg-linen px-3 py-1 font-medium text-ink">
                 Profil: {SKIN_PROFILE_LABELS[profile]}
               </span>
               {fragranceFree && (
-                <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-3 py-1 text-xs font-medium text-[#C94A6A]">
-                  Parfümsüz Filtre Açık
+                <span className="rounded-full bg-botanical-wash px-3 py-1 font-medium text-botanical">
+                  Parfümsüz Tercih Açık
                 </span>
               )}
-              <span className="rounded-full border border-[#E8C5C8] bg-[#FAF5F2] px-3 py-1 font-mono text-xs text-[#6E495A]">
-                İlk {counts.core} ANA bileşen ağırlıklı
+              <span className="font-mono text-xs text-stone">
+                · İlk {counts.core} ANA bileşen ağırlıklı
               </span>
             </div>
           </div>
 
-          {/* Sağ: Sade SVG Halka / Dağılım Grafiği */}
-          <div className="flex flex-col items-center gap-5 sm:flex-row md:col-span-6">
-            <div className="relative h-32 w-32 shrink-0">
-              <svg
-                viewBox="0 0 120 120"
-                className="h-full w-full"
-                role="img"
-                aria-label={`Madde dağılımı: ${counts.beneficial} faydalı, ${counts.base} temel, ${counts.caution} dikkat`}
-              >
-                {/* Arka plan halkası */}
-                <circle
-                  cx="60"
-                  cy="60"
-                  r={radius}
-                  fill="none"
-                  stroke="#F4E7E6"
-                  strokeWidth="14"
-                />
-
-                <g transform="rotate(-90 60 60)">
-                  {/* Faydalı Segment */}
-                  {counts.beneficial > 0 && (
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r={radius}
-                      fill="none"
-                      stroke="#2E7D5B"
-                      strokeWidth="14"
-                      strokeDasharray={`${beneficialLen} ${circumference}`}
-                      strokeDashoffset={0}
-                    />
-                  )}
-
-                  {/* Temel Segment */}
-                  {counts.base > 0 && (
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r={radius}
-                      fill="none"
-                      stroke="#9E7B8B"
-                      strokeWidth="14"
-                      strokeDasharray={`${baseLen} ${circumference}`}
-                      strokeDashoffset={-beneficialLen}
-                    />
-                  )}
-
-                  {/* Dikkat Segment */}
-                  {counts.caution > 0 && (
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r={radius}
-                      fill="none"
-                      stroke="#C94A6A"
-                      strokeWidth="14"
-                      strokeDasharray={`${cautionLen} ${circumference}`}
-                      strokeDashoffset={-(beneficialLen + baseLen)}
-                    />
-                  )}
-                </g>
-              </svg>
-
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-mono text-xl font-bold text-[#3D1E2E]">
-                  {counts.total}
-                </span>
-                <span className="text-[11px] font-medium text-[#6E495A]">
-                  Bileşen
-                </span>
-              </div>
+          {/* Sağ: 3 Renkli İnce Yatay Dağılım Çubuğu & Nokta Göstergeleri */}
+          <div className="md:col-span-6">
+            <div className="mb-2.5 flex items-baseline justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                Formül Dağılımı
+              </span>
+              <span className="font-mono text-xs text-stone">
+                {counts.total} toplam bileşen
+              </span>
             </div>
 
-            {/* Dağılım Göstergeleri */}
-            <div className="w-full flex-1 space-y-2.5">
-              <div className="flex items-center justify-between rounded-xl border border-[#E8C5C8]/60 bg-[#FAF5F2] px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-[#2E7D5B]"
-                    aria-hidden="true"
-                  />
-                  <span className="text-xs font-medium text-[#3D1E2E]">
-                    Faydalı Aktif & Onarıcı
-                  </span>
-                </div>
-                <span className="font-mono text-xs font-semibold text-[#3D1E2E]">
-                  {counts.beneficial} ({beneficialPct}%)
+            <div
+              role="img"
+              aria-label={`Madde dağılımı: ${counts.beneficial} faydalı, ${counts.base} baz, ${counts.caution} dikkat`}
+              className="flex h-2.5 w-full overflow-hidden rounded-full bg-linen gap-0.5"
+            >
+              {counts.beneficial > 0 && (
+                <div
+                  className="h-full bg-safe transition-all duration-300"
+                  style={{ width: `${beneficialWidth}%` }}
+                />
+              )}
+              {counts.base > 0 && (
+                <div
+                  className="h-full bg-[#BEB8AC] transition-all duration-300"
+                  style={{ width: `${baseWidth}%` }}
+                />
+              )}
+              {counts.caution > 0 && (
+                <div
+                  className="h-full bg-caution transition-all duration-300"
+                  style={{ width: `${cautionWidth}%` }}
+                />
+              )}
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+              <div className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-safe"
+                />
+                <span className="text-stone">Faydalı</span>
+                <span className="font-mono font-medium text-ink">
+                  {counts.beneficial} (%{beneficialPct})
                 </span>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#E8C5C8]/60 bg-[#FAF5F2] px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-[#9E7B8B]"
-                    aria-hidden="true"
-                  />
-                  <span className="text-xs font-medium text-[#3D1E2E]">
-                    Temel / Taşıyıcı Baz
-                  </span>
-                </div>
-                <span className="font-mono text-xs font-semibold text-[#3D1E2E]">
-                  {counts.base} ({basePct}%)
+              <div className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#BEB8AC]"
+                />
+                <span className="text-stone">Baz</span>
+                <span className="font-mono font-medium text-ink">
+                  {counts.base} (%{basePct})
                 </span>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#E8C5C8]/60 bg-[#FDF0F2]/80 px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-[#C94A6A]"
-                    aria-hidden="true"
-                  />
-                  <span className="text-xs font-medium text-[#3D1E2E]">
-                    Dikkat Gerektiren
-                  </span>
-                </div>
-                <span className="font-mono text-xs font-semibold text-[#9B2242]">
-                  {counts.caution} ({cautionPct}%)
+              <div className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-caution"
+                />
+                <span className="text-stone">Dikkat</span>
+                <span
+                  className={`font-mono font-medium ${
+                    counts.caution > 0 ? "text-caution" : "text-ink"
+                  }`}
+                >
+                  {counts.caution} (%{cautionPct})
                 </span>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Öne Çıkan Uyarılar */}
-        <div className="mt-7 border-t border-[#E8C5C8]/80 pt-6">
-          <h2 className="font-serif text-lg font-semibold text-[#3D1E2E]">
-            Öne Çıkan Uyarılar & Profil Notları
-          </h2>
-
-          {warnings.length === 0 ? (
-            <div className="mt-3 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-900">
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
-                aria-hidden="true"
-              />
-              <p>
-                <strong>{SKIN_PROFILE_LABELS[profile]}</strong> profiliniz
-                {fragranceFree ? " ve parfümsüz tercihiniz" : ""} için öne çıkan
-                bir risk veya uyumsuzluk tespit edilmedi.
-              </p>
-            </div>
-          ) : (
-            <ul className="mt-3 space-y-2.5">
-              {warnings.map((warn, index) => {
-                const isBlacklist = Boolean(warn.isBlacklist);
-                const isHigh = warn.severity === "high";
-                return (
-                  <li
-                    key={`${warn.ingredientSlug ?? "warn"}-${index}`}
-                    className={`flex items-start gap-3 rounded-xl border p-3.5 text-sm ${
-                      isBlacklist
-                        ? "border-red-300 bg-red-50 text-red-950"
-                        : isHigh
-                          ? "border-[#E8C5C8] bg-[#FDF0F2] text-[#3D1E2E]"
-                          : "border-[#E8C5C8] bg-[#F4E7E6]/75 text-[#3D1E2E]"
-                    }`}
-                  >
-                    {isBlacklist ? (
-                      <Ban
-                        className="mt-0.5 h-4 w-4 shrink-0 text-red-700"
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <AlertTriangle
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          isHigh ? "text-[#9B2242]" : "text-[#C94A6A]"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`font-semibold ${
-                            isBlacklist
-                              ? "text-red-800"
-                              : isHigh
-                                ? "text-[#9B2242]"
-                                : "text-[#3D1E2E]"
-                          }`}
-                        >
-                          {warn.title}
-                        </span>
-                        {isBlacklist && (
-                          <span className="rounded-full border border-red-300 bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] font-bold text-red-700">
-                            -20 PUAN
-                          </span>
-                        )}
-                        {warn.isCore && (
-                          <span className="rounded-full border border-[#E8C5C8] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C94A6A]">
-                            ANA BİLEŞEN
-                          </span>
-                        )}
-                      </div>
-                      <p
-                        className={`mt-1 text-xs leading-relaxed ${
-                          isBlacklist ? "text-red-900/85" : "text-[#6E495A]"
-                        }`}
-                      >
-                        {warn.description}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
         </div>
       </div>
 
-      {/* Çift Katmanlı Madde Tablosu */}
-      <div className="overflow-hidden rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] shadow-sm">
-        <div className="flex flex-col justify-between gap-2 border-b border-[#E8C5C8] bg-[#FAF5F2]/60 px-6 py-4 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="font-serif text-xl font-semibold text-[#3D1E2E]">
-              Çift Katmanlı Bileşen Çözümlemesi
-            </h2>
-            <p className="mt-0.5 text-xs text-[#6E495A]">
-              İlk 5 sıradaki <strong className="text-[#C94A6A]">ANA</strong>{" "}
-              maddeler formülün en yoğun kısmını oluşturur. Üstte Türkçe karşılığı,
-              altta teknik INCI kodu yer alır.
-            </p>
+      {/* 2. Profil & Kara Liste Uyarıları (Kutu Yok — Yalnızca border-l-2) */}
+      <div className="border-t border-hairline pt-7">
+        <h2 className="font-serif text-xl font-medium text-ink">
+          Profil &amp; Kara Liste Bulguları
+        </h2>
+
+        {warnings.length === 0 ? (
+          <div className="mt-4 border-l-2 border-safe py-0.5 pl-4 text-sm leading-relaxed text-stone">
+            <strong className="font-semibold text-ink">
+              {SKIN_PROFILE_LABELS[profile]}
+            </strong>{" "}
+            profiliniz
+            {fragranceFree ? " ve parfümsüz tercihiniz" : ""} için öne çıkan bir
+            risk veya kara liste eşleşmesi tespit edilmedi.
           </div>
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#E8C5C8] bg-[#FFFFFF] px-3 py-1 font-mono text-xs text-[#6E495A] sm:self-auto">
-            <Info className="h-3.5 w-3.5 text-[#C94A6A]" aria-hidden="true" />
-            Komedojenik: 0 (Tıkamaz) – 5 (Yüksek)
-          </span>
-        </div>
+        ) : (
+          <ul className="mt-4 space-y-4">
+            {warnings.map((warn, index) => {
+              const isBlacklist = Boolean(warn.isBlacklist);
+              const isHigh = warn.severity === "high";
+              const lineColor =
+                isBlacklist || isHigh ? "border-risk" : "border-caution";
 
-        {/* Masaüstü Başlık Satırı */}
-        <div className="hidden grid-cols-12 gap-4 border-b border-[#E8C5C8]/80 bg-[#F4E7E6]/50 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#6E495A] md:grid">
-          <div className="col-span-1">Sıra</div>
-          <div className="col-span-4">Türkçe Ad & INCI</div>
-          <div className="col-span-3">İşlev</div>
-          <div className="col-span-1 text-center">Komedo</div>
-          <div className="col-span-3">Risk & Açıklama</div>
-        </div>
-
-        <div className="divide-y divide-[#E8C5C8]/70">
-          {items.map((item) => {
-            const ing = item.ingredient;
-            const riskBadge = getItemRiskBadge(item);
-            const comedogenic = ing?.comedogenic;
-            const highComedogenic =
-              typeof comedogenic === "number" && comedogenic >= 3;
-
-            return (
-              <div
-                key={`${item.position}-${item.raw}`}
-                className={`grid grid-cols-1 gap-3 px-5 py-4 transition-colors hover:bg-[#FAF5F2]/70 sm:px-6 md:grid-cols-12 md:items-start md:gap-4 ${
-                  item.blacklisted
-                    ? "bg-red-50/55"
-                    : item.isCore
-                      ? "bg-[#FDF0F2]/25"
-                      : ""
-                }`}
-              >
-                {/* 1. Sıra + ANA Rozeti */}
-                <div className="flex items-center gap-2 md:col-span-1 md:flex-col md:items-start md:gap-1.5">
-                  <span className="font-mono text-xs font-semibold text-[#6E495A]">
-                    #{item.position}
-                  </span>
-                  {item.isCore && (
+              return (
+                <li
+                  key={`${warn.ingredientSlug ?? "warn"}-${index}`}
+                  className={`border-l-2 py-0.5 pl-4 ${lineColor}`}
+                >
+                  <div className="flex flex-wrap items-center gap-2">
                     <span
-                      title="İlk 5 sırada yer alan yüksek oranlı ana bileşen"
-                      className="rounded-md border border-[#E8C5C8] bg-[#FDF0F2] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-[#C94A6A]"
-                    >
-                      ANA
-                    </span>
-                  )}
-                </div>
-
-                {/* 2. Türkçe Ad Üstte Kalın + Altta Küçük Monospace INCI */}
-                <div className="min-w-0 md:col-span-4">
-                  <div className="break-words font-semibold text-[#3D1E2E]">
-                    {ing ? (
-                      <Link
-                        href={`/icerik/${ing.slug}`}
-                        className="transition-colors hover:text-[#C94A6A] hover:underline"
-                      >
-                        {ing.trName}
-                      </Link>
-                    ) : (
-                      formatFallbackTitle(item.raw)
-                    )}
-                  </div>
-                  <div className="mt-0.5 break-words font-mono text-xs text-[#6E495A]">
-                    INCI: {ing ? ing.inci : item.raw}
-                  </div>
-                  {ing &&
-                    item.matchedBy === "alias" &&
-                    ing.inci.toLowerCase() !== item.raw.toLowerCase() && (
-                      <div className="mt-0.5 break-words font-mono text-[11px] text-[#6E495A]/80">
-                        Etiketteki ad: {item.raw}
-                      </div>
-                    )}
-                </div>
-
-                {/* 3. İşlev */}
-                <div className="md:col-span-3">
-                  {ing ? (
-                    <>
-                      <span className="inline-block rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-2.5 py-0.5 text-[11px] font-medium text-[#3D1E2E]">
-                        {ing.category}
-                      </span>
-                      <p className="mt-1 text-xs leading-relaxed text-[#6E495A]">
-                        {ing.role}
-                      </p>
-                    </>
-                  ) : (
-                    <span className="text-xs text-[#6E495A]">
-                      Yardımcı formül bileşeni (60 temel INCI sözlüğü dışında)
-                    </span>
-                  )}
-                </div>
-
-                {/* 4. Komedojenik 0/5 */}
-                <div className="flex items-center gap-2 md:col-span-1 md:justify-center">
-                  <span className="text-xs text-[#6E495A] md:hidden">
-                    Komedojenik:
-                  </span>
-                  {typeof comedogenic === "number" ? (
-                    <span
-                      className={`inline-flex items-center justify-center rounded-lg border px-2 py-0.5 font-mono text-xs font-semibold ${
-                        comedogenic >= 4
-                          ? "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]"
-                          : highComedogenic
-                            ? "border-amber-300 bg-amber-50 text-amber-900"
-                            : "border-[#E8C5C8] bg-[#FAF5F2] text-[#3D1E2E]"
+                      className={`text-sm font-semibold ${
+                        isBlacklist
+                          ? "text-risk"
+                          : isHigh
+                            ? "text-ink"
+                            : "text-ink"
                       }`}
                     >
-                      {comedogenic}/5
+                      {warn.title}
                     </span>
-                  ) : (
-                    <span className="font-mono text-xs text-[#6E495A]">
-                      —/5
-                    </span>
-                  )}
-                </div>
 
-                {/* 5. Risk & Not Etiketi */}
-                <div className="space-y-1.5 md:col-span-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {item.blacklisted && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-red-300 bg-red-600 px-2.5 py-0.5 text-[11px] font-bold text-[#FFFFFF]">
-                        <Ban className="h-3 w-3" aria-hidden="true" />
-                        Kara Listende
+                    {isBlacklist && (
+                      <span className="rounded-full bg-risk-wash px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-risk">
+                        -20 PUAN · KARA LİSTE
                       </span>
                     )}
 
-                    <span
-                      className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${riskBadge.className}`}
-                    >
-                      {riskBadge.label}
-                    </span>
+                    {warn.isCore && (
+                      <span className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta">
+                        ANA BİLEŞEN
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-stone">
+                    {warn.description}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
 
-                    {ing?.fragrance && (
-                      <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-2 py-0.5 text-[10px] font-medium text-[#9B2242]">
-                        Parfüm
-                      </span>
-                    )}
-                    {ing?.dryingAlcohol && (
-                      <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-2 py-0.5 text-[10px] font-medium text-[#9B2242]">
-                        Kurutucu Alkol
-                      </span>
-                    )}
-                    {ing && !ing.pregnancySafe && (
-                      <span className="rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-2 py-0.5 text-[10px] font-medium text-[#9B2242]">
-                        Hamilelikte Dikkat
+      {/* 3. Hızlı Filtreli Çift Katmanlı Bileşen Çözümlemesi (Yalnızca divide-y divide-hairline) */}
+      <div className="border-t border-hairline pt-8">
+        <div className="flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="font-serif text-2xl font-medium text-ink">
+              Çift Katmanlı Bileşen Çözümlemesi
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-stone">
+              İlk 5 sıradaki{" "}
+              <strong className="font-mono font-semibold text-terracotta">
+                ANA
+              </strong>{" "}
+              bileşenler formülün en yoğun gövdesini oluşturur. Komedojenik
+              ölçek: <span className="font-mono">0</span> (tıkamaz) –{" "}
+              <span className="font-mono">5</span> (yüksek).
+            </p>
+          </div>
+
+          {/* Tümü | İlk 5 ANA | Dikkat Hızlı Görünüm Filtresi */}
+          <div
+            role="tablist"
+            aria-label="Bileşen görünüm filtresi"
+            className="inline-flex shrink-0 self-start rounded-full bg-linen p-1 sm:self-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterMode === "all"}
+              onClick={() => setFilterMode("all")}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 ${
+                filterMode === "all"
+                  ? "bg-surface font-semibold text-ink shadow-sm"
+                  : "font-medium text-stone hover:text-ink"
+              }`}
+            >
+              Tümü ({counts.total})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterMode === "core"}
+              onClick={() => setFilterMode("core")}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 ${
+                filterMode === "core"
+                  ? "bg-surface font-semibold text-ink shadow-sm"
+                  : "font-medium text-stone hover:text-ink"
+              }`}
+            >
+              İlk 5 ANA ({counts.core})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterMode === "caution"}
+              onClick={() => setFilterMode("caution")}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 ${
+                filterMode === "caution"
+                  ? "bg-surface font-semibold text-ink shadow-sm"
+                  : "font-medium text-stone hover:text-ink"
+              }`}
+            >
+              Dikkat ({counts.caution})
+            </button>
+          </div>
+        </div>
+
+        {/* Masaüstü Sütun Başlığı */}
+        <div className="hidden grid-cols-12 gap-4 border-b border-t border-hairline py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone md:grid">
+          <div className="col-span-2">Sıra</div>
+          <div className="col-span-4">Türkçe Ad &amp; INCI</div>
+          <div className="col-span-3">İşlev &amp; Komedo</div>
+          <div className="col-span-3">Uyum &amp; Not</div>
+        </div>
+
+        {filteredItems.length === 0 ? (
+          <div className="border-b border-t border-hairline py-8 md:border-t-0">
+            <p className="text-sm text-stone">
+              Seçili filtrede gösterilecek bileşen bulunmuyor.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFilterMode("all")}
+              className="mt-2 text-xs font-semibold text-botanical hover:underline"
+            >
+              Tüm bileşenleri göster ({counts.total})
+            </button>
+          </div>
+        ) : (
+          <div className="divide-y divide-hairline border-b border-t border-hairline md:border-t-0">
+            {filteredItems.map((item) => {
+              const ing = item.ingredient;
+              const statusMeta = getItemStatusMeta(item);
+              const comedogenic = ing?.comedogenic;
+
+              return (
+                <div
+                  key={`${item.position}-${item.raw}`}
+                  className="grid grid-cols-1 gap-3 py-4 transition-colors sm:py-5 md:grid-cols-12 md:items-start md:gap-4"
+                >
+                  {/* 1. Sıra + Terracotta ANA Rozeti */}
+                  <div className="flex items-center gap-2 md:col-span-2">
+                    <span className="font-mono text-xs font-medium text-stone">
+                      {formatPosition(item.position)}
+                    </span>
+                    {item.isCore && (
+                      <span
+                        title="İlk 5 sırada yer alan yüksek oranlı ana bileşen"
+                        className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta"
+                      >
+                        ANA
                       </span>
                     )}
                   </div>
 
-                  {item.reasons.length > 0 && (
-                    <p className="text-xs font-medium text-[#9B2242]">
-                      {item.reasons.join(" • ")}
-                    </p>
-                  )}
+                  {/* 2. Üstte Kalın Türkçe Ad (/icerik/[slug] linkli), Altta Monospace INCI */}
+                  <div className="min-w-0 md:col-span-4">
+                    <div className="break-words text-[15px] font-semibold leading-snug text-ink">
+                      {ing ? (
+                        <Link
+                          href={`/icerik/${ing.slug}`}
+                          className="group inline-flex items-baseline gap-1 transition-colors hover:text-botanical"
+                        >
+                          <span className="underline-offset-4 group-hover:underline">
+                            {ing.trName}
+                          </span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone/70 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
+                          />
+                        </Link>
+                      ) : (
+                        formatFallbackTitle(item.raw)
+                      )}
+                    </div>
+                    <div className="mt-0.5 break-words font-mono text-xs text-stone">
+                      INCI: {ing ? ing.inci : item.raw}
+                    </div>
+                    {ing &&
+                      item.matchedBy === "alias" &&
+                      ing.inci.toLowerCase() !== item.raw.toLowerCase() && (
+                        <div className="mt-0.5 break-words font-mono text-[11px] text-stone/80">
+                          Etiket: {item.raw}
+                        </div>
+                      )}
+                  </div>
 
-                  {ing?.note && (
-                    <p className="text-xs leading-relaxed text-[#6E495A]">
-                      {ing.note}
+                  {/* 3. İşlev & 0/5 Komedojenik */}
+                  <div className="space-y-1 md:col-span-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {ing ? (
+                        <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink">
+                          {ing.category}
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-stone">
+                          Yardımcı Bileşen
+                        </span>
+                      )}
+
+                      {typeof comedogenic === "number" ? (
+                        <span
+                          className={`font-mono text-xs font-medium ${
+                            comedogenic >= 4
+                              ? "text-risk"
+                              : comedogenic === 3
+                                ? "text-caution"
+                                : "text-stone"
+                          }`}
+                        >
+                          {comedogenic}/5 komedo
+                        </span>
+                      ) : (
+                        <span className="font-mono text-xs text-stone/70">
+                          —/5
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-xs leading-relaxed text-stone">
+                      {ing
+                        ? ing.role
+                        : "Temel INCI sözlüğü dışındaki yardımcı formül bileşeni."}
                     </p>
-                  )}
+                  </div>
+
+                  {/* 4. Durum Noktası (6px) & Notlar */}
+                  <div className="space-y-1.5 md:col-span-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-xs font-semibold ${statusMeta.textClass}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusMeta.dotClass}`}
+                        />
+                        <span>{statusMeta.label}</span>
+                      </span>
+
+                      {ing?.fragrance && (
+                        <span className="rounded-full bg-caution-wash px-2 py-0.5 text-[10px] font-medium text-caution">
+                          Parfüm
+                        </span>
+                      )}
+                      {ing?.dryingAlcohol && (
+                        <span className="rounded-full bg-caution-wash px-2 py-0.5 text-[10px] font-medium text-caution">
+                          Kurutucu Alkol
+                        </span>
+                      )}
+                      {ing && !ing.pregnancySafe && (
+                        <span className="rounded-full bg-risk-wash px-2 py-0.5 text-[10px] font-medium text-risk">
+                          Hamilelikte Dikkat
+                        </span>
+                      )}
+                    </div>
+
+                    {item.reasons.length > 0 && (
+                      <p
+                        className={`text-xs font-medium ${
+                          item.blacklisted || item.effectiveRisk === "high"
+                            ? "text-risk"
+                            : "text-caution"
+                        }`}
+                      >
+                        {item.reasons.join(" · ")}
+                      </p>
+                    )}
+
+                    {ing?.note && (
+                      <p className="text-xs leading-relaxed text-stone">
+                        {ing.note}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

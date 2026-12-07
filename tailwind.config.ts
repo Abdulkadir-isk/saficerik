@@ -9,19 +9,42 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        porcelain: "#FAF5F2",
+        canvas: "#FAF9F6",
+        linen: "#F2EFE9",
         surface: "#FFFFFF",
-        "rose-border": "#E8C5C8",
-        "badge-warm": "#F4E7E6",
-        "badge-blush": "#FDF0F2",
-        plum: "#3D1E2E",
-        "muted-plum": "#6E495A",
-        raspberry: "#C94A6A",
-        berry: "#9B2242",
+        hairline: "#E6E2D8",
+        ink: "#181816",
+        stone: "#5C5952",
+        botanical: {
+          DEFAULT: "#26463B",
+          deep: "#1C352C",
+          wash: "#E8F0EC",
+        },
+        terracotta: {
+          DEFAULT: "#B55A3F",
+          wash: "#F7ECE8",
+        },
+        safe: {
+          DEFAULT: "#1E6B4B",
+          wash: "#E7F4EE",
+        },
+        caution: {
+          DEFAULT: "#9A5B13",
+          wash: "#FEF3E2",
+        },
+        risk: {
+          DEFAULT: "#B42318",
+          wash: "#FDECEB",
+        },
       },
       fontFamily: {
         serif: ["var(--font-newsreader)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: [
+          "var(--font-plus-jakarta)",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
     },

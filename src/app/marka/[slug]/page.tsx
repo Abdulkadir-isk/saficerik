@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Award, Scale, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
   getAllBrands,
@@ -73,45 +73,45 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
   const otherBrands = getAllBrands().filter((b) => b.slug !== brand.slug);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link
           href="/katalog"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#6E495A] transition-colors hover:border-[#C94A6A] hover:text-[#C94A6A]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Katalog &amp; Markalara Dön</span>
         </Link>
       </div>
 
-      {/* Marka Başlık Kartı */}
-      <header className="rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-3 py-1 text-xs font-semibold text-[#C94A6A]">
-          <Award className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Marka İçerik İncelemesi</span>
-        </div>
+      {/* 1. Marka Editöryal Başlığı */}
+      <header className="mt-5 border-b border-hairline pb-7 sm:pb-9">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+          Marka İçerik İncelemesi
+        </span>
 
-        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-[#3D1E2E] sm:text-4xl">
+        <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-3">
+          <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
             {brand.name}
           </h1>
-          <span className="rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-3.5 py-1 font-mono text-xs font-semibold text-[#3D1E2E]">
-            {products.length} Kayıtlı Ürün
+          <span className="font-mono text-xs text-stone">
+            {products.length} kayıtlı ürün
           </span>
         </div>
 
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6E495A] sm:text-base">
-          <strong>{brand.name}</strong> ürünlerinin tam içindekiler (INCI)
-          listesini ve öne çıkan formül özelliklerini inceleyin; dilediğiniz
-          ürünü tek tıkla kendi cilt profilinize göre puanlayın.
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone sm:text-[15px]">
+          <strong className="font-semibold text-ink">{brand.name}</strong>{" "}
+          ürünlerinin tam içindekiler (INCI) listesini ve öne çıkan formül
+          özelliklerini inceleyin; dilediğiniz ürünü tek tıkla kendi cilt
+          profilinize göre puanlayın.
         </p>
       </header>
 
-      {/* Marka Ürünleri Grid */}
+      {/* 2. Marka Ürünleri 3 Sütunlu Monograf Izgarası */}
       <section
         aria-label={`${brand.name} ürünleri`}
-        className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+        className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10"
       >
         {products.map((product) => {
           const { preview, remaining } = formatShortInci(product.inci, 6);
@@ -119,44 +119,42 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
           return (
             <article
               key={product.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm transition-all hover:border-[#C94A6A]/80 hover:shadow-md"
+              className="flex flex-col justify-between border-t border-hairline pt-6"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#C94A6A]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
                     {product.brand}
                   </span>
                   <Link
                     href={`/kategori/${product.categorySlug}`}
-                    className="rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-2.5 py-0.5 text-[11px] font-medium text-[#3D1E2E] transition-colors hover:border-[#C94A6A] hover:bg-[#FDF0F2] hover:text-[#C94A6A]"
+                    className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
                   >
                     {product.category}
                   </Link>
                 </div>
 
-                <h2 className="mt-2 font-serif text-lg font-semibold leading-snug text-[#3D1E2E]">
+                <h2 className="mt-2 font-serif text-xl font-medium leading-snug text-ink">
                   {product.name}
                 </h2>
 
-                <div className="mt-2.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-2.5 py-0.5 text-[11px] font-medium text-[#9B2242]">
-                    <Sparkles
-                      className="h-3 w-3 text-[#C94A6A]"
-                      aria-hidden="true"
-                    />
-                    {product.badge}
-                  </span>
+                <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-stone">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
+                  />
+                  <span>{product.badge}</span>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-[#E8C5C8]/70 bg-[#FAF5F2]/80 p-3">
-                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6E495A]">
+                <div className="mt-4 border-l-2 border-hairline py-0.5 pl-3">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                     INCI Önizlemesi
                   </span>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-[#6E495A]">
+                  <p className="mt-1 font-mono text-xs leading-relaxed text-stone">
                     {preview}
                     {remaining > 0 && (
-                      <span className="ml-1 font-sans text-[11px] font-medium text-[#C94A6A]">
-                        +{remaining} bileşen daha
+                      <span className="ml-1.5 font-sans text-[11px] font-medium text-terracotta">
+                        +{remaining} bileşen
                       </span>
                     )}
                   </p>
@@ -165,18 +163,17 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                 <ProductSymbolRow symbols={product.symbols} />
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8C5C8]/60 pt-3.5">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-2">
                 <Link
                   href={`/kiyasla?a=${product.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8C5C8] bg-[#FAF5F2] px-3.5 py-2 text-xs font-semibold text-[#3D1E2E] transition-colors hover:border-[#C94A6A] hover:bg-[#FDF0F2] hover:text-[#C94A6A]"
+                  className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
                 >
-                  <Scale className="h-3.5 w-3.5 text-[#C94A6A]" aria-hidden="true" />
-                  <span>Kıyasla</span>
+                  Kıyasla
                 </Link>
 
                 <Link
                   href={`/?product=${product.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#C94A6A] px-4 py-2 text-xs font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#9B2242]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
                 >
                   <span>Etiketi Çözümle</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -187,22 +184,22 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
         })}
       </section>
 
-      {/* Diğer Markalar Hızlı Geçiş */}
+      {/* 3. Diğer Markalar Keten Şeridi */}
       {otherBrands.length > 0 && (
-        <section className="rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-6 shadow-sm">
-          <h2 className="font-serif text-lg font-semibold text-[#3D1E2E]">
+        <section className="mt-16 rounded-2xl bg-linen p-6 sm:p-8">
+          <h2 className="font-serif text-xl font-medium text-ink">
             Diğer Markaları Keşfedin
           </h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {otherBrands.map((b) => (
               <Link
                 key={b.slug}
                 href={`/marka/${b.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#FAF5F2] px-3 py-1 text-xs font-medium text-[#3D1E2E] transition-colors hover:border-[#C94A6A] hover:bg-[#FDF0F2] hover:text-[#C94A6A]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-botanical hover:text-surface"
               >
                 <span>{b.name}</span>
-                <span className="font-mono text-[11px] text-[#6E495A]">
-                  ({b.count})
+                <span className="font-mono text-[11px] opacity-70">
+                  {b.count}
                 </span>
               </Link>
             ))}

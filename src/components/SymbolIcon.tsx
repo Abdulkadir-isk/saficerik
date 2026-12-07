@@ -250,7 +250,7 @@ export default function SymbolIcon({
           fontSize="8.1"
           fontWeight="700"
           letterSpacing="0.3"
-          fontFamily="var(--font-inter), sans-serif"
+          fontFamily="var(--font-plus-jakarta), sans-serif"
         >
           UVA
         </text>

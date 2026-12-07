@@ -16,24 +16,19 @@ export const metadata: Metadata = {
 
 function AnalyzerFallback() {
   return (
-    <div className="w-full animate-pulse">
-      <div className="border-b border-[#E8C5C8]/30 bg-gradient-to-br from-[#2B1320] via-[#3D1E2E] to-[#56273F]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-7">
-              <div className="h-6 w-56 rounded-full bg-[#FFFFFF]/15" />
-              <div className="h-12 w-96 max-w-full rounded-xl bg-[#FFFFFF]/20" />
-              <div className="h-4 w-full max-w-xl rounded-lg bg-[#FFFFFF]/15" />
-            </div>
-            <div className="h-48 rounded-2xl bg-[#FFFFFF]/10 lg:col-span-5" />
-          </div>
-        </div>
+    <div className="mx-auto max-w-7xl animate-pulse px-4 pb-6 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <div className="border-b border-hairline pb-8">
+        <div className="h-3.5 w-52 rounded-full bg-linen" />
+        <div className="mt-3 h-10 w-full max-w-xl rounded-xl bg-linen" />
+        <div className="mt-3 h-4 w-full max-w-lg rounded-lg bg-linen/80" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="h-96 rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] lg:col-span-5" />
-          <div className="h-96 rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] lg:col-span-7" />
+      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="h-[460px] rounded-2xl bg-linen/80 lg:col-span-4" />
+        <div className="space-y-6 lg:col-span-8">
+          <div className="h-32 rounded-2xl bg-linen/60" />
+          <div className="h-24 rounded-2xl bg-linen/50" />
+          <div className="h-80 rounded-2xl bg-linen/60" />
         </div>
       </div>
     </div>

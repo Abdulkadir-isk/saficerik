@@ -4,61 +4,131 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t border-[#E8C5C8] bg-[#FFFFFF]/70">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <div>
+    <footer className="mt-20 border-t border-hairline bg-linen/60">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Sol: Marka Kimliği & Manifesto */}
+          <div className="lg:col-span-5">
             <Link
               href="/"
-              className="font-serif text-xl font-semibold tracking-tight text-[#3D1E2E]"
+              className="inline-block font-serif text-2xl font-medium tracking-tight text-ink"
             >
-              Saf<em className="italic text-[#C94A6A]">İçerik</em>
+              Saf<em className="italic text-botanical">İçerik</em>
             </Link>
-            <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#6E495A]">
-              Kozmetik ve kişisel bakım etiketlerini sade Türkçe ile çözümleyen,
-              şeffaf ve reklamsız içerik rehberi.
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone">
+              Kozmetik, dermokozmetik ve kişisel bakım etiketlerinin arkasındaki
+              bilimsel INCI listelerini sade Türkçe ile çözümleyen, reklamsız ve
+              şeffaf içerik platformu.
+            </p>
+            <p className="mt-4 font-mono text-xs text-stone">
+              65+ Etken Madde · Türkçe INCI Çözümleyici · Üyeliksiz
             </p>
           </div>
 
+          {/* Sağ: 8 Temel Sayfanın Tamamı Doğrudan Açık SEO Bağlantısı Olarak Korunur */}
           <nav
             aria-label="Alt bilgi bağlantıları"
-            className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-[#6E495A]"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7"
           >
-            <Link href="/" className="transition-colors hover:text-[#C94A6A]">
-              Etiket Analizi
-            </Link>
-            <Link href="/katalog" className="transition-colors hover:text-[#C94A6A]">
-              Katalog
-            </Link>
-            <Link href="/kiyasla" className="transition-colors hover:text-[#C94A6A]">
-              Kıyasla
-            </Link>
-            <Link href="/muadil" className="transition-colors hover:text-[#C94A6A]">
-              Muadil Bul
-            </Link>
-            <Link href="/rutin" className="transition-colors hover:text-[#C94A6A]">
-              Rutin
-            </Link>
-            <Link href="/sozluk" className="transition-colors hover:text-[#C94A6A]">
-              Sözlük
-            </Link>
-            <Link href="/semboller" className="transition-colors hover:text-[#C94A6A]">
-              İşaretler
-            </Link>
-            <Link href="/rafim" className="transition-colors hover:text-[#C94A6A]">
-              Rafım
-            </Link>
+            <div>
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                Platform
+              </h2>
+              <ul className="mt-3.5 space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    href="/"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Etiket Analizi
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/katalog"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Ürün Kataloğu
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/rafim"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Ürün Rafım (PAO)
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                Formül Araçları
+              </h2>
+              <ul className="mt-3.5 space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    href="/kiyasla"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Ürün Kıyasla
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/muadil"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Muadil Bulucu
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/rutin"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Rutin Kontrolü
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                İçerik Rehberi
+              </h2>
+              <ul className="mt-3.5 space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    href="/sozluk"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    İçerik Sözlüğü
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/semboller"
+                    className="text-ink transition-colors hover:text-botanical"
+                  >
+                    Ambalaj İşaretleri
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-[#E8C5C8]/70 pt-6 text-xs text-[#6E495A] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-hairline pt-6 text-xs text-stone sm:flex-row sm:items-center">
           <p>
-            Bilgilendirme: Safİçerik analizleri içerik okuryazarlığı amaçlıdır;
-            tıbbi teşhis veya dermatolojik tedavi önerisi yerine geçmez.
+            Bilgilendirme: Safİçerik analizleri kozmetik içerik okuryazarlığı
+            amaçlıdır; tıbbi teşhis veya dermatolojik tedavi önerisi yerine
+            geçmez.
           </p>
           <p
             suppressHydrationWarning
-            className="shrink-0 font-mono text-[11px] text-[#6E495A]"
+            className="shrink-0 font-mono text-[11px] text-stone"
           >
             © {currentYear} Safİçerik
           </p>

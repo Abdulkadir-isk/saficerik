@@ -8,16 +8,7 @@ import {
   ArrowUpRight,
   Camera,
   ChevronDown,
-  Clock,
-  CopyCheck,
-  Eraser,
-  FlaskConical,
-  HelpCircle,
-  Layers,
   Loader2,
-  Scale,
-  SearchCheck,
-  Sparkles,
 } from "lucide-react";
 import BlacklistManager from "@/components/BlacklistManager";
 import CleanAlternatives from "@/components/CleanAlternatives";
@@ -69,15 +60,15 @@ const SAMPLE_PRESETS: SamplePreset[] = [
 const HERO_POPULAR_SLUGS = [
   {
     slug: "la-roche-posay-cicaplast-baume-b5-plus",
-    highlight: "Bariyer Onarıcı • Parfümsüz",
+    shortLabel: "Cicaplast B5+",
   },
   {
     slug: "cerave-nemlendirici-krem",
-    highlight: "3 Temel Seramid • Kuru Cilt",
+    shortLabel: "CeraVe Krem",
   },
   {
     slug: "the-purest-solutions-niacinamide-5-zinc-pca-serum",
-    highlight: "Gözenek & Sebum • %5 B3",
+    shortLabel: "Niacinamide %5",
   },
 ];
 
@@ -131,12 +122,13 @@ export default function AnalyzerClient() {
   const searchParams = useSearchParams();
   const productParam = searchParams.get("product");
 
-  const heroProducts = useMemo(() => {
+  const popularProducts = useMemo(() => {
     return HERO_POPULAR_SLUGS.map((item) => {
       const product = getProductBySlug(item.slug);
-      return product ? { product, highlight: item.highlight } : null;
+      return product ? { product, shortLabel: item.shortLabel } : null;
     }).filter(
-      (entry): entry is { product: Product; highlight: string } => entry !== null
+      (entry): entry is { product: Product; shortLabel: string } =>
+        entry !== null
     );
   }, []);
 
@@ -341,409 +333,319 @@ export default function AnalyzerClient() {
   };
 
   return (
-    <div className="w-full">
-      {/* 1. TAM GENİŞLİK KOYU MÜRDÜM ÜST VİTRİN BANDI */}
+    <div className="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      {/* 1. SADE, FERAH EDİTÖRYAL BAŞLIK ŞERİDİ */}
       <section
-        aria-label="Safİçerik karşılama vitrini"
-        className="relative overflow-hidden border-b border-[#E8C5C8]/30 bg-gradient-to-br from-[#2B1320] via-[#3D1E2E] to-[#56273F] text-[#FAF5F2]"
+        aria-label="Safİçerik etiket analizi başlığı"
+        className="border-b border-hairline pb-7 sm:pb-9"
       >
-        {/* Hafif Gül Işığı (Ambient Glow) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#C94A6A]/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#E8C5C8]/10 blur-3xl"
-        />
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+          Türkçe INCI &amp; Formül Laboratuvarı
+        </span>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            {/* Sol 7 Sütun: Başlık, (INCI nedir?) ve 3 Mini İstatistik */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8]/30 bg-[#FFFFFF]/10 px-3 py-1 text-xs font-medium text-[#FDF0F2]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F4A8BA]" aria-hidden="true" />
-                <span>Türkçe Kozmetik Etiket &amp; INCI Laboratuvarı</span>
-              </div>
+        <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+              Cildinize ne sürdüğünüzü sade Türkçeyle okuyun.
+            </h1>
 
-              <h1 className="mt-3.5 font-serif text-3xl font-semibold tracking-tight text-[#FAF5F2] sm:text-5xl">
-                İçindekiler ne söylüyor?
-              </h1>
-
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F4E7E6]/85 sm:text-base">
-                Krem, serum ve güneş koruyucuların arkasındaki bilimsel INCI
-                listesini kendi cilt profilinize göre saniyeler içinde sade
-                Türkçeye çevirin; gözenek tıkama ve alerjen riskini tek ekranda
-                görün.
-              </p>
-
-              {/* Tıklanabilir (INCI nedir?) + 3 Mini İstatistik */}
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setInciInfoOpen((prev) => !prev)}
-                  aria-expanded={inciInfoOpen}
-                  aria-controls="inci-nedir-box"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C94A6A] bg-[#C94A6A] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#9B2242]"
-                >
-                  <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>(INCI nedir?)</span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform ${
-                      inciInfoOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                <span className="rounded-full border border-[#E8C5C8]/25 bg-[#FFFFFF]/10 px-3 py-1.5 font-mono text-xs text-[#FAF5F2]">
-                  65+ Etken Madde
-                </span>
-                <span className="rounded-full border border-[#E8C5C8]/25 bg-[#FFFFFF]/10 px-3 py-1.5 font-mono text-xs text-[#FAF5F2]">
-                  23 Ürün
-                </span>
-                <span className="rounded-full border border-[#E8C5C8]/25 bg-[#FFFFFF]/10 px-3 py-1.5 font-mono text-xs text-[#FAF5F2]">
-                  8 Ambalaj İşareti
-                </span>
-              </div>
-
-              {inciInfoOpen && (
-                <div
-                  id="inci-nedir-box"
-                  className="mt-4 max-w-2xl rounded-2xl border border-[#E8C5C8]/30 bg-[#FFFFFF]/95 p-4 text-left text-xs leading-relaxed text-[#3D1E2E] shadow-lg sm:p-5 sm:text-sm"
-                >
-                  <p className="font-medium text-[#3D1E2E]">
-                    <strong>INCI</strong> (Uluslararası Kozmetik İçerik
-                    Adlandırması), dünyanın her yerinde kutuların arkasındaki{" "}
-                    <em>&ldquo;Ingredients / İçindekiler&rdquo;</em> bölümünde
-                    kullanılan standart bilimsel dildir.
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    <span className="rounded-lg border border-[#E8C5C8] bg-[#FAF5F2] px-2.5 py-1 font-mono text-xs text-[#3D1E2E]">
-                      Aqua ={" "}
-                      <strong className="font-sans text-[#C94A6A]">Su</strong>
-                    </span>
-                    <span className="rounded-lg border border-[#E8C5C8] bg-[#FAF5F2] px-2.5 py-1 font-mono text-xs text-[#3D1E2E]">
-                      Tocopherol ={" "}
-                      <strong className="font-sans text-[#C94A6A]">
-                        E Vitamini
-                      </strong>
-                    </span>
-                    <span className="rounded-lg border border-[#E8C5C8] bg-[#FAF5F2] px-2.5 py-1 font-mono text-xs text-[#3D1E2E]">
-                      Butyrospermum Parkii Butter ={" "}
-                      <strong className="font-sans text-[#C94A6A]">
-                        Shea Yağı
-                      </strong>
-                    </span>
-                  </div>
-                  <p className="mt-2 text-xs text-[#6E495A]">
-                    Maddeler kutuda <strong>en yüksek orandan en düşüğe</strong>{" "}
-                    sıralanır; ilk 5 sıradaki <strong>ANA</strong> bileşen
-                    ürünün gerçek karakterini belirler.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Sağ 5 Sütun: Tek Tıkla Analiz Başlatan 3 Popüler Ürün Kısayol Kartı */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#E8C5C8]/25 bg-[#FFFFFF]/10 p-4 backdrop-blur-sm sm:p-5">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#F4E7E6]/90">
-                    Popüler Ürünleri 1 Tıkla Dene
-                  </span>
-                  <Link
-                    href="/katalog"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#F4A8BA] transition-colors hover:text-[#FFFFFF]"
-                  >
-                    <span>Tüm Katalog</span>
-                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                  </Link>
-                </div>
-
-                <div className="space-y-2.5">
-                  {heroProducts.map(({ product, highlight }) => {
-                    const isSelected = activeSource?.productSlug === product.slug;
-                    return (
-                      <button
-                        key={product.id}
-                        type="button"
-                        onClick={() => handleLoadProduct(product, true)}
-                        className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-all ${
-                          isSelected
-                            ? "border-[#C94A6A] bg-[#FFFFFF] text-[#3D1E2E] shadow-md"
-                            : "border-[#E8C5C8]/20 bg-[#2B1320]/55 text-[#FAF5F2] hover:border-[#E8C5C8]/50 hover:bg-[#2B1320]/80"
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={`text-[11px] font-bold uppercase tracking-wider ${
-                                isSelected ? "text-[#C94A6A]" : "text-[#F4A8BA]"
-                              }`}
-                            >
-                              {product.brand}
-                            </span>
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                                isSelected
-                                  ? "bg-[#FDF0F2] text-[#9B2242]"
-                                  : "bg-[#FFFFFF]/10 text-[#F4E7E6]/90"
-                              }`}
-                            >
-                              {highlight}
-                            </span>
-                          </div>
-                          <div
-                            className={`mt-0.5 truncate font-serif text-sm font-semibold ${
-                              isSelected ? "text-[#3D1E2E]" : "text-[#FAF5F2]"
-                            }`}
-                          >
-                            {product.name}
-                          </div>
-                        </div>
-
-                        <ArrowUpRight
-                          className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                            isSelected ? "text-[#C94A6A]" : "text-[#F4A8BA]"
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone sm:text-[15px]">
+              Kozmetik etiketlerindeki teknik INCI listesini kendi cilt
+              profilinize göre saniyeler içinde çözümleyin; gözenek tıkama, koku
+              alerjeni ve hamilelik hassasiyetlerini şeffafça görün.{" "}
+              <button
+                type="button"
+                onClick={() => setInciInfoOpen((prev) => !prev)}
+                aria-expanded={inciInfoOpen}
+                aria-controls="inci-nedir-panel"
+                className="inline-flex items-center gap-1 font-medium text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline"
+              >
+                <span>(INCI nedir?)</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                    inciInfoOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+            </p>
           </div>
+
+          {/* Katalogdan Tek Tıkla Dene (Çerçevesiz Düz Metin Satırı) */}
+          {popularProducts.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+              <span className="font-medium text-stone">Katalogdan dene:</span>
+              {popularProducts.map(({ product, shortLabel }) => {
+                const isSelected = activeSource?.productSlug === product.slug;
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    onClick={() => handleLoadProduct(product, true)}
+                    className={`underline-offset-4 transition-colors hover:underline ${
+                      isSelected
+                        ? "font-semibold text-botanical underline"
+                        : "font-medium text-ink hover:text-botanical"
+                    }`}
+                  >
+                    {shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
+
+        {/* Açılır (INCI nedir?) Editöryal Şerit — Kutu Yok, Yalnızca border-l-2 */}
+        {inciInfoOpen && (
+          <div
+            id="inci-nedir-panel"
+            className="mt-5 max-w-3xl border-l-2 border-botanical py-1 pl-4 text-xs leading-relaxed text-stone sm:text-sm"
+          >
+            <p className="text-ink">
+              <strong className="font-semibold">INCI</strong> (Uluslararası
+              Kozmetik İçerik Adlandırması), ürün kutularının arkasındaki{" "}
+              <em>&ldquo;Ingredients / İçindekiler&rdquo;</em> bölümünde
+              kullanılan ortak bilimsel dildir.
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2 font-mono text-xs">
+              <span className="rounded-full bg-linen px-3 py-1 text-ink">
+                Aqua = <strong className="font-sans text-botanical">Su</strong>
+              </span>
+              <span className="rounded-full bg-linen px-3 py-1 text-ink">
+                Tocopherol ={" "}
+                <strong className="font-sans text-botanical">E Vitamini</strong>
+              </span>
+              <span className="rounded-full bg-linen px-3 py-1 text-ink">
+                Butyrospermum Parkii Butter ={" "}
+                <strong className="font-sans text-botanical">Shea Yağı</strong>
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-stone">
+              Bileşenler etikette{" "}
+              <strong className="font-medium text-ink">
+                en yüksek orandan en düşüğe
+              </strong>{" "}
+              doğru sıralanır; ilk 5 sıradaki{" "}
+              <strong className="font-mono font-semibold text-terracotta">
+                ANA
+              </strong>{" "}
+              maddeler formülün gerçek karakterini belirler.
+            </p>
+          </div>
+        )}
       </section>
 
-      {/* 2. ANA 2 SÜTUNLU CANLI ANALİZ STÜDYOSU (max-w-7xl) */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* 2. ANA 2 SÜTUNLU CANLI ANALİZ SAHNESİ (4 Sol / 8 Sağ) */}
+      <div className="mt-8 sm:mt-10">
         {initialState.notFoundSlug && (
-          <div className="mb-6 rounded-xl border border-[#E8C5C8] bg-[#FDF0F2] px-4 py-3 text-center text-xs text-[#9B2242]">
+          <div className="mb-7 border-l-2 border-caution py-0.5 pl-4 text-xs text-stone">
             Aradığınız ürün bağlantısı (
-            <code className="font-mono">{initialState.notFoundSlug}</code>)
-            katalogda bulunamadı; varsayılan örnek analiz yüklendi.
+            <code className="font-mono text-ink">
+              {initialState.notFoundSlug}
+            </code>
+            ) katalogda bulunamadı; varsayılan örnek analiz yüklendi.
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          {/* SOL 5 SÜTUN: Yapışkan Kontrol Stüdyosu + Kişisel Kara Listem */}
-          <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-20">
-            <form
-              onSubmit={handleAnalyzeSubmit}
-              className="rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm sm:p-6"
-            >
-              {/* Cilt Profili + Parfümsüz */}
-              <div className="space-y-3.5 border-b border-[#E8C5C8]/70 pb-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#6E495A]">
-                    1. Cilt Profili
-                  </span>
-
-                  {/* Parfümsüz Anahtarı */}
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C5C8] bg-[#FAF5F2] px-2.5 py-1">
-                    <span className="text-xs font-semibold text-[#3D1E2E]">
-                      Parfümsüz
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* SOL 4 SÜTUN: Tek Parça Sade Giriş Masası (İç Çerçevesiz) */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="rounded-2xl bg-linen/80 p-5 sm:p-6">
+              <form onSubmit={handleAnalyzeSubmit}>
+                {/* 1. Cilt Profili + Parfümsüz Anahtarı */}
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                      1. Cilt Profili
                     </span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={fragranceFree}
-                      aria-label="Parfümsüz tercih anahtarı"
-                      onClick={() => setFragranceFree((prev) => !prev)}
-                      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#C94A6A]/40 ${
-                        fragranceFree
-                          ? "border-[#C94A6A] bg-[#C94A6A]"
-                          : "border-[#E8C5C8] bg-[#F4E7E6]"
-                      }`}
-                    >
-                      <span
-                        className={`inline-block h-3.5 w-3.5 transform rounded-full bg-[#FFFFFF] shadow transition-transform ${
-                          fragranceFree ? "translate-x-4" : "translate-x-0.5"
-                        }`}
-                      />
-                    </button>
-                  </div>
-                </div>
 
-                <div
-                  role="radiogroup"
-                  aria-label="Cilt profili seçimi"
-                  className="grid grid-cols-2 gap-2"
-                >
-                  {PROFILE_ORDER.map((key) => {
-                    const selected = profile === key;
-                    return (
+                    <div className="inline-flex items-center gap-2">
+                      <span className="text-xs font-medium text-ink">
+                        Parfümsüz
+                      </span>
                       <button
-                        key={key}
                         type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => setProfile(key)}
-                        className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
-                          selected
-                            ? "border-[#C94A6A] bg-[#C94A6A] text-[#FFFFFF] shadow-sm"
-                            : "border-[#E8C5C8] bg-[#FAF5F2] text-[#3D1E2E] hover:border-[#C94A6A]/60 hover:bg-[#FDF0F2]"
+                        role="switch"
+                        aria-checked={fragranceFree}
+                        aria-label="Parfümsüz tercih anahtarı"
+                        onClick={() => setFragranceFree((prev) => !prev)}
+                        className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+                          fragranceFree ? "bg-botanical" : "bg-hairline"
                         }`}
                       >
-                        {SKIN_PROFILE_LABELS[key]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* İçindekiler Yapıştırma Alanı & Fotoğraftan Oku */}
-              <div className="mt-4">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <label
-                    htmlFor="inci-textarea"
-                    className="text-xs font-semibold uppercase tracking-wider text-[#6E495A]"
-                  >
-                    2. İçindekiler (INCI)
-                  </label>
-
-                  <div>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*"
-                      capture="environment"
-                      onChange={handlePhotoSelect}
-                      className="hidden"
-                      aria-label="Ürün etiketi fotoğrafı yükle veya çek"
-                    />
-                    <button
-                      type="button"
-                      disabled={ocrRunning}
-                      onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#C94A6A]/50 bg-[#FDF0F2] px-3 py-1.5 text-xs font-semibold text-[#C94A6A] transition-colors hover:border-[#C94A6A] hover:bg-[#C94A6A] hover:text-[#FFFFFF] disabled:cursor-wait disabled:opacity-60"
-                    >
-                      {ocrRunning ? (
-                        <Loader2
-                          className="h-3.5 w-3.5 animate-spin"
-                          aria-hidden="true"
+                        <span
+                          className={`inline-block h-3.5 w-3.5 transform rounded-full bg-surface shadow-sm transition-transform ${
+                            fragranceFree ? "translate-x-4" : "translate-x-1"
+                          }`}
                         />
-                      ) : (
-                        <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      <span>Fotoğraftan Oku (Kamera)</span>
-                    </button>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    role="radiogroup"
+                    aria-label="Cilt profili seçimi"
+                    className="mt-3 grid grid-cols-2 gap-1.5"
+                  >
+                    {PROFILE_ORDER.map((key) => {
+                      const selected = profile === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => setProfile(key)}
+                          className={`rounded-xl px-3 py-2 text-xs transition-colors ${
+                            selected
+                              ? "bg-botanical font-semibold text-surface"
+                              : "bg-surface/80 font-medium text-ink hover:bg-surface"
+                          }`}
+                        >
+                          {SKIN_PROFILE_LABELS[key]}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {activeSource && (
-                  <div className="mb-2">
-                    <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border border-[#E8C5C8] bg-[#FAF5F2] px-2.5 py-0.5 text-[11px] font-medium text-[#6E495A]">
-                      <FlaskConical
-                        className="h-3 w-3 shrink-0 text-[#C94A6A]"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{activeSource.title}</span>
-                    </span>
-                  </div>
-                )}
+                {/* 2. INCI Metin Alanı + Fotoğraftan Oku (Kamera / Görsel) OCR */}
+                <div className="mt-5 border-t border-hairline pt-5">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <label
+                      htmlFor="inci-textarea"
+                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
+                    >
+                      2. İçindekiler (INCI)
+                    </label>
 
-                {ocrRunning && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="mb-3 rounded-xl border border-[#E8C5C8] bg-[#FDF0F2]/80 p-3"
+                    <div>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        onChange={handlePhotoSelect}
+                        className="hidden"
+                        aria-label="Ürün etiketi fotoğrafı yükle veya çek"
+                      />
+                      <button
+                        type="button"
+                        disabled={ocrRunning}
+                        onClick={() => fileInputRef.current?.click()}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-botanical transition-colors hover:bg-botanical-wash disabled:cursor-wait disabled:opacity-60"
+                      >
+                        {ocrRunning ? (
+                          <Loader2
+                            className="h-3.5 w-3.5 animate-spin"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>Fotoğraftan Oku</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {ocrRunning && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="mb-3 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between text-xs font-medium text-ink">
+                        <span>{ocrStatusText}</span>
+                        <span className="font-mono text-botanical">
+                          %{ocrProgress}
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
+                        <div
+                          className="h-full rounded-full bg-botanical transition-all duration-200"
+                          style={{ width: `${ocrProgress}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {ocrError && (
+                    <div className="mb-3 border-l-2 border-risk py-0.5 pl-3 text-xs leading-relaxed text-risk">
+                      {ocrError}
+                    </div>
+                  )}
+
+                  <textarea
+                    id="inci-textarea"
+                    ref={textareaRef}
+                    rows={5}
+                    value={inciInput}
+                    onChange={(e) => handleTextareaChange(e.target.value)}
+                    placeholder="Ürünün arkasındaki İçindekiler / Ingredients metnini buraya yapıştırın..."
+                    className="w-full resize-y rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                  />
+                </div>
+
+                {/* 4 Hızlı Örnek Kısayolu */}
+                <div className="mt-4">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                    Hızlı Örnekler
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {SAMPLE_PRESETS.map((sample) => {
+                      const isSelected = activeSource?.sampleId === sample.id;
+                      return (
+                        <button
+                          key={sample.id}
+                          type="button"
+                          onClick={() => handleSelectSample(sample)}
+                          className={`rounded-full px-2.5 py-1 text-xs transition-colors ${
+                            isSelected
+                              ? "bg-botanical-wash font-semibold text-botanical"
+                              : "bg-surface/80 font-medium text-stone hover:bg-surface hover:text-ink"
+                          }`}
+                        >
+                          {sample.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Aksiyonlar: #26463B İçeriği Analiz Et + Temizle */}
+                <div className="mt-5 flex items-center gap-2">
+                  <button
+                    type="submit"
+                    disabled={!inciInput.trim() || ocrRunning}
+                    className="inline-flex flex-1 items-center justify-center rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#3D1E2E]">
-                      <span>{ocrStatusText}</span>
-                      <span className="font-mono text-[#C94A6A]">
-                        %{ocrProgress}
-                      </span>
-                    </div>
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#F4E7E6]">
-                      <div
-                        className="h-full rounded-full bg-[#C94A6A] transition-all duration-200"
-                        style={{ width: `${ocrProgress}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
+                    İçeriği Analiz Et
+                  </button>
 
-                {ocrError && (
-                  <div className="mb-3 rounded-xl border border-[#E8C5C8] bg-[#FDF0F2] px-3.5 py-2.5 text-xs text-[#9B2242]">
-                    {ocrError}
-                  </div>
-                )}
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    disabled={!inciInput && !analyzedInci}
+                    className="inline-flex items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone transition-colors hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Temizle
+                  </button>
+                </div>
+              </form>
 
-                <textarea
-                  id="inci-textarea"
-                  ref={textareaRef}
-                  rows={5}
-                  value={inciInput}
-                  onChange={(e) => handleTextareaChange(e.target.value)}
-                  placeholder="Ürünün arkasındaki İçindekiler / Ingredients metnini yapıştır..."
-                  className="w-full resize-y rounded-xl border border-[#E8C5C8] bg-[#FAF5F2]/60 p-3.5 font-mono text-xs leading-relaxed text-[#3D1E2E] placeholder-[#6E495A]/65 transition-colors focus:border-[#C94A6A] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#C94A6A]/20"
+              {/* En Altta Katlanabilir Kişisel Kara Listem Satırı */}
+              <div className="mt-5">
+                <BlacklistManager
+                  embedded
+                  onChange={handleBlacklistChange}
                 />
               </div>
+            </div>
+          </aside>
 
-              {/* Hazır Örnekler */}
-              <div className="mt-3.5">
-                <span className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#6E495A]">
-                  <Sparkles
-                    className="h-3 w-3 text-[#C94A6A]"
-                    aria-hidden="true"
-                  />
-                  Hazır Test Örnekleri
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {SAMPLE_PRESETS.map((sample) => {
-                    const isSelected = activeSource?.sampleId === sample.id;
-                    return (
-                      <button
-                        key={sample.id}
-                        type="button"
-                        onClick={() => handleSelectSample(sample)}
-                        className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-colors ${
-                          isSelected
-                            ? "border-[#C94A6A] bg-[#FDF0F2] font-semibold text-[#C94A6A]"
-                            : "border-[#E8C5C8] bg-[#F4E7E6]/70 text-[#3D1E2E] hover:border-[#C94A6A]/60 hover:bg-[#FDF0F2]"
-                        }`}
-                      >
-                        {sample.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Temizle & İçeriği Analiz Et */}
-              <div className="mt-4 flex items-center gap-2.5 border-t border-[#E8C5C8]/70 pt-4">
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  disabled={!inciInput && !analyzedInci}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E8C5C8] bg-[#FFFFFF] px-3.5 py-2.5 text-xs font-semibold text-[#6E495A] transition-colors hover:border-[#9B2242]/50 hover:bg-[#FAF5F2] hover:text-[#3D1E2E] disabled:cursor-not-allowed disabled:opacity-45"
-                >
-                  <Eraser className="h-4 w-4" aria-hidden="true" />
-                  <span>Temizle</span>
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={!inciInput.trim() || ocrRunning}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#C94A6A] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#9B2242] focus:outline-none focus:ring-2 focus:ring-[#C94A6A]/40 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
-                >
-                  <SearchCheck className="h-4 w-4" aria-hidden="true" />
-                  <span>İçeriği Analiz Et</span>
-                </button>
-              </div>
-            </form>
-
-            {/* Kişisel Kara Listem */}
-            <BlacklistManager onChange={handleBlacklistChange} />
-          </div>
-
-          {/* SAĞ 7 SÜTUN: Canlı Rapor Kartı + Temiz Alternatifler */}
-          <div ref={reportAnchorRef} id="analiz-raporu" className="lg:col-span-7">
+          {/* SAĞ 8 SÜTUN: Çerçevesiz Monograf Raporu + Keten Temiz Alternatifler Bandı */}
+          <div ref={reportAnchorRef} id="analiz-raporu" className="lg:col-span-8">
             {analysisResult ? (
               <>
                 <ReportCard
@@ -760,147 +662,122 @@ export default function AnalyzerClient() {
                 />
               </>
             ) : (
-              <div className="rounded-2xl border border-dashed border-[#E8C5C8] bg-[#FFFFFF]/80 p-12 text-center shadow-sm">
-                <p className="font-serif text-xl font-semibold text-[#3D1E2E]">
+              <div className="border-l-2 border-hairline py-8 pl-6">
+                <p className="font-serif text-2xl font-medium text-ink">
                   Analiz için içerik listesi bekleniyor
                 </p>
-                <p className="mx-auto mt-2 max-w-md text-sm text-[#6E495A]">
-                  Soldaki stüdyoya ürünün içindekiler metnini yapıştırıp{" "}
-                  <strong className="text-[#C94A6A]">İçeriği Analiz Et</strong>{" "}
-                  butonuna basın, etiket fotoğrafı çekin veya üstteki popüler
-                  ürünlerden birini seçin.
+                <p className="mt-2 max-w-lg text-sm leading-relaxed text-stone">
+                  Soldaki giriş masasına ürünün içindekiler metnini yapıştırıp{" "}
+                  <strong className="font-semibold text-botanical">
+                    İçeriği Analiz Et
+                  </strong>{" "}
+                  butonuna basın, etiket fotoğrafı okutun veya hazır
+                  örneklerden birini seçin.
                 </p>
               </div>
             )}
           </div>
         </div>
-
-        {/* 3. ALT 4 SÜTUNLU HIZLI KEŞİF ŞERİDİ */}
-        <section
-          aria-label="Safİçerik araçları hızlı keşif şeridi"
-          className="mt-12 border-t border-[#E8C5C8]/80 pt-10"
-        >
-          <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#C94A6A]">
-                Tüm Kozmetik Araçları
-              </span>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#3D1E2E]">
-                Bilinçli Cilt Bakımını Keşfet
-              </h2>
-            </div>
-            <Link
-              href="/sozluk"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#6E495A] transition-colors hover:text-[#C94A6A]"
-            >
-              <span>65+ Maddelik İçerik Sözlüğüne Git</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Link
-              href="/katalog"
-              className="group flex flex-col justify-between rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C94A6A] hover:shadow-md"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8C5C8] bg-[#FDF0F2] text-[#C94A6A]">
-                  <Layers className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-3.5 font-serif text-lg font-bold text-[#3D1E2E] group-hover:text-[#9B2242]">
-                  Katalog &amp; Markalar
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6E495A]">
-                  Popüler dermokozmetik ve günlük bakım ürünlerini marka,
-                  kategori ve ambalaj işaretleriyle inceleyin.
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#C94A6A]">
-                <span>Kataloğu Aç</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-
-            <Link
-              href="/kiyasla"
-              className="group flex flex-col justify-between rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C94A6A] hover:shadow-md"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8C5C8] bg-[#FDF0F2] text-[#C94A6A]">
-                  <Scale className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-3.5 font-serif text-lg font-bold text-[#3D1E2E] group-hover:text-[#9B2242]">
-                  İki Ürünü Kıyasla
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6E495A]">
-                  İki ürünün cilt uyum skorunu, ortak etken maddelerini ve
-                  formül farklarını yan yana karşılaştırın.
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#C94A6A]">
-                <span>Kıyaslamaya Başla</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-
-            <Link
-              href="/muadil"
-              className="group flex flex-col justify-between rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C94A6A] hover:shadow-md"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8C5C8] bg-[#FDF0F2] text-[#C94A6A]">
-                  <CopyCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-3.5 font-serif text-lg font-bold text-[#3D1E2E] group-hover:text-[#9B2242]">
-                  Muadil Bulucu
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6E495A]">
-                  Baz çözücüler hariç ağırlıklı aktif örtüşmesine göre en yakın
-                  formül alternatiflerini yüzde skoruyla görün.
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#C94A6A]">
-                <span>Muadil Ara</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-
-            <Link
-              href="/rafim"
-              className="group flex flex-col justify-between rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C94A6A] hover:shadow-md"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8C5C8] bg-[#FDF0F2] text-[#C94A6A]">
-                  <Clock className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-3.5 font-serif text-lg font-bold text-[#3D1E2E] group-hover:text-[#9B2242]">
-                  Ürün Rafım / PAO
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6E495A]">
-                  Yeni açtığınız kremlerin 6M / 12M açık kavanoz süresini
-                  kaydedin; tarihi yaklaşanları kaçırmayın.
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#C94A6A]">
-                <span>Rafımı Yönet</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-          </div>
-        </section>
       </div>
+
+      {/* 3. ALT BÖLÜM: 3 Sütunlu Sade Editöryal Araç Vitrini */}
+      <section
+        aria-label="Safİçerik formül araçları"
+        className="mt-20 border-t border-hairline pt-12"
+      >
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+              Formül Araçları
+            </span>
+            <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+              Analizin Ötesinde Karşılaştırın
+            </h2>
+          </div>
+
+          <Link
+            href="/sozluk"
+            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical"
+          >
+            <span>65+ Maddelik İçerik Sözlüğünü Keşfet</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 divide-y divide-hairline border-t border-hairline pt-7 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <Link
+            href="/kiyasla"
+            className="group flex flex-col justify-between pb-6 md:pb-0 md:pr-8"
+          >
+            <div>
+              <span className="font-mono text-xs text-terracotta">01</span>
+              <h3 className="mt-2 font-serif text-xl font-medium text-ink transition-colors group-hover:text-botanical">
+                İki Ürünü Kıyasla
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone">
+                İki formülün cilt uyum skorunu, ortak etken maddelerini ve baz
+                farklarını tek tabloda yan yana karşılaştırın.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
+              <span>Kıyaslamaya Geç</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
+
+          <Link
+            href="/muadil"
+            className="group flex flex-col justify-between py-6 md:px-8 md:py-0"
+          >
+            <div>
+              <span className="font-mono text-xs text-terracotta">02</span>
+              <h3 className="mt-2 font-serif text-xl font-medium text-ink transition-colors group-hover:text-botanical">
+                Muadil Bulucu
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone">
+                Baz çözücüler hariç ağırlıklı aktif örtüşmesine göre sevdiğiniz
+                ürüne en yakın formül alternatiflerini yüzde skoruyla görün.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
+              <span>Muadil Ara</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
+
+          <Link
+            href="/rutin"
+            className="group flex flex-col justify-between pt-6 md:pl-8 md:pt-0"
+          >
+            <div>
+              <span className="font-mono text-xs text-terracotta">03</span>
+              <h3 className="mt-2 font-serif text-xl font-medium text-ink transition-colors group-hover:text-botanical">
+                Rutin Kontrolü
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone">
+                Retinol, AHA/BHA, C vitamini ve peptit gibi güçlü aktiflerin
+                aynı rutinde çakışıp çakışmadığını saniyeler içinde test edin.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
+              <span>Rutini Kontrol Et</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

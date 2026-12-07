@@ -3,21 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --bg-porcelain: #FAF5F2;
+  --bg-canvas: #FAF9F6;
+  --bg-linen: #F2EFE9;
   --bg-surface: #FFFFFF;
-  --border-rose: #E8C5C8;
-  --badge-warm: #F4E7E6;
-  --badge-blush: #FDF0F2;
-  --text-plum: #3D1E2E;
-  --text-muted-plum: #6E495A;
-  --accent-raspberry: #C94A6A;
-  --accent-berry: #9B2242;
+  --line-hairline: #E6E2D8;
+  --text-ink: #181816;
+  --text-stone: #5C5952;
+  --brand-botanical: #26463B;
+  --brand-botanical-deep: #1C352C;
+  --brand-botanical-wash: #E8F0EC;
+  --brand-terracotta: #B55A3F;
+  --brand-terracotta-wash: #F7ECE8;
+  --semantic-safe: #1E6B4B;
+  --semantic-safe-wash: #E7F4EE;
+  --semantic-caution: #9A5B13;
+  --semantic-caution-wash: #FEF3E2;
+  --semantic-risk: #B42318;
+  --semantic-risk-wash: #FDECEB;
 }
 
 @layer base {
   html {
-    background-color: #FAF5F2;
-    color: #3D1E2E;
+    background-color: #FAF9F6;
+    color: #181816;
     scroll-behavior: smooth;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -25,10 +33,10 @@
   }
 
   body {
-    background-color: #FAF5F2;
-    color: #3D1E2E;
+    background-color: #FAF9F6;
+    color: #181816;
     overflow-x: clip;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   }
 
   h1,
@@ -36,11 +44,31 @@
   h3,
   h4 {
     font-family: var(--font-newsreader), Georgia, serif;
-    color: #3D1E2E;
+    color: #181816;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
-    background-color: #FDF0F2;
-    color: #9B2242;
+    background-color: #E8F0EC;
+    color: #26463B;
+  }
+
+  :focus-visible {
+    outline: 2px solid #26463B;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

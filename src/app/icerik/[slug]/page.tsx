@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  Baby,
-  CheckCircle2,
-  Droplets,
-  FlaskConical,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
   getAllIngredients,
@@ -54,28 +43,28 @@ export async function generateMetadata({
   };
 }
 
-function getRiskCardMeta(risk: RiskLevel) {
+function getRiskSemanticMeta(risk: RiskLevel) {
   if (risk === "high") {
     return {
       label: "Yüksek Dikkat",
       detail: "Kullanım sıklığı ve cilt toleransı gözetilmeli",
-      boxClass: "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]",
-      Icon: ShieldAlert,
+      dotClass: "bg-risk",
+      textClass: "text-risk",
     };
   }
   if (risk === "med") {
     return {
       label: "Orta Dikkat",
       detail: "Hassas cilt profillerinde kontrollü kullanılmalı",
-      boxClass: "border-amber-300 bg-amber-50 text-amber-900",
-      Icon: AlertTriangle,
+      dotClass: "bg-caution",
+      textClass: "text-caution",
     };
   }
   return {
-    label: "Düşük Risk • Güvenli",
-    detail: "Genel kullanımda cilt bariyeriyle uyumlu",
-    boxClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    Icon: ShieldCheck,
+    label: "Düşük Risk · Güvenli",
+    detail: "Genel kozmetik oranlarında cilt bariyeriyle uyumlu",
+    dotClass: "bg-safe",
+    textClass: "text-safe",
   };
 }
 
@@ -83,7 +72,7 @@ function getComedogenicNote(score: number): string {
   if (score === 0) return "Gözenek tıkamaz (0/5)";
   if (score <= 2) return "Düşük gözenek tıkama olasılığı";
   if (score === 3) return "Orta düzey komedojenik potansiyel";
-  return "Yağlı/akneli ciltte gözenek tıkayabilir";
+  return "Yağlı ve akneli ciltte gözenek tıkayabilir";
 }
 
 export default async function IngredientDetailPage({
@@ -97,242 +86,270 @@ export default async function IngredientDetailPage({
   }
 
   const relatedProducts = getProductsByIngredient(ingredient.slug);
-  const riskMeta = getRiskCardMeta(ingredient.risk);
-  const RiskIcon = riskMeta.Icon;
+  const riskMeta = getRiskSemanticMeta(ingredient.risk);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link
           href="/sozluk"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#6E495A] transition-colors hover:border-[#C94A6A] hover:text-[#C94A6A]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>İçerik Sözlüğüne Dön</span>
         </Link>
       </div>
 
-      {/* Üst Kimlik Kartı */}
-      <article className="rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-3 py-1 text-xs font-semibold text-[#3D1E2E]">
-            <FlaskConical
-              className="h-3.5 w-3.5 text-[#C94A6A]"
-              aria-hidden="true"
-            />
-            {ingredient.category}
-          </span>
-
-          {ingredient.fragrance && (
-            <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-3 py-1 text-xs font-semibold text-[#9B2242]">
-              Parfüm / Koku Bileşeni
+      {/* 1. Monograf Kimlik Başlığı */}
+      <article className="mt-5">
+        <header className="border-b border-hairline pb-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-linen px-3 py-1 text-xs font-medium text-ink">
+              {ingredient.category}
             </span>
-          )}
 
-          {ingredient.dryingAlcohol && (
-            <span className="rounded-full border border-[#E8C5C8] bg-[#FDF0F2] px-3 py-1 text-xs font-semibold text-[#9B2242]">
-              Kurutucu Uçucu Alkol
-            </span>
-          )}
-        </div>
-
-        {/* Üstte Kalın Türkçe Ad + Altında Monospace INCI */}
-        <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#3D1E2E] sm:text-4xl">
-          {ingredient.trName}
-        </h1>
-
-        <p className="mt-1.5 break-words font-mono text-sm font-medium text-[#6E495A]">
-          INCI: {ingredient.inci}
-        </p>
-
-        {ingredient.aliases.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-medium text-[#6E495A]">
-              Etiketlerdeki diğer adları:
-            </span>
-            {ingredient.aliases.map((alias) => (
-              <span
-                key={alias}
-                className="rounded-md border border-[#E8C5C8]/80 bg-[#FAF5F2] px-2 py-0.5 font-mono text-[11px] text-[#3D1E2E]"
-              >
-                {alias}
+            {ingredient.fragrance && (
+              <span className="rounded-full bg-caution-wash px-3 py-1 text-xs font-semibold text-caution">
+                Parfüm / Koku Bileşeni
               </span>
-            ))}
-          </div>
-        )}
+            )}
 
-        {/* Risk / Komedojenik / Hamilelik Rozet Kartları */}
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {/* 1. Risk Kartı */}
-          <div className={`rounded-xl border p-4 ${riskMeta.boxClass}`}>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider opacity-85">
-              <RiskIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Güvenlik &amp; Risk</span>
-            </div>
-            <div className="mt-2 font-serif text-lg font-bold">
-              {riskMeta.label}
-            </div>
-            <p className="mt-1 text-xs opacity-85">{riskMeta.detail}</p>
+            {ingredient.dryingAlcohol && (
+              <span className="rounded-full bg-caution-wash px-3 py-1 text-xs font-semibold text-caution">
+                Kurutucu Uçucu Alkol
+              </span>
+            )}
           </div>
 
-          {/* 2. Komedojenik Skor Kartı */}
-          <div
-            className={`rounded-xl border p-4 ${
-              ingredient.comedogenic >= 4
-                ? "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]"
-                : ingredient.comedogenic === 3
-                  ? "border-amber-300 bg-amber-50 text-amber-900"
-                  : "border-[#E8C5C8] bg-[#FAF5F2] text-[#3D1E2E]"
-            }`}
-          >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6E495A]">
-              <Droplets
-                className="h-4 w-4 shrink-0 text-[#C94A6A]"
+          <h1 className="mt-4 font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
+            {ingredient.trName}
+          </h1>
+
+          <p className="mt-2 break-words font-mono text-sm text-stone">
+            INCI: {ingredient.inci}
+          </p>
+
+          {ingredient.aliases.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-xs font-medium text-stone">
+                Etiketteki diğer adları:
+              </span>
+              {ingredient.aliases.map((alias) => (
+                <span
+                  key={alias}
+                  className="rounded-full bg-linen px-2.5 py-0.5 font-mono text-xs text-ink"
+                >
+                  {alias}
+                </span>
+              ))}
+            </div>
+          )}
+        </header>
+
+        {/* 2. Üç Sütunlu Klinik Monograf Göstergeleri (Kutu Yok — İnce Çizgili Sütunlar) */}
+        <div className="grid grid-cols-1 divide-y divide-hairline border-b border-hairline py-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {/* Güvenlik & Risk */}
+          <div className="pb-6 sm:pb-0 sm:pr-8">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+              Güvenlik &amp; Risk Düzeyi
+            </span>
+            <div
+              className={`mt-2.5 inline-flex items-center gap-2 font-serif text-xl font-medium ${riskMeta.textClass}`}
+            >
+              <span
                 aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${riskMeta.dotClass}`}
               />
-              <span>Komedojenik Puan</span>
+              <span>{riskMeta.label}</span>
             </div>
-            <div className="mt-2 font-mono text-2xl font-bold">
-              {ingredient.comedogenic}/5
+            <p className="mt-1.5 text-xs leading-relaxed text-stone">
+              {riskMeta.detail}
+            </p>
+          </div>
+
+          {/* Komedojenik Puan */}
+          <div className="py-6 sm:px-8 sm:py-0">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+              Komedojenik Derece
+            </span>
+            <div className="mt-2 flex items-center gap-3">
+              <span
+                className={`font-mono text-3xl font-semibold tracking-tight ${
+                  ingredient.comedogenic >= 4
+                    ? "text-risk"
+                    : ingredient.comedogenic === 3
+                      ? "text-caution"
+                      : "text-ink"
+                }`}
+              >
+                {ingredient.comedogenic}/5
+              </span>
+              <div
+                className="flex items-center gap-1"
+                aria-label={`Komedojenik skor 5 üzerinden ${ingredient.comedogenic}`}
+              >
+                {[1, 2, 3, 4, 5].map((step) => {
+                  const filled = step <= ingredient.comedogenic;
+                  const fillClass = !filled
+                    ? "bg-linen"
+                    : ingredient.comedogenic >= 4
+                      ? "bg-risk"
+                      : ingredient.comedogenic === 3
+                        ? "bg-caution"
+                        : "bg-safe";
+
+                  return (
+                    <span
+                      key={step}
+                      className={`h-1.5 w-4 rounded-full ${fillClass}`}
+                      aria-hidden="true"
+                    />
+                  );
+                })}
+              </div>
             </div>
-            <p className="mt-1 text-xs text-[#6E495A]">
+            <p className="mt-1.5 text-xs leading-relaxed text-stone">
               {getComedogenicNote(ingredient.comedogenic)}
             </p>
           </div>
 
-          {/* 3. Hamilelik Uyumu Kartı */}
-          <div
-            className={`rounded-xl border p-4 ${
-              ingredient.pregnancySafe
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border-[#E8C5C8] bg-[#FDF0F2] text-[#9B2242]"
-            }`}
-          >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider opacity-85">
-              <Baby className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Hamilelik &amp; Emzirme</span>
+          {/* Hamilelik & Emzirme */}
+          <div className="pt-6 sm:pl-8 sm:pt-0">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+              Hamilelik &amp; Emzirme
+            </span>
+            <div
+              className={`mt-2.5 inline-flex items-center gap-2 font-serif text-xl font-medium ${
+                ingredient.pregnancySafe ? "text-safe" : "text-risk"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${
+                  ingredient.pregnancySafe ? "bg-safe" : "bg-risk"
+                }`}
+              />
+              <span>
+                {ingredient.pregnancySafe
+                  ? "Hamile Dostu"
+                  : "Dikkat / Danışılmalı"}
+              </span>
             </div>
-            <div className="mt-2 flex items-center gap-1.5 font-serif text-lg font-bold">
-              {ingredient.pregnancySafe ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Hamile Dostu</span>
-                </>
-              ) : (
-                <>
-                  <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Dikkat / Danışılmalı</span>
-                </>
-              )}
-            </div>
-            <p className="mt-1 text-xs opacity-85">
+            <p className="mt-1.5 text-xs leading-relaxed text-stone">
               {ingredient.pregnancySafe
-                ? "Genel kozmetik oranlarında güvenli kabul edilir"
-                : "Hamilelik veya emzirme döneminde hekime danışılmalıdır"}
+                ? "Genel kozmetik kullanım oranlarında güvenli kabul edilir"
+                : "Hamilelik veya emzirme rutininde hekime danışılmalıdır"}
             </p>
           </div>
         </div>
 
-        {/* Detaylı İşlev ve Kullanım Notu */}
-        <div className="mt-7 space-y-4 border-t border-[#E8C5C8]/80 pt-6">
-          <div>
-            <h2 className="font-serif text-xl font-semibold text-[#3D1E2E]">
-              Formüldeki Rolü Nedir?
-            </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#C94A6A] sm:text-base">
+        {/* 3. Formüldeki Rolü & Detaylı Kullanım Notu */}
+        <div className="grid grid-cols-1 gap-8 border-b border-hairline py-9 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+              Formüldeki Rolü
+            </span>
+            <p className="mt-2 font-serif text-2xl font-medium leading-snug text-botanical">
               {ingredient.role}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E8C5C8] bg-[#FAF5F2]/80 p-5">
-            <h2 className="font-serif text-lg font-semibold text-[#3D1E2E]">
-              Cilde Etkisi ve Detaylı Kullanım Notu
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#3D1E2E] sm:text-base">
+          <div className="lg:col-span-8">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+              Cilde Etkisi &amp; Kullanım Notu
+            </span>
+            <p className="mt-2.5 border-l-2 border-botanical py-0.5 pl-5 text-sm leading-relaxed text-ink sm:text-base">
               {ingredient.note}
             </p>
           </div>
         </div>
       </article>
 
-      {/* Bu Maddeyi İçeren Katalog Ürünleri */}
+      {/* 4. Bu Maddeyi İçeren Katalog Ürünleri */}
       <section
         aria-label={`${ingredient.trName} içeren ürünler`}
-        className="rounded-2xl border border-[#E8C5C8] bg-[#FFFFFF] p-6 shadow-sm sm:p-8"
+        className="mt-12"
       >
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-[#3D1E2E]">
+            <h2 className="font-serif text-2xl font-medium text-ink">
               Bu Maddeyi İçeren Katalog Ürünleri
             </h2>
-            <p className="mt-1 text-xs text-[#6E495A] sm:text-sm">
-              Katalogda <strong>{ingredient.trName}</strong> ({ingredient.inci})
-              bulunduran ürünleri tek tıkla analiz kutusuna aktarabilirsiniz.
+            <p className="mt-1 text-xs text-stone sm:text-sm">
+              Katalogda <strong className="text-ink">{ingredient.trName}</strong>{" "}
+              ({ingredient.inci}) bulunduran ürünleri tek tıkla analiz masasına
+              taşıyın.
             </p>
           </div>
-          <span className="self-start rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-3 py-1 font-mono text-xs font-semibold text-[#3D1E2E] sm:self-auto">
-            {relatedProducts.length} Ürün
+          <span className="font-mono text-xs text-stone">
+            {relatedProducts.length} kayıtlı ürün
           </span>
         </div>
 
         {relatedProducts.length === 0 ? (
-          <div className="mt-5 rounded-xl border border-dashed border-[#E8C5C8] bg-[#FAF5F2]/70 p-6 text-center">
-            <p className="text-sm text-[#6E495A]">
+          <div className="border-l-2 border-hairline py-6 pl-5">
+            <p className="text-sm text-stone">
               Başlangıç kataloğumuzdaki örnek ürünlerde bu bileşen yer almıyor;
               ancak elinizdeki herhangi bir ürünün etiketini yapıştırarak anında
               test edebilirsiniz.
             </p>
             <Link
               href="/"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#C94A6A] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#9B2242]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
             >
               <span>Etiket Analizcisine Git</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         ) : (
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
             {relatedProducts.map((product) => (
               <div
                 key={product.id}
-                className="flex flex-col justify-between rounded-xl border border-[#E8C5C8] bg-[#FAF5F2]/55 p-4 transition-colors hover:border-[#C94A6A]/80 hover:bg-[#FFFFFF]"
+                className="flex flex-col justify-between border-t border-hairline pt-6"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link
                       href={`/marka/${product.brandSlug}`}
-                      className="text-xs font-bold uppercase tracking-wider text-[#C94A6A] hover:text-[#9B2242] hover:underline"
+                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical hover:underline"
                     >
                       {product.brand}
                     </Link>
                     <Link
                       href={`/kategori/${product.categorySlug}`}
-                      className="rounded-full border border-[#E8C5C8] bg-[#F4E7E6] px-2.5 py-0.5 text-[11px] font-medium text-[#3D1E2E] transition-colors hover:border-[#C94A6A]"
+                      className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
                     >
                       {product.category}
                     </Link>
                   </div>
 
-                  <h3 className="mt-2 font-serif text-base font-semibold text-[#3D1E2E]">
+                  <h3 className="mt-2 font-serif text-xl font-medium leading-snug text-ink">
                     {product.name}
                   </h3>
 
-                  <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-[#6E495A]">
-                    <Sparkles
-                      className="h-3 w-3 shrink-0 text-[#C94A6A]"
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-stone">
+                    <span
                       aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
                     />
-                    {product.badge}
+                    <span>{product.badge}</span>
                   </p>
 
                   <ProductSymbolRow symbols={product.symbols} />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end border-t border-[#E8C5C8]/60 pt-3">
+                <div className="mt-6 flex items-center justify-between gap-2 pt-2">
+                  <Link
+                    href={`/kiyasla?a=${product.slug}`}
+                    className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
+                  >
+                    Kıyasla
+                  </Link>
                   <Link
                     href={`/?product=${product.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#C94A6A] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#9B2242]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
                   >
                     <span>Etiketi Çözümle</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -344,16 +361,17 @@ export default async function IngredientDetailPage({
         )}
       </section>
 
-      {/* Alt Sözlük Dönüş Bağlantısı */}
-      <div className="flex items-center justify-between rounded-2xl border border-[#E8C5C8] bg-[#FDF0F2]/60 px-6 py-4">
-        <span className="text-xs font-medium text-[#6E495A] sm:text-sm">
-          Diğer kozmetik bileşenlerini de Türkçe olarak incelemek ister misiniz?
+      {/* 5. Keten Sözlük Dönüş Bandı */}
+      <div className="mt-16 flex flex-col justify-between gap-4 rounded-2xl bg-linen px-6 py-5 sm:flex-row sm:items-center">
+        <span className="text-xs text-stone sm:text-sm">
+          Diğer kozmetik etken maddelerinin Türkçe monografilerini de incelemek
+          ister misiniz?
         </span>
         <Link
           href="/sozluk"
-          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#C94A6A] hover:text-[#9B2242] sm:text-sm"
+          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-botanical transition-colors hover:underline sm:text-sm"
         >
-          <span>Tüm Sözlük</span>
+          <span>Tüm İçerik Sözlüğü</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
