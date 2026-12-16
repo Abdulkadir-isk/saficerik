@@ -325,12 +325,12 @@ export function scoreIngredients(
       if (fragranceFree && !coveredByBlacklist) {
         effectiveRisk = escalateRisk(effectiveRisk, "high");
         rawScore -= 15;
-        reasons.push("Parfümsüz filtre tercihinize aykırı koku bileşeni");
+        reasons.push("Parfümsüz tercihinize aykırı koku bileşeni");
         addWarning(`frag-pref-${ing.slug}`, {
           severity: "high",
           title: `Parfüm / Koku Alerjeni Tespit Edildi (${ing.trName})`,
           description:
-            "Parfümsüz seçeneği aktif: Bu formül sentetik koku veya beyan zorunlu koku alerjeni içeriyor.",
+            "Parfümsüz Tercihi açık: Bu formül parfüm veya beyan zorunlu koku alerjeni içeriyor.",
           ingredientSlug: ing.slug,
           ingredientName: ing.trName,
           isCore,
@@ -345,7 +345,7 @@ export function scoreIngredients(
       if (!ing.pregnancySafe) {
         effectiveRisk = "high";
         rawScore -= 26 * coreWeight;
-        reasons.push("Hamilelik ve emzirme döneminde önerilmez / doktora danışılmalı");
+        reasons.push("Hamilelik ve emzirme döneminde önerilmez; hekime danışılmalıdır");
         addWarning(`preg-${ing.slug}`, {
           severity: "high",
           title: `Hamilelik / Emzirme Uyarısı: ${ing.trName}`,
@@ -507,7 +507,7 @@ export function scoreIngredients(
     addWarning(`blacklist-rule-${ruleId}`, {
       severity: "high",
       isBlacklist: true,
-      title: `Kişisel Kara Listende (${hit.entry.label}): ${joinedNames}`,
+      title: `Kişisel Kara Listenizde (${hit.entry.label}): ${joinedNames}`,
       description:
         hit.matchedNames.length > 1
           ? `Kara listenizdeki "${hit.entry.label}" kuralıyla eşleşen ${hit.matchedNames.length} bileşen tespit edildi; skordan toplam 1 kez -20 puan düşüldü.`

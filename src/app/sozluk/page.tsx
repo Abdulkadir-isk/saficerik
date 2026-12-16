@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import DictionaryBrowser from "@/components/DictionaryBrowser";
 import { getAllIngredients, getIngredientProductCounts } from "@/lib/data";
 
+const ingredientCount = getAllIngredients().length;
+
 export const metadata: Metadata = {
   title: "Türkçe Kozmetik İçerik (INCI) Sözlüğü",
-  description:
-    "Kozmetik ürünlerdeki 65+ temel INCI etken maddesinin Türkçe karşılıklarını, iyi geldiği cilt tiplerini, komedojenik gözenek tıkama skorlarını ve hamilelik uyumunu keşfedin.",
+  description: `Kozmetik ürünlerdeki ${ingredientCount} INCI bileşeninin Türkçe karşılıklarını, iyi geldiği cilt tiplerini, komedojenik gözenek tıkama derecelerini ve hamilelik uyumunu keşfedin.`,
   alternates: {
     canonical: "/sozluk",
   },

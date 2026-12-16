@@ -94,10 +94,10 @@ export default function SembollerPage() {
               </div>
             </div>
 
-            {/* Ne yapmalısın? (border-l-2 Şerit) */}
+            {/* Ne yapmalısınız? (border-l-2 Şerit) */}
             <div className="mt-5 border-l-2 border-botanical py-0.5 pl-4">
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
-                Ne yapmalısın?
+                Ne yapmalısınız?
               </span>
               <p className="mt-1 text-xs leading-relaxed text-stone sm:text-sm">
                 {symbol.whatToDo}
@@ -138,7 +138,7 @@ export default function SembollerPage() {
               href="/"
               className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm"
             >
-              <span>Etiket Analiz Et</span>
+              <span>Etiket Analizine Git</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

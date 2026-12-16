@@ -187,7 +187,7 @@ export default async function IngredientDetailPage({
               </span>
               <div
                 className="flex items-center gap-1"
-                aria-label={`Komedojenik skor 5 üzerinden ${ingredient.comedogenic}`}
+                aria-label={`Komedojenik gözenek tıkama derecesi: 5 üzerinden ${ingredient.comedogenic}`}
               >
                 {[1, 2, 3, 4, 5].map((step) => {
                   const filled = step <= ingredient.comedogenic;
@@ -290,15 +290,15 @@ export default async function IngredientDetailPage({
         {relatedProducts.length === 0 ? (
           <div className="border-l-2 border-hairline py-6 pl-5">
             <p className="text-sm text-stone">
-              Başlangıç kataloğumuzdaki örnek ürünlerde bu bileşen yer almıyor;
-              ancak elinizdeki herhangi bir ürünün etiketini yapıştırarak anında
-              test edebilirsiniz.
+              Kayıtlı katalog ürünlerinde bu bileşen henüz yer almıyor;
+              elinizdeki herhangi bir ürünün içindekiler metnini yapıştırarak
+              kendi cilt profilinize göre anında çözümleyebilirsiniz.
             </p>
             <Link
               href="/"
               className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
             >
-              <span>Etiket Analizcisine Git</span>
+              <span>Etiket Analizine Git</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -343,12 +343,14 @@ export default async function IngredientDetailPage({
                 <div className="mt-6 flex items-center justify-between gap-2 pt-2">
                   <Link
                     href={`/kiyasla?a=${product.slug}`}
+                    aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
                     className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
                   >
                     Kıyasla
                   </Link>
                   <Link
                     href={`/?product=${product.slug}`}
+                    aria-label={`${product.brand} ${product.name} etiketini çözümle`}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
                   >
                     <span>Etiketi Çözümle</span>

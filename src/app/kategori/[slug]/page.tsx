@@ -169,6 +169,7 @@ export default async function CategoryDetailPage({
               <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-2">
                 <Link
                   href={`/kiyasla?a=${product.slug}`}
+                  aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
                   className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
                 >
                   Kıyasla
@@ -176,6 +177,7 @@ export default async function CategoryDetailPage({
 
                 <Link
                   href={`/?product=${product.slug}`}
+                  aria-label={`${product.brand} ${product.name} etiketini çözümle`}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
                 >
                   <span>Etiketi Çözümle</span>

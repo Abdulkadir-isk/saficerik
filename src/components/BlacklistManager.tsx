@@ -26,6 +26,10 @@ export default function BlacklistManager({
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
   const [entries, setEntries] = useState<BlacklistEntry[]>([]);
   const [customText, setCustomText] = useState<string>("");
+  const [duplicateNotice, setDuplicateNotice] = useState<string | null>(null);
+  const [clearedBackup, setClearedBackup] = useState<BlacklistEntry[] | null>(
+    null
+  );
 
   const allIngredients = useMemo(() => getAllIngredients(), []);
 
@@ -47,6 +51,8 @@ export default function BlacklistManager({
   };
 
   const handleTogglePreset = (preset: BlacklistEntry) => {
+    setDuplicateNotice(null);
+    setClearedBackup(null);
     const exists = entries.some((e) => e.id === preset.id);
     if (exists) {
       updateBlacklist(entries.filter((e) => e.id !== preset.id));
@@ -72,10 +78,17 @@ export default function BlacklistManager({
     );
 
     const newId = matchedIng ? `ing-${matchedIng.slug}` : `custom-${norm}`;
-    if (entries.some((item) => item.id === newId)) {
+    const existingItem = entries.find((item) => item.id === newId);
+    if (existingItem) {
+      setDuplicateNotice(
+        `“${existingItem.label}” zaten kişisel kara listenizde yer alıyor.`
+      );
       setCustomText("");
       return;
     }
+
+    setDuplicateNotice(null);
+    setClearedBackup(null);
 
     const newEntry: BlacklistEntry = matchedIng
       ? {
@@ -95,11 +108,22 @@ export default function BlacklistManager({
   };
 
   const handleRemove = (id: string) => {
+    setDuplicateNotice(null);
+    setClearedBackup(null);
     updateBlacklist(entries.filter((e) => e.id !== id));
   };
 
   const handleClearAll = () => {
+    if (entries.length === 0) return;
+    setDuplicateNotice(null);
+    setClearedBackup(entries);
     updateBlacklist([]);
+  };
+
+  const handleUndoClearAll = () => {
+    if (!clearedBackup || clearedBackup.length === 0) return;
+    updateBlacklist(clearedBackup);
+    setClearedBackup(null);
   };
 
   const wrapperClass = embedded
@@ -224,8 +248,11 @@ export default function BlacklistManager({
                 type="text"
                 list="blacklist-ingredient-suggestions"
                 value={customText}
-                onChange={(e) => setCustomText(e.target.value)}
-                placeholder="Özel madde yazın (örn. Lanolin)..."
+                onChange={(e) => {
+                  setCustomText(e.target.value);
+                  if (duplicateNotice) setDuplicateNotice(null);
+                }}
+                placeholder="Örn: Lanolin, Propilen Glikol..."
                 aria-label="Kara listeye özel madde ekle"
                 className={`w-full rounded-xl ${chipSurfaceClass} px-3 py-2 text-xs text-ink placeholder:text-stone/65 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-botanical/25`}
               />
@@ -246,7 +273,35 @@ export default function BlacklistManager({
             </button>
           </form>
 
-          {/* 3. Seçili Maddeler & Tümünü Temizle */}
+          {duplicateNotice && (
+            <p
+              role="status"
+              className="border-l-2 border-caution py-0.5 pl-3 text-xs text-caution"
+            >
+              {duplicateNotice}
+            </p>
+          )}
+
+          {clearedBackup && entries.length === 0 && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex flex-wrap items-center justify-between gap-2 border-l-2 border-botanical py-0.5 pl-3 text-xs text-stone"
+            >
+              <span>
+                Kara listedeki {clearedBackup.length} madde temizlendi.
+              </span>
+              <button
+                type="button"
+                onClick={handleUndoClearAll}
+                className="font-semibold text-botanical underline-offset-4 hover:underline"
+              >
+                Geri Al
+              </button>
+            </div>
+          )}
+
+          {/* 3. Seçili Maddeler & Kara Listeyi Temizle */}
           {entries.length > 0 && (
             <div className="space-y-2 border-t border-hairline pt-3">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -259,7 +314,7 @@ export default function BlacklistManager({
                     <button
                       type="button"
                       onClick={() => handleRemove(entry.id)}
-                      aria-label={`${entry.label} maddesini sil`}
+                      aria-label={`${entry.label} maddesini kara listeden çıkar`}
                       className="rounded-full p-0.5 text-risk transition-colors hover:bg-risk/15"
                     >
                       <X className="h-3 w-3" aria-hidden="true" />
@@ -274,7 +329,7 @@ export default function BlacklistManager({
                 className="inline-flex items-center gap-1 text-xs font-medium text-risk transition-colors hover:underline"
               >
                 <Trash2 className="h-3 w-3" aria-hidden="true" />
-                <span>Tümünü temizle</span>
+                <span>Kara listeyi temizle</span>
               </button>
             </div>
           )}

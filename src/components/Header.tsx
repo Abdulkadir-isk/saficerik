@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Clock, Menu, X } from "lucide-react";
+import { getAllIngredients } from "@/lib/data";
 import { getStoredShelf, subscribeShelf } from "@/lib/storage";
+
+const INGREDIENT_COUNT = getAllIngredients().length;
 
 interface SubNavItem {
   label: string;
@@ -38,7 +41,7 @@ const GUIDE_ITEMS: SubNavItem[] = [
   {
     label: "İçerik Sözlüğü",
     href: "/sozluk",
-    description: "65+ kozmetik bileşenin sade Türkçe monografisi",
+    description: `${INGREDIENT_COUNT} kozmetik bileşenin sade Türkçe monografisi`,
     matchPrefixes: ["/sozluk", "/icerik"],
   },
   {
@@ -344,6 +347,11 @@ export default function Header() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/rafim"
+            aria-label={
+              shelfCount !== null && shelfCount > 0
+                ? `Ürün Rafım (${shelfCount} kayıtlı ürün)`
+                : "Ürün Rafım (PAO Sayacı)"
+            }
             className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors sm:px-4 ${
               isShelfActive
                 ? "bg-botanical text-surface"

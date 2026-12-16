@@ -369,7 +369,7 @@ export default function DictionaryBrowser({
           <input
             id="dictionary-search"
             type="search"
-            aria-label="Türkçe ad, INCI veya alias ara"
+            aria-label="Türkçe ad, INCI kodu veya diğer adıyla ara"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Türkçe ad, INCI veya diğer adıyla ara (Örn: E Vitamini, Tocopherol, Seramid, BHA)..."
@@ -619,11 +619,11 @@ export default function DictionaryBrowser({
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline/70 pt-3.5">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-medium text-stone">
-                      Komedo
+                      Komedojenik
                     </span>
                     <div
                       className="flex items-center gap-1"
-                      aria-label={`Komedojenik skor 5 üzerinden ${item.comedogenic}`}
+                      aria-label={`Komedojenik gözenek tıkama derecesi: 5 üzerinden ${item.comedogenic}`}
                     >
                       {[1, 2, 3, 4, 5].map((step) => {
                         const filled = step <= item.comedogenic;

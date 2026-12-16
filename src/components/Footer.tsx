@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { getAllIngredients } from "@/lib/data";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const ingredientCount = getAllIngredients().length;
 
   return (
     <footer className="mt-20 border-t border-hairline bg-linen/60">
@@ -21,7 +23,8 @@ export default function Footer() {
               şeffaf içerik platformu.
             </p>
             <p className="mt-4 font-mono text-xs text-stone">
-              65+ Etken Madde · Türkçe INCI Çözümleyici · Üyeliksiz
+              {ingredientCount} Kozmetik Bileşen · Türkçe INCI Çözümleyici ·
+              Üyeliksiz
             </p>
           </div>
 
@@ -48,7 +51,7 @@ export default function Footer() {
                     href="/katalog"
                     className="text-ink transition-colors hover:text-botanical"
                   >
-                    Ürün Kataloğu
+                    Katalog &amp; Markalar
                   </Link>
                 </li>
                 <li>

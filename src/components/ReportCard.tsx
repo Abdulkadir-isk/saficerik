@@ -41,7 +41,7 @@ function getScoreTone(score: number) {
 function getItemStatusMeta(item: ScoredIngredientItem) {
   if (item.blacklisted) {
     return {
-      label: "Kara Listende",
+      label: "Kara Listenizde",
       dotClass: "bg-risk",
       textClass: "text-risk",
     };
@@ -112,11 +112,12 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
     return (
       <section className="border-l-2 border-hairline py-6 pl-6">
         <p className="font-serif text-xl font-medium text-ink">
-          Ayrıştırılabilir bir içerik maddesi bulunamadı
+          Çözümlenebilir bir bileşen bulunamadı
         </p>
         <p className="mt-1.5 text-sm leading-relaxed text-stone">
-          Lütfen virgül veya satır sonuyla ayrılmış geçerli bir INCI listesi
-          girip tekrar deneyin.
+          Etiketteki bileşenleri virgül veya satır sonuyla ayırarak yapıştırın
+          (ör. <span className="font-mono">Aqua, Glycerin, Niacinamide</span>)
+          ya da soldaki hızlı örneklerden birini seçin.
         </p>
       </section>
     );
@@ -193,7 +194,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
               </span>
               {fragranceFree && (
                 <span className="rounded-full bg-botanical-wash px-3 py-1 font-medium text-botanical">
-                  Parfümsüz Tercih Açık
+                  Parfümsüz Tercihi Açık
                 </span>
               )}
               <span className="font-mono text-xs text-stone">
@@ -413,14 +414,16 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
         <div className="hidden grid-cols-12 gap-4 border-b border-t border-hairline py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone md:grid">
           <div className="col-span-2">Sıra</div>
           <div className="col-span-4">Türkçe Ad &amp; INCI</div>
-          <div className="col-span-3">İşlev &amp; Komedo</div>
+          <div className="col-span-3">İşlev &amp; Komedojenik</div>
           <div className="col-span-3">Uyum &amp; Not</div>
         </div>
 
         {filteredItems.length === 0 ? (
           <div className="border-b border-t border-hairline py-8 md:border-t-0">
             <p className="text-sm text-stone">
-              Seçili filtrede gösterilecek bileşen bulunmuyor.
+              {filterMode === "caution"
+                ? "Bu formülde seçili cilt profiliniz için dikkat gerektiren bir bileşen bulunmuyor."
+                : "Seçili filtrede gösterilecek bileşen bulunmuyor."}
             </p>
             <button
               type="button"
@@ -512,11 +515,11 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                                 : "text-stone"
                           }`}
                         >
-                          {comedogenic}/5 komedo
+                          Komedojenik: {comedogenic}/5
                         </span>
                       ) : (
                         <span className="font-mono text-xs text-stone/70">
-                          —/5
+                          Komedojenik: Belirsiz
                         </span>
                       )}
                     </div>

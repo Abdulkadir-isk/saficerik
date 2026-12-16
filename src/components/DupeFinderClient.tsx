@@ -137,7 +137,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
         <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Muadil (Dupe) Bulucu
+              Muadil Bulucu
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
               Su ve gliserin gibi standart baz çözücüleri dışarıda bırakarak,
@@ -214,9 +214,13 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div
+            role="radiogroup"
+            aria-label="Cilt profili seçimi"
+            className="flex flex-wrap items-center gap-1.5"
+          >
             <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-              Uyum Profili:
+              Cilt Profili:
             </span>
             {PROFILE_ORDER.map((key) => {
               const active = profile === key;
@@ -224,6 +228,8 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 <button
                   key={key}
                   type="button"
+                  role="radio"
+                  aria-checked={active}
                   onClick={() => setProfile(key)}
                   className={`rounded-full px-3 py-1 text-xs transition-colors ${
                     active
@@ -299,7 +305,23 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               placeholder="Örn: Aqua, Niacinamide, Zinc PCA, Panthenol, Sodium Hyaluronate..."
               className="w-full rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25 sm:text-sm"
             />
-            <div className="flex justify-end">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {customInciDraft.trim().length > 0 &&
+              customInciDraft.trim() !== submittedCustomInci.trim() ? (
+                <p
+                  role="status"
+                  className="text-xs font-medium text-botanical"
+                >
+                  İçerik metni değişti — sonuçları güncellemek için{" "}
+                  <strong>Muadillerini Hesapla</strong> butonuna basın.
+                </p>
+              ) : (
+                <p className="text-xs text-stone">
+                  Su ve gliserin dışındaki aktif/fonksiyonel bileşenleri içeren
+                  tam listeyi yapıştırın.
+                </p>
+              )}
+
               <button
                 type="submit"
                 disabled={!customInciDraft.trim()}
@@ -326,12 +348,22 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
         {dupeMatches.length === 0 ? (
           <div className="border-l-2 border-hairline py-8 pl-6">
             <p className="font-serif text-xl font-medium text-ink">
-              Yeterli aktif örtüşmesi bulunamadı
+              Yeterli aktif bileşen örtüşmesi bulunamadı
             </p>
-            <p className="mt-1.5 text-sm text-stone">
-              Lütfen en az birkaç kozmetik etken madde içeren tam bir INCI
-              listesi girip tekrar deneyin.
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-stone">
+              Yalnızca su veya gliserin içeren kısa metinler benzerlik hesabı
+              için yeterli değildir. Etiketteki tam INCI listesini yapıştırın ya
+              da katalogdan kayıtlı bir hedef ürün seçin.
             </p>
+            {mode === "custom" && (
+              <button
+                type="button"
+                onClick={() => setMode("catalog")}
+                className="mt-4 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+              >
+                Katalogdan Ürün Seç
+              </button>
+            )}
           </div>
         ) : (
           <div className="divide-y divide-hairline border-b border-t border-hairline">
@@ -484,6 +516,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                     <div className="flex flex-wrap items-center gap-3 sm:justify-end">
                       <Link
                         href={`/?product=${product.slug}`}
+                        aria-label={`${product.brand} ${product.name} etiketini çözümle`}
                         className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
                       >
                         Etiketi Çözümle
@@ -491,6 +524,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
 
                       <Link
                         href={compareHref}
+                        aria-label={`${product.brand} ${product.name} ürününü yan yana kıyasla`}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
                       >
                         <span>Yan Yana Kıyasla</span>

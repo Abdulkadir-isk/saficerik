@@ -162,10 +162,16 @@ export default function ShelfTrackerClient({
   const [brandName, setBrandName] = useState<string>("");
   const [category, setCategory] = useState<string>("Nemlendirici");
   const [openedAt, setOpenedAt] = useState<string>("");
+  const [todayValue, setTodayValue] = useState<string>("");
   const [paoMonths, setPaoMonths] = useState<PaoMonths>(12);
+  const [removedBackup, setRemovedBackup] = useState<ShelfProductEntry | null>(
+    null
+  );
 
   useEffect(() => {
-    setOpenedAt(toLocalDateInputValue(new Date()));
+    const today = toLocalDateInputValue(new Date());
+    setTodayValue(today);
+    setOpenedAt(today);
     const sync = () => {
       setShelfItems(getStoredShelf());
     };
@@ -216,6 +222,7 @@ export default function ShelfTrackerClient({
     const next = [newEntry, ...shelfItems];
     setShelfItems(next);
     saveStoredShelf(next);
+    setRemovedBackup(null);
 
     setSelectedCatalogSlug("");
     setProductName("");
@@ -223,9 +230,23 @@ export default function ShelfTrackerClient({
   };
 
   const handleDeleteItem = (id: string) => {
+    const target = shelfItems.find((item) => item.id === id) ?? null;
     const next = shelfItems.filter((item) => item.id !== id);
+    setRemovedBackup(target);
     setShelfItems(next);
     saveStoredShelf(next);
+  };
+
+  const handleUndoDelete = () => {
+    if (!removedBackup) return;
+    if (shelfItems.some((item) => item.id === removedBackup.id)) {
+      setRemovedBackup(null);
+      return;
+    }
+    const next = [removedBackup, ...shelfItems];
+    setShelfItems(next);
+    saveStoredShelf(next);
+    setRemovedBackup(null);
   };
 
   const handleAddSampleProducts = () => {
@@ -264,6 +285,7 @@ export default function ShelfTrackerClient({
     ];
 
     const next = [...samples, ...shelfItems];
+    setRemovedBackup(null);
     setShelfItems(next);
     saveStoredShelf(next);
   };
@@ -288,12 +310,12 @@ export default function ShelfTrackerClient({
         <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Bugün hangi yeni ürünü aldın?
+              Ürün Rafım &amp; PAO Sayacı
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-              Ürünün kapağını ilk açtığınız tarihi ve kutu arkasındaki açık
-              kavanoz (6M / 12M) süresini kaydedin; kullanım ömrü yaklaşan
-              formülleri tek bakışta izleyin.
+              Kapağını açtığınız ürünlerin ilk açılış tarihini ve ambalajdaki
+              açık kavanoz (6M / 12M) süresini kaydedin; kullanım ömrü yaklaşan
+              formülleri tek bakışta takip edin.
             </p>
           </div>
 
@@ -345,7 +367,7 @@ export default function ShelfTrackerClient({
                     htmlFor="shelf-brand-input"
                     className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
                   >
-                    Marka
+                    Marka (İsteğe Bağlı)
                   </label>
                   <input
                     id="shelf-brand-input"
@@ -384,7 +406,7 @@ export default function ShelfTrackerClient({
                   htmlFor="shelf-name-input"
                   className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
                 >
-                  Ürün Adı *
+                  Ürün Adı
                 </label>
                 <input
                   id="shelf-name-input"
@@ -402,12 +424,13 @@ export default function ShelfTrackerClient({
                   htmlFor="shelf-opened-date"
                   className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
                 >
-                  Açılış Tarihi
+                  İlk Açılış Tarihi
                 </label>
                 <input
                   id="shelf-opened-date"
                   type="date"
                   required
+                  max={todayValue || undefined}
                   value={openedAt}
                   onChange={(e) => setOpenedAt(e.target.value)}
                   className="w-full rounded-xl bg-surface px-3.5 py-2 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25"
@@ -431,6 +454,7 @@ export default function ShelfTrackerClient({
                         type="button"
                         role="radio"
                         aria-checked={selected}
+                        aria-label={`${m} ay (${m}M)`}
                         onClick={() => setPaoMonths(m)}
                         className={`flex flex-col items-center justify-center gap-1 rounded-xl py-2 font-mono text-xs font-semibold transition-colors ${
                           selected
@@ -477,16 +501,38 @@ export default function ShelfTrackerClient({
             )}
           </div>
 
+          {removedBackup && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mb-5 flex flex-wrap items-center justify-between gap-3 border-l-2 border-botanical py-1 pl-4 text-xs text-stone"
+            >
+              <span>
+                <strong className="font-semibold text-ink">
+                  {removedBackup.name}
+                </strong>{" "}
+                raftan kaldırıldı.
+              </span>
+              <button
+                type="button"
+                onClick={handleUndoDelete}
+                className="font-semibold text-botanical underline-offset-4 hover:underline"
+              >
+                Geri Al
+              </button>
+            </div>
+          )}
+
           {sortedItems.length === 0 ? (
             <div className="border-l-2 border-hairline py-8 pl-6">
               <SymbolIcon id="pao-12m" className="h-9 w-9 text-botanical" />
               <h3 className="mt-3 font-serif text-2xl font-medium text-ink">
-                Rafında henüz kayıtlı bir ürün yok
+                Rafınızda henüz kayıtlı bir ürün yok
               </h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-stone">
-                Soldaki masadan yeni açtığın bir krem veya serumu ekleyebilir ya
-                da PAO sayacının nasıl çalıştığını görmek için örnek kayıtları
-                yükleyebilirsin.
+                Soldaki formdan kapağını açtığınız bir krem, serum veya güneş
+                koruyucuyu ekleyebilir ya da sayacın nasıl çalıştığını görmek
+                için örnek ürünleri yükleyebilirsiniz.
               </p>
               {hydrated && (
                 <button
@@ -494,7 +540,7 @@ export default function ShelfTrackerClient({
                   onClick={handleAddSampleProducts}
                   className="mt-5 inline-flex items-center justify-center rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm"
                 >
-                  Örnek Ürün Ekle (3 Demo Kayıt)
+                  3 Örnek Ürün Yükle
                 </button>
               )}
             </div>
@@ -552,8 +598,8 @@ export default function ShelfTrackerClient({
                         <button
                           type="button"
                           onClick={() => handleDeleteItem(entry.id)}
-                          aria-label={`${entry.name} ürününü raftan sil`}
-                          title="Raftan sil"
+                          aria-label={`${entry.name} ürününü raftan kaldır`}
+                          title="Raftan kaldır"
                           className="rounded-full p-2 text-stone transition-colors hover:bg-risk-wash hover:text-risk"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -572,7 +618,14 @@ export default function ShelfTrackerClient({
                         </span>
                       </div>
 
-                      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-linen">
+                      <div
+                        role="progressbar"
+                        aria-valuenow={computed.elapsedPercent}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={`${entry.name} kullanım süresinin yüzde ${computed.elapsedPercent} kadarı geçti`}
+                        className="mt-2 h-2 w-full overflow-hidden rounded-full bg-linen"
+                      >
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${ui.barClass}`}
                           style={{ width: `${computed.elapsedPercent}%` }}
@@ -588,9 +641,10 @@ export default function ShelfTrackerClient({
                         {entry.productSlug && (
                           <Link
                             href={`/?product=${entry.productSlug}`}
+                            aria-label={`${entry.name} etiketini çözümle`}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep"
                           >
-                            <span>İçerik Raporunu Gör</span>
+                            <span>Etiketi Çözümle</span>
                             <ArrowRight
                               className="h-3.5 w-3.5"
                               aria-hidden="true"

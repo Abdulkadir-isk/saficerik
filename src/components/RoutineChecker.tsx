@@ -58,7 +58,7 @@ const ACTIVE_SUBTITLES: Record<RoutineActiveName, string> = {
 function getClashSemanticStyle(status: ClashStatus) {
   if (status === "danger") {
     return {
-      badgeLabel: "Aynı Anda Kullanma",
+      badgeLabel: "Aynı Anda Kullanmayın",
       lineClass: "border-risk",
       dotClass: "bg-risk",
       pillClass: "bg-risk-wash text-risk",
@@ -66,7 +66,7 @@ function getClashSemanticStyle(status: ClashStatus) {
   }
   if (status === "warn") {
     return {
-      badgeLabel: "Farklı Saatlerde Kullan",
+      badgeLabel: "Farklı Saatlerde Kullanın",
       lineClass: "border-caution",
       dotClass: "bg-caution",
       pillClass: "bg-caution-wash text-caution",
@@ -140,7 +140,7 @@ function buildDayNightPlan(
 
   return {
     morning: `${first} (veya durulanan form) + Nemlendirici + SPF 50+`,
-    evening: `${second} (farklı öğün veya dönüşümlü gece) + Onarıcı krem`,
+    evening: `${second} (farklı rutinde veya dönüşümlü gece) + Onarıcı krem`,
   };
 }
 

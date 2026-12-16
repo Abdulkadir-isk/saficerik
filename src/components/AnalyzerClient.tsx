@@ -13,8 +13,10 @@ import {
 import BlacklistManager from "@/components/BlacklistManager";
 import CleanAlternatives from "@/components/CleanAlternatives";
 import ReportCard from "@/components/ReportCard";
-import { getProductBySlug } from "@/lib/data";
+import { getAllIngredients, getProductBySlug } from "@/lib/data";
 import { scoreIngredients } from "@/lib/scorer";
+
+const INGREDIENT_COUNT = getAllIngredients().length;
 import { getStoredBlacklist } from "@/lib/storage";
 import {
   SKIN_PROFILE_LABELS,
@@ -313,7 +315,7 @@ export default function AnalyzerClient() {
 
       if (!cleanedText || cleanedText.length < 3) {
         setOcrError(
-          "Fotoğrafta okunabilir bir içerik listesi seçilemedi. Lütfen etiketi daha yakından ve net ışıkta çekip tekrar deneyin."
+          "Fotoğraftaki içindekiler listesi okunamadı. Etiketi parlamayan ışıkta daha yakından çekip tekrar deneyin veya metni aşağıdaki kutuya doğrudan yapıştırın."
         );
         return;
       }
@@ -325,7 +327,7 @@ export default function AnalyzerClient() {
       });
     } catch {
       setOcrError(
-        "Görsel okunurken bir hata oluştu. İnternet bağlantınızı kontrol edip daha net bir etiket fotoğrafıyla tekrar deneyebilirsiniz."
+        "Etiket görseli işlenemedi. Daha net bir fotoğrafla tekrar deneyebilir, içindekiler metnini kutuya yapıştırabilir veya ürünü Katalog'dan seçebilirsiniz."
       );
     } finally {
       setOcrRunning(false);
@@ -462,13 +464,13 @@ export default function AnalyzerClient() {
 
                     <div className="inline-flex items-center gap-2">
                       <span className="text-xs font-medium text-ink">
-                        Parfümsüz
+                        Parfümsüz Tercihi
                       </span>
                       <button
                         type="button"
                         role="switch"
                         aria-checked={fragranceFree}
-                        aria-label="Parfümsüz tercih anahtarı"
+                        aria-label="Parfümsüz tercihi"
                         onClick={() => setFragranceFree((prev) => !prev)}
                         className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
                           fragranceFree ? "bg-botanical" : "bg-hairline"
@@ -571,7 +573,10 @@ export default function AnalyzerClient() {
                   )}
 
                   {ocrError && (
-                    <div className="mb-3 border-l-2 border-risk py-0.5 pl-3 text-xs leading-relaxed text-risk">
+                    <div
+                      role="alert"
+                      className="mb-3 border-l-2 border-risk py-0.5 pl-3 text-xs leading-relaxed text-risk"
+                    >
                       {ocrError}
                     </div>
                   )}
@@ -582,9 +587,30 @@ export default function AnalyzerClient() {
                     rows={5}
                     value={inciInput}
                     onChange={(e) => handleTextareaChange(e.target.value)}
-                    placeholder="Ürünün arkasındaki İçindekiler / Ingredients metnini buraya yapıştırın..."
+                    aria-describedby="inci-textarea-hint"
+                    placeholder="Örn: Aqua, Glycerin, Niacinamide, Panthenol, Phenoxyethanol..."
                     className="w-full resize-y rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
                   />
+
+                  {inciInput.trim().length > 0 &&
+                  inciInput.trim() !== analyzedInci.trim() ? (
+                    <p
+                      id="inci-textarea-hint"
+                      role="status"
+                      className="mt-2 text-[11px] font-medium leading-relaxed text-botanical"
+                    >
+                      Etiket metni değişti — yeni skoru hesaplamak için{" "}
+                      <strong>İçeriği Analiz Et</strong> butonuna basın.
+                    </p>
+                  ) : (
+                    <p
+                      id="inci-textarea-hint"
+                      className="mt-2 text-[11px] leading-relaxed text-stone"
+                    >
+                      Virgül veya satır sonuyla ayrılmış INCI ya da Türkçe
+                      bileşen adlarını yapıştırabilirsiniz.
+                    </p>
+                  )}
                 </div>
 
                 {/* 4 Hızlı Örnek Kısayolu */}
@@ -629,7 +655,7 @@ export default function AnalyzerClient() {
                     disabled={!inciInput && !analyzedInci}
                     className="inline-flex items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone transition-colors hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Temizle
+                    Metni Temizle
                   </button>
                 </div>
               </form>
@@ -699,7 +725,7 @@ export default function AnalyzerClient() {
             href="/sozluk"
             className="group inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical"
           >
-            <span>65+ Maddelik İçerik Sözlüğünü Keşfet</span>
+            <span>{INGREDIENT_COUNT} Maddelik İçerik Sözlüğünü Keşfet</span>
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"

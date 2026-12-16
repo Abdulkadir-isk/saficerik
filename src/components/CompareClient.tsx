@@ -431,11 +431,11 @@ export default function CompareClient({
         <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
           <div>
             <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-              Cilt Profiliniz
+              Cilt Profili
             </span>
             <div
               role="radiogroup"
-              aria-label="Kıyaslama cilt profili"
+              aria-label="Cilt profili seçimi"
               className="mt-2.5 flex flex-wrap gap-1.5"
             >
               {PROFILE_ORDER.map((key) => {
@@ -462,13 +462,13 @@ export default function CompareClient({
 
           <div className="inline-flex items-center gap-2.5 self-start lg:self-auto">
             <span className="text-xs font-medium text-ink">
-              Parfümsüz Önceliği
+              Parfümsüz Tercihi
             </span>
             <button
               type="button"
               role="switch"
               aria-checked={fragranceFree}
-              aria-label="Parfümsüz önceliği"
+              aria-label="Parfümsüz tercihi"
               onClick={() => setFragranceFree((prev) => !prev)}
               className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
                 fragranceFree ? "bg-botanical" : "bg-hairline"
@@ -640,7 +640,11 @@ export default function CompareClient({
 
                 {/* 3 Renkli İnce Yatay Dağılım Çubuğu */}
                 <div className="mt-5">
-                  <div className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-linen">
+                  <div
+                    role="img"
+                    aria-label={`${product.brand} ${product.name} madde dağılımı: ${result.counts.beneficial} faydalı, ${result.counts.base} baz, ${result.counts.caution} dikkat`}
+                    className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-linen"
+                  >
                     {result.counts.beneficial > 0 && (
                       <div
                         className="h-full bg-safe"
@@ -732,15 +736,17 @@ export default function CompareClient({
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
                 <Link
                   href={`/muadil?target=${product.slug}`}
+                  aria-label={`${product.brand} ${product.name} muadillerini gör`}
                   className="text-xs font-medium text-stone transition-colors hover:text-botanical"
                 >
                   Muadillerini Gör
                 </Link>
                 <Link
                   href={`/?product=${product.slug}`}
+                  aria-label={`${product.brand} ${product.name} etiketini çözümle`}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep"
                 >
-                  <span>Tam Etiket Raporu</span>
+                  <span>Etiketi Çözümle</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -810,7 +816,7 @@ export default function CompareClient({
                         : "bg-linen text-stone"
                     }`}
                   >
-                    {ing ? ing.category : "Yardımcı"}
+                    {ing ? ing.category : "Yardımcı Bileşen"}
                   </span>
                 </div>
               );
