@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { ChevronDown, Plus, Trash2, X } from "lucide-react";
 import { getAllIngredients } from "@/lib/data";
 import { normalizeInciKey } from "@/lib/parser";
@@ -30,6 +30,7 @@ export default function BlacklistManager({
   const [clearedBackup, setClearedBackup] = useState<BlacklistEntry[] | null>(
     null
   );
+  const panelId = useId();
 
   const allIngredients = useMemo(() => getAllIngredients(), []);
 
@@ -142,6 +143,7 @@ export default function BlacklistManager({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
+        aria-controls={panelId}
         className="group flex min-h-[44px] w-full items-center justify-between gap-3 py-1.5 text-left transition-colors lg:min-h-0 lg:py-1"
       >
         <div className="flex min-w-0 items-center gap-2.5">
@@ -166,7 +168,7 @@ export default function BlacklistManager({
 
         <div className="flex shrink-0 items-center gap-2">
           <span
-            className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+            className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${
               entries.length > 0
                 ? "bg-risk-wash text-risk"
                 : `${chipSurfaceClass} text-stone`
@@ -203,7 +205,7 @@ export default function BlacklistManager({
 
       {/* Açılır Yönetim Alanı */}
       {isOpen && (
-        <div className="mt-3.5 space-y-4">
+        <div id={panelId} className="mt-3.5 space-y-4">
           <p className="text-xs leading-relaxed text-stone">
             Kaçındığınız bileşenleri seçin; eşleşen kural başına skordan 1 kez{" "}
             <span className="font-mono font-medium text-risk">-20</span> puan
@@ -222,6 +224,7 @@ export default function BlacklistManager({
                   <button
                     key={preset.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => handleTogglePreset(preset)}
                     className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1 ${
                       selected
@@ -318,7 +321,7 @@ export default function BlacklistManager({
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 text-xs font-medium text-risk transition-colors hover:underline lg:min-h-0 lg:min-w-0"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 text-xs font-medium text-risk underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0"
               >
                 <Trash2 className="h-3.5 w-3.5 lg:h-3 lg:w-3" aria-hidden="true" />
                 <span>Kara listeyi temizle</span>

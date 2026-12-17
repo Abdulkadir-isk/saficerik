@@ -82,9 +82,12 @@ export default async function CategoryDetailPage({
       <div>
         <Link
           href="/katalog"
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical lg:min-h-0"
+          className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-botanical hover:underline lg:min-h-0"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowLeft
+            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
           <span>Katalog &amp; Markalara Dön</span>
         </Link>
       </div>
@@ -96,7 +99,7 @@ export default async function CategoryDetailPage({
         </span>
 
         <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
+          <h1 className="break-words font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
             {category.name}
           </h1>
           <span className="font-mono text-xs text-stone">
@@ -128,7 +131,7 @@ export default async function CategoryDetailPage({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link
                     href={`/marka/${product.brandSlug}`}
-                    className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical hover:underline"
+                    className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical underline-offset-4 hover:underline"
                   >
                     {product.brand}
                   </Link>
@@ -141,10 +144,10 @@ export default async function CategoryDetailPage({
                   {product.name}
                 </h2>
 
-                <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-stone">
+                <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-stone">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
+                    className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
                   />
                   <span>{product.badge}</span>
                 </div>
@@ -178,10 +181,13 @@ export default async function CategoryDetailPage({
                 <Link
                   href={`/?product=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                  className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
                 >
                   <span>Etiketi Çözümle</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </article>
@@ -200,10 +206,10 @@ export default async function CategoryDetailPage({
               <Link
                 key={c.slug}
                 href={`/kategori/${c.slug}`}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-botanical hover:text-surface lg:min-h-0 lg:min-w-0 lg:py-1.5"
+                className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-botanical hover:text-surface lg:min-h-0 lg:min-w-0 lg:py-1.5"
               >
                 <span>{c.name}</span>
-                <span className="font-mono text-[11px] opacity-70">
+                <span className="font-mono text-[11px] text-stone transition-colors group-hover:text-surface/90">
                   {c.count}
                 </span>
               </Link>

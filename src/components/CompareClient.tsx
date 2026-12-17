@@ -380,7 +380,7 @@ export default function CompareClient({
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-3 w-3 shrink-0 translate-y-0.5 text-stone group-hover:text-botanical"
+                        className="h-3 w-3 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
                       />
                     </Link>
                   ) : (
@@ -448,6 +448,7 @@ export default function CompareClient({
                 <button
                   key={preset.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setSlugA(preset.slugA);
                     setSlugB(preset.slugB);
@@ -560,7 +561,10 @@ export default function CompareClient({
               title="Ürünleri yer değiştir"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash lg:h-10 lg:w-10"
             >
-              <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeftRight
+                className="h-4 w-4 rotate-90 md:rotate-0"
+                aria-hidden="true"
+              />
             </button>
           </div>
 
@@ -666,7 +670,7 @@ export default function CompareClient({
                   <div className="mt-5 flex flex-wrap items-baseline gap-3">
                     <div className="flex items-baseline">
                       <span
-                        className={`font-mono text-5xl font-semibold tracking-tight sm:text-6xl ${tone.text}`}
+                        className={`font-mono text-5xl font-semibold tracking-tight tabular-nums sm:text-6xl ${tone.text}`}
                       >
                         {result.score}
                       </span>
@@ -714,19 +718,19 @@ export default function CompareClient({
                   >
                     {result.counts.beneficial > 0 && (
                       <div
-                        className="h-full bg-safe"
+                        className="h-full bg-safe transition-[width] duration-300 ease-out"
                         style={{ width: `${benW}%` }}
                       />
                     )}
                     {result.counts.base > 0 && (
                       <div
-                        className="h-full bg-[#BEB8AC]"
+                        className="h-full bg-[#BEB8AC] transition-[width] duration-300 ease-out"
                         style={{ width: `${baseW}%` }}
                       />
                     )}
                     {result.counts.caution > 0 && (
                       <div
-                        className="h-full bg-caution"
+                        className="h-full bg-caution transition-[width] duration-300 ease-out"
                         style={{ width: `${cautW}%` }}
                       />
                     )}
@@ -804,17 +808,20 @@ export default function CompareClient({
                 <Link
                   href={`/muadil?target=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} muadillerini gör`}
-                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-stone transition-colors hover:text-botanical lg:min-h-0"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-stone underline-offset-4 transition-colors hover:text-botanical hover:underline lg:min-h-0"
                 >
                   Muadillerini Gör
                 </Link>
                 <Link
                   href={`/?product=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep lg:min-h-0"
+                  className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline lg:min-h-0"
                 >
                   <span>Etiketi Çözümle</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </article>
@@ -843,7 +850,7 @@ export default function CompareClient({
             Bu iki ürün arasında ortak bir bileşen bulunmadı.
           </p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10">
+          <div className="grid grid-cols-1 border-t border-hairline md:grid-cols-2 md:gap-x-10">
             {diffBreakdown.shared.map((item) => {
               const ing = item.ingredient;
               const isBeneficial = item.group === "beneficial";
@@ -863,7 +870,7 @@ export default function CompareClient({
                         </span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="h-3 w-3 shrink-0 translate-y-0.5 text-stone group-hover:text-botanical"
+                          className="h-3 w-3 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
                         />
                       </Link>
                     ) : (
@@ -903,9 +910,9 @@ export default function CompareClient({
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
                 Sadece 1. Üründe Olanlar
               </span>
-              <h3 className="mt-0.5 font-serif text-xl font-medium text-ink">
+              <h2 className="mt-0.5 font-serif text-xl font-medium text-ink">
                 {productA.brand} Farkı
-              </h3>
+              </h2>
             </div>
             <span className="font-mono text-xs text-stone">
               {diffBreakdown.onlyA.length} madde
@@ -924,9 +931,9 @@ export default function CompareClient({
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
                 Sadece 2. Üründe Olanlar
               </span>
-              <h3 className="mt-0.5 font-serif text-xl font-medium text-ink">
+              <h2 className="mt-0.5 font-serif text-xl font-medium text-ink">
                 {productB.brand} Farkı
-              </h3>
+              </h2>
             </div>
             <span className="font-mono text-xs text-stone">
               {diffBreakdown.onlyB.length} madde

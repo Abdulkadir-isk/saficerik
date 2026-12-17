@@ -41,10 +41,13 @@ export default function SembollerPage() {
 
           <Link
             href="/rafim"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-botanical transition-colors hover:underline lg:min-h-0"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:underline lg:min-h-0"
           >
             <span>PAO Raf Sayacını Aç</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </header>
@@ -85,7 +88,7 @@ export default function SembollerPage() {
 
               {/* Ne anlama gelir? */}
               <div className="mt-5">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
                   Ne anlama gelir?
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink">
@@ -136,10 +139,13 @@ export default function SembollerPage() {
             </Link>
             <Link
               href="/"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm lg:min-h-0 lg:min-w-0"
+              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm lg:min-h-0 lg:min-w-0"
             >
               <span>Etiket Analizine Git</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>

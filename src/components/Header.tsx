@@ -64,6 +64,9 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [shelfCount, setShelfCount] = useState<number | null>(null);
   const desktopNavRef = useRef<HTMLElement | null>(null);
+  const toolsTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const guideTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   // SSR-safe localStorage PAO raf sayacı okuma
   useEffect(() => {
@@ -95,7 +98,12 @@ export default function Header() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        const activeTrigger =
+          openDropdown === "tools"
+            ? toolsTriggerRef.current
+            : guideTriggerRef.current;
         setOpenDropdown(null);
+        activeTrigger?.focus();
       }
     };
 
@@ -106,6 +114,23 @@ export default function Header() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [openDropdown]);
+
+  // Escape tuşu ile mobil çekmeceyi kapat ve odağı tetikleyici düğmeye döndür
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        mobileMenuTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const isAnalyzeActive = pathname === "/";
   const isCatalogActive = matchesAnyPrefix(pathname, [
@@ -146,7 +171,7 @@ export default function Header() {
         >
           <Link
             href="/"
-            className={`relative flex h-full items-center text-sm transition-colors ${
+            className={`relative flex h-full items-center text-sm transition-colors focus-visible:outline-offset-[-2px] ${
               isAnalyzeActive
                 ? "font-semibold text-ink"
                 : "font-medium text-stone hover:text-ink"
@@ -163,7 +188,7 @@ export default function Header() {
 
           <Link
             href="/katalog"
-            className={`relative flex h-full items-center text-sm transition-colors ${
+            className={`relative flex h-full items-center text-sm transition-colors focus-visible:outline-offset-[-2px] ${
               isCatalogActive
                 ? "font-semibold text-ink"
                 : "font-medium text-stone hover:text-ink"
@@ -181,13 +206,14 @@ export default function Header() {
           {/* Araçlar Açılır Menü */}
           <div className="relative flex h-full items-center">
             <button
+              ref={toolsTriggerRef}
               type="button"
               aria-expanded={openDropdown === "tools"}
               aria-controls="nav-popover-tools"
               onClick={() =>
                 setOpenDropdown((prev) => (prev === "tools" ? null : "tools"))
               }
-              className={`relative inline-flex h-full items-center gap-1.5 text-sm transition-colors ${
+              className={`relative inline-flex h-full items-center gap-1.5 text-sm transition-colors focus-visible:outline-offset-[-2px] ${
                 isToolsActive || openDropdown === "tools"
                   ? "font-semibold text-ink"
                   : "font-medium text-stone hover:text-ink"
@@ -224,7 +250,7 @@ export default function Header() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenDropdown(null)}
-                        className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-linen"
+                        className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-linen focus-visible:bg-linen"
                       >
                         <div>
                           <div className="flex items-center gap-2">
@@ -238,7 +264,7 @@ export default function Header() {
                               className={`text-sm ${
                                 active
                                   ? "font-semibold text-botanical"
-                                  : "font-medium text-ink group-hover:text-botanical"
+                                  : "font-medium text-ink group-hover:text-botanical group-focus-visible:text-botanical"
                               }`}
                             >
                               {item.label}
@@ -250,7 +276,7 @@ export default function Header() {
                         </div>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical group-hover:opacity-100"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-botanical group-focus-visible:opacity-100"
                         />
                       </Link>
                     );
@@ -263,13 +289,14 @@ export default function Header() {
           {/* Rehber Açılır Menü */}
           <div className="relative flex h-full items-center">
             <button
+              ref={guideTriggerRef}
               type="button"
               aria-expanded={openDropdown === "guide"}
               aria-controls="nav-popover-guide"
               onClick={() =>
                 setOpenDropdown((prev) => (prev === "guide" ? null : "guide"))
               }
-              className={`relative inline-flex h-full items-center gap-1.5 text-sm transition-colors ${
+              className={`relative inline-flex h-full items-center gap-1.5 text-sm transition-colors focus-visible:outline-offset-[-2px] ${
                 isGuideActive || openDropdown === "guide"
                   ? "font-semibold text-ink"
                   : "font-medium text-stone hover:text-ink"
@@ -306,7 +333,7 @@ export default function Header() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenDropdown(null)}
-                        className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-linen"
+                        className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-linen focus-visible:bg-linen"
                       >
                         <div>
                           <div className="flex items-center gap-2">
@@ -320,7 +347,7 @@ export default function Header() {
                               className={`text-sm ${
                                 active
                                   ? "font-semibold text-botanical"
-                                  : "font-medium text-ink group-hover:text-botanical"
+                                  : "font-medium text-ink group-hover:text-botanical group-focus-visible:text-botanical"
                               }`}
                             >
                               {item.label}
@@ -332,7 +359,7 @@ export default function Header() {
                         </div>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical group-hover:opacity-100"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-botanical group-focus-visible:opacity-100"
                         />
                       </Link>
                     );
@@ -362,7 +389,7 @@ export default function Header() {
             <span>Rafım</span>
             {shelfCount !== null && shelfCount > 0 && (
               <span
-                className={`font-mono text-xs ${
+                className={`font-mono text-xs tabular-nums ${
                   isShelfActive ? "text-surface/85" : "text-botanical"
                 }`}
               >
@@ -373,6 +400,7 @@ export default function Header() {
 
           {/* Mobil & Tablet (< 1024px) Çerçevesiz Menü Butonu */}
           <button
+            ref={mobileMenuTriggerRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
@@ -455,14 +483,14 @@ export default function Header() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-[44px] flex-col justify-center py-2.5 transition-colors"
+                        className="group flex min-h-[44px] flex-col justify-center py-2.5 transition-colors"
                       >
                         <div className="flex items-center justify-between">
                           <span
-                            className={`text-sm ${
+                            className={`text-sm transition-colors ${
                               active
                                 ? "font-semibold text-botanical"
-                                : "font-medium text-ink"
+                                : "font-medium text-ink group-hover:text-botanical"
                             }`}
                           >
                             {item.label}

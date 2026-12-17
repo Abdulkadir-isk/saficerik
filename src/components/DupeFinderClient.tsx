@@ -210,6 +210,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 <button
                   key={item.slug}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => {
                     setMode("catalog");
                     setSelectedSlug(item.slug);
@@ -300,10 +301,10 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                       aria-checked={active}
                       tabIndex={active ? 0 : -1}
                       onClick={() => handleProfileChange(key)}
-                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1 ${
+                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                         active
-                          ? "bg-surface font-semibold text-botanical shadow-sm"
-                          : "bg-surface/55 font-medium text-stone hover:bg-surface/80 hover:text-ink sm:bg-transparent"
+                          ? "bg-botanical font-semibold text-surface"
+                          : "bg-surface/80 font-medium text-ink hover:bg-surface"
                       }`}
                     >
                       {SKIN_PROFILE_LABELS[key]}
@@ -397,13 +398,15 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               rows={4}
               value={customInciDraft}
               onChange={(e) => setCustomInciDraft(e.target.value)}
+              aria-describedby="custom-dupe-hint"
               placeholder="Örn: Aqua, Niacinamide, Zinc PCA, Panthenol, Sodium Hyaluronate..."
-              className="w-full rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone sm:text-sm"
+              className="w-full resize-y rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone sm:text-sm"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
               {customInciDraft.trim().length > 0 &&
               customInciDraft.trim() !== submittedCustomInci.trim() ? (
                 <p
+                  id="custom-dupe-hint"
                   role="status"
                   className="text-xs font-medium text-botanical"
                 >
@@ -411,7 +414,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                   <strong>Muadillerini Hesapla</strong> butonuna basın.
                 </p>
               ) : (
-                <p className="text-xs text-stone">
+                <p id="custom-dupe-hint" className="text-xs text-stone">
                   Su ve gliserin dışındaki aktif/fonksiyonel bileşenleri içeren
                   tam listeyi yapıştırın.
                 </p>
@@ -494,7 +497,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                         </span>
                         <Link
                           href={`/marka/${product.brandSlug}`}
-                          className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical hover:underline"
+                          className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical underline-offset-4 hover:underline"
                         >
                           {product.brand}
                         </Link>
@@ -516,7 +519,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                     <div className="lg:col-span-5">
                       <div className="flex flex-wrap items-baseline justify-between gap-3">
                         <div className="flex items-baseline gap-2">
-                          <span className="font-mono text-3xl font-semibold tracking-tight text-botanical">
+                          <span className="font-mono text-3xl font-semibold tracking-tight tabular-nums text-botanical">
                             %{similarity}
                           </span>
                           <span className="text-xs font-medium text-stone">
@@ -562,7 +565,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                         className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-linen"
                       >
                         <div
-                          className="h-full rounded-full bg-botanical transition-all duration-300"
+                          className="h-full rounded-full bg-botanical transition-[width] duration-300 ease-out"
                           style={{ width: `${Math.min(100, Math.max(4, similarity))}%` }}
                         />
                       </div>
@@ -582,12 +585,12 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                             <Link
                               key={ing.slug}
                               href={`/icerik/${ing.slug}`}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full bg-safe-wash px-3.5 py-2 text-xs font-medium text-safe transition-colors hover:bg-safe hover:text-surface lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1"
+                              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full bg-safe-wash px-3.5 py-2 text-xs font-medium text-safe transition-colors hover:bg-safe hover:text-surface lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1"
                             >
                               <span>{ing.trName.split("(")[0].trim()}</span>
                               <ArrowUpRight
                                 aria-hidden="true"
-                                className="h-3 w-3 shrink-0"
+                                className="h-3 w-3 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                               />
                             </Link>
                           ))}
@@ -624,9 +627,10 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
 
                   {/* Alt Satır: Ambalaj Sembolleri + /kiyasla Kısayolu */}
                   <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                    <div className="-mt-4">
-                      <ProductSymbolRow symbols={product.symbols} />
-                    </div>
+                    <ProductSymbolRow
+                      symbols={product.symbols}
+                      className="mt-0"
+                    />
 
                     <div className="flex flex-wrap items-center gap-3 sm:justify-end">
                       <Link
@@ -640,11 +644,11 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                       <Link
                         href={compareHref}
                         aria-label={`${product.brand} ${product.name} ürününü yan yana kıyasla`}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                        className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
                       >
                         <span>Yan Yana Kıyasla</span>
                         <ArrowRight
-                          className="h-3.5 w-3.5"
+                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                           aria-hidden="true"
                         />
                       </Link>

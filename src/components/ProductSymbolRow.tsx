@@ -10,9 +10,13 @@ import type { PackagingSymbol } from "@/lib/types";
 
 interface ProductSymbolRowProps {
   symbols?: string[];
+  className?: string;
 }
 
-export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
+export default function ProductSymbolRow({
+  symbols,
+  className = "mt-4",
+}: ProductSymbolRowProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -68,9 +72,10 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
 
   const activeSymbol = resolvedSymbols.find((s) => s.id === activeId) ?? null;
   const popoverId = `${baseId}-symbol-popover`;
+  const popoverTitleId = `${baseId}-symbol-title`;
 
   return (
-    <div ref={containerRef} className="relative mt-4">
+    <div ref={containerRef} className={`relative ${className}`}>
       <div
         role="group"
         aria-label="Ambalaj sembolleri"
@@ -124,8 +129,8 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
         <div
           id={popoverId}
           role="dialog"
-          aria-label={`${activeSymbol.title} açıklaması`}
-          className="absolute bottom-full left-0 right-0 z-30 mb-2 rounded-2xl bg-surface p-4 shadow-[0_18px_44px_-12px_rgba(24,24,22,0.16)] sm:right-auto sm:w-72"
+          aria-labelledby={popoverTitleId}
+          className="absolute bottom-full left-0 right-0 z-30 mb-2 rounded-2xl bg-surface p-4 shadow-[0_18px_44px_-12px_rgba(24,24,22,0.14)] sm:right-auto sm:w-72"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -137,9 +142,12 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                   {activeSymbol.category}
                 </span>
-                <h4 className="font-serif text-sm font-medium leading-tight text-ink">
+                <p
+                  id={popoverTitleId}
+                  className="font-serif text-sm font-medium leading-tight text-ink"
+                >
                   {activeSymbol.title}
-                </h4>
+                </p>
               </div>
             </div>
 
@@ -160,10 +168,13 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
           <div className="mt-3 flex items-center justify-end border-t border-hairline pt-2.5">
             <Link
               href="/semboller"
-              className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep lg:min-h-0"
+              className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline lg:min-h-0"
             >
               <span>Tüm İşaretler</span>
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              <ArrowRight
+                className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>

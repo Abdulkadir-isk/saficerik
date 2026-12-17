@@ -175,7 +175,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
         <p className="mt-1.5 text-sm leading-relaxed text-stone">
           Etiketteki bileşenleri virgül veya satır sonuyla ayırarak yapıştırın
           (ör. <span className="font-mono">Aqua, Glycerin, Niacinamide</span>)
-          ya da soldaki hızlı örneklerden birini seçin.
+          ya da hızlı örneklerden birini seçin.
         </p>
       </section>
     );
@@ -214,7 +214,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
       <div className="sticky top-16 z-30 -mx-4 h-0 overflow-visible sm:-mx-6 lg:hidden">
         <div
           aria-hidden={!showStickyBar}
-          className={`border-b border-hairline bg-canvas/95 px-4 py-2.5 backdrop-blur-md transition-all duration-200 ease-out sm:px-6 ${
+          className={`border-b border-hairline bg-canvas/95 px-4 py-2.5 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out sm:px-6 ${
             showStickyBar
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-1 opacity-0"
@@ -233,7 +233,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   aria-hidden="true"
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone.dotClass}`}
                 />
-                <span className="font-mono">{score}/100</span>
+                <span className="font-mono tabular-nums">{score}/100</span>
                 <span className="sr-only sm:not-sr-only sm:font-sans sm:font-medium">
                   · {verdict}
                 </span>
@@ -281,7 +281,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
               <div className="mt-2 flex flex-wrap items-baseline gap-3.5">
                 <div className="flex items-baseline">
                   <span
-                    className={`font-mono text-6xl font-semibold tracking-tight sm:text-7xl ${tone.scoreTextClass}`}
+                    className={`font-mono text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl ${tone.scoreTextClass}`}
                   >
                     {score}
                   </span>
@@ -348,19 +348,19 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             >
               {counts.beneficial > 0 && (
                 <div
-                  className="h-full bg-safe transition-all duration-300"
+                  className="h-full bg-safe transition-[width] duration-300 ease-out"
                   style={{ width: `${beneficialWidth}%` }}
                 />
               )}
               {counts.base > 0 && (
                 <div
-                  className="h-full bg-[#BEB8AC] transition-all duration-300"
+                  className="h-full bg-[#BEB8AC] transition-[width] duration-300 ease-out"
                   style={{ width: `${baseWidth}%` }}
                 />
               )}
               {counts.caution > 0 && (
                 <div
-                  className="h-full bg-caution transition-all duration-300"
+                  className="h-full bg-caution transition-[width] duration-300 ease-out"
                   style={{ width: `${cautionWidth}%` }}
                 />
               )}
@@ -373,7 +373,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   className="h-1.5 w-1.5 rounded-full bg-safe"
                 />
                 <span className="text-stone">Faydalı</span>
-                <span className="font-mono font-medium text-ink">
+                <span className="font-mono font-medium tabular-nums text-ink">
                   {counts.beneficial} (%{beneficialPct})
                 </span>
               </div>
@@ -384,7 +384,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   className="h-1.5 w-1.5 rounded-full bg-[#BEB8AC]"
                 />
                 <span className="text-stone">Baz</span>
-                <span className="font-mono font-medium text-ink">
+                <span className="font-mono font-medium tabular-nums text-ink">
                   {counts.base} (%{basePct})
                 </span>
               </div>
@@ -396,7 +396,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                 />
                 <span className="text-stone">Dikkat</span>
                 <span
-                  className={`font-mono font-medium ${
+                  className={`font-mono font-medium tabular-nums ${
                     counts.caution > 0 ? "text-caution" : "text-ink"
                   }`}
                 >
@@ -485,11 +485,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`text-sm font-semibold ${
-                        isBlacklist
-                          ? "text-risk"
-                          : isHigh
-                            ? "text-ink"
-                            : "text-ink"
+                        isBlacklist ? "text-risk" : "text-ink"
                       }`}
                     >
                       {warn.title}
@@ -611,7 +607,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             <button
               type="button"
               onClick={() => setFilterMode("all")}
-              className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center text-xs font-semibold text-botanical hover:underline lg:min-h-0 lg:min-w-0"
+              className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center text-xs font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0"
             >
               Tüm bileşenleri göster ({counts.total})
             </button>
@@ -629,7 +625,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   className="grid grid-cols-1 gap-3 py-4 transition-colors sm:py-5 md:grid-cols-12 md:items-start md:gap-4"
                 >
                   {/* 1. Sıra + Terracotta ANA Rozeti */}
-                  <div className="flex min-w-0 items-center gap-2 md:col-span-2">
+                  <div className="flex min-w-0 items-center gap-2 md:col-span-2 md:pt-0.5">
                     <span className="font-mono text-xs font-medium text-stone">
                       {formatPosition(item.position)}
                     </span>
@@ -656,7 +652,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
+                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
                           />
                         </Link>
                       ) : (
@@ -676,7 +672,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   </div>
 
                   {/* 3. İşlev & 0/5 Komedojenik */}
-                  <div className="min-w-0 space-y-1 md:col-span-3">
+                  <div className="min-w-0 space-y-1 md:col-span-3 md:pt-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       {ing ? (
                         <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink">
@@ -715,7 +711,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   </div>
 
                   {/* 4. Durum Noktası (6px) & Notlar */}
-                  <div className="min-w-0 space-y-1.5 md:col-span-3">
+                  <div className="min-w-0 space-y-1.5 md:col-span-3 md:pt-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 text-xs font-semibold ${statusMeta.textClass}`}

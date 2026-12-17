@@ -428,7 +428,7 @@ export default function AnalyzerClient() {
 
           {/* Katalogdan Tek Tıkla Dene (Çerçevesiz Düz Metin Satırı) */}
           {popularProducts.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0 text-xs lg:gap-x-3 lg:gap-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0 text-xs lg:shrink-0 lg:justify-end lg:gap-x-3 lg:gap-y-1.5">
               <span className="font-medium text-stone">Katalogdan dene:</span>
               {popularProducts.map(({ product, shortLabel }) => {
                 const isSelected = activeSource?.productSlug === product.slug;
@@ -436,6 +436,7 @@ export default function AnalyzerClient() {
                   <button
                     key={product.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => handleLoadProduct(product, true)}
                     className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
                       isSelected
@@ -556,7 +557,7 @@ export default function AnalyzerClient() {
                           aria-checked={selected}
                           tabIndex={selected ? 0 : -1}
                           onClick={() => handleProfileChange(key)}
-                          className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 py-2.5 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-2 ${
+                          className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 py-2.5 text-center text-xs leading-snug transition-colors lg:min-h-0 lg:min-w-0 lg:py-2 ${
                             selected
                               ? "bg-botanical font-semibold text-surface"
                               : "bg-surface/80 font-medium text-ink hover:bg-surface"
@@ -597,7 +598,7 @@ export default function AnalyzerClient() {
                       >
                         {ocrRunning ? (
                           <Loader2
-                            className="h-3.5 w-3.5 animate-spin"
+                            className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none"
                             aria-hidden="true"
                           />
                         ) : (
@@ -616,13 +617,13 @@ export default function AnalyzerClient() {
                     >
                       <div className="flex items-center justify-between text-xs font-medium text-ink">
                         <span>{ocrStatusText}</span>
-                        <span className="font-mono text-botanical">
+                        <span className="font-mono tabular-nums text-botanical">
                           %{ocrProgress}
                         </span>
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
                         <div
-                          className="h-full rounded-full bg-botanical transition-all duration-200"
+                          className="h-full rounded-full bg-botanical transition-[width] duration-200 ease-out"
                           style={{ width: `${ocrProgress}%` }}
                         />
                       </div>
@@ -698,11 +699,11 @@ export default function AnalyzerClient() {
                 </div>
 
                 {/* Aksiyonlar: #26463B İçeriği Analiz Et + Temizle */}
-                <div className="mt-5 flex items-center gap-2">
+                <div className="mt-5 flex flex-wrap items-center gap-2">
                   <button
                     type="submit"
                     disabled={!inciInput.trim() || ocrRunning}
-                    className="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[44px] min-w-[148px] flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-botanical px-3.5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     İçeriği Analiz Et
                   </button>
@@ -711,7 +712,7 @@ export default function AnalyzerClient() {
                     type="button"
                     onClick={handleClear}
                     disabled={!inciInput && !analyzedInci}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone transition-colors hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-semibold text-stone transition-colors hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Metni Temizle
                   </button>
@@ -756,13 +757,32 @@ export default function AnalyzerClient() {
                   Analiz için içerik listesi bekleniyor
                 </p>
                 <p className="mt-2 max-w-lg text-sm leading-relaxed text-stone">
-                  Soldaki giriş masasına ürünün içindekiler metnini yapıştırıp{" "}
+                  Formül giriş masasına ürünün içindekiler metnini yapıştırıp{" "}
                   <strong className="font-semibold text-botanical">
                     İçeriği Analiz Et
                   </strong>{" "}
                   butonuna basın, etiket fotoğrafı okutun veya hazır
                   örneklerden birini seçin.
                 </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSample(DEFAULT_SAMPLE)}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                  >
+                    Örnek Formül Yükle
+                  </button>
+                  <Link
+                    href="/katalog"
+                    className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:underline lg:min-h-0"
+                  >
+                    <span>Katalogdan Ürün Seç</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
               </div>
             )}
           </div>
@@ -786,11 +806,11 @@ export default function AnalyzerClient() {
 
           <Link
             href="/sozluk"
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical lg:min-h-0"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-botanical hover:underline lg:min-h-0"
           >
             <span>{INGREDIENT_COUNT} Maddelik İçerik Sözlüğünü Keşfet</span>
             <ArrowRight
-              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>
@@ -812,9 +832,11 @@ export default function AnalyzerClient() {
               </p>
             </div>
             <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
-              <span>Kıyaslamaya Geç</span>
+              <span className="underline-offset-4 group-hover:underline">
+                Kıyaslamaya Geç
+              </span>
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </span>
@@ -835,9 +857,11 @@ export default function AnalyzerClient() {
               </p>
             </div>
             <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
-              <span>Muadil Ara</span>
+              <span className="underline-offset-4 group-hover:underline">
+                Muadil Ara
+              </span>
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </span>
@@ -858,9 +882,11 @@ export default function AnalyzerClient() {
               </p>
             </div>
             <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
-              <span>Rutini Kontrol Et</span>
+              <span className="underline-offset-4 group-hover:underline">
+                Rutini Kontrol Et
+              </span>
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </span>

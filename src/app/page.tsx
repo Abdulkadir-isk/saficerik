@@ -16,7 +16,11 @@ export const metadata: Metadata = {
 
 function AnalyzerFallback() {
   return (
-    <div className="mx-auto max-w-7xl animate-pulse px-4 pb-6 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <div
+      role="status"
+      aria-label="Etiket analizi yükleniyor"
+      className="mx-auto max-w-7xl animate-pulse px-4 pb-6 pt-8 motion-reduce:animate-none sm:px-6 sm:pt-12 lg:px-8"
+    >
       <div className="border-b border-hairline pb-8">
         <div className="h-3.5 w-52 rounded-full bg-linen" />
         <div className="mt-3 h-10 w-full max-w-xl rounded-xl bg-linen" />

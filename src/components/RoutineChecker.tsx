@@ -232,6 +232,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={isCurrent}
                 onClick={() => handleSelectPreset(preset)}
                 className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                   isCurrent
@@ -310,7 +311,10 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
               title="Seçimleri yer değiştir"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash lg:h-10 lg:w-10"
             >
-              <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeftRight
+                className="h-4 w-4 rotate-90 lg:rotate-0"
+                aria-hidden="true"
+              />
             </button>
           </div>
 

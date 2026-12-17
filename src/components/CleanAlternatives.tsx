@@ -62,6 +62,13 @@ export default function CleanAlternatives({
     return null;
   }
 
+  const gridColsClass =
+    alternatives.length === 1
+      ? "md:grid-cols-1"
+      : alternatives.length === 2
+        ? "md:grid-cols-2"
+        : "md:grid-cols-3";
+
   return (
     <section
       aria-label="Parfümsüz ve Temiz Alternatif Önerileri"
@@ -92,7 +99,9 @@ export default function CleanAlternatives({
       </div>
 
       {/* İç kutu olmadan ince çizgilerle ayrılan 3 sütunlu keten bant */}
-      <div className="mt-7 grid grid-cols-1 divide-y divide-hairline border-t border-hairline pt-6 md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div
+        className={`mt-7 grid grid-cols-1 divide-y divide-hairline border-t border-hairline pt-6 ${gridColsClass} md:divide-x md:divide-y-0`}
+      >
         {alternatives.map((product, idx) => {
           const altScore = scoreIngredients(product.inci, {
             profile,
@@ -100,13 +109,17 @@ export default function CleanAlternatives({
             blacklist,
           }).score;
           const badgeTone = getAlternativeBadgeTone(altScore);
+          const isFirst = idx === 0;
+          const isLast = idx === alternatives.length - 1;
 
           const colSpacing =
-            idx === 0
-              ? "pb-5 md:pb-0 md:pr-6"
-              : idx === 1
-                ? "py-5 md:py-0 md:px-6"
-                : "pt-5 md:pt-0 md:pl-6";
+            isFirst && isLast
+              ? ""
+              : isFirst
+                ? "pb-5 md:pb-0 md:pr-6"
+                : isLast
+                  ? "pt-5 md:pt-0 md:pl-6"
+                  : "py-5 md:py-0 md:px-6";
 
           return (
             <button
@@ -121,7 +134,7 @@ export default function CleanAlternatives({
                     {product.category}
                   </span>
                   <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${badgeTone.pillClass}`}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums ${badgeTone.pillClass}`}
                   >
                     <span
                       aria-hidden="true"
@@ -144,9 +157,11 @@ export default function CleanAlternatives({
               </div>
 
               <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
-                <span>Bu Formülü İncele</span>
+                <span className="underline-offset-4 group-hover:underline">
+                  Bu Formülü İncele
+                </span>
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </div>

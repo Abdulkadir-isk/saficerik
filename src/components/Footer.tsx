@@ -6,16 +6,19 @@ export default function Footer() {
   const ingredientCount = getAllIngredients().length;
 
   return (
-    <footer className="mt-20 border-t border-hairline bg-linen/60">
+    <footer className="mt-14 border-t border-hairline bg-linen/60 sm:mt-20">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Sol: Marka Kimliği & Manifesto */}
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="inline-block font-serif text-2xl font-medium tracking-tight text-ink"
+              className="group inline-flex min-h-[44px] items-center font-serif text-2xl font-medium tracking-tight text-ink sm:min-h-0"
             >
-              Saf<em className="italic text-botanical">İçerik</em>
+              Saf
+              <em className="italic text-botanical transition-colors group-hover:text-terracotta-ink">
+                İçerik
+              </em>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone">
               Kozmetik, dermokozmetik ve kişisel bakım etiketlerinin arkasındaki
@@ -31,17 +34,17 @@ export default function Footer() {
           {/* Sağ: 8 Temel Sayfanın Tamamı Doğrudan Açık SEO Bağlantısı Olarak Korunur */}
           <nav
             aria-label="Alt bilgi bağlantıları"
-            className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-8 lg:col-span-7"
           >
             <div>
               <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
                 Platform
               </h2>
-              <ul className="mt-3.5 space-y-2.5 text-sm">
+              <ul className="mt-2.5 space-y-0.5 text-sm sm:mt-3.5 sm:space-y-2.5">
                 <li>
                   <Link
                     href="/"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Etiket Analizi
                   </Link>
@@ -49,7 +52,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/katalog"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Katalog &amp; Markalar
                   </Link>
@@ -57,7 +60,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/rafim"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Ürün Rafım (PAO)
                   </Link>
@@ -69,11 +72,11 @@ export default function Footer() {
               <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
                 Formül Araçları
               </h2>
-              <ul className="mt-3.5 space-y-2.5 text-sm">
+              <ul className="mt-2.5 space-y-0.5 text-sm sm:mt-3.5 sm:space-y-2.5">
                 <li>
                   <Link
                     href="/kiyasla"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Ürün Kıyasla
                   </Link>
@@ -81,7 +84,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/muadil"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Muadil Bulucu
                   </Link>
@@ -89,7 +92,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/rutin"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Rutin Kontrolü
                   </Link>
@@ -101,11 +104,11 @@ export default function Footer() {
               <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
                 İçerik Rehberi
               </h2>
-              <ul className="mt-3.5 space-y-2.5 text-sm">
+              <ul className="mt-2.5 space-y-0.5 text-sm sm:mt-3.5 sm:space-y-2.5">
                 <li>
                   <Link
                     href="/sozluk"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     İçerik Sözlüğü
                   </Link>
@@ -113,7 +116,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/semboller"
-                    className="text-ink transition-colors hover:text-botanical"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
                   >
                     Ambalaj İşaretleri
                   </Link>

@@ -52,8 +52,16 @@ export default function RootLayout({
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased"
       >
+        <a
+          href="#icerik"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-botanical focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-surface"
+        >
+          İçeriğe atla
+        </a>
         <Header />
-        <main className="w-full flex-1">{children}</main>
+        <main id="icerik" className="w-full flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

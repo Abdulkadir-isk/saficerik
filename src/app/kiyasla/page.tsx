@@ -14,7 +14,11 @@ export const metadata: Metadata = {
 
 function CompareFallback() {
   return (
-    <div className="mx-auto w-full max-w-7xl animate-pulse space-y-8 px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <div
+      role="status"
+      aria-label="Karşılaştırma aracı yükleniyor"
+      className="mx-auto w-full max-w-7xl animate-pulse space-y-8 px-4 pb-8 pt-8 motion-reduce:animate-none sm:px-6 sm:pt-12 lg:px-8"
+    >
       <div className="border-b border-hairline pb-7">
         <div className="h-3.5 w-48 rounded-full bg-linen" />
         <div className="mt-3 h-10 w-80 max-w-full rounded-xl bg-linen" />

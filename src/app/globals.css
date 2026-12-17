@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  accent-color: #26463B;
   --bg-canvas: #FAF9F6;
   --bg-linen: #F2EFE9;
   --bg-surface: #FFFFFF;
@@ -47,6 +48,17 @@
     font-family: var(--font-newsreader), Georgia, serif;
     color: #181816;
     letter-spacing: -0.015em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  input,
+  textarea {
+    caret-color: #26463B;
   }
 
   ::selection {

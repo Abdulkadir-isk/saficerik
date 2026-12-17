@@ -583,9 +583,9 @@ export default function DictionaryBrowser({
 
         {/* Özet & Sıfırla */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3.5 text-xs text-stone">
-          <span>
+          <span aria-live="polite">
             Gösterilen madde:{" "}
-            <strong className="font-mono font-semibold text-ink">
+            <strong className="font-mono font-semibold tabular-nums text-ink">
               {filteredIngredients.length}
             </strong>{" "}
             / {ingredients.length}
@@ -595,7 +595,7 @@ export default function DictionaryBrowser({
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
             >
               Filtreleri sıfırla
             </button>
@@ -651,14 +651,14 @@ export default function DictionaryBrowser({
                         İncele
                       </span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
                     </span>
                   </div>
 
                   {/* Üstte Kalın Türkçe Ad + Altta INCI: Kodu */}
-                  <h2 className="mt-3 font-sans text-[17px] font-semibold leading-snug text-ink transition-colors group-hover:text-botanical">
+                  <h2 className="mt-3 font-sans text-[17px] font-semibold leading-snug tracking-normal text-ink transition-colors group-hover:text-botanical">
                     {item.trName}
                   </h2>
                   <p className="mt-0.5 break-words [overflow-wrap:anywhere] font-mono text-xs text-stone">
@@ -679,7 +679,7 @@ export default function DictionaryBrowser({
                         {goodFor.tags.map((tag) => (
                           <span
                             key={tag}
-                            className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+                            className={`inline-flex items-start gap-1.5 text-xs font-medium ${
                               goodFor.tone === "positive"
                                 ? "text-safe"
                                 : "text-stone"
@@ -687,7 +687,7 @@ export default function DictionaryBrowser({
                           >
                             <span
                               aria-hidden="true"
-                              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                              className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${
                                 goodFor.tone === "positive"
                                   ? "bg-safe"
                                   : "bg-[#B8B2A6]"
@@ -707,7 +707,7 @@ export default function DictionaryBrowser({
                         {watchOut.tags.map((tag) => (
                           <span
                             key={tag}
-                            className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+                            className={`inline-flex items-start gap-1.5 text-xs font-medium ${
                               watchOut.hasCaution
                                 ? "text-caution"
                                 : "text-stone"
@@ -715,7 +715,7 @@ export default function DictionaryBrowser({
                           >
                             <span
                               aria-hidden="true"
-                              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                              className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${
                                 watchOut.hasCaution
                                   ? "bg-caution"
                                   : "bg-[#B8B2A6]"
