@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
@@ -328,7 +329,7 @@ export default function ShelfTrackerClient({
       {/* 2. İki Sütunlu Raf Sahnesi: Sol 5 Sütun Ekleme Masası + Gömülü Kara Liste / Sağ 7 Sütun İnce Çizgili Raf Listesi */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:items-start lg:gap-10">
         {/* SOL 5 SÜTUN: PAO Ürün Ekleme Formu & Gömülü BlacklistManager */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24">
+        <aside className="min-w-0 lg:col-span-5 lg:sticky lg:top-24">
           <div className="rounded-2xl bg-linen/80 p-5 sm:p-6">
             <h2 className="font-serif text-xl font-medium text-ink">
               Rafıma Yeni Ürün Ekle
@@ -350,7 +351,7 @@ export default function ShelfTrackerClient({
                   id="shelf-catalog-select"
                   value={selectedCatalogSlug}
                   onChange={(e) => handleCatalogQuickSelect(e.target.value)}
-                  className="w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25 sm:text-sm"
+                  className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink sm:text-sm lg:min-h-0"
                 >
                   <option value="">— Özel ürün adı yazacağım —</option>
                   {cosmeticCatalog.map((p) => (
@@ -375,7 +376,7 @@ export default function ShelfTrackerClient({
                     value={brandName}
                     onChange={(e) => setBrandName(e.target.value)}
                     placeholder="Örn: CeraVe"
-                    className="w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                    className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone lg:min-h-0"
                   />
                 </div>
 
@@ -390,7 +391,7 @@ export default function ShelfTrackerClient({
                     id="shelf-category-select"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                    className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink lg:min-h-0"
                   >
                     {SHELF_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -415,7 +416,7 @@ export default function ShelfTrackerClient({
                   value={productName}
                   onChange={(e) => setProductName(e.target.value)}
                   placeholder="Örn: C Vitamini Aydınlatıcı Serum"
-                  className="w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                  className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone lg:min-h-0"
                 />
               </div>
 
@@ -433,7 +434,7 @@ export default function ShelfTrackerClient({
                   max={todayValue || undefined}
                   value={openedAt}
                   onChange={(e) => setOpenedAt(e.target.value)}
-                  className="w-full rounded-xl bg-surface px-3.5 py-2 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                  className="block min-h-[44px] w-full min-w-0 max-w-full rounded-xl bg-surface px-3.5 py-2 text-sm font-medium text-ink lg:min-h-0"
                 />
               </div>
 
@@ -443,6 +444,7 @@ export default function ShelfTrackerClient({
                 </span>
                 <div
                   role="radiogroup"
+                  onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
                   aria-label="PAO süresi seçimi"
                   className="grid grid-cols-5 gap-1.5"
                 >
@@ -454,9 +456,10 @@ export default function ShelfTrackerClient({
                         type="button"
                         role="radio"
                         aria-checked={selected}
+                        tabIndex={selected ? 0 : -1}
                         aria-label={`${m} ay (${m}M)`}
                         onClick={() => setPaoMonths(m)}
-                        className={`flex flex-col items-center justify-center gap-1 rounded-xl py-2 font-mono text-xs font-semibold transition-colors ${
+                        className={`flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl py-2 font-mono text-xs font-semibold transition-colors ${
                           selected
                             ? "bg-botanical text-surface"
                             : "bg-surface/85 text-ink hover:bg-surface"
@@ -473,7 +476,7 @@ export default function ShelfTrackerClient({
               <button
                 type="submit"
                 disabled={!productName.trim()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>Rafa Kaydet</span>
@@ -488,7 +491,7 @@ export default function ShelfTrackerClient({
         </aside>
 
         {/* SAĞ 7 SÜTUN: İnce Çizgili Raf Listesi */}
-        <section aria-label="Kayıtlı ürünlerim" className="lg:col-span-7">
+        <section aria-label="Kayıtlı ürünlerim" className="min-w-0 lg:col-span-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
             <h2 className="font-serif text-2xl font-medium text-ink">
               Açık Ürün Rafım ({sortedItems.length})
@@ -516,7 +519,7 @@ export default function ShelfTrackerClient({
               <button
                 type="button"
                 onClick={handleUndoDelete}
-                className="font-semibold text-botanical underline-offset-4 hover:underline"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
               >
                 Geri Al
               </button>
@@ -538,7 +541,7 @@ export default function ShelfTrackerClient({
                 <button
                   type="button"
                   onClick={handleAddSampleProducts}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm"
+                  className="mt-5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm"
                 >
                   3 Örnek Ürün Yükle
                 </button>
@@ -600,7 +603,7 @@ export default function ShelfTrackerClient({
                           onClick={() => handleDeleteItem(entry.id)}
                           aria-label={`${entry.name} ürününü raftan kaldır`}
                           title="Raftan kaldır"
-                          className="rounded-full p-2 text-stone transition-colors hover:bg-risk-wash hover:text-risk"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-stone transition-colors hover:bg-risk-wash hover:text-risk lg:h-9 lg:w-9"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -642,7 +645,7 @@ export default function ShelfTrackerClient({
                           <Link
                             href={`/?product=${entry.productSlug}`}
                             aria-label={`${entry.name} etiketini çözümle`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep"
+                            className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep lg:min-h-0"
                           >
                             <span>Etiketi Çözümle</span>
                             <ArrowRight

@@ -22,6 +22,7 @@ const config: Config = {
         },
         terracotta: {
           DEFAULT: "#B55A3F",
+          ink: "#9E4A31",
           wash: "#F7ECE8",
         },
         safe: {

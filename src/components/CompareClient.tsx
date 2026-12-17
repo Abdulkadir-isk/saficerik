@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -379,7 +380,7 @@ export default function CompareClient({
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-3 w-3 shrink-0 translate-y-0.5 text-stone/70 group-hover:text-botanical"
+                        className="h-3 w-3 shrink-0 translate-y-0.5 text-stone group-hover:text-botanical"
                       />
                     </Link>
                   ) : (
@@ -389,7 +390,7 @@ export default function CompareClient({
                   )}
 
                   {item.isCore && (
-                    <span className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta">
+                    <span className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta-ink">
                       ANA
                     </span>
                   )}
@@ -436,7 +437,7 @@ export default function CompareClient({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs lg:gap-x-3 lg:gap-y-1.5">
             <span className="font-medium text-stone">Hızlı kıyasla:</span>
             {POPULAR_COMPARISONS.map((preset) => {
               const active =
@@ -451,7 +452,7 @@ export default function CompareClient({
                     setSlugA(preset.slugA);
                     setSlugB(preset.slugB);
                   }}
-                  className={`underline-offset-4 transition-colors hover:underline ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
                     active
                       ? "font-semibold text-botanical underline"
                       : "font-medium text-ink hover:text-botanical"
@@ -477,8 +478,9 @@ export default function CompareClient({
             </span>
             <div
               role="radiogroup"
+              onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
               aria-label="Cilt profili seçimi"
-              className="mt-2.5 flex flex-wrap gap-1.5"
+              className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-1.5"
             >
               {PROFILE_ORDER.map((key) => {
                 const selected = profile === key;
@@ -488,8 +490,9 @@ export default function CompareClient({
                     type="button"
                     role="radio"
                     aria-checked={selected}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => handleProfileChange(key)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs transition-colors ${
+                    className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                       selected
                         ? "bg-botanical font-semibold text-surface"
                         : "bg-surface/80 font-medium text-ink hover:bg-surface"
@@ -502,17 +505,19 @@ export default function CompareClient({
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 self-start lg:self-auto">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={fragranceFree}
+            onClick={handleFragranceFreeToggle}
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2.5 self-start rounded-xl py-1.5 text-left lg:min-h-0 lg:min-w-0 lg:self-auto lg:py-0"
+          >
             <span className="text-xs font-medium text-ink">
               Parfümsüz Tercihi
             </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={fragranceFree}
-              aria-label="Parfümsüz tercihi"
-              onClick={handleFragranceFreeToggle}
-              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+            <span
+              aria-hidden="true"
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                 fragranceFree ? "bg-botanical" : "bg-hairline"
               }`}
             >
@@ -521,8 +526,8 @@ export default function CompareClient({
                   fragranceFree ? "translate-x-4" : "translate-x-1"
                 }`}
               />
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-11 md:items-end md:gap-4">
@@ -537,7 +542,7 @@ export default function CompareClient({
               id="compare-select-a"
               value={productA.slug}
               onChange={(e) => handleChangeA(e.target.value)}
-              className="w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25 sm:text-sm"
+              className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink sm:text-sm lg:min-h-0"
             >
               {products.map((p) => (
                 <option key={`a-${p.id}`} value={p.slug}>
@@ -553,7 +558,7 @@ export default function CompareClient({
               onClick={handleSwap}
               aria-label="İki ürünün yerini değiştir"
               title="Ürünleri yer değiştir"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash lg:h-10 lg:w-10"
             >
               <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -570,7 +575,7 @@ export default function CompareClient({
               id="compare-select-b"
               value={productB.slug}
               onChange={(e) => handleChangeB(e.target.value)}
-              className="w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25 sm:text-sm"
+              className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink sm:text-sm lg:min-h-0"
             >
               {products.map((p) => (
                 <option key={`b-${p.id}`} value={p.slug}>
@@ -690,7 +695,7 @@ export default function CompareClient({
                       <span>Güvenilir skor üretilemedi</span>
                     </span>
                     {result.unmatchedIngredients.length > 0 && (
-                      <p className="font-mono text-xs leading-relaxed text-stone">
+                      <p className="break-words [overflow-wrap:anywhere] font-mono text-xs leading-relaxed text-stone">
                         Eşleşmeyen:{" "}
                         {result.unmatchedIngredients
                           .map((u) => u.raw)
@@ -799,14 +804,14 @@ export default function CompareClient({
                 <Link
                   href={`/muadil?target=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} muadillerini gör`}
-                  className="text-xs font-medium text-stone transition-colors hover:text-botanical"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-stone transition-colors hover:text-botanical lg:min-h-0"
                 >
                   Muadillerini Gör
                 </Link>
                 <Link
                   href={`/?product=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep"
+                  className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep lg:min-h-0"
                 >
                   <span>Etiketi Çözümle</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -858,7 +863,7 @@ export default function CompareClient({
                         </span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="h-3 w-3 shrink-0 translate-y-0.5 text-stone/70 group-hover:text-botanical"
+                          className="h-3 w-3 shrink-0 translate-y-0.5 text-stone group-hover:text-botanical"
                         />
                       </Link>
                     ) : (
@@ -895,7 +900,7 @@ export default function CompareClient({
         <div className="min-w-0 md:pr-8 lg:pr-10">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
                 Sadece 1. Üründe Olanlar
               </span>
               <h3 className="mt-0.5 font-serif text-xl font-medium text-ink">
@@ -916,7 +921,7 @@ export default function CompareClient({
         <div className="min-w-0 md:pl-8 lg:pl-10">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
                 Sadece 2. Üründe Olanlar
               </span>
               <h3 className="mt-0.5 font-serif text-xl font-medium text-ink">

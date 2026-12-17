@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -239,6 +240,27 @@ export default function AnalyzerClient() {
     setBlacklist(entries);
   }, []);
 
+  const scrollToReportOnMobile = useCallback(() => {
+    if (typeof window === "undefined" || window.innerWidth >= 1024) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        reportAnchorRef.current?.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!productParam || initialState.notFoundSlug) return;
+    scrollToReportOnMobile();
+  }, [productParam, initialState.notFoundSlug, scrollToReportOnMobile]);
+
   const analysisResult = useMemo(() => {
     if (!analyzedInci.trim()) {
       return null;
@@ -261,6 +283,7 @@ export default function AnalyzerClient() {
     if (!activeSource) {
       setActiveSource({ title: "Kullanıcı Etiket Metni" });
     }
+    scrollToReportOnMobile();
   };
 
   const handleClear = () => {
@@ -280,9 +303,10 @@ export default function AnalyzerClient() {
       sampleId: sample.id,
       categorySlug: sample.categorySlug,
     });
+    scrollToReportOnMobile();
   };
 
-  const handleLoadProduct = (product: Product, shouldScrollOnMobile = false) => {
+  const handleLoadProduct = (product: Product, shouldScrollOnMobile = true) => {
     setOcrError(null);
     setInciInput(product.inci);
     setAnalyzedInci(product.inci);
@@ -292,15 +316,8 @@ export default function AnalyzerClient() {
       categorySlug: product.categorySlug,
     });
 
-    if (shouldScrollOnMobile && typeof window !== "undefined") {
-      requestAnimationFrame(() => {
-        if (window.innerWidth < 1024) {
-          reportAnchorRef.current?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-      });
+    if (shouldScrollOnMobile) {
+      scrollToReportOnMobile();
     }
   };
 
@@ -360,6 +377,7 @@ export default function AnalyzerClient() {
       setActiveSource({
         title: `Fotoğraftan Okunan Etiket (${file.name})`,
       });
+      scrollToReportOnMobile();
     } catch {
       setOcrError(
         "Etiket görseli işlenemedi. Daha net bir fotoğrafla tekrar deneyebilir, içindekiler metnini kutuya yapıştırabilir veya ürünü Katalog'dan seçebilirsiniz."
@@ -395,7 +413,7 @@ export default function AnalyzerClient() {
                 onClick={() => setInciInfoOpen((prev) => !prev)}
                 aria-expanded={inciInfoOpen}
                 aria-controls="inci-nedir-panel"
-                className="inline-flex items-center gap-1 font-medium text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline"
+                className="-my-2.5 inline-flex min-h-[44px] min-w-[44px] items-center gap-1 py-2.5 font-medium text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline lg:my-0 lg:min-h-0 lg:min-w-0 lg:py-0"
               >
                 <span>(INCI nedir?)</span>
                 <ChevronDown
@@ -410,7 +428,7 @@ export default function AnalyzerClient() {
 
           {/* Katalogdan Tek Tıkla Dene (Çerçevesiz Düz Metin Satırı) */}
           {popularProducts.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0 text-xs lg:gap-x-3 lg:gap-y-1.5">
               <span className="font-medium text-stone">Katalogdan dene:</span>
               {popularProducts.map(({ product, shortLabel }) => {
                 const isSelected = activeSource?.productSlug === product.slug;
@@ -419,7 +437,7 @@ export default function AnalyzerClient() {
                     key={product.id}
                     type="button"
                     onClick={() => handleLoadProduct(product, true)}
-                    className={`underline-offset-4 transition-colors hover:underline ${
+                    className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
                       isSelected
                         ? "font-semibold text-botanical underline"
                         : "font-medium text-ink hover:text-botanical"
@@ -464,7 +482,7 @@ export default function AnalyzerClient() {
                 en yüksek orandan en düşüğe
               </strong>{" "}
               doğru sıralanır; ilk 5 sıradaki{" "}
-              <strong className="font-mono font-semibold text-terracotta">
+              <strong className="font-mono font-semibold text-terracotta-ink">
                 ANA
               </strong>{" "}
               maddeler formülün gerçek karakterini belirler.
@@ -487,27 +505,29 @@ export default function AnalyzerClient() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* SOL 4 SÜTUN: Tek Parça Sade Giriş Masası (İç Çerçevesiz) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+          <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-24">
             <div className="rounded-2xl bg-linen/80 p-5 sm:p-6">
               <form onSubmit={handleAnalyzeSubmit}>
                 {/* 1. Cilt Profili + Parfümsüz Anahtarı */}
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
                       1. Cilt Profili
                     </span>
 
-                    <div className="inline-flex items-center gap-2">
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={fragranceFree}
+                      onClick={handleFragranceFreeToggle}
+                      className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2 rounded-xl py-1.5 text-left lg:min-h-0 lg:min-w-0 lg:py-0"
+                    >
                       <span className="text-xs font-medium text-ink">
                         Parfümsüz Tercihi
                       </span>
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={fragranceFree}
-                        aria-label="Parfümsüz tercihi"
-                        onClick={handleFragranceFreeToggle}
-                        className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+                      <span
+                        aria-hidden="true"
+                        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                           fragranceFree ? "bg-botanical" : "bg-hairline"
                         }`}
                       >
@@ -516,14 +536,15 @@ export default function AnalyzerClient() {
                             fragranceFree ? "translate-x-4" : "translate-x-1"
                           }`}
                         />
-                      </button>
-                    </div>
+                      </span>
+                    </button>
                   </div>
 
                   <div
                     role="radiogroup"
+                    onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
                     aria-label="Cilt profili seçimi"
-                    className="mt-3 grid grid-cols-2 gap-1.5"
+                    className="mt-2.5 grid grid-cols-2 gap-2 lg:mt-3 lg:gap-1.5"
                   >
                     {PROFILE_ORDER.map((key) => {
                       const selected = profile === key;
@@ -533,8 +554,9 @@ export default function AnalyzerClient() {
                           type="button"
                           role="radio"
                           aria-checked={selected}
+                          tabIndex={selected ? 0 : -1}
                           onClick={() => handleProfileChange(key)}
-                          className={`rounded-xl px-3 py-2 text-xs transition-colors ${
+                          className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 py-2.5 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-2 ${
                             selected
                               ? "bg-botanical font-semibold text-surface"
                               : "bg-surface/80 font-medium text-ink hover:bg-surface"
@@ -571,7 +593,7 @@ export default function AnalyzerClient() {
                         type="button"
                         disabled={ocrRunning}
                         onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-botanical transition-colors hover:bg-botanical-wash disabled:cursor-wait disabled:opacity-60"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-semibold text-botanical transition-colors hover:bg-botanical-wash disabled:cursor-wait disabled:opacity-60 lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1"
                       >
                         {ocrRunning ? (
                           <Loader2
@@ -624,7 +646,7 @@ export default function AnalyzerClient() {
                     onChange={(e) => handleTextareaChange(e.target.value)}
                     aria-describedby="inci-textarea-hint"
                     placeholder="Örn: Aqua, Glycerin, Niacinamide, Panthenol, Phenoxyethanol..."
-                    className="w-full resize-y rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                    className="w-full resize-y rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone"
                   />
 
                   {inciInput.trim().length > 0 &&
@@ -653,15 +675,16 @@ export default function AnalyzerClient() {
                   <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
                     Hızlı Örnekler
                   </span>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-2 flex flex-wrap gap-2 lg:gap-1.5">
                     {SAMPLE_PRESETS.map((sample) => {
                       const isSelected = activeSource?.sampleId === sample.id;
                       return (
                         <button
                           key={sample.id}
                           type="button"
+                          aria-pressed={isSelected}
                           onClick={() => handleSelectSample(sample)}
-                          className={`rounded-full px-2.5 py-1 text-xs transition-colors ${
+                          className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-2.5 lg:py-1 ${
                             isSelected
                               ? "bg-botanical-wash font-semibold text-botanical"
                               : "bg-surface/80 font-medium text-stone hover:bg-surface hover:text-ink"
@@ -679,7 +702,7 @@ export default function AnalyzerClient() {
                   <button
                     type="submit"
                     disabled={!inciInput.trim() || ocrRunning}
-                    className="inline-flex flex-1 items-center justify-center rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     İçeriği Analiz Et
                   </button>
@@ -688,7 +711,7 @@ export default function AnalyzerClient() {
                     type="button"
                     onClick={handleClear}
                     disabled={!inciInput && !analyzedInci}
-                    className="inline-flex items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone transition-colors hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone transition-colors hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Metni Temizle
                   </button>
@@ -706,7 +729,11 @@ export default function AnalyzerClient() {
           </aside>
 
           {/* SAĞ 8 SÜTUN: Çerçevesiz Monograf Raporu + Keten Temiz Alternatifler Bandı */}
-          <div ref={reportAnchorRef} id="analiz-raporu" className="lg:col-span-8">
+          <div
+            ref={reportAnchorRef}
+            id="analiz-raporu"
+            className="min-w-0 scroll-mt-20 lg:col-span-8"
+          >
             {analysisResult ? (
               <>
                 <ReportCard
@@ -759,7 +786,7 @@ export default function AnalyzerClient() {
 
           <Link
             href="/sozluk"
-            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical lg:min-h-0"
           >
             <span>{INGREDIENT_COUNT} Maddelik İçerik Sözlüğünü Keşfet</span>
             <ArrowRight
@@ -775,7 +802,7 @@ export default function AnalyzerClient() {
             className="group flex flex-col justify-between pb-6 md:pb-0 md:pr-8"
           >
             <div>
-              <span className="font-mono text-xs text-terracotta">01</span>
+              <span className="font-mono text-xs text-terracotta-ink">01</span>
               <h3 className="mt-2 font-serif text-xl font-medium text-ink transition-colors group-hover:text-botanical">
                 İki Ürünü Kıyasla
               </h3>
@@ -798,7 +825,7 @@ export default function AnalyzerClient() {
             className="group flex flex-col justify-between py-6 md:px-8 md:py-0"
           >
             <div>
-              <span className="font-mono text-xs text-terracotta">02</span>
+              <span className="font-mono text-xs text-terracotta-ink">02</span>
               <h3 className="mt-2 font-serif text-xl font-medium text-ink transition-colors group-hover:text-botanical">
                 Muadil Bulucu
               </h3>
@@ -821,7 +848,7 @@ export default function AnalyzerClient() {
             className="group flex flex-col justify-between pt-6 md:pl-8 md:pt-0"
           >
             <div>
-              <span className="font-mono text-xs text-terracotta">03</span>
+              <span className="font-mono text-xs text-terracotta-ink">03</span>
               <h3 className="mt-2 font-serif text-xl font-medium text-ink transition-colors group-hover:text-botanical">
                 Rutin Kontrolü
               </h3>

@@ -12,6 +12,7 @@ colors:
   botanical-deep: "#1C352C"
   botanical-wash: "#E8F0EC"
   terracotta: "#B55A3F"
+  terracotta-ink: "#9E4A31"
   terracotta-wash: "#F7ECE8"
   safe: "#1E6B4B"
   safe-wash: "#E7F4EE"

@@ -78,7 +78,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
       <div>
         <Link
           href="/katalog"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-botanical lg:min-h-0"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Katalog &amp; Markalara Dön</span>
@@ -119,7 +119,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
           return (
             <article
               key={product.id}
-              className="flex flex-col justify-between border-t border-hairline pt-6"
+              className="flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -150,10 +150,10 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                     INCI Önizlemesi
                   </span>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-stone">
+                  <p className="mt-1 break-words font-mono text-xs leading-relaxed text-stone">
                     {preview}
                     {remaining > 0 && (
-                      <span className="ml-1.5 font-sans text-[11px] font-medium text-terracotta">
+                      <span className="ml-1.5 font-sans text-[11px] font-medium text-terracotta-ink">
                         +{remaining} bileşen
                       </span>
                     )}
@@ -167,7 +167,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                 <Link
                   href={`/kiyasla?a=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                  className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:min-h-0 lg:min-w-0"
                 >
                   Kıyasla
                 </Link>
@@ -175,7 +175,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                 <Link
                   href={`/?product=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
                 >
                   <span>Etiketi Çözümle</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -197,7 +197,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
               <Link
                 key={b.slug}
                 href={`/marka/${b.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-botanical hover:text-surface"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-botanical hover:text-surface lg:min-h-0 lg:min-w-0 lg:py-1.5"
               >
                 <span>{b.name}</span>
                 <span className="font-mono text-[11px] opacity-70">

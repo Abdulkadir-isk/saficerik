@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, Moon, Sun } from "lucide-react";
 import { normalizeInciKey } from "@/lib/parser";
@@ -232,7 +233,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset)}
-                className={`rounded-full px-3.5 py-1.5 text-xs transition-colors ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                   isCurrent
                     ? "bg-botanical font-semibold text-surface"
                     : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
@@ -264,6 +265,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
 
             <div
               role="radiogroup"
+              onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
               aria-label="1. etken madde seçimi"
               className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"
             >
@@ -275,8 +277,9 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     type="button"
                     role="radio"
                     aria-checked={selected}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => handleSelectFirst(active)}
-                    className={`rounded-xl px-3.5 py-2.5 text-left transition-colors ${
+                    className={`min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
                         ? "bg-botanical text-surface"
                         : "bg-surface/85 text-ink hover:bg-surface"
@@ -305,7 +308,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
               onClick={handleSwap}
               aria-label="İki etken madde seçimini yer değiştir"
               title="Seçimleri yer değiştir"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash lg:h-10 lg:w-10"
             >
               <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -324,6 +327,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
 
             <div
               role="radiogroup"
+              onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
               aria-label="2. etken madde seçimi"
               className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"
             >
@@ -335,8 +339,9 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     type="button"
                     role="radio"
                     aria-checked={selected}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => handleSelectSecond(active)}
-                    className={`rounded-xl px-3.5 py-2.5 text-left transition-colors ${
+                    className={`min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
                         ? "bg-botanical text-surface"
                         : "bg-surface/85 text-ink hover:bg-surface"
@@ -400,7 +405,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                   </p>
 
                   <div className="mt-5 max-w-3xl">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
                       Uygulama Notu
                     </span>
                     <p className="mt-1 text-sm font-medium leading-relaxed text-ink">

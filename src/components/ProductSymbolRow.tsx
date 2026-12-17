@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
 import { getSymbolById } from "@/lib/data";
+import { handleRovingKeyDown } from "@/lib/roving";
 import type { PackagingSymbol } from "@/lib/types";
 
 interface ProductSymbolRowProps {
@@ -14,10 +15,20 @@ interface ProductSymbolRowProps {
 export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const baseId = useId();
 
   const resolvedSymbols: PackagingSymbol[] = (symbols ?? [])
     .map((id) => getSymbolById(id))
     .filter((item): item is PackagingSymbol => Boolean(item));
+
+  const closePopover = (restoreFocus: boolean) => {
+    const id = activeId;
+    setActiveId(null);
+    if (restoreFocus && id) {
+      triggerRefs.current.get(id)?.focus();
+    }
+  };
 
   useEffect(() => {
     if (!activeId) return;
@@ -32,8 +43,14 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveId(null);
+      if (event.key !== "Escape") return;
+      const focusInside = containerRef.current?.contains(
+        document.activeElement
+      );
+      const id = activeId;
+      setActiveId(null);
+      if (focusInside && id) {
+        triggerRefs.current.get(id)?.focus();
       }
     };
 
@@ -50,11 +67,22 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
   }
 
   const activeSymbol = resolvedSymbols.find((s) => s.id === activeId) ?? null;
+  const popoverId = `${baseId}-symbol-popover`;
 
   return (
     <div ref={containerRef} className="relative mt-4">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
+      <div
+        role="group"
+        aria-label="Ambalaj sembolleri"
+        onKeyDown={(e) =>
+          handleRovingKeyDown(e, "button[data-symbol-trigger]", false)
+        }
+        className="flex flex-wrap items-center gap-2 lg:gap-1.5"
+      >
+        <span
+          aria-hidden="true"
+          className="mr-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-stone"
+        >
           Ambalaj:
         </span>
 
@@ -63,13 +91,20 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
           return (
             <button
               key={sym.id}
+              ref={(node) => {
+                if (node) triggerRefs.current.set(sym.id, node);
+                else triggerRefs.current.delete(sym.id);
+              }}
+              data-symbol-trigger
               type="button"
               aria-label={sym.title}
+              aria-haspopup="dialog"
               aria-expanded={isOpen}
+              aria-controls={isOpen ? popoverId : undefined}
               onClick={() =>
                 setActiveId((prev) => (prev === sym.id ? null : sym.id))
               }
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-medium transition-colors lg:min-h-0 lg:min-w-0 lg:gap-1 lg:px-2.5 lg:py-1 ${
                 isOpen
                   ? "bg-botanical text-surface"
                   : "bg-linen text-ink hover:bg-botanical-wash hover:text-botanical"
@@ -84,9 +119,10 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
         })}
       </div>
 
-      {/* Çerçevesiz Yüzen Açıklama Paneli */}
+      {/* Çerçevesiz Yüzen Açıklama Paneli (modal olmayan diyalog; Escape ile kapanır) */}
       {activeSymbol && (
         <div
+          id={popoverId}
           role="dialog"
           aria-label={`${activeSymbol.title} açıklaması`}
           className="absolute bottom-full left-0 right-0 z-30 mb-2 rounded-2xl bg-surface p-4 shadow-[0_18px_44px_-12px_rgba(24,24,22,0.16)] sm:right-auto sm:w-72"
@@ -109,11 +145,11 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
 
             <button
               type="button"
-              onClick={() => setActiveId(null)}
+              onClick={() => closePopover(true)}
               aria-label="Açıklamayı kapat"
-              className="rounded-full p-1 text-stone transition-colors hover:bg-linen hover:text-ink"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-stone transition-colors hover:bg-linen hover:text-ink lg:h-7 lg:w-7"
             >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <X className="h-4 w-4 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
             </button>
           </div>
 
@@ -124,7 +160,7 @@ export default function ProductSymbolRow({ symbols }: ProductSymbolRowProps) {
           <div className="mt-3 flex items-center justify-end border-t border-hairline pt-2.5">
             <Link
               href="/semboller"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep"
+              className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical transition-colors hover:text-botanical-deep lg:min-h-0"
             >
               <span>Tüm İşaretler</span>
               <ArrowRight className="h-3 w-3" aria-hidden="true" />

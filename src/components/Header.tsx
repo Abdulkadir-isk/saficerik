@@ -123,16 +123,16 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-hairline bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
         {/* Sol: Çerçevesiz Editöryal Safİçerik Wordmark */}
         <Link
           href="/"
-          className="group inline-flex shrink-0 items-baseline gap-0.5 py-1 focus:outline-none"
+          className="group inline-flex min-h-[44px] shrink-0 items-center gap-0.5"
           aria-label="Safİçerik Ana Sayfa"
         >
           <span className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-[26px]">
             Saf
-            <em className="italic text-botanical transition-colors group-hover:text-terracotta">
+            <em className="italic text-botanical transition-colors group-hover:text-terracotta-ink">
               İçerik
             </em>
           </span>
@@ -352,7 +352,7 @@ export default function Header() {
                 ? `Ürün Rafım (${shelfCount} kayıtlı ürün)`
                 : "Ürün Rafım (PAO Sayacı)"
             }
-            className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors sm:px-4 ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors sm:px-4 lg:min-h-[40px] ${
               isShelfActive
                 ? "bg-botanical text-surface"
                 : "bg-linen text-ink hover:bg-botanical-wash hover:text-botanical"

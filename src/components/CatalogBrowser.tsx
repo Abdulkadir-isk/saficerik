@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
@@ -216,6 +217,7 @@ export default function CatalogBrowser({
         {/* Üstte Sade Faz Sekmeleri */}
         <div
           role="tablist"
+          onKeyDown={(e) => handleRovingKeyDown(e, '[role="tab"]')}
           aria-label="Ürün kapsamı faz seçici"
           className="mt-6 flex flex-wrap items-center gap-2"
         >
@@ -229,8 +231,11 @@ export default function CatalogBrowser({
                 type="button"
                 role="tab"
                 aria-selected={active}
+                id={`catalog-tab-${option.value}`}
+                aria-controls="catalog-panel"
+                tabIndex={active ? 0 : -1}
                 onClick={() => handleScopeChange(option.value)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs transition-colors sm:text-sm ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-4 py-2 text-xs transition-colors sm:text-sm lg:min-h-0 ${
                   active
                     ? "bg-botanical font-semibold text-surface"
                     : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
@@ -274,7 +279,7 @@ export default function CatalogBrowser({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Örn: CeraVe, güneş kremi, niasinamid, parfümsüz..."
-                className="w-full rounded-xl bg-surface py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
+                className="min-h-[44px] w-full rounded-xl bg-surface py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-stone lg:min-h-0"
               />
             </div>
           </div>
@@ -290,7 +295,7 @@ export default function CatalogBrowser({
               id="catalog-category"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25"
+              className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink lg:min-h-0"
             >
               <option value="all">
                 Tüm Kategoriler ({scopedProducts.length})
@@ -315,18 +320,19 @@ export default function CatalogBrowser({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="text-xs font-semibold text-botanical transition-colors hover:underline"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 text-xs font-semibold text-botanical transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
               >
                 Filtreleri sıfırla
               </button>
             )}
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <div role="group" aria-label="Marka filtresi" className="mt-2.5 flex flex-wrap gap-2 lg:gap-1.5">
             <button
               type="button"
+              aria-pressed={selectedBrand === "all"}
               onClick={() => setSelectedBrand("all")}
-              className={`rounded-full px-3 py-1 text-xs transition-colors ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1 ${
                 selectedBrand === "all"
                   ? "bg-botanical font-semibold text-surface"
                   : "bg-surface/85 font-medium text-ink hover:bg-surface"
@@ -341,10 +347,11 @@ export default function CatalogBrowser({
                 <button
                   key={brand.slug}
                   type="button"
+                  aria-pressed={active}
                   onClick={() =>
                     setSelectedBrand(active ? "all" : brand.slug)
                   }
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-colors ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1 ${
                     active
                       ? "bg-botanical font-semibold text-surface"
                       : "bg-surface/85 font-medium text-ink hover:bg-surface"
@@ -378,7 +385,7 @@ export default function CatalogBrowser({
           {selectedBrand !== "all" && (
             <Link
               href={`/marka/${selectedBrand}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-botanical hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical hover:underline lg:min-h-0"
             >
               <span>Marka Sayfasına Git</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -388,7 +395,7 @@ export default function CatalogBrowser({
           {selectedCategory !== "all" && (
             <Link
               href={`/kategori/${selectedCategory}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-botanical hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical hover:underline lg:min-h-0"
             >
               <span>Kategori Sayfasına Git</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -399,7 +406,7 @@ export default function CatalogBrowser({
 
       {/* 4. Geniş max-w-7xl 3 Sütunlu Editöryal Ürün Izgarası (Kutu Yok — Üst İnce Çizgili Monograf) */}
       {filteredProducts.length === 0 ? (
-        <div className="mt-6 border-l-2 border-hairline py-8 pl-6">
+        <div role="tabpanel" id="catalog-panel" aria-labelledby={`catalog-tab-${selectedScope}`} className="mt-6 border-l-2 border-hairline py-8 pl-6">
           <p className="font-serif text-xl font-medium text-ink">
             Eşleşen ürün bulunamadı
           </p>
@@ -410,20 +417,20 @@ export default function CatalogBrowser({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+            className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
           >
             Filtreleri Sıfırla
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <div role="tabpanel" id="catalog-panel" aria-labelledby={`catalog-tab-${selectedScope}`} className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
           {filteredProducts.map((product) => {
             const { preview, remaining } = formatInciPreview(product.inci, 6);
 
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between border-t border-hairline pt-6"
+                className="flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -457,10 +464,10 @@ export default function CatalogBrowser({
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                       INCI Önizlemesi
                     </span>
-                    <p className="mt-1 font-mono text-xs leading-relaxed text-stone">
+                    <p className="mt-1 break-words font-mono text-xs leading-relaxed text-stone">
                       {preview}
                       {remaining > 0 && (
-                        <span className="ml-1.5 font-sans text-[11px] font-medium text-terracotta">
+                        <span className="ml-1.5 font-sans text-[11px] font-medium text-terracotta-ink">
                           +{remaining} bileşen
                         </span>
                       )}
@@ -474,7 +481,7 @@ export default function CatalogBrowser({
                   <Link
                     href={`/kiyasla?a=${product.slug}`}
                     aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                    className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:min-h-0 lg:min-w-0"
                   >
                     Kıyasla
                   </Link>
@@ -482,7 +489,7 @@ export default function CatalogBrowser({
                   <Link
                     href={`/?product=${product.slug}`}
                     aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
                   >
                     <span>Etiketi Çözümle</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

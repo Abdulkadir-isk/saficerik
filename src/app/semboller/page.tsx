@@ -41,7 +41,7 @@ export default function SembollerPage() {
 
           <Link
             href="/rafim"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-botanical transition-colors hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-botanical transition-colors hover:underline lg:min-h-0"
           >
             <span>PAO Raf Sayacını Aç</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default function SembollerPage() {
                     <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink">
                       {symbol.category}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-terracotta">
+                    <span className="font-mono text-xs font-semibold text-terracotta-ink">
                       {symbol.shortLabel}
                     </span>
                   </div>
@@ -114,7 +114,7 @@ export default function SembollerPage() {
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta-ink">
               Editöryal Hatırlatma
             </span>
             <h2 className="mt-1.5 font-serif text-2xl font-medium text-ink">
@@ -130,13 +130,13 @@ export default function SembollerPage() {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <Link
               href="/katalog"
-              className="rounded-xl bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical sm:text-sm"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical sm:text-sm lg:min-h-0 lg:min-w-0"
             >
               Kataloğa Göz At
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm lg:min-h-0 lg:min-w-0"
             >
               <span>Etiket Analizine Git</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

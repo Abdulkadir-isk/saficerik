@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -200,7 +201,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs lg:gap-x-3 lg:gap-y-1.5">
             <span className="font-medium text-stone">Hızlı hedef:</span>
             {QUICK_TARGETS.map((item) => {
               const isSelected =
@@ -213,7 +214,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                     setMode("catalog");
                     setSelectedSlug(item.slug);
                   }}
-                  className={`underline-offset-4 transition-colors hover:underline ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
                     isSelected
                       ? "font-semibold text-botanical underline"
                       : "font-medium text-ink hover:text-botanical"
@@ -236,15 +237,19 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
         <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
           <div
             role="tablist"
+            onKeyDown={(e) => handleRovingKeyDown(e, '[role="tab"]')}
             aria-label="Hedef belirleme yöntemi"
-            className="inline-flex self-start rounded-full bg-surface/75 p-1"
+            className="flex w-full max-w-full rounded-full bg-surface/75 p-1 sm:inline-flex sm:w-auto sm:self-start"
           >
             <button
               type="button"
               role="tab"
               aria-selected={mode === "catalog"}
+              id="dupe-tab-catalog"
+              aria-controls="dupe-panel"
+              tabIndex={mode === "catalog" ? 0 : -1}
               onClick={() => setMode("catalog")}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-xs transition-colors sm:text-sm ${
+              className={`inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-2 text-xs transition-colors sm:flex-initial sm:px-4 sm:text-sm lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                 mode === "catalog"
                   ? "bg-botanical font-semibold text-surface"
                   : "font-medium text-stone hover:text-ink"
@@ -257,8 +262,11 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               type="button"
               role="tab"
               aria-selected={mode === "custom"}
+              id="dupe-tab-custom"
+              aria-controls="dupe-panel"
+              tabIndex={mode === "custom" ? 0 : -1}
               onClick={() => setMode("custom")}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-xs transition-colors sm:text-sm ${
+              className={`inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-2 text-xs transition-colors sm:flex-initial sm:px-4 sm:text-sm lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                 mode === "custom"
                   ? "bg-botanical font-semibold text-surface"
                   : "font-medium text-stone hover:text-ink"
@@ -268,47 +276,56 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
-            <div
-              role="radiogroup"
-              aria-label="Cilt profili seçimi"
-              className="flex flex-wrap items-center gap-1.5"
-            >
-              <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-                Cilt Profili:
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2.5">
+            <div className="w-full sm:w-auto">
+              <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone sm:hidden">
+                Cilt Profili
               </span>
-              {PROFILE_ORDER.map((key) => {
-                const active = profile === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => handleProfileChange(key)}
-                    className={`rounded-full px-3 py-1 text-xs transition-colors ${
-                      active
-                        ? "bg-surface font-semibold text-botanical shadow-sm"
-                        : "font-medium text-stone hover:bg-surface/70 hover:text-ink"
-                    }`}
-                  >
-                    {SKIN_PROFILE_LABELS[key]}
-                  </button>
-                );
-              })}
+              <div
+                role="radiogroup"
+                onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
+                aria-label="Cilt profili seçimi"
+                className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5"
+              >
+                <span className="mr-1 hidden text-[11px] font-semibold uppercase tracking-[0.12em] text-stone sm:inline">
+                  Cilt Profili:
+                </span>
+                {PROFILE_ORDER.map((key) => {
+                  const active = profile === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      tabIndex={active ? 0 : -1}
+                      onClick={() => handleProfileChange(key)}
+                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1 ${
+                        active
+                          ? "bg-surface font-semibold text-botanical shadow-sm"
+                          : "bg-surface/55 font-medium text-stone hover:bg-surface/80 hover:text-ink sm:bg-transparent"
+                      }`}
+                    >
+                      {SKIN_PROFILE_LABELS[key]}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="inline-flex items-center gap-2">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={fragranceFree}
+              onClick={handleFragranceFreeToggle}
+              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2 self-start rounded-xl py-1.5 text-left sm:self-auto lg:min-h-0 lg:min-w-0 lg:py-0"
+            >
               <span className="text-xs font-medium text-ink">
                 Parfümsüz Tercihi
               </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={fragranceFree}
-                aria-label="Parfümsüz tercihi"
-                onClick={handleFragranceFreeToggle}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                   fragranceFree ? "bg-botanical" : "bg-hairline"
                 }`}
               >
@@ -317,13 +334,13 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                     fragranceFree ? "translate-x-4" : "translate-x-1"
                   }`}
                 />
-              </button>
-            </div>
+              </span>
+            </button>
           </div>
         </div>
 
         {mode === "catalog" ? (
-          <div className="mt-5 space-y-5">
+          <div role="tabpanel" id="dupe-panel" aria-labelledby="dupe-tab-catalog" className="mt-5 space-y-5">
             <div>
               <label
                 htmlFor="dupe-target-select"
@@ -335,7 +352,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 id="dupe-target-select"
                 value={selectedTargetProduct.slug}
                 onChange={(e) => setSelectedSlug(e.target.value)}
-                className="w-full truncate rounded-xl bg-surface px-4 py-3 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-botanical/25 sm:text-sm"
+                className="min-h-[44px] w-full truncate rounded-xl bg-surface px-4 py-3 text-xs font-medium text-ink sm:text-sm"
               >
                 {products
                   .filter((p) => p.scope === "kozmetik")
@@ -362,13 +379,13 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                   {selectedTargetProduct.category}
                 </span>
               </div>
-              <p className="mt-1.5 font-mono text-xs leading-relaxed text-stone">
+              <p className="mt-1.5 break-words [overflow-wrap:anywhere] font-mono text-xs leading-relaxed text-stone">
                 {selectedTargetProduct.inci}
               </p>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleCustomSubmit} className="mt-5 space-y-3.5">
+          <form role="tabpanel" id="dupe-panel" aria-labelledby="dupe-tab-custom" onSubmit={handleCustomSubmit} className="mt-5 space-y-3.5">
             <label
               htmlFor="custom-dupe-textarea"
               className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
@@ -381,7 +398,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               value={customInciDraft}
               onChange={(e) => setCustomInciDraft(e.target.value)}
               placeholder="Örn: Aqua, Niacinamide, Zinc PCA, Panthenol, Sodium Hyaluronate..."
-              className="w-full rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25 sm:text-sm"
+              className="w-full rounded-xl bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone sm:text-sm"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
               {customInciDraft.trim().length > 0 &&
@@ -403,7 +420,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               <button
                 type="submit"
                 disabled={!customInciDraft.trim()}
-                className="inline-flex items-center justify-center rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm lg:min-h-0 lg:min-w-0"
               >
                 Muadillerini Hesapla
               </button>
@@ -437,7 +454,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               <button
                 type="button"
                 onClick={() => setMode("catalog")}
-                className="mt-4 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+                className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
               >
                 Katalogdan Ürün Seç
               </button>
@@ -469,10 +486,10 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                   <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
                     <div className="min-w-0 lg:col-span-7">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-mono text-xs font-semibold text-terracotta">
+                        <span className="font-mono text-xs font-semibold text-terracotta-ink">
                           #0{index + 1} MUADİL
                         </span>
-                        <span aria-hidden="true" className="text-hairline">
+                        <span aria-hidden="true" className="text-stone">
                           ·
                         </span>
                         <Link
@@ -560,12 +577,12 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                       </span>
 
                       {sharedActives.length > 0 ? (
-                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-2 lg:gap-1.5">
                           {sharedActives.map((ing) => (
                             <Link
                               key={ing.slug}
                               href={`/icerik/${ing.slug}`}
-                              className="inline-flex items-center gap-1 rounded-full bg-safe-wash px-3 py-1 text-xs font-medium text-safe transition-colors hover:bg-safe hover:text-surface"
+                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full bg-safe-wash px-3.5 py-2 text-xs font-medium text-safe transition-colors hover:bg-safe hover:text-surface lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1"
                             >
                               <span>{ing.trName.split("(")[0].trim()}</span>
                               <ArrowUpRight
@@ -615,7 +632,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                       <Link
                         href={`/?product=${product.slug}`}
                         aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                        className="rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:min-h-0 lg:min-w-0"
                       >
                         Etiketi Çözümle
                       </Link>
@@ -623,7 +640,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                       <Link
                         href={compareHref}
                         aria-label={`${product.brand} ${product.name} ürününü yan yana kıyasla`}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
                       >
                         <span>Yan Yana Kıyasla</span>
                         <ArrowRight

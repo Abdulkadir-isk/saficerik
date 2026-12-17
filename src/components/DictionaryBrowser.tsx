@@ -1,5 +1,6 @@
 "use client";
 
+import { handleRovingKeyDown } from "@/lib/roving";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -479,7 +480,7 @@ export default function DictionaryBrowser({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Türkçe ad, INCI veya diğer adıyla ara (Örn: E Vitamini, Tocopherol, Seramid, BHA)..."
-            className="w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-stone/60 focus:outline-none focus:ring-2 focus:ring-botanical/25"
+            className="min-h-[44px] w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-stone"
           />
         </div>
 
@@ -488,15 +489,18 @@ export default function DictionaryBrowser({
           <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
             Etki &amp; Faydaya Göre Süz
           </span>
-          <div className="flex flex-wrap gap-1.5">
+          <div role="radiogroup" aria-label="Etki ve faydaya göre süz" onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')} className="flex flex-wrap gap-2 lg:gap-1.5">
             {BENEFIT_FILTERS.map((opt) => {
               const active = benefitFilter === opt.key;
               return (
                 <button
                   key={opt.key}
                   type="button"
+                  role="radio"
+                  aria-checked={active}
+                  tabIndex={active ? 0 : -1}
                   onClick={() => setBenefitFilter(opt.key)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs transition-colors ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                     active
                       ? "bg-botanical font-semibold text-surface"
                       : "bg-surface/85 font-medium text-ink hover:bg-surface"
@@ -517,8 +521,14 @@ export default function DictionaryBrowser({
         </div>
 
         {/* Hamile Dostu & Komedojenik Olmayan (0–1) Anahtarları */}
-        <div className="mt-5 grid grid-cols-1 gap-4 border-t border-hairline pt-4 sm:grid-cols-2 sm:gap-8">
-          <div className="flex items-center justify-between gap-3">
+        <div className="mt-5 grid grid-cols-1 gap-3 border-t border-hairline pt-4 sm:grid-cols-2 sm:gap-8">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={pregnancySafeOnly}
+            onClick={() => setPregnancySafeOnly((prev) => !prev)}
+            className="flex min-h-[44px] min-w-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl py-1 text-left"
+          >
             <div>
               <span className="block text-xs font-semibold text-ink">
                 Hamile Dostu
@@ -527,13 +537,9 @@ export default function DictionaryBrowser({
                 Hamilelik ve emzirme döneminde güvenli kabul edilenler
               </span>
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={pregnancySafeOnly}
-              aria-label="Sadece hamile dostu içerikleri göster"
-              onClick={() => setPregnancySafeOnly((prev) => !prev)}
-              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+            <span
+              aria-hidden="true"
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                 pregnancySafeOnly ? "bg-botanical" : "bg-hairline"
               }`}
             >
@@ -542,10 +548,16 @@ export default function DictionaryBrowser({
                   pregnancySafeOnly ? "translate-x-4" : "translate-x-1"
                 }`}
               />
-            </button>
-          </div>
+            </span>
+          </button>
 
-          <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={nonComedogenicOnly}
+            onClick={() => setNonComedogenicOnly((prev) => !prev)}
+            className="flex min-h-[44px] min-w-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl py-1 text-left"
+          >
             <div>
               <span className="block text-xs font-semibold text-ink">
                 Komedojenik Olmayan (0–1)
@@ -554,13 +566,9 @@ export default function DictionaryBrowser({
                 Gözenek tıkama olasılığı en düşük olanlar
               </span>
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={nonComedogenicOnly}
-              aria-label="Sadece komedojenik olmayan (0-1) içerikleri göster"
-              onClick={() => setNonComedogenicOnly((prev) => !prev)}
-              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+            <span
+              aria-hidden="true"
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                 nonComedogenicOnly ? "bg-botanical" : "bg-hairline"
               }`}
             >
@@ -569,8 +577,8 @@ export default function DictionaryBrowser({
                   nonComedogenicOnly ? "translate-x-4" : "translate-x-1"
                 }`}
               />
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
 
         {/* Özet & Sıfırla */}
@@ -587,7 +595,7 @@ export default function DictionaryBrowser({
             <button
               type="button"
               onClick={handleReset}
-              className="font-semibold text-botanical transition-colors hover:underline"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
             >
               Filtreleri sıfırla
             </button>
@@ -608,7 +616,7 @@ export default function DictionaryBrowser({
           <button
             type="button"
             onClick={handleReset}
-            className="mt-4 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep"
+            className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
           >
             Tüm İçerikleri Göster
           </button>
@@ -624,7 +632,7 @@ export default function DictionaryBrowser({
               <Link
                 key={item.slug}
                 href={`/icerik/${item.slug}`}
-                className="group flex flex-col justify-between border-t border-hairline pt-6 focus:outline-none"
+                className="group flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
               >
                 <div>
                   {/* Üst Satır: Kategori, Ürün Sayısı & İncele */}
@@ -653,7 +661,7 @@ export default function DictionaryBrowser({
                   <h2 className="mt-3 font-sans text-[17px] font-semibold leading-snug text-ink transition-colors group-hover:text-botanical">
                     {item.trName}
                   </h2>
-                  <p className="mt-0.5 break-words font-mono text-xs text-stone">
+                  <p className="mt-0.5 break-words [overflow-wrap:anywhere] font-mono text-xs text-stone">
                     INCI: {item.inci}
                   </p>
 

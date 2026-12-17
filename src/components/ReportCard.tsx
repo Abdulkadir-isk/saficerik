@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { handleRovingKeyDown } from "@/lib/roving";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -50,7 +51,7 @@ function getItemStatusMeta(item: ScoredIngredientItem) {
   if (!item.matched || !item.ingredient) {
     return {
       label: "Sözlük Dışı",
-      dotClass: "bg-stone/40",
+      dotClass: "bg-stone",
       textClass: "text-stone",
     };
   }
@@ -104,6 +105,9 @@ function formatPosition(pos: number): string {
 
 export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
+  const [showStickyBar, setShowStickyBar] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const scoreHeaderRef = useRef<HTMLDivElement | null>(null);
 
   const {
     score,
@@ -117,6 +121,50 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
     warnings,
     items,
   } = result;
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    let rafId: number | null = null;
+
+    const updateStickyVisibility = () => {
+      rafId = null;
+      if (window.innerWidth >= 1024) {
+        setShowStickyBar((prev) => (prev ? false : prev));
+        return;
+      }
+
+      const scoreEl = scoreHeaderRef.current;
+      const sectionEl = sectionRef.current;
+      if (!scoreEl || !sectionEl) {
+        setShowStickyBar((prev) => (prev ? false : prev));
+        return;
+      }
+
+      const scoreRect = scoreEl.getBoundingClientRect();
+      const sectionRect = sectionEl.getBoundingClientRect();
+      const shouldShow = scoreRect.bottom <= 72 && sectionRect.bottom > 130;
+
+      setShowStickyBar((prev) => (prev === shouldShow ? prev : shouldShow));
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateStickyVisibility);
+    };
+
+    updateStickyVisibility();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, [counts.total, items.length, isReliable]);
 
   if (counts.total === 0 || items.length === 0) {
     return (
@@ -158,8 +206,52 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
     return true;
   });
 
+  const displayTitle = sourceTitle?.trim() || "İncelenen Formül";
+
   return (
-    <section aria-label="İçerik Analiz Raporu" className="space-y-9">
+    <section ref={sectionRef} aria-label="İçerik Analiz Raporu">
+      {/* İnce, Çerçevesiz, Sabit (Sticky) Mobil Özet Çubuğu — Sıfır CLS */}
+      <div className="sticky top-16 z-30 -mx-4 h-0 overflow-visible sm:-mx-6 lg:hidden">
+        <div
+          aria-hidden={!showStickyBar}
+          className={`border-b border-hairline bg-canvas/95 px-4 py-2.5 backdrop-blur-md transition-all duration-200 ease-out sm:px-6 ${
+            showStickyBar
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-1 opacity-0"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <span className="min-w-0 flex-1 truncate text-xs font-semibold text-ink">
+              {displayTitle}
+            </span>
+
+            {isReliable ? (
+              <span
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pillClass}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone.dotClass}`}
+                />
+                <span className="font-mono">{score}/100</span>
+                <span className="sr-only sm:not-sr-only sm:font-sans sm:font-medium">
+                  · {verdict}
+                </span>
+              </span>
+            ) : (
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-semibold text-ink">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-stone"
+                />
+                <span>Güvenilir skor üretilemedi</span>
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-9">
       {/* 1. Üst Kaynak Satırı & Monograf Skor Başlığı */}
       <div>
         {sourceTitle && (
@@ -168,7 +260,9 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
               <span className="font-semibold uppercase tracking-[0.12em] text-stone">
                 İncelenen Formül:
               </span>{" "}
-              <strong className="font-medium text-ink">{sourceTitle}</strong>
+              <strong className="break-words font-medium text-ink">
+                {sourceTitle}
+              </strong>
             </div>
             <span className="font-mono text-xs text-stone">
               {counts.matched}/{counts.total} bileşen sözlükte eşleşti
@@ -178,7 +272,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
           {/* Sol: Büyük JetBrains Mono 0-100 Skor (veya Güvenilir Skor Üretilemedi Durumu) */}
-          <div className="md:col-span-6">
+          <div ref={scoreHeaderRef} className="md:col-span-6">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
               Cilt Uyum Skoru
             </span>
@@ -347,7 +441,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                         {unmatched.raw}
                       </span>
                       {unmatched.isCore && (
-                        <span className="shrink-0 rounded-full bg-terracotta-wash px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta">
+                        <span className="shrink-0 rounded-full bg-terracotta-wash px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta-ink">
                           ANA
                         </span>
                       )}
@@ -408,7 +502,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                     )}
 
                     {warn.isCore && (
-                      <span className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta">
+                      <span className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta-ink">
                         ANA BİLEŞEN
                       </span>
                     )}
@@ -432,7 +526,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-stone">
               İlk 5 sıradaki{" "}
-              <strong className="font-mono font-semibold text-terracotta">
+              <strong className="font-mono font-semibold text-terracotta-ink">
                 ANA
               </strong>{" "}
               bileşenler formülün en yoğun gövdesini oluşturur. Komedojenik
@@ -444,15 +538,19 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
           {/* Tümü | İlk 5 ANA | Dikkat Hızlı Görünüm Filtresi */}
           <div
             role="tablist"
+            onKeyDown={(e) => handleRovingKeyDown(e, '[role="tab"]')}
             aria-label="Bileşen görünüm filtresi"
-            className="inline-flex shrink-0 self-start rounded-full bg-linen p-1 sm:self-auto"
+            className="flex w-full max-w-full rounded-full bg-linen p-1 sm:inline-flex sm:w-auto sm:shrink-0 sm:self-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={filterMode === "all"}
+              id="report-tab-all"
+              aria-controls="report-panel"
+              tabIndex={filterMode === "all" ? 0 : -1}
               onClick={() => setFilterMode("all")}
-              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-xs transition-colors sm:flex-initial sm:px-3 lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                 filterMode === "all"
                   ? "bg-surface font-semibold text-ink shadow-sm"
                   : "font-medium text-stone hover:text-ink"
@@ -464,8 +562,11 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
               type="button"
               role="tab"
               aria-selected={filterMode === "core"}
+              id="report-tab-core"
+              aria-controls="report-panel"
+              tabIndex={filterMode === "core" ? 0 : -1}
               onClick={() => setFilterMode("core")}
-              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-xs transition-colors sm:flex-initial sm:px-3 lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                 filterMode === "core"
                   ? "bg-surface font-semibold text-ink shadow-sm"
                   : "font-medium text-stone hover:text-ink"
@@ -477,8 +578,11 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
               type="button"
               role="tab"
               aria-selected={filterMode === "caution"}
+              id="report-tab-caution"
+              aria-controls="report-panel"
+              tabIndex={filterMode === "caution" ? 0 : -1}
               onClick={() => setFilterMode("caution")}
-              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-xs transition-colors sm:flex-initial sm:px-3 lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                 filterMode === "caution"
                   ? "bg-surface font-semibold text-ink shadow-sm"
                   : "font-medium text-stone hover:text-ink"
@@ -498,7 +602,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
         </div>
 
         {filteredItems.length === 0 ? (
-          <div className="border-b border-t border-hairline py-8 md:border-t-0">
+          <div role="tabpanel" id="report-panel" aria-labelledby={`report-tab-${filterMode}`} className="border-b border-t border-hairline py-8 md:border-t-0">
             <p className="text-sm text-stone">
               {filterMode === "caution"
                 ? "Bu formülde seçili cilt profiliniz için dikkat gerektiren bir bileşen bulunmuyor."
@@ -507,13 +611,13 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             <button
               type="button"
               onClick={() => setFilterMode("all")}
-              className="mt-2 text-xs font-semibold text-botanical hover:underline"
+              className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center text-xs font-semibold text-botanical hover:underline lg:min-h-0 lg:min-w-0"
             >
               Tüm bileşenleri göster ({counts.total})
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-hairline border-b border-t border-hairline md:border-t-0">
+          <div role="tabpanel" id="report-panel" aria-labelledby={`report-tab-${filterMode}`} className="divide-y divide-hairline border-b border-t border-hairline md:border-t-0">
             {filteredItems.map((item) => {
               const ing = item.ingredient;
               const statusMeta = getItemStatusMeta(item);
@@ -525,14 +629,14 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   className="grid grid-cols-1 gap-3 py-4 transition-colors sm:py-5 md:grid-cols-12 md:items-start md:gap-4"
                 >
                   {/* 1. Sıra + Terracotta ANA Rozeti */}
-                  <div className="flex items-center gap-2 md:col-span-2">
+                  <div className="flex min-w-0 items-center gap-2 md:col-span-2">
                     <span className="font-mono text-xs font-medium text-stone">
                       {formatPosition(item.position)}
                     </span>
                     {item.isCore && (
                       <span
                         title="İlk 5 sırada yer alan yüksek oranlı ana bileşen"
-                        className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta"
+                        className="rounded-full bg-terracotta-wash px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta-ink"
                       >
                         ANA
                       </span>
@@ -541,7 +645,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
 
                   {/* 2. Üstte Kalın Türkçe Ad (/icerik/[slug] linkli), Altta Monospace INCI */}
                   <div className="min-w-0 md:col-span-4">
-                    <div className="break-words text-[15px] font-semibold leading-snug text-ink">
+                    <div className="break-words [overflow-wrap:anywhere] text-[15px] font-semibold leading-snug text-ink">
                       {ing ? (
                         <Link
                           href={`/icerik/${ing.slug}`}
@@ -552,27 +656,27 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone/70 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
+                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
                           />
                         </Link>
                       ) : (
                         formatFallbackTitle(item.raw)
                       )}
                     </div>
-                    <div className="mt-0.5 break-words font-mono text-xs text-stone">
+                    <div className="mt-0.5 break-words [overflow-wrap:anywhere] font-mono text-xs text-stone">
                       INCI: {ing ? ing.inci : item.raw}
                     </div>
                     {ing &&
                       item.matchedBy === "alias" &&
                       ing.inci.toLowerCase() !== item.raw.toLowerCase() && (
-                        <div className="mt-0.5 break-words font-mono text-[11px] text-stone/80">
+                        <div className="mt-0.5 break-words [overflow-wrap:anywhere] font-mono text-[11px] text-stone">
                           Etiket: {item.raw}
                         </div>
                       )}
                   </div>
 
                   {/* 3. İşlev & 0/5 Komedojenik */}
-                  <div className="space-y-1 md:col-span-3">
+                  <div className="min-w-0 space-y-1 md:col-span-3">
                     <div className="flex flex-wrap items-center gap-2">
                       {ing ? (
                         <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink">
@@ -597,7 +701,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                           Komedojenik: {comedogenic}/5
                         </span>
                       ) : (
-                        <span className="font-mono text-xs text-stone/70">
+                        <span className="font-mono text-xs text-stone">
                           Komedojenik: Belirsiz
                         </span>
                       )}
@@ -611,7 +715,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                   </div>
 
                   {/* 4. Durum Noktası (6px) & Notlar */}
-                  <div className="space-y-1.5 md:col-span-3">
+                  <div className="min-w-0 space-y-1.5 md:col-span-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 text-xs font-semibold ${statusMeta.textClass}`}
@@ -663,6 +767,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             })}
           </div>
         )}
+      </div>
       </div>
     </section>
   );

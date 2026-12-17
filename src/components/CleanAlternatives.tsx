@@ -113,7 +113,7 @@ export default function CleanAlternatives({
               key={product.id}
               type="button"
               onClick={() => onSelectProduct(product)}
-              className={`group flex flex-col justify-between text-left transition-colors focus:outline-none ${colSpacing}`}
+              className={`group flex min-h-[44px] min-w-0 flex-col justify-between text-left transition-colors ${colSpacing}`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
