@@ -7,7 +7,13 @@ import { ArrowLeftRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import { parseInci } from "@/lib/parser";
 import { scoreIngredients } from "@/lib/scorer";
-import { getStoredBlacklist, subscribeBlacklist } from "@/lib/storage";
+import {
+  getStoredBlacklist,
+  getStoredPreferences,
+  subscribeBlacklist,
+  subscribePreferences,
+  updateStoredPreferences,
+} from "@/lib/storage";
 import {
   SKIN_PROFILE_LABELS,
   type BlacklistEntry,
@@ -147,10 +153,37 @@ export default function CompareClient({
   const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
 
   useEffect(() => {
-    const sync = () => setBlacklist(getStoredBlacklist());
-    sync();
-    return subscribeBlacklist(sync);
+    const syncBlacklist = () => setBlacklist(getStoredBlacklist());
+    const syncPrefs = () => {
+      const prefs = getStoredPreferences();
+      setProfile(prefs.profile);
+      setFragranceFree(prefs.fragranceFree);
+    };
+
+    syncBlacklist();
+    syncPrefs();
+
+    const unsubBlacklist = subscribeBlacklist(syncBlacklist);
+    const unsubPrefs = subscribePreferences(syncPrefs);
+
+    return () => {
+      unsubBlacklist();
+      unsubPrefs();
+    };
   }, []);
+
+  const handleProfileChange = (nextProfile: SkinProfile) => {
+    setProfile(nextProfile);
+    updateStoredPreferences({ profile: nextProfile });
+  };
+
+  const handleFragranceFreeToggle = () => {
+    setFragranceFree((prev) => {
+      const next = !prev;
+      updateStoredPreferences({ fragranceFree: next });
+      return next;
+    });
+  };
 
   useEffect(() => {
     setSlugA(resolvedInitialPair.slugA);
@@ -242,6 +275,15 @@ export default function CompareClient({
       notes.push(
         `İki ürün ${diffBreakdown.shared.length} ortak madde paylaşıyor; seçim yaparken aktif konsantrasyon sırasına ve doku tercihinize odaklanabilirsiniz.`
       );
+    }
+
+    if (!resultA.isReliable || !resultB.isReliable) {
+      return {
+        winner: "tie" as const,
+        headline: "Karşılaştırma için güvenilir skor üretilemedi",
+        detail:
+          "Ürünlerden en az birinde sözlük eşleşmesi %50'nin altında kaldığı veya ilk 5 ANA bileşenden biri tanımlanamadığı için sayısal puan karşılaştırması gizlendi.",
+      };
     }
 
     if (Math.abs(diff) <= 2) {
@@ -446,7 +488,7 @@ export default function CompareClient({
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    onClick={() => setProfile(key)}
+                    onClick={() => handleProfileChange(key)}
                     className={`rounded-full px-3.5 py-1.5 text-xs transition-colors ${
                       selected
                         ? "bg-botanical font-semibold text-surface"
@@ -469,7 +511,7 @@ export default function CompareClient({
               role="switch"
               aria-checked={fragranceFree}
               aria-label="Parfümsüz tercihi"
-              onClick={() => setFragranceFree((prev) => !prev)}
+              onClick={handleFragranceFreeToggle}
               className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
                 fragranceFree ? "bg-botanical" : "bg-hairline"
               }`}
@@ -614,29 +656,49 @@ export default function CompareClient({
                 </h2>
                 <p className="mt-1 text-xs text-stone">{product.badge}</p>
 
-                {/* Büyük JetBrains Mono Skor */}
-                <div className="mt-5 flex flex-wrap items-baseline gap-3">
-                  <div className="flex items-baseline">
+                {/* Büyük JetBrains Mono Skor (veya Güvenilir Skor Üretilemedi) */}
+                {result.isReliable ? (
+                  <div className="mt-5 flex flex-wrap items-baseline gap-3">
+                    <div className="flex items-baseline">
+                      <span
+                        className={`font-mono text-5xl font-semibold tracking-tight sm:text-6xl ${tone.text}`}
+                      >
+                        {result.score}
+                      </span>
+                      <span className="ml-1 font-mono text-base text-stone">
+                        /100
+                      </span>
+                    </div>
+
                     <span
-                      className={`font-mono text-5xl font-semibold tracking-tight sm:text-6xl ${tone.text}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${tone.pill}`}
                     >
-                      {result.score}
-                    </span>
-                    <span className="ml-1 font-mono text-base text-stone">
-                      /100
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${tone.dot}`}
+                      />
+                      <span>{result.verdict}</span>
                     </span>
                   </div>
-
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${tone.pill}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full ${tone.dot}`}
-                    />
-                    <span>{result.verdict}</span>
-                  </span>
-                </div>
+                ) : (
+                  <div className="mt-5 space-y-2 border-l-2 border-stone/40 py-0.5 pl-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-linen px-3 py-1 text-xs font-semibold text-ink">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-stone"
+                      />
+                      <span>Güvenilir skor üretilemedi</span>
+                    </span>
+                    {result.unmatchedIngredients.length > 0 && (
+                      <p className="font-mono text-xs leading-relaxed text-stone">
+                        Eşleşmeyen:{" "}
+                        {result.unmatchedIngredients
+                          .map((u) => u.raw)
+                          .join(", ")}
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {/* 3 Renkli İnce Yatay Dağılım Çubuğu */}
                 <div className="mt-5">

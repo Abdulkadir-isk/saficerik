@@ -7,7 +7,15 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import { findProductDupes } from "@/lib/dupes";
 import {
+  getStoredBlacklist,
+  getStoredPreferences,
+  subscribeBlacklist,
+  subscribePreferences,
+  updateStoredPreferences,
+} from "@/lib/storage";
+import {
   SKIN_PROFILE_LABELS,
+  type BlacklistEntry,
   type Product,
   type SkinProfile,
 } from "@/lib/types";
@@ -86,6 +94,41 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
     "Aqua, Glycerin, Alcohol Denat., Niacinamide, Panthenol, Sodium Hyaluronate, Parfum, Linalool, Phenoxyethanol"
   );
   const [profile, setProfile] = useState<SkinProfile>("combo");
+  const [fragranceFree, setFragranceFree] = useState<boolean>(false);
+  const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
+
+  useEffect(() => {
+    const syncBlacklist = () => setBlacklist(getStoredBlacklist());
+    const syncPrefs = () => {
+      const prefs = getStoredPreferences();
+      setProfile(prefs.profile);
+      setFragranceFree(prefs.fragranceFree);
+    };
+
+    syncBlacklist();
+    syncPrefs();
+
+    const unsubBlacklist = subscribeBlacklist(syncBlacklist);
+    const unsubPrefs = subscribePreferences(syncPrefs);
+
+    return () => {
+      unsubBlacklist();
+      unsubPrefs();
+    };
+  }, []);
+
+  const handleProfileChange = (nextProfile: SkinProfile) => {
+    setProfile(nextProfile);
+    updateStoredPreferences({ profile: nextProfile });
+  };
+
+  const handleFragranceFreeToggle = () => {
+    setFragranceFree((prev) => {
+      const next = !prev;
+      updateStoredPreferences({ fragranceFree: next });
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (targetParam) {
@@ -109,15 +152,26 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
       return findProductDupes({
         targetProductSlug: selectedTargetProduct.slug,
         profile,
+        fragranceFree,
+        blacklist,
         limit: 4,
       });
     }
     return findProductDupes({
       customInci: submittedCustomInci,
       profile,
+      fragranceFree,
+      blacklist,
       limit: 4,
     });
-  }, [mode, selectedTargetProduct.slug, submittedCustomInci, profile]);
+  }, [
+    mode,
+    selectedTargetProduct.slug,
+    submittedCustomInci,
+    profile,
+    fragranceFree,
+    blacklist,
+  ]);
 
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -214,33 +268,57 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
             </button>
           </div>
 
-          <div
-            role="radiogroup"
-            aria-label="Cilt profili seçimi"
-            className="flex flex-wrap items-center gap-1.5"
-          >
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-              Cilt Profili:
-            </span>
-            {PROFILE_ORDER.map((key) => {
-              const active = profile === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setProfile(key)}
-                  className={`rounded-full px-3 py-1 text-xs transition-colors ${
-                    active
-                      ? "bg-surface font-semibold text-botanical shadow-sm"
-                      : "font-medium text-stone hover:bg-surface/70 hover:text-ink"
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+            <div
+              role="radiogroup"
+              aria-label="Cilt profili seçimi"
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                Cilt Profili:
+              </span>
+              {PROFILE_ORDER.map((key) => {
+                const active = profile === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => handleProfileChange(key)}
+                    className={`rounded-full px-3 py-1 text-xs transition-colors ${
+                      active
+                        ? "bg-surface font-semibold text-botanical shadow-sm"
+                        : "font-medium text-stone hover:bg-surface/70 hover:text-ink"
+                    }`}
+                  >
+                    {SKIN_PROFILE_LABELS[key]}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="inline-flex items-center gap-2">
+              <span className="text-xs font-medium text-ink">
+                Parfümsüz Tercihi
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={fragranceFree}
+                aria-label="Parfümsüz tercihi"
+                onClick={handleFragranceFreeToggle}
+                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
+                  fragranceFree ? "bg-botanical" : "bg-hairline"
+                }`}
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 transform rounded-full bg-surface shadow-sm transition-transform ${
+                    fragranceFree ? "translate-x-4" : "translate-x-1"
                   }`}
-                >
-                  {SKIN_PROFILE_LABELS[key]}
-                </button>
-              );
-            })}
+                />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -372,6 +450,8 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 product,
                 similarity,
                 compatibilityScore,
+                isScoreReliable,
+                blacklistMatches,
                 sharedActives,
                 sharedBaseCount,
                 differences,
@@ -417,7 +497,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
 
                     {/* Sağ: %XX Benzerlik Yatay Çubuğu + Cilt Uyum Skoru */}
                     <div className="lg:col-span-5">
-                      <div className="flex items-baseline justify-between gap-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-3">
                         <div className="flex items-baseline gap-2">
                           <span className="font-mono text-3xl font-semibold tracking-tight text-botanical">
                             %{similarity}
@@ -427,15 +507,33 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                           </span>
                         </div>
 
-                        <span
-                          className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold ${compatTone.text}`}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`h-1.5 w-1.5 rounded-full ${compatTone.dot}`}
-                          />
-                          <span>Uyum: {compatibilityScore}/100</span>
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {blacklistMatches.length > 0 && (
+                            <span className="rounded-full bg-risk-wash px-2.5 py-0.5 text-[11px] font-semibold text-risk">
+                              Kara Liste: {blacklistMatches.join(", ")}
+                            </span>
+                          )}
+
+                          {isScoreReliable ? (
+                            <span
+                              className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold ${compatTone.text}`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`h-1.5 w-1.5 rounded-full ${compatTone.dot}`}
+                              />
+                              <span>Uyum: {compatibilityScore}/100</span>
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone">
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full bg-stone"
+                              />
+                              <span>Güvenilir skor üretilemedi</span>
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <div

@@ -2,6 +2,7 @@ import { getAllIngredients, getAllProducts } from "./data";
 import { parseInci } from "./parser";
 import { scoreIngredients } from "./scorer";
 import type {
+  BlacklistEntry,
   Ingredient,
   ParsedIngredientItem,
   Product,
@@ -29,8 +30,12 @@ export interface DupeMatch {
   product: Product;
   /** 0–99 arası ağırlıklı içerik benzerlik yüzdesi */
   similarity: number;
-  /** Seçilen cilt profiline göre muadilin uyum skoru */
+  /** Seçilen cilt profili, parfümsüz tercihi ve kara listeye göre muadilin uyum skoru */
   compatibilityScore: number;
+  /** Muadilin uyum skoru güvenilir biçimde üretilebildi mi? */
+  isScoreReliable: boolean;
+  /** Muadilde tespit edilen kişisel kara liste eşleşme etiketleri */
+  blacklistMatches: string[];
   /** Ortak aktif ve fonksiyonel bileşenler */
   sharedActives: Ingredient[];
   /** Ortak yardımcı maddeler */
@@ -43,6 +48,8 @@ export interface FindDupesOptions {
   targetProductSlug?: string;
   customInci?: string;
   profile?: SkinProfile;
+  fragranceFree?: boolean;
+  blacklist?: BlacklistEntry[];
   limit?: number;
 }
 
@@ -202,6 +209,8 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
     targetProductSlug,
     customInci,
     profile = "combo",
+    fragranceFree = false,
+    blacklist = [],
     limit = 4,
   } = options;
 
@@ -283,15 +292,25 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
       continue;
     }
 
-    const compatibilityScore = scoreIngredients(candidate.inci, {
+    const scoreResult = scoreIngredients(candidate.inci, {
       profile,
-      fragranceFree: false,
-    }).score;
+      fragranceFree,
+      blacklist,
+    });
+    const blacklistMatches = Array.from(
+      new Set(
+        scoreResult.items
+          .filter((item) => item.blacklisted && item.blacklistLabel)
+          .map((item) => item.blacklistLabel as string)
+      )
+    );
 
     matches.push({
       product: candidate,
       similarity,
-      compatibilityScore,
+      compatibilityScore: scoreResult.score,
+      isScoreReliable: scoreResult.isReliable,
+      blacklistMatches,
       sharedActives,
       sharedBaseCount,
       differences: buildDifferenceHighlights(targetFeatures, candidateFeatures),
@@ -302,6 +321,9 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
     .sort((a, b) => {
       if (b.similarity !== a.similarity) {
         return b.similarity - a.similarity;
+      }
+      if (a.isScoreReliable !== b.isScoreReliable) {
+        return a.isScoreReliable ? -1 : 1;
       }
       return b.compatibilityScore - a.compatibilityScore;
     })

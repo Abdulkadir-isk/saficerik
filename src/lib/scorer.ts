@@ -8,6 +8,8 @@ import type {
   ScoreOptions,
   ScoreResult,
   ScoreWarning,
+  UnmatchedIngredientInfo,
+  UnreliabilityReason,
 } from "./types";
 
 const BENEFICIAL_CATEGORIES = new Set([
@@ -190,6 +192,9 @@ export function scoreIngredients(
   if (parsedItems.length === 0) {
     return {
       score: 0,
+      isReliable: false,
+      unreliabilityReason: "empty",
+      unmatchedIngredients: [],
       verdict: "İçerik Listesi Boş",
       suggestAlternatives: false,
       profile,
@@ -199,6 +204,8 @@ export function scoreIngredients(
         matched: 0,
         unmatched: 0,
         core: 0,
+        coreMatched: 0,
+        coreUnmatched: 0,
         beneficial: 0,
         base: 0,
         caution: 0,
@@ -536,23 +543,55 @@ export function scoreIngredients(
     return severityOrder[a.severity] - severityOrder[b.severity];
   });
 
+  const totalCount = scoredItems.length;
   const beneficialCount = scoredItems.filter((i) => i.group === "beneficial").length;
   const baseCount = scoredItems.filter((i) => i.group === "base").length;
   const cautionCount = scoredItems.filter((i) => i.group === "caution").length;
   const matchedCount = scoredItems.filter((i) => i.matched).length;
-  const coreCount = scoredItems.filter((i) => i.isCore).length;
+  const coreItems = scoredItems.filter((i) => i.isCore);
+  const coreCount = coreItems.length;
+  const coreMatchedCount = coreItems.filter((i) => i.matched).length;
+  const coreUnmatchedCount = coreCount - coreMatchedCount;
+
+  const unmatchedIngredients: UnmatchedIngredientInfo[] = scoredItems
+    .filter((i) => !i.matched)
+    .map((i) => ({
+      raw: i.raw.trim() || i.cleaned,
+      position: i.position,
+      isCore: i.isCore,
+    }));
+
+  const isLowMatchRatio = matchedCount * 2 < totalCount;
+  const hasUnmatchedCore = coreUnmatchedCount > 0;
+  const isReliable = !isLowMatchRatio && !hasUnmatchedCore;
+
+  let unreliabilityReason: UnreliabilityReason | undefined;
+  if (isLowMatchRatio && hasUnmatchedCore) {
+    unreliabilityReason = "both";
+  } else if (hasUnmatchedCore) {
+    unreliabilityReason = "unmatched_core";
+  } else if (isLowMatchRatio) {
+    unreliabilityReason = "low_match_ratio";
+  }
 
   return {
     score: finalScore,
-    verdict: getVerdictLabel(finalScore),
-    suggestAlternatives: finalScore < 75,
+    isReliable,
+    unreliabilityReason,
+    unmatchedIngredients,
+    verdict: isReliable
+      ? getVerdictLabel(finalScore)
+      : "Güvenilir skor üretilemedi",
+    suggestAlternatives: isReliable && finalScore < 75,
     profile,
     fragranceFree,
     counts: {
-      total: scoredItems.length,
+      total: totalCount,
       matched: matchedCount,
-      unmatched: scoredItems.length - matchedCount,
+      unmatched: totalCount - matchedCount,
       core: coreCount,
+      coreMatched: coreMatchedCount,
+      coreUnmatched: coreUnmatchedCount,
       beneficial: beneficialCount,
       base: baseCount,
       caution: cautionCount,

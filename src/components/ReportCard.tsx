@@ -105,8 +105,18 @@ function formatPosition(pos: number): string {
 export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
 
-  const { score, verdict, profile, fragranceFree, counts, warnings, items } =
-    result;
+  const {
+    score,
+    isReliable,
+    unreliabilityReason,
+    unmatchedIngredients,
+    verdict,
+    profile,
+    fragranceFree,
+    counts,
+    warnings,
+    items,
+  } = result;
 
   if (counts.total === 0 || items.length === 0) {
     return (
@@ -125,6 +135,14 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
 
   const tone = getScoreTone(score);
   const safeTotal = Math.max(counts.total, 1);
+  const matchPct = Math.round((counts.matched / safeTotal) * 100);
+
+  const unreliabilityMessage =
+    unreliabilityReason === "both"
+      ? `Formüldeki bileşenlerin %50'sinden azı (${counts.matched}/${counts.total}, %${matchPct}) sözlükte eşleşti ve ilk 5 ANA bileşenden ${counts.coreUnmatched} tanesi tanımlanamadı. Yanıltıcı bir sonuç üretmemek için sayısal skor gizlendi.`
+      : unreliabilityReason === "unmatched_core"
+        ? `Formülün ana gövdesini oluşturan ilk 5 ANA bileşenden ${counts.coreUnmatched} tanesi sözlükte eşleşmedi (${counts.matched}/${counts.total} bileşen tanımlandı). Yüksek konsantrasyonlu bileşenler doğrulanamadığı için sayısal skor gizlendi.`
+        : `Formüldeki bileşenlerin %50'sinden azı (${counts.matched}/${counts.total}, %${matchPct}) sözlükte eşleşti. Yetersiz eşleşme verisiyle yanıltıcı puan üretmemek için sayısal skor gizlendi.`;
 
   const beneficialPct = Math.round((counts.beneficial / safeTotal) * 100);
   const basePct = Math.round((counts.base / safeTotal) * 100);
@@ -159,34 +177,49 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
         )}
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
-          {/* Sol: Büyük JetBrains Mono 0-100 Skor & Durum Etiketi */}
+          {/* Sol: Büyük JetBrains Mono 0-100 Skor (veya Güvenilir Skor Üretilemedi Durumu) */}
           <div className="md:col-span-6">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
               Cilt Uyum Skoru
             </span>
 
-            <div className="mt-2 flex flex-wrap items-baseline gap-3.5">
-              <div className="flex items-baseline">
+            {isReliable ? (
+              <div className="mt-2 flex flex-wrap items-baseline gap-3.5">
+                <div className="flex items-baseline">
+                  <span
+                    className={`font-mono text-6xl font-semibold tracking-tight sm:text-7xl ${tone.scoreTextClass}`}
+                  >
+                    {score}
+                  </span>
+                  <span className="ml-1.5 font-mono text-lg text-stone">
+                    /100
+                  </span>
+                </div>
+
                 <span
-                  className={`font-mono text-6xl font-semibold tracking-tight sm:text-7xl ${tone.scoreTextClass}`}
+                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold ${tone.pillClass}`}
                 >
-                  {score}
-                </span>
-                <span className="ml-1.5 font-mono text-lg text-stone">
-                  /100
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${tone.dotClass}`}
+                  />
+                  <span>{verdict}</span>
                 </span>
               </div>
-
-              <span
-                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold ${tone.pillClass}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`h-1.5 w-1.5 rounded-full ${tone.dotClass}`}
-                />
-                <span>{verdict}</span>
-              </span>
-            </div>
+            ) : (
+              <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-linen px-3.5 py-1.5 text-xs font-semibold text-ink">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-stone"
+                  />
+                  <span>Güvenilir skor üretilemedi</span>
+                </span>
+                <span className="font-mono text-xs text-stone">
+                  %{matchPct} sözlük eşleşmesi
+                </span>
+              </div>
+            )}
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-stone">
               <span className="rounded-full bg-linen px-3 py-1 font-medium text-ink">
@@ -279,6 +312,52 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             </div>
           </div>
         </div>
+
+        {!isReliable && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mt-6 border-l-2 border-stone/40 py-1 pl-4"
+          >
+            <p className="text-sm font-semibold text-ink">
+              Güvenilir skor üretilemedi
+            </p>
+            <p className="mt-1 max-w-3xl text-xs leading-relaxed text-stone sm:text-sm">
+              {unreliabilityMessage}
+            </p>
+
+            {unmatchedIngredients.length > 0 && (
+              <div className="mt-3">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+                  Sözlükte Eşleşmeyen Maddeler ({unmatchedIngredients.length})
+                </span>
+                <ul
+                  aria-label="Sözlükte eşleşmeyen maddeler"
+                  className="mt-2 flex flex-wrap gap-1.5"
+                >
+                  {unmatchedIngredients.map((unmatched) => (
+                    <li
+                      key={`${unmatched.position}-${unmatched.raw}`}
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-linen px-3 py-1 font-mono text-xs text-ink"
+                    >
+                      <span className="shrink-0 text-stone">
+                        {formatPosition(unmatched.position)}
+                      </span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
+                        {unmatched.raw}
+                      </span>
+                      {unmatched.isCore && (
+                        <span className="shrink-0 rounded-full bg-terracotta-wash px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-terracotta">
+                          ANA
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* 2. Profil & Kara Liste Uyarıları (Kutu Yok — Yalnızca border-l-2) */}

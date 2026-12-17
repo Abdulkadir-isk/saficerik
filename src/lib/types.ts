@@ -113,6 +113,11 @@ export interface ShelfProductEntry {
   createdAt: number;
 }
 
+export interface UserPreferences {
+  profile: SkinProfile;
+  fragranceFree: boolean;
+}
+
 export interface ScoreOptions {
   profile: SkinProfile;
   fragranceFree?: boolean;
@@ -147,6 +152,8 @@ export interface ScoreCounts {
   matched: number;
   unmatched: number;
   core: number;
+  coreMatched: number;
+  coreUnmatched: number;
   /** Faydalı bileşen sayısı */
   beneficial: number;
   /** Temel / yardımcı bileşen sayısı */
@@ -159,12 +166,30 @@ export interface ScoreCounts {
   dikkat: number;
 }
 
+export type UnreliabilityReason =
+  | "empty"
+  | "low_match_ratio"
+  | "unmatched_core"
+  | "both";
+
+export interface UnmatchedIngredientInfo {
+  raw: string;
+  position: number;
+  isCore: boolean;
+}
+
 export interface ScoreResult {
   /** 0–100 arası cilt uyum skoru */
   score: number;
+  /** Sayısal skor güvenilir mi? (Eşleşme >= %50 ve ilk 5 ANA maddenin tamamı eşleşmiş olmalı) */
+  isReliable: boolean;
+  /** Güvenilir skor üretilemediyse nedeni */
+  unreliabilityReason?: UnreliabilityReason;
+  /** Sözlükte eşleşmeyen maddelerin sıralı listesi */
+  unmatchedIngredients: UnmatchedIngredientInfo[];
   /** Skorun kullanıcı dostu Türkçe özeti */
   verdict: string;
-  /** Skor < 75 ise temiz alternatif önerisi gösterilmeli mi? */
+  /** Skor güvenilir ve < 75 ise temiz alternatif önerisi gösterilmeli mi? */
   suggestAlternatives: boolean;
   profile: SkinProfile;
   fragranceFree: boolean;
@@ -177,6 +202,7 @@ export interface CleanAlternativesOptions {
   categorySlug?: string;
   excludeSlug?: string;
   profile?: SkinProfile;
+  blacklist?: BlacklistEntry[];
   limit?: number;
 }
 

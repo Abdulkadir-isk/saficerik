@@ -81,8 +81,8 @@ export function getProductsByCategory(
 }
 
 /**
- * Skor < 75 çıkan ürünlerin altında önerilecek parfümsüz, kurutucu alkolsüz ve
- * seçilen cilt profiline yüksek uyumlu (skor >= 80) temiz alternatifleri döndürür.
+ * Skor < 75 çıkan ürünlerin altında önerilecek parfümsüz, kurutucu alkolsüz,
+ * kişisel kara listeyle çakışmayan ve seçilen cilt profiline uyumlu temiz alternatifleri döndürür.
  */
 export function getCleanAlternatives(
   categoryOrOptions?: string | CleanAlternativesOptions
@@ -96,6 +96,7 @@ export function getCleanAlternatives(
     categorySlug,
     excludeSlug,
     profile = "dry_sensitive",
+    blacklist = [],
     limit = 3,
   } = options;
 
@@ -113,12 +114,19 @@ export function getCleanAlternatives(
       const result = scoreIngredients(parsed, {
         profile,
         fragranceFree: true,
+        blacklist,
       });
+      const hasBlacklisted = result.items.some((item) => item.blacklisted);
 
       return {
         product,
         score: result.score,
-        isClean: !hasFragrance && !hasDryingAlcohol && result.score >= 80,
+        isClean:
+          result.isReliable &&
+          !hasFragrance &&
+          !hasDryingAlcohol &&
+          !hasBlacklisted &&
+          result.score >= 75,
       };
     })
     .filter((entry) => entry.isClean)

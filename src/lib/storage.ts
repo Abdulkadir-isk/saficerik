@@ -1,10 +1,36 @@
-import type { BlacklistEntry, ShelfProductEntry } from "./types";
+import type {
+  BlacklistEntry,
+  ShelfProductEntry,
+  SkinProfile,
+  UserPreferences,
+} from "./types";
 
 export const BLACKLIST_STORAGE_KEY = "saficerik_blacklist";
 export const SHELF_STORAGE_KEY = "saficerik_shelf";
+export const PREFERENCES_STORAGE_KEY = "saficerik_preferences";
 
 const BLACKLIST_UPDATED_EVENT = "saficerik:blacklist-updated";
 const SHELF_UPDATED_EVENT = "saficerik:shelf-updated";
+const PREFERENCES_UPDATED_EVENT = "saficerik:preferences-updated";
+
+export const DEFAULT_USER_PREFERENCES: UserPreferences = {
+  profile: "combo",
+  fragranceFree: false,
+};
+
+const VALID_SKIN_PROFILES = new Set<SkinProfile>([
+  "oily",
+  "dry_sensitive",
+  "combo",
+  "pregnant",
+]);
+
+function isValidSkinProfile(value: unknown): value is SkinProfile {
+  return (
+    typeof value === "string" &&
+    VALID_SKIN_PROFILES.has(value as SkinProfile)
+  );
+}
 
 export const QUICK_BLACKLIST_PRESETS: BlacklistEntry[] = [
   {
@@ -155,7 +181,7 @@ export function subscribeBlacklist(onChange: () => void): () => void {
   if (!isBrowser()) return () => {};
 
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === BLACKLIST_STORAGE_KEY) {
+    if (event.key === BLACKLIST_STORAGE_KEY || event.key === null) {
       onChange();
     }
   };
@@ -165,6 +191,101 @@ export function subscribeBlacklist(onChange: () => void): () => void {
 
   return () => {
     window.removeEventListener(BLACKLIST_UPDATED_EVENT, onChange);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+/**
+ * localStorage üzerinden kullanıcının cilt profili ve parfümsüz tercihlerini güvenli okur.
+ */
+export function getStoredPreferences(): UserPreferences {
+  if (!isBrowser()) return { ...DEFAULT_USER_PREFERENCES };
+
+  try {
+    const raw = window.localStorage.getItem(PREFERENCES_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_USER_PREFERENCES };
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") {
+      return { ...DEFAULT_USER_PREFERENCES };
+    }
+
+    const record = parsed as Record<string, unknown>;
+    return {
+      profile: isValidSkinProfile(record.profile)
+        ? record.profile
+        : DEFAULT_USER_PREFERENCES.profile,
+      fragranceFree:
+        typeof record.fragranceFree === "boolean"
+          ? record.fragranceFree
+          : DEFAULT_USER_PREFERENCES.fragranceFree,
+    };
+  } catch {
+    return { ...DEFAULT_USER_PREFERENCES };
+  }
+}
+
+/**
+ * Kullanıcının cilt profili ve parfümsüz tercihlerini localStorage içine kaydeder.
+ */
+export function saveStoredPreferences(prefs: UserPreferences): void {
+  if (!isBrowser()) return;
+
+  try {
+    const safePrefs: UserPreferences = {
+      profile: isValidSkinProfile(prefs.profile)
+        ? prefs.profile
+        : DEFAULT_USER_PREFERENCES.profile,
+      fragranceFree: Boolean(prefs.fragranceFree),
+    };
+    window.localStorage.setItem(
+      PREFERENCES_STORAGE_KEY,
+      JSON.stringify(safePrefs)
+    );
+    window.dispatchEvent(new CustomEvent(PREFERENCES_UPDATED_EVENT));
+  } catch {
+    // Gizli sekme veya kota sınırında sessizce devam et
+  }
+}
+
+/**
+ * Mevcut tercihlerle kısmi güncellemeyi birleştirip localStorage içine yazar.
+ */
+export function updateStoredPreferences(
+  patch: Partial<UserPreferences>
+): UserPreferences {
+  const current = getStoredPreferences();
+  const next: UserPreferences = {
+    profile:
+      patch.profile !== undefined && isValidSkinProfile(patch.profile)
+        ? patch.profile
+        : current.profile,
+    fragranceFree:
+      typeof patch.fragranceFree === "boolean"
+        ? patch.fragranceFree
+        : current.fragranceFree,
+  };
+  saveStoredPreferences(next);
+  return next;
+}
+
+/**
+ * Cilt profili ve parfümsüz tercihi güncellemelerine (aynı sekme ve diğer sekmeler) abone olur.
+ */
+export function subscribePreferences(onChange: () => void): () => void {
+  if (!isBrowser()) return () => {};
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === PREFERENCES_STORAGE_KEY || event.key === null) {
+      onChange();
+    }
+  };
+
+  window.addEventListener(PREFERENCES_UPDATED_EVENT, onChange);
+  window.addEventListener("storage", handleStorage);
+
+  return () => {
+    window.removeEventListener(PREFERENCES_UPDATED_EVENT, onChange);
     window.removeEventListener("storage", handleStorage);
   };
 }

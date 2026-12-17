@@ -10,6 +10,7 @@ import {
 
 interface CleanAlternativesProps {
   currentScore: number;
+  isScoreReliable?: boolean;
   profile: SkinProfile;
   categorySlug?: string;
   excludeSlug?: string;
@@ -17,15 +18,35 @@ interface CleanAlternativesProps {
   onSelectProduct: (product: Product) => void;
 }
 
+function getAlternativeBadgeTone(score: number) {
+  if (score >= 75) {
+    return {
+      pillClass: "bg-safe-wash text-safe",
+      dotClass: "bg-safe",
+    };
+  }
+  if (score >= 55) {
+    return {
+      pillClass: "bg-caution-wash text-caution",
+      dotClass: "bg-caution",
+    };
+  }
+  return {
+    pillClass: "bg-risk-wash text-risk",
+    dotClass: "bg-risk",
+  };
+}
+
 export default function CleanAlternatives({
   currentScore,
+  isScoreReliable = true,
   profile,
   categorySlug,
   excludeSlug,
   blacklist,
   onSelectProduct,
 }: CleanAlternativesProps) {
-  if (currentScore >= 75) {
+  if (!isScoreReliable || currentScore >= 75) {
     return null;
   }
 
@@ -33,6 +54,7 @@ export default function CleanAlternatives({
     categorySlug,
     excludeSlug,
     profile,
+    blacklist,
     limit: 3,
   });
 
@@ -60,9 +82,12 @@ export default function CleanAlternatives({
           <strong className="font-semibold text-ink">
             {SKIN_PROFILE_LABELS[profile]}
           </strong>{" "}
-          profilinizle yüksek uyumlu, parfüm ve kurutucu alkol içermeyen 3
-          alternatif. İncelemek istediğiniz formüle tıklayın; içeriği anında
-          analiz masasına yüklensin.
+          profilinizle uyumlu, parfüm ve kurutucu alkol içermeyen
+          {blacklist && blacklist.length > 0
+            ? ", kişisel kara listenizle çakışmayan"
+            : ""}{" "}
+          {alternatives.length} alternatif. İncelemek istediğiniz formüle
+          tıklayın; içeriği anında analiz masasına yüklensin.
         </p>
       </div>
 
@@ -74,6 +99,7 @@ export default function CleanAlternatives({
             fragranceFree: true,
             blacklist,
           }).score;
+          const badgeTone = getAlternativeBadgeTone(altScore);
 
           const colSpacing =
             idx === 0
@@ -94,12 +120,14 @@ export default function CleanAlternatives({
                   <span className="text-[11px] font-medium uppercase tracking-wider text-stone">
                     {product.category}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-safe">
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${badgeTone.pillClass}`}
+                  >
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-safe"
+                      className={`h-1.5 w-1.5 rounded-full ${badgeTone.dotClass}`}
                     />
-                    {altScore}/100
+                    <span>{altScore}/100</span>
                   </span>
                 </div>
 

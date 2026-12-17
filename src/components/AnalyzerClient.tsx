@@ -17,7 +17,13 @@ import { getAllIngredients, getProductBySlug } from "@/lib/data";
 import { scoreIngredients } from "@/lib/scorer";
 
 const INGREDIENT_COUNT = getAllIngredients().length;
-import { getStoredBlacklist } from "@/lib/storage";
+import {
+  getStoredBlacklist,
+  getStoredPreferences,
+  subscribeBlacklist,
+  subscribePreferences,
+  updateStoredPreferences,
+} from "@/lib/storage";
 import {
   SKIN_PROFILE_LABELS,
   type BlacklistEntry,
@@ -191,7 +197,36 @@ export default function AnalyzerClient() {
   const reportAnchorRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setBlacklist(getStoredBlacklist());
+    const syncBlacklist = () => setBlacklist(getStoredBlacklist());
+    const syncPrefs = () => {
+      const prefs = getStoredPreferences();
+      setProfile(prefs.profile);
+      setFragranceFree(prefs.fragranceFree);
+    };
+
+    syncBlacklist();
+    syncPrefs();
+
+    const unsubBlacklist = subscribeBlacklist(syncBlacklist);
+    const unsubPrefs = subscribePreferences(syncPrefs);
+
+    return () => {
+      unsubBlacklist();
+      unsubPrefs();
+    };
+  }, []);
+
+  const handleProfileChange = useCallback((nextProfile: SkinProfile) => {
+    setProfile(nextProfile);
+    updateStoredPreferences({ profile: nextProfile });
+  }, []);
+
+  const handleFragranceFreeToggle = useCallback(() => {
+    setFragranceFree((prev) => {
+      const next = !prev;
+      updateStoredPreferences({ fragranceFree: next });
+      return next;
+    });
   }, []);
 
   useEffect(() => {
@@ -471,7 +506,7 @@ export default function AnalyzerClient() {
                         role="switch"
                         aria-checked={fragranceFree}
                         aria-label="Parfümsüz tercihi"
-                        onClick={() => setFragranceFree((prev) => !prev)}
+                        onClick={handleFragranceFreeToggle}
                         className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${
                           fragranceFree ? "bg-botanical" : "bg-hairline"
                         }`}
@@ -498,7 +533,7 @@ export default function AnalyzerClient() {
                           type="button"
                           role="radio"
                           aria-checked={selected}
-                          onClick={() => setProfile(key)}
+                          onClick={() => handleProfileChange(key)}
                           className={`rounded-xl px-3 py-2 text-xs transition-colors ${
                             selected
                               ? "bg-botanical font-semibold text-surface"
@@ -680,6 +715,7 @@ export default function AnalyzerClient() {
                 />
                 <CleanAlternatives
                   currentScore={analysisResult.score}
+                  isScoreReliable={analysisResult.isReliable}
                   profile={profile}
                   categorySlug={activeSource?.categorySlug}
                   excludeSlug={activeSource?.productSlug}
