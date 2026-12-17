@@ -33,69 +33,151 @@ const BENEFIT_FILTERS: BenefitFilterOption[] = [
 const ACNE_PORE_SLUGS = new Set([
   "niacinamide",
   "salicylic-acid",
+  "capryloyl-salicylic-acid",
+  "betaine-salicylate",
   "azelaic-acid",
+  "potassium-azeloyl-diglycinate",
   "zinc-pca",
+  "zinc-gluconate",
   "benzoyl-peroxide",
   "retinol",
+  "retinal",
+  "hydroxypinacolone-retinoate",
   "melaleuca-alternifolia-leaf-oil",
   "glycolic-acid",
   "lactic-acid",
   "squalane",
+  "linoleic-acid",
+  "silybum-marianum-fruit-extract",
+  "silymarin",
+  "salix-alba-bark-water",
+  "salix-alba-bark-extract",
   "centella-asiatica-extract",
+  "asiaticoside",
   "aloe-barbadensis-leaf-juice",
 ]);
 
 const HYDRATION_BARRIER_SLUGS = new Set([
   "glycerin",
   "sodium-hyaluronate",
+  "hyaluronic-acid",
+  "hydrolyzed-hyaluronic-acid",
   "panthenol",
   "ceramide-np",
   "ceramide-ap",
+  "ceramide-eop",
   "cholesterol",
   "phytosphingosine",
+  "sphingosine",
   "squalane",
   "urea",
+  "hydroxyethyl-urea",
   "beta-glucan",
+  "sodium-carboxymethyl-beta-glucan",
   "pentylene-glycol",
+  "1-2-hexanediol",
+  "caprylyl-glycol",
   "propanediol",
   "butylene-glycol",
   "butyrospermum-parkii-butter",
   "petrolatum",
+  "paraffinum-liquidum",
   "dimethicone",
   "allantoin",
   "bisabolol",
+  "chamomilla-recutita-flower-extract",
   "aloe-barbadensis-leaf-juice",
+  "aloe-barbadensis-leaf-extract",
+  "aloe-barbadensis-leaf-water",
   "centella-asiatica-extract",
+  "asiaticoside",
+  "madecassoside",
+  "snail-secretion-filtrate",
+  "bifida-ferment-lysate",
+  "saccharomyces-ferment",
+  "vitreoscilla-ferment",
+  "aquaphilus-dolomiae-ferment-filtrate",
+  "lactobacillus-ferment",
   "cetearyl-alcohol",
+  "cetyl-alcohol",
+  "stearyl-alcohol",
+  "behenyl-alcohol",
+  "myristyl-alcohol",
   "caprylic-capric-triglyceride",
+  "linoleic-acid",
+  "linolenic-acid",
+  "phospholipids",
+  "betaine",
+  "sodium-pca",
+  "pca",
+  "sodium-lactate",
+  "arginine",
+  "glycine",
+  "alanine",
+  "serine",
+  "proline",
+  "trehalose",
+  "saccharide-isomerate",
+  "biosaccharide-gum-1",
+  "tamarindus-indica-seed-gum",
 ]);
 
 const BRIGHTENING_SLUGS = new Set([
   "niacinamide",
   "ascorbic-acid",
+  "3-o-ethyl-ascorbic-acid",
+  "sodium-ascorbyl-phosphate",
+  "ascorbyl-glucoside",
   "alpha-arbutin",
+  "arbutin",
   "azelaic-acid",
+  "potassium-azeloyl-diglycinate",
+  "glycyrrhiza-glabra-root-extract",
+  "glabridin",
+  "glutathione",
+  "oxidized-glutathione",
   "glycolic-acid",
   "lactic-acid",
   "retinol",
+  "retinal",
+  "hydroxypinacolone-retinoate",
 ]);
 
 const ANTI_AGING_SLUGS = new Set([
   "retinol",
+  "retinal",
+  "retinyl-palmitate",
+  "hydroxypinacolone-retinoate",
+  "bakuchiol",
+  "adenosine",
   "palmitoyl-tripeptide-1",
+  "palmitoyl-tetrapeptide-7",
+  "acetyl-hexapeptide-8",
+  "copper-tripeptide-1",
+  "acetyl-tetrapeptide-5",
   "ascorbic-acid",
+  "3-o-ethyl-ascorbic-acid",
+  "sodium-ascorbyl-phosphate",
+  "ascorbyl-glucoside",
   "niacinamide",
   "glycolic-acid",
   "lactic-acid",
   "tocopherol",
+  "tocopheryl-acetate",
+  "tocopheryl-glucoside",
   "caffeine",
   "sodium-hyaluronate",
+  "hyaluronic-acid",
+  "hydrolyzed-hyaluronic-acid",
   "ceramide-np",
   "ceramide-ap",
+  "ceramide-eop",
   "squalane",
   "bis-ethylhexyloxyphenol-methoxyphenyl-triazine",
   "ethylhexyl-triazone",
+  "diethylamino-hydroxybenzoyl-hexyl-benzoate",
   "zinc-oxide",
+  "titanium-dioxide",
 ]);
 
 function matchesBenefitFilter(
@@ -129,7 +211,12 @@ function getGoodForTags(item: Ingredient): {
   if (
     item.fragrance ||
     item.slug === "methylisothiazolinone" ||
+    item.slug === "methylchloroisothiazolinone" ||
+    item.slug === "dmdm-hydantoin" ||
     item.slug === "methylparaben" ||
+    item.slug === "propylparaben" ||
+    item.slug === "ethylparaben" ||
+    item.slug === "butylparaben" ||
     item.slug === "sodium-lauryl-sulfate"
   ) {
     return {
@@ -154,7 +241,8 @@ function getGoodForTags(item: Ingredient): {
     item.category === "Bariyer Onarıcı" ||
     item.category === "Nemlendirici" ||
     item.slug === "butyrospermum-parkii-butter" ||
-    item.slug === "petrolatum"
+    item.slug === "petrolatum" ||
+    item.slug === "paraffinum-liquidum"
   ) {
     tags.push("Kuru & Bariyeri Yorgun");
   }
@@ -164,20 +252,32 @@ function getGoodForTags(item: Ingredient): {
   if (BRIGHTENING_SLUGS.has(item.slug)) {
     tags.push("Leke & Ton Eşitsizliği");
   }
-  if (item.slug === "retinol" || item.slug === "palmitoyl-tripeptide-1") {
+  if (
+    item.slug === "retinol" ||
+    item.slug === "retinal" ||
+    item.slug === "retinyl-palmitate" ||
+    item.slug === "hydroxypinacolone-retinoate" ||
+    item.slug === "bakuchiol" ||
+    item.slug === "adenosine" ||
+    item.slug === "palmitoyl-tripeptide-1" ||
+    item.slug === "palmitoyl-tetrapeptide-7" ||
+    item.slug === "acetyl-hexapeptide-8" ||
+    item.slug === "copper-tripeptide-1" ||
+    item.slug === "acetyl-tetrapeptide-5"
+  ) {
     tags.push("İnce Çizgi & Yaşlanma Karşıtı");
   }
   if (item.category === "UV Filtresi") {
     tags.push("Güneş & Foto-Yaşlanma Koruması");
   }
-  if (
-    item.slug === "coco-glucoside" ||
-    item.slug === "disodium-cocoamphodiacetate" ||
-    item.slug === "cocamidopropyl-betaine"
-  ) {
+  if (item.category === "Yüzey Aktif" && item.risk === "low") {
     tags.push("Nazik Günlük Arındırma");
   }
-  if (item.slug === "sodium-fluoride") {
+  if (
+    item.slug === "sodium-fluoride" ||
+    item.slug === "stannous-fluoride" ||
+    item.slug === "olaflur"
+  ) {
     tags.push("Mine Güçlendirme");
   }
 
@@ -213,6 +313,7 @@ function getWatchOutTags(item: Ingredient): {
   }
   if (
     item.slug === "retinol" ||
+    item.slug === "retinal" ||
     item.slug === "glycolic-acid" ||
     item.slug === "salicylic-acid" ||
     item.slug === "benzoyl-peroxide"
@@ -221,11 +322,16 @@ function getWatchOutTags(item: Ingredient): {
   }
   if (
     item.slug === "sodium-lauryl-sulfate" ||
-    item.slug === "sodium-laureth-sulfate"
+    item.slug === "sodium-laureth-sulfate" ||
+    item.slug === "ammonium-laureth-sulfate"
   ) {
     tags.push("Çok Kuru & Egzamalı Ciltler");
   }
-  if (item.slug === "methylisothiazolinone") {
+  if (
+    item.slug === "methylisothiazolinone" ||
+    item.slug === "methylchloroisothiazolinone" ||
+    item.slug === "dmdm-hydantoin"
+  ) {
     tags.push("Kontakt Dermatit Eğilimi");
   }
 

@@ -10,9 +10,16 @@ import type {
 } from "./types";
 
 /**
- * Benzerlik hesabında hariç tutulacak evrensel baz çözücüler ve pH düzenleyiciler.
+ * Benzerlik hesabında hariç tutulacak evrensel baz çözücüler, pH düzenleyiciler ve şelatlayıcılar.
  */
-const IGNORED_BASE_SLUGS = new Set(["aqua", "glycerin", "citric-acid"]);
+const IGNORED_BASE_SLUGS = new Set([
+  "aqua",
+  "glycerin",
+  "citric-acid",
+  "sodium-hydroxide",
+  "sodium-citrate",
+  "disodium-edta",
+]);
 
 const HIGH_VALUE_CATEGORIES = new Set([
   "Aktif Bileşen",

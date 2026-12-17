@@ -25,20 +25,31 @@ const BENEFICIAL_CATEGORIES = new Set([
 const OILY_SYNERGY_SLUGS = new Set([
   "niacinamide",
   "salicylic-acid",
+  "capryloyl-salicylic-acid",
+  "betaine-salicylate",
   "zinc-pca",
+  "zinc-gluconate",
   "azelaic-acid",
+  "potassium-azeloyl-diglycinate",
   "centella-asiatica-extract",
+  "asiaticoside",
+  "centella-asiatica-leaf-water",
 ]);
 
 const DRY_SENSITIVE_SYNERGY_SLUGS = new Set([
   "ceramide-np",
   "ceramide-ap",
+  "ceramide-eop",
   "panthenol",
   "squalane",
   "centella-asiatica-extract",
+  "asiaticoside",
+  "centella-asiatica-leaf-water",
   "beta-glucan",
+  "sodium-carboxymethyl-beta-glucan",
   "allantoin",
   "bisabolol",
+  "chamomilla-recutita-flower-extract",
   "glycerin",
   "butyrospermum-parkii-butter",
 ]);
@@ -46,14 +57,20 @@ const DRY_SENSITIVE_SYNERGY_SLUGS = new Set([
 const COMBO_SYNERGY_SLUGS = new Set([
   "niacinamide",
   "sodium-hyaluronate",
+  "hyaluronic-acid",
+  "hydrolyzed-hyaluronic-acid",
   "panthenol",
   "zinc-pca",
+  "zinc-gluconate",
   "squalane",
   "centella-asiatica-extract",
+  "asiaticoside",
+  "centella-asiatica-leaf-water",
 ]);
 
 const STRONG_ACTIVES_FOR_SENSITIVE = new Set([
   "retinol",
+  "retinal",
   "glycolic-acid",
   "salicylic-acid",
   "benzoyl-peroxide",
@@ -134,7 +151,8 @@ function findMatchingBlacklistEntry(
     if (
       entry.id === "preset-sulfate" &&
       (ing?.slug === "sodium-lauryl-sulfate" ||
-        ing?.slug === "sodium-laureth-sulfate")
+        ing?.slug === "sodium-laureth-sulfate" ||
+        ing?.slug === "ammonium-laureth-sulfate")
     ) {
       return entry;
     }
@@ -143,9 +161,10 @@ function findMatchingBlacklistEntry(
       const termKey = normalizeInciKey(rawTerm);
       if (!termKey) continue;
 
-      // Genel "alkol / alcohol" kelimesi faydalı yağ alkollerini (cetearyl alcohol) yanlışlıkla yakalamasın
+      // Genel "alkol / alcohol" kelimesi kurutucu olmayan faydalı yağ alkollerini yanlışlıkla yakalamasın
       if (
-        ing?.slug === "cetearyl-alcohol" &&
+        ing &&
+        !ing.dryingAlcohol &&
         (termKey === "alkol" || termKey === "alcohol")
       ) {
         continue;

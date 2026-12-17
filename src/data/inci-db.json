@@ -2,7 +2,14 @@
   {
     "slug": "aqua",
     "inci": "Aqua",
-    "aliases": ["Water", "Eau", "Purified Water", "Deionized Water", "Thermal Spring Water", "Su"],
+    "aliases": [
+      "Water",
+      "Eau",
+      "Purified Water",
+      "Deionized Water",
+      "Thermal Spring Water",
+      "Su"
+    ],
     "trName": "Saf Su",
     "category": "Çözücü",
     "role": "Temel taşıyıcı ve çözücü baz",
@@ -16,7 +23,11 @@
   {
     "slug": "glycerin",
     "inci": "Glycerin",
-    "aliases": ["Glycerol", "Vegetable Glycerin", "Bitkisel Gliserin"],
+    "aliases": [
+      "Glycerol",
+      "Vegetable Glycerin",
+      "Bitkisel Gliserin"
+    ],
     "trName": "Gliserin",
     "category": "Nemlendirici",
     "role": "Su tutucu (hümektan) ve bariyer destekleyici",
@@ -30,7 +41,12 @@
   {
     "slug": "niacinamide",
     "inci": "Niacinamide",
-    "aliases": ["Vitamin B3", "Nicotinamide", "Niyasinamid", "B3 Vitamini"],
+    "aliases": [
+      "Vitamin B3",
+      "Nicotinamide",
+      "Niyasinamid",
+      "B3 Vitamini"
+    ],
     "trName": "Niasinamid (B3 Vitamini)",
     "category": "Aktif Bileşen",
     "role": "Sebum dengeleyici, leke karşıtı ve bariyer güçlendirici",
@@ -44,7 +60,12 @@
   {
     "slug": "panthenol",
     "inci": "Panthenol",
-    "aliases": ["Provitamin B5", "Dexpanthenol", "D-Panthenol", "B5 Vitamini"],
+    "aliases": [
+      "Provitamin B5",
+      "Dexpanthenol",
+      "D-Panthenol",
+      "B5 Vitamini"
+    ],
     "trName": "Pantenol (Provitamin B5)",
     "category": "Bariyer Onarıcı",
     "role": "Yatıştırıcı, nemlendirici ve onarıcı aktif",
@@ -58,21 +79,29 @@
   {
     "slug": "sodium-hyaluronate",
     "inci": "Sodium Hyaluronate",
-    "aliases": ["Hyaluronic Acid", "Hydrolyzed Hyaluronic Acid", "Hyaluronik Asit"],
-    "trName": "Hyaluronik Asit (Sodyum Hyaluronat)",
+    "aliases": [
+      "Hyaluronate Sodium",
+      "Sodyum Hyaluronat"
+    ],
+    "trName": "Sodyum Hyaluronat (Hyaluronik Asit Tuzu)",
     "category": "Nemlendirici",
-    "role": "Yoğun su tutucu ve dolgunlaştırıcı hümektan",
+    "role": "Cilde kolay nüfuz eden, yoğun su tutucu ve dolgunlaştırıcı hümektan",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Kendi ağırlığının yüzlerce katı su tutabilen hyaluronik asidin cilde daha kolay nüfuz eden stabil tuz formudur."
+    "note": "Hyaluronik asidin suda yüksek çözünürlüğe sahip stabil sodyum tuzu formudur; nemi üst deriye bağlayarak gerginlik hissini azaltır ve cilde dolgun bir görünüm kazandırır."
   },
   {
     "slug": "ceramide-np",
     "inci": "Ceramide NP",
-    "aliases": ["Ceramide 3", "Ceramide EOP", "Ceramide 1", "Seramid"],
+    "aliases": [
+      "Ceramide 3",
+      "N-Stearoyl Phytosphingosine",
+      "Seramid NP",
+      "Seramid"
+    ],
     "trName": "Seramid NP",
     "category": "Bariyer Onarıcı",
     "role": "Cilt bariyeri yapıtaşı lipit",
@@ -86,7 +115,10 @@
   {
     "slug": "ceramide-ap",
     "inci": "Ceramide AP",
-    "aliases": ["Ceramide 6-II", "Seramid AP"],
+    "aliases": [
+      "Ceramide 6-II",
+      "Seramid AP"
+    ],
     "trName": "Seramid AP",
     "category": "Bariyer Onarıcı",
     "role": "Bariyer bütünlüğü ve nem kilitleyici lipit",
@@ -100,7 +132,9 @@
   {
     "slug": "cholesterol",
     "inci": "Cholesterol",
-    "aliases": ["Cilt Kolesterolü"],
+    "aliases": [
+      "Cilt Kolesterolü"
+    ],
     "trName": "Kolesterol (Cilt Lipidi)",
     "category": "Bariyer Onarıcı",
     "role": "Bariyer esnekliği sağlayan doğal lipit",
@@ -114,7 +148,9 @@
   {
     "slug": "phytosphingosine",
     "inci": "Phytosphingosine",
-    "aliases": ["Sphingosine"],
+    "aliases": [
+      "Fitosfingozin"
+    ],
     "trName": "Fitosfingozin",
     "category": "Bariyer Onarıcı",
     "role": "Seramid öncüsü ve yatıştırıcı lipit",
@@ -128,8 +164,12 @@
   {
     "slug": "squalane",
     "inci": "Squalane",
-    "aliases": ["Olive Squalane", "Sugarcane Squalane", "Skualan"],
-    "trName": "Skualen (Squalane)",
+    "aliases": [
+      "Olive Squalane",
+      "Sugarcane Squalane",
+      "Skualan"
+    ],
+    "trName": "Skualan (Squalane)",
     "category": "Bariyer Onarıcı",
     "role": "Ağırlık yapmayan cilt uyumlu nem kilitleyici",
     "risk": "low",
@@ -142,7 +182,11 @@
   {
     "slug": "urea",
     "inci": "Urea",
-    "aliases": ["Hydroxyethyl Urea", "Carbamide"],
+    "aliases": [
+      "Carbamide",
+      "Karbamid",
+      "Üre"
+    ],
     "trName": "Üre",
     "category": "Nemlendirici",
     "role": "Güçlü nem tutucu ve pürüzsüzleştirici",
@@ -156,7 +200,10 @@
   {
     "slug": "beta-glucan",
     "inci": "Beta-Glucan",
-    "aliases": ["Oat Beta-Glucan", "Sodium Carboxymethyl Beta-Glucan"],
+    "aliases": [
+      "Oat Beta-Glucan",
+      "Beta Glukan"
+    ],
     "trName": "Beta-Glukan",
     "category": "Yatıştırıcı",
     "role": "Kızarıklık karşıtı derin nemlendirici polisakkarit",
@@ -170,7 +217,10 @@
   {
     "slug": "propanediol",
     "inci": "Propanediol",
-    "aliases": ["1,3-Propanediol", "Zemea"],
+    "aliases": [
+      "1,3-Propanediol",
+      "Zemea"
+    ],
     "trName": "Propandiol",
     "category": "Çözücü",
     "role": "Bitkisel kökenli nemlendirici çözücü",
@@ -184,7 +234,10 @@
   {
     "slug": "butylene-glycol",
     "inci": "Butylene Glycol",
-    "aliases": ["1,3-Butanediol", "BG"],
+    "aliases": [
+      "1,3-Butanediol",
+      "BG"
+    ],
     "trName": "Bütilen Glikol",
     "category": "Çözücü",
     "role": "Doku hafifletici çözücü ve nem tutucu",
@@ -198,7 +251,10 @@
   {
     "slug": "propylene-glycol",
     "inci": "Propylene Glycol",
-    "aliases": ["PG", "1,2-Propanediol"],
+    "aliases": [
+      "PG",
+      "1,2-Propanediol"
+    ],
     "trName": "Propilen Glikol",
     "category": "Çözücü",
     "role": "Nem çekici taşıyıcı çözücü",
@@ -212,7 +268,10 @@
   {
     "slug": "pentylene-glycol",
     "inci": "Pentylene Glycol",
-    "aliases": ["1,2-Hexanediol", "Caprylyl Glycol", "Hexylene Glycol"],
+    "aliases": [
+      "1,2-Pentanediol",
+      "Pentilen Glikol"
+    ],
     "trName": "Pentilen Glikol",
     "category": "Nemlendirici",
     "role": "Nemlendirici ve koruyucu destekleyici glikol",
@@ -226,7 +285,11 @@
   {
     "slug": "alcohol-denat",
     "inci": "Alcohol Denat.",
-    "aliases": ["Alcohol", "Ethanol", "SD Alcohol 40-B", "Isopropyl Alcohol", "Etil Alkol", "Denatüre Alkol"],
+    "aliases": [
+      "SD Alcohol 40-B",
+      "Denatured Alcohol",
+      "Denatüre Alkol"
+    ],
     "trName": "Denatüre Alkol (Kurutucu Alkol)",
     "category": "Çözücü Alkol",
     "role": "Hızlı kuruma ve matlaştırma sağlayan uçucu alkol",
@@ -240,7 +303,11 @@
   {
     "slug": "salicylic-acid",
     "inci": "Salicylic Acid",
-    "aliases": ["BHA", "Beta Hydroxy Acid", "Capryloyl Salicylic Acid", "LHA", "Betaine Salicylate"],
+    "aliases": [
+      "BHA",
+      "Beta Hydroxy Acid",
+      "Salisilik Asit"
+    ],
     "trName": "Salisilik Asit (BHA)",
     "category": "Eksfoliyan",
     "role": "Yağda çözünen gözenek ve siyah nokta arındırıcı asit",
@@ -254,7 +321,11 @@
   {
     "slug": "glycolic-acid",
     "inci": "Glycolic Acid",
-    "aliases": ["AHA", "Alpha Hydroxy Acid"],
+    "aliases": [
+      "AHA",
+      "Alpha Hydroxy Acid",
+      "Glikolik Asit"
+    ],
     "trName": "Glikolik Asit (AHA)",
     "category": "Eksfoliyan",
     "role": "Yüzey yenileyici ve leke açıcı alfa hidroksi asit",
@@ -268,7 +339,10 @@
   {
     "slug": "lactic-acid",
     "inci": "Lactic Acid",
-    "aliases": ["Ammonium Lactate", "Sodium Lactate"],
+    "aliases": [
+      "2-Hydroxypropanoic Acid",
+      "Laktik Asit"
+    ],
     "trName": "Laktik Asit (Nazik AHA)",
     "category": "Eksfoliyan",
     "role": "Nemlendirici özellikli nazik yüzey soyucu asit",
@@ -282,7 +356,12 @@
   {
     "slug": "ascorbic-acid",
     "inci": "Ascorbic Acid",
-    "aliases": ["L-Ascorbic Acid", "3-O-Ethyl Ascorbic Acid", "Sodium Ascorbyl Phosphate", "Ascorbyl Glucoside", "Saf C Vitamini", "C Vitamini"],
+    "aliases": [
+      "L-Ascorbic Acid",
+      "Saf C Vitamini",
+      "C Vitamini",
+      "Askorbik Asit"
+    ],
     "trName": "C Vitamini (Askorbik Asit)",
     "category": "Antioksidan",
     "role": "Aydınlatıcı, kolajen destekleyici güçlü antioksidan",
@@ -296,8 +375,11 @@
   {
     "slug": "retinol",
     "inci": "Retinol",
-    "aliases": ["Retinal", "Retinaldehyde", "Retinyl Palmitate", "Hydroxypinacolone Retinoate", "A Vitamini"],
-    "trName": "Retinol (A Vitamini Türevi)",
+    "aliases": [
+      "Vitamin A",
+      "A Vitamini"
+    ],
+    "trName": "Retinol (Saf A Vitamini)",
     "category": "Aktif Bileşen",
     "role": "Hücre yenileyici, ince çizgi ve akne karşıtı güçlü aktif",
     "risk": "high",
@@ -310,7 +392,9 @@
   {
     "slug": "alpha-arbutin",
     "inci": "Alpha-Arbutin",
-    "aliases": ["Arbutin", "Beta-Arbutin"],
+    "aliases": [
+      "Alfa Arbutin"
+    ],
     "trName": "Alfa Arbutin",
     "category": "Aktif Bileşen",
     "role": "Melanin baskılayıcı leke karşıtı aktif",
@@ -324,7 +408,9 @@
   {
     "slug": "azelaic-acid",
     "inci": "Azelaic Acid",
-    "aliases": ["Potassium Azeloyl Diglycinate", "PAD"],
+    "aliases": [
+      "Azelaik Asit"
+    ],
     "trName": "Azelaik Asit",
     "category": "Aktif Bileşen",
     "role": "Kızarıklık, rozasea, leke ve akne karşıtı çok yönlü aktif",
@@ -338,7 +424,9 @@
   {
     "slug": "zinc-pca",
     "inci": "Zinc PCA",
-    "aliases": ["Zinc Gluconate", "Çinko PCA"],
+    "aliases": [
+      "Çinko PCA"
+    ],
     "trName": "Çinko PCA",
     "category": "Aktif Bileşen",
     "role": "Sebum dengeleyici ve bakteri karşıtı mineral tuz",
@@ -352,7 +440,10 @@
   {
     "slug": "benzoyl-peroxide",
     "inci": "Benzoyl Peroxide",
-    "aliases": ["BPO", "Benzoil Peroksit"],
+    "aliases": [
+      "BPO",
+      "Benzoil Peroksit"
+    ],
     "trName": "Benzoil Peroksit",
     "category": "Aktif Bileşen",
     "role": "Akne bakterilerine karşı güçlü oksitleyici aktif",
@@ -366,21 +457,29 @@
   {
     "slug": "palmitoyl-tripeptide-1",
     "inci": "Palmitoyl Tripeptide-1",
-    "aliases": ["Palmitoyl Tetrapeptide-7", "Acetyl Hexapeptide-8", "Copper Tripeptide-1", "Matrixyl", "Peptitler"],
-    "trName": "Peptit Kompleksi",
+    "aliases": [
+      "Pal-GHK",
+      "Biopeptide CL",
+      "Matrixyl",
+      "Peptitler",
+      "Palmitoil Tripeptit-1"
+    ],
+    "trName": "Palmitoil Tripeptit-1 (Kolajen Sinyal Peptidi)",
     "category": "Aktif Bileşen",
-    "role": "Elastikiyet ve kolajen sinyali destekleyici amino asit zinciri",
+    "role": "Kolajen sentezini ve bariyer sıkılığını destekleyen haberci tripeptit",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Cildi tahriş etmeden sıkılık ve nem desteği sunan haberci amino asit dizileridir; güçlü direkt asitlerle (AHA) üst üste kullanılmaması önerilir."
+    "note": "Cildin doğal yenilenme sinyallerini taklit ederek tahriş yaratmadan ince çizgi görünümünü yumuşatır; genellikle Palmitoyl Tetrapeptide-7 ile sinerjik olarak kullanılır."
   },
   {
     "slug": "caffeine",
     "inci": "Caffeine",
-    "aliases": ["Kafein"],
+    "aliases": [
+      "Kafein"
+    ],
     "trName": "Kafein",
     "category": "Antioksidan",
     "role": "Şişkinlik karşıtı ve mikrosirkülasyon destekleyici antioksidan",
@@ -394,8 +493,13 @@
   {
     "slug": "tocopherol",
     "inci": "Tocopherol",
-    "aliases": ["Tocopheryl Acetate", "Tocopheryl Glucoside", "Vitamin E", "E Vitamini"],
-    "trName": "E Vitamini (Tokoferol)",
+    "aliases": [
+      "Alpha-Tocopherol",
+      "Vitamin E",
+      "E Vitamini",
+      "Tokoferol"
+    ],
+    "trName": "Tokoferol (Saf E Vitamini)",
     "category": "Antioksidan",
     "role": "Serbest radikal koruyucu antioksidan ve nemlendirici",
     "risk": "low",
@@ -408,7 +512,12 @@
   {
     "slug": "centella-asiatica-extract",
     "inci": "Centella Asiatica Extract",
-    "aliases": ["Asiaticoside", "Centella Asiatica Leaf Water", "Cica", "Gotu Kola"],
+    "aliases": [
+      "Cica",
+      "Gotu Kola",
+      "Tiger Grass Extract",
+      "Centella Asiatica Özü"
+    ],
     "trName": "Centella Asiatica (Cica / Gotu Kola Özü)",
     "category": "Yatıştırıcı",
     "role": "Bariyer onarıcı ve kızarıklık giderici bitkisel aktif",
@@ -422,7 +531,9 @@
   {
     "slug": "allantoin",
     "inci": "Allantoin",
-    "aliases": ["Alantoin"],
+    "aliases": [
+      "Alantoin"
+    ],
     "trName": "Allantoin",
     "category": "Yatıştırıcı",
     "role": "Tahriş önleyici ve cilt yumuşatıcı",
@@ -436,21 +547,28 @@
   {
     "slug": "bisabolol",
     "inci": "Bisabolol",
-    "aliases": ["Alpha-Bisabolol", "Chamomilla Recutita Flower Extract"],
-    "trName": "Bisabolol (Papatya Özü Aktifi)",
+    "aliases": [
+      "Alpha-Bisabolol",
+      "Levomenol"
+    ],
+    "trName": "Bisabolol (Saflaştırılmış Yatıştırıcı Aktif)",
     "category": "Yatıştırıcı",
-    "role": "Kızarıklık ve hassasiyet karşıtı yatıştırıcı",
+    "role": "Kızarıklık ve hassasiyet karşıtı saf yatıştırıcı molekül",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Alman papatyasının ana yatıştırıcı bileşenidir; bebek bakımından hassas yüz kremlerine kadar güvenle kullanılır."
+    "note": "Papatya ve Candeia ağacından elde edilen saf aktif bileşendir; çok düşük oranlarda dahi hassas ve işlem görmüş cildi hızla sakinleştirir."
   },
   {
     "slug": "aloe-barbadensis-leaf-juice",
     "inci": "Aloe Barbadensis Leaf Juice",
-    "aliases": ["Aloe Barbadensis Leaf Extract", "Aloe Barbadensis Leaf Water", "Aloe Barbadensis Leaf Juice Powder", "Aloe Vera"],
+    "aliases": [
+      "Aloe Vera",
+      "Aloe Vera Juice",
+      "Aloe Vera Suyu"
+    ],
     "trName": "Aloe Vera Yaprak Suyu",
     "category": "Yatıştırıcı",
     "role": "Serinletici hafif nemlendirici ve yatıştırıcı",
@@ -464,7 +582,10 @@
   {
     "slug": "melaleuca-alternifolia-leaf-oil",
     "inci": "Melaleuca Alternifolia Leaf Oil",
-    "aliases": ["Tea Tree Oil", "Çay Ağacı Yağı"],
+    "aliases": [
+      "Tea Tree Oil",
+      "Çay Ağacı Yağı"
+    ],
     "trName": "Çay Ağacı Yağı",
     "category": "Aktif Bileşen",
     "role": "Arındırıcı ve sivilce karşıtı uçucu bitkisel yağ",
@@ -478,7 +599,10 @@
   {
     "slug": "caprylic-capric-triglyceride",
     "inci": "Caprylic/Capric Triglyceride",
-    "aliases": ["MCT Oil", "Fractionated Coconut Oil"],
+    "aliases": [
+      "MCT Oil",
+      "Fractionated Coconut Oil"
+    ],
     "trName": "Kaprilik / Kaprik Trigliserit",
     "category": "Yumuşatıcı",
     "role": "İpeksi doku veren hafif yumuşatıcı lipit",
@@ -492,7 +616,12 @@
   {
     "slug": "butyrospermum-parkii-butter",
     "inci": "Butyrospermum Parkii Butter",
-    "aliases": ["Shea Butter", "Butyrospermum Parkii (Shea) Butter", "Karite Yağı", "Shea Yağı"],
+    "aliases": [
+      "Shea Butter",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Karite Yağı",
+      "Shea Yağı"
+    ],
     "trName": "Shea Yağı (Karite Yağı)",
     "category": "Yumuşatıcı",
     "role": "Yoğun besleyici ve bariyer koruyucu bitkisel yağ",
@@ -506,7 +635,10 @@
   {
     "slug": "cocos-nucifera-oil",
     "inci": "Cocos Nucifera Oil",
-    "aliases": ["Coconut Oil", "Hindistan Cevizi Yağı"],
+    "aliases": [
+      "Coconut Oil",
+      "Hindistan Cevizi Yağı"
+    ],
     "trName": "Hindistan Cevizi Yağı",
     "category": "Yumuşatıcı",
     "role": "Besleyici ancak gözenek tıkayabilen yoğun bitkisel yağ",
@@ -520,7 +652,9 @@
   {
     "slug": "isopropyl-myristate",
     "inci": "Isopropyl Myristate",
-    "aliases": ["Isopropyl Palmitate", "Myristyl Myristate"],
+    "aliases": [
+      "İzopropil Miristat"
+    ],
     "trName": "İzopropil Miristat",
     "category": "Yumuşatıcı",
     "role": "Hızlı emilim sağlayan fakat yüksek komedojenik yumuşatıcı",
@@ -534,7 +668,11 @@
   {
     "slug": "dimethicone",
     "inci": "Dimethicone",
-    "aliases": ["Cyclopentasiloxane", "Cyclomethicone", "Polydimethylsiloxane", "Dimethicone Crosspolymer"],
+    "aliases": [
+      "Polydimethylsiloxane",
+      "PDMS",
+      "Dimetikon"
+    ],
     "trName": "Dimetikon (Kozmetik Silikon)",
     "category": "Yumuşatıcı",
     "role": "Nemi hapseden, gözenek tıkamayan koruyucu film oluşturucu",
@@ -548,7 +686,11 @@
   {
     "slug": "petrolatum",
     "inci": "Petrolatum",
-    "aliases": ["Paraffinum Liquidum", "Mineral Oil", "Cera Microcristallina", "Vazelin"],
+    "aliases": [
+      "White Petrolatum",
+      "Petroleum Jelly",
+      "Vazelin"
+    ],
     "trName": "Petrolatum (Saflaştırılmış Vazelin)",
     "category": "Yumuşatıcı",
     "role": "Su kaybını %98'e kadar önleyen örtücü bariyer koruyucu",
@@ -562,7 +704,10 @@
   {
     "slug": "cetearyl-alcohol",
     "inci": "Cetearyl Alcohol",
-    "aliases": ["Cetyl Alcohol", "Stearyl Alcohol", "Behenyl Alcohol", "Myristyl Alcohol", "Setil Alkol"],
+    "aliases": [
+      "Cetostearyl Alcohol",
+      "Setearil Alkol"
+    ],
     "trName": "Setearil Alkol (Faydalı Yağ Alkolü)",
     "category": "Yumuşatıcı",
     "role": "Cildi kurutmayan, yumuşatıcı ve kıvam verici yağ alkolü",
@@ -576,7 +721,9 @@
   {
     "slug": "xanthan-gum",
     "inci": "Xanthan Gum",
-    "aliases": ["Ksantan Gam"],
+    "aliases": [
+      "Ksantan Gam"
+    ],
     "trName": "Ksantan Gam",
     "category": "Kıvam Artırıcı",
     "role": "Doğal kaynaklı jel kıvamlaştırıcı ve stabilizatör",
@@ -590,7 +737,10 @@
   {
     "slug": "carbomer",
     "inci": "Carbomer",
-    "aliases": ["Acrylates/C10-30 Alkyl Acrylate Crosspolymer", "Sodium Polyacrylate"],
+    "aliases": [
+      "Polyacrylic Acid",
+      "Karbomer"
+    ],
     "trName": "Karbomer",
     "category": "Kıvam Artırıcı",
     "role": "Şeffaf jel ve losyon dokusu oluşturan kıvamlaştırıcı",
@@ -604,7 +754,10 @@
   {
     "slug": "glyceryl-stearate",
     "inci": "Glyceryl Stearate",
-    "aliases": ["Glyceryl Stearate SE", "PEG-100 Stearate", "Ceteareth-20", "Polysorbate 20"],
+    "aliases": [
+      "Glyceryl Monostearate",
+      "Gliseril Stearat"
+    ],
     "trName": "Gliseril Stearat",
     "category": "Emülgatör",
     "role": "Su ve yağ fazını birleştiren yumuşatıcı emülgatör",
@@ -618,7 +771,11 @@
   {
     "slug": "sodium-laureth-sulfate",
     "inci": "Sodium Laureth Sulfate",
-    "aliases": ["SLES", "Ammonium Laureth Sulfate"],
+    "aliases": [
+      "SLES",
+      "Sodium Lauryl Ether Sulfate",
+      "Sodyum Lauret Sülfat"
+    ],
     "trName": "Sodyum Lauret Sülfat (SLES)",
     "category": "Yüzey Aktif",
     "role": "Köpürtücü ve yağ arındırıcı temizleyici ajan",
@@ -632,7 +789,11 @@
   {
     "slug": "sodium-lauryl-sulfate",
     "inci": "Sodium Lauryl Sulfate",
-    "aliases": ["SLS", "Sodium Dodecyl Sulfate"],
+    "aliases": [
+      "SLS",
+      "Sodium Dodecyl Sulfate",
+      "Sodyum Lauril Sülfat"
+    ],
     "trName": "Sodyum Lauril Sülfat (SLS)",
     "category": "Yüzey Aktif",
     "role": "Yüksek köpürme gücüne sahip sert yüzey aktif temizleyici",
@@ -646,7 +807,10 @@
   {
     "slug": "cocamidopropyl-betaine",
     "inci": "Cocamidopropyl Betaine",
-    "aliases": ["Coco-Betaine", "CAPB"],
+    "aliases": [
+      "CAPB",
+      "Kokamidopropil Betain"
+    ],
     "trName": "Kokamidopropil Betain",
     "category": "Yüzey Aktif",
     "role": "Hindistan cevizi türevli nazik köpük düzenleyici",
@@ -660,7 +824,9 @@
   {
     "slug": "coco-glucoside",
     "inci": "Coco-Glucoside",
-    "aliases": ["Decyl Glucoside", "Lauryl Glucoside", "Caprylyl/Capryl Glucoside"],
+    "aliases": [
+      "Koko-Glukozit"
+    ],
     "trName": "Koko-Glukozit (Bitkisel Temizleyici)",
     "category": "Yüzey Aktif",
     "role": "Sülfatsız, şeker ve hindistan cevizi bazlı ultra nazik temizleyici",
@@ -669,12 +835,14 @@
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Bebek şampuanlarından hassas yüz temizleyicilerine ve ekolojik deterjanlara kadar en nazik biyobozunur temizleyici grubudur."
+    "note": "Hindistan cevizi yağı ve meyve şekerlerinden elde edilen sülfatsız, biyobozunur temizleyicidir; bebek ve hassas cilt ürünlerinde cildi germeden arındırma sağlar."
   },
   {
     "slug": "disodium-cocoamphodiacetate",
     "inci": "Disodium Cocoamphodiacetate",
-    "aliases": ["Sodium Cocoyl Isethionate", "Sodium Lauroyl Sarcosinate", "Poloxamer 184", "Disodium Laureth Sulfosuccinate", "Sodium Lauryl Sulfoacetate"],
+    "aliases": [
+      "Disodyum Kokoamfodiasetat"
+    ],
     "trName": "Disodyum Kokoamfodiasetat",
     "category": "Yüzey Aktif",
     "role": "Göz yakmayan, bariyer dostu yumuşak temizleyici",
@@ -688,7 +856,9 @@
   {
     "slug": "sodium-fluoride",
     "inci": "Sodium Fluoride",
-    "aliases": ["Stannous Fluoride", "Olaflur", "Sodyum Florür"],
+    "aliases": [
+      "Sodyum Florür"
+    ],
     "trName": "Sodyum Florür",
     "category": "Aktif Bileşen",
     "role": "Diş minesini güçlendiren çürük önleyici mineral",
@@ -702,7 +872,10 @@
   {
     "slug": "bis-ethylhexyloxyphenol-methoxyphenyl-triazine",
     "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
-    "aliases": ["Tinosorb S", "Bemotrizinol"],
+    "aliases": [
+      "Tinosorb S",
+      "Bemotrizinol"
+    ],
     "trName": "Tinosorb S (Yeni Nesil Kimyasal UV Filtresi)",
     "category": "UV Filtresi",
     "role": "Geniş spektrumlu (UVA + UVB) fotostabil organik güneş filtresi",
@@ -716,10 +889,14 @@
   {
     "slug": "ethylhexyl-triazone",
     "inci": "Ethylhexyl Triazone",
-    "aliases": ["Uvinul T 150", "Diethylamino Hydroxybenzoyl Hexyl Benzoate", "Uvinul A Plus"],
-    "trName": "Uvinul T 150 (Organik UVB Filtresi)",
+    "aliases": [
+      "Uvinul T 150",
+      "Octyl Triazone",
+      "Etilheksil Triazon"
+    ],
+    "trName": "Uvinul T 150 (Etilheksil Triazon / UVB Filtresi)",
     "category": "UV Filtresi",
-    "role": "Suya dayanıklı, yüksek koruma kapasiteli yeni nesil organik UV filtresi",
+    "role": "Suya dayanıklı, çok yüksek UVB koruma kapasiteli yeni nesil organik filtre",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": false,
@@ -730,7 +907,10 @@
   {
     "slug": "zinc-oxide",
     "inci": "Zinc Oxide",
-    "aliases": ["Titanium Dioxide", "CI 77891", "CI 77947", "Çinko Oksit"],
+    "aliases": [
+      "CI 77947",
+      "Çinko Oksit"
+    ],
     "trName": "Çinko Oksit (Mineral UV Filtresi)",
     "category": "UV Filtresi",
     "role": "Fiziksel/mineral güneş koruyucu ve cilt yatıştırıcı",
@@ -744,8 +924,10 @@
   {
     "slug": "octocrylene",
     "inci": "Octocrylene",
-    "aliases": ["Homosalate", "Benzophenone-3", "Oxybenzone", "Ethylhexyl Methoxycinnamate"],
-    "trName": "Oktokrilen (Klasik Kimyasal UV Filtresi)",
+    "aliases": [
+      "Oktokrilen"
+    ],
+    "trName": "Oktokrilen (Organik UVB Filtresi)",
     "category": "UV Filtresi",
     "role": "Suya dayanıklılık sağlayan eski nesil UVB filtresi",
     "risk": "med",
@@ -758,7 +940,9 @@
   {
     "slug": "phenoxyethanol",
     "inci": "Phenoxyethanol",
-    "aliases": ["Ethylhexylglycerin", "Sodium Benzoate", "Potassium Sorbate"],
+    "aliases": [
+      "Fenoksietanol"
+    ],
     "trName": "Fenoksietanol (Koruyucu)",
     "category": "Koruyucu",
     "role": "Bakteri ve küf üremesini önleyen güvenli koruyucu",
@@ -772,7 +956,11 @@
   {
     "slug": "methylisothiazolinone",
     "inci": "Methylisothiazolinone",
-    "aliases": ["Methylchloroisothiazolinone", "MCI/MI", "DMDM Hydantoin"],
+    "aliases": [
+      "MIT",
+      "MI",
+      "Metilizotiazolinon"
+    ],
     "trName": "Metilizotiazolinon (MI)",
     "category": "Koruyucu",
     "role": "Yüksek kontakt alerji riskli sentetik koruyucu",
@@ -786,7 +974,11 @@
   {
     "slug": "methylparaben",
     "inci": "Methylparaben",
-    "aliases": ["Propylparaben", "Ethylparaben", "Butylparaben", "Paraben"],
+    "aliases": [
+      "E218",
+      "Metilparaben",
+      "Paraben"
+    ],
     "trName": "Metilparaben (Paraben)",
     "category": "Koruyucu",
     "role": "Raf ömrü uzatıcı klasik koruyucu",
@@ -800,7 +992,10 @@
   {
     "slug": "parfum",
     "inci": "Parfum",
-    "aliases": ["Fragrance", "Aroma", "Parfüm"],
+    "aliases": [
+      "Fragrance",
+      "Parfüm"
+    ],
     "trName": "Parfüm / Koku Verici",
     "category": "Koku Verici",
     "role": "Ürüne hoş koku veren bileşen karışımı (cilt bakım faydası yoktur)",
@@ -814,7 +1009,9 @@
   {
     "slug": "linalool",
     "inci": "Linalool",
-    "aliases": ["Limonene", "Citronellol", "Geraniol", "Citral", "Hexyl Cinnamal", "Benzyl Salicylate", "Coumarin"],
+    "aliases": [
+      "Linalol"
+    ],
     "trName": "Linalool (Beyan Zorunlu Koku Alerjeni)",
     "category": "Koku Verici",
     "role": "Parfüm veya uçucu yağ kaynaklı koku bileşeni",
@@ -828,7 +1025,9 @@
   {
     "slug": "citric-acid",
     "inci": "Citric Acid",
-    "aliases": ["Sodium Citrate", "Sodium Hydroxide", "Disodium EDTA", "Sitrik Asit"],
+    "aliases": [
+      "Sitrik Asit"
+    ],
     "trName": "Sitrik Asit (pH Düzenleyici)",
     "category": "pH Düzenleyici",
     "role": "Ürünün pH değerini cildin doğal asit mantosuna (pH 5.5) ayarlar",
@@ -842,7 +1041,10 @@
   {
     "slug": "sorbitol",
     "inci": "Sorbitol",
-    "aliases": ["D-Glucitol", "Hydrogenated Starch Hydrolysate"],
+    "aliases": [
+      "D-Glucitol",
+      "D-Sorbitol"
+    ],
     "trName": "Sorbitol (Şeker Bazlı Nemlendirici)",
     "category": "Nemlendirici",
     "role": "Su tutucu hümektan ve kadifemsi doku kazandırıcı",
@@ -856,7 +1058,10 @@
   {
     "slug": "stearic-acid",
     "inci": "Stearic Acid",
-    "aliases": ["Palmitic Acid", "Stearik Asit"],
+    "aliases": [
+      "Octadecanoic Acid",
+      "Stearik Asit"
+    ],
     "trName": "Stearik Asit (Bitkisel Yağ Asidi)",
     "category": "Emülgatör",
     "role": "Kremlere kıvam veren bariyer destekleyici yağ asidi",
@@ -870,7 +1075,10 @@
   {
     "slug": "sodium-chloride",
     "inci": "Sodium Chloride",
-    "aliases": ["Sea Salt", "Sodyum Klorür"],
+    "aliases": [
+      "Sofra Tuzu",
+      "Sodyum Klorür"
+    ],
     "trName": "Sodyum Klorür (Saf Tuz)",
     "category": "Kıvam Artırıcı",
     "role": "Temizleme jellerinde ve şampuanlarda kıvam dengeleyici mineral",
@@ -884,7 +1092,10 @@
   {
     "slug": "hydroxyethylcellulose",
     "inci": "Hydroxyethylcellulose",
-    "aliases": ["Cellulose Gum", "Hydroxypropyl Methylcellulose", "Hidroksietilselüloz"],
+    "aliases": [
+      "HEC",
+      "Hidroksietilselüloz"
+    ],
     "trName": "Hidroksietilselüloz (Bitkisel Kıvamlaştırıcı)",
     "category": "Kıvam Artırıcı",
     "role": "Su bazlı serumlarda gözenek tıkamayan jel kıvam verici",
@@ -898,21 +1109,25 @@
   {
     "slug": "hydrated-silica",
     "inci": "Hydrated Silica",
-    "aliases": ["Silica", "Silika"],
-    "trName": "Hidrate Silika (Mineral Parlatıcı & Matlaştırıcı)",
+    "aliases": [
+      "Hidrate Silika"
+    ],
+    "trName": "Hidrate Silika (Nazik Diş Parlatıcı Mineral)",
     "category": "Kıvam Artırıcı",
-    "role": "Diş macunlarında nazik plak temizleyici, kremlerde sebum emici mineral",
+    "role": "Diş macunlarında mineyi çizmeden plak ve yüzey lekesi arındıran jel mineral",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Diş minesini çizmeden yüzey lekelerini arındıran, yüz ürünlerinde ise parlama karşıtı ipeksi bitiş sağlayan doğal mineraldir."
+    "note": "Ağız ve diş bakım formüllerinde aşındırıcılığı kontrollü tutarak diş yüzeyini nazikçe temizleyen ve macuna ideal kıvam kazandıran hidratlı silisyum mineralidir."
   },
   {
     "slug": "madecassoside",
     "inci": "Madecassoside",
-    "aliases": ["Madekasosit"],
+    "aliases": [
+      "Madekasosit"
+    ],
     "trName": "Madekasosit (Cica Aktif Fraksiyonu)",
     "category": "Bariyer Onarıcı",
     "role": "Kızarıklık ve tahriş karşıtı saflaştırılmış Centella triterpeni",
@@ -926,7 +1141,10 @@
   {
     "slug": "snail-secretion-filtrate",
     "inci": "Snail Secretion Filtrate",
-    "aliases": ["Snail Mucin", "Salyangoz Özü"],
+    "aliases": [
+      "Snail Mucin",
+      "Salyangoz Özü"
+    ],
     "trName": "Salyangoz Özü (Snail Mucin)",
     "category": "Bariyer Onarıcı",
     "role": "Yoğun nemlendirici, doku onarıcı ve elastikiyet destekleyici öz",
@@ -940,7 +1158,9 @@
   {
     "slug": "bakuchiol",
     "inci": "Bakuchiol",
-    "aliases": ["Bitkisel Retinol"],
+    "aliases": [
+      "Bitkisel Retinol"
+    ],
     "trName": "Bakuchiol (Bitkisel Retinol Alternatifi)",
     "category": "Aktif Bileşen",
     "role": "Tahriş yapmayan kolajen ve hücre yenilenmesi destekleyici bitkisel aktif",
@@ -954,21 +1174,25 @@
   {
     "slug": "bifida-ferment-lysate",
     "inci": "Bifida Ferment Lysate",
-    "aliases": ["Saccharomyces Ferment", "Vitreoscilla Ferment", "Aquaphilus Dolomiae Ferment Filtrate", "Lactobacillus Ferment"],
-    "trName": "Bifida & Postbiyotik Ferment Özü",
+    "aliases": [
+      "Bifida Ferment Lizatı"
+    ],
+    "trName": "Bifida Ferment Lizatı (Postbiyotik Bariyer Aktifi)",
     "category": "Bariyer Onarıcı",
-    "role": "Mikrobiyom dengeleyici ve bariyer direncini artıran postbiyotik aktif",
+    "role": "Cilt mikrobiyomunu ve UV sonrası bariyer onarımını destekleyen postbiyotik",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Yararlı bakterilerin fermantasyonuyla elde edilen postbiyotik bileşendir; cildin çevresel strese ve UV kaynaklı bariyer zayıflamasına karşı toleransını yükseltir."
+    "note": "Bifidobacterium yararlı bakterilerinin fermantasyon özütüdür; hassas ve yorgun ciltlerin dış etkenlere karşı toleransını artırır, gece onarım serumlarında öne çıkar."
   },
   {
     "slug": "sorbitan-olivate",
     "inci": "Sorbitan Olivate",
-    "aliases": ["Sorbitan Olivat"],
+    "aliases": [
+      "Sorbitan Olivat"
+    ],
     "trName": "Sorbitan Olivat (Zeytinyağı Türevli Emülgatör)",
     "category": "Emülgatör",
     "role": "Cilt lipit yapısıyla uyumlu, bariyer dostu doğal emülgatör",
@@ -982,7 +1206,9 @@
   {
     "slug": "cetearyl-olivate",
     "inci": "Cetearyl Olivate",
-    "aliases": ["Setearil Olivat"],
+    "aliases": [
+      "Setearil Olivat"
+    ],
     "trName": "Setearil Olivat (Zeytinyağı Türevli Emülgatör)",
     "category": "Emülgatör",
     "role": "Sıvı kristal emülsiyon oluşturan yatıştırıcı bitkisel emülgatör",
@@ -996,7 +1222,9 @@
   {
     "slug": "adenosine",
     "inci": "Adenosine",
-    "aliases": ["Adenozin"],
+    "aliases": [
+      "Adenozin"
+    ],
     "trName": "Adenozin (İnce Çizgi Karşıtı Aktif)",
     "category": "Aktif Bileşen",
     "role": "Cilt pürüzsüzleştirici, yatıştırıcı ve esneklik destekleyici hücre bileşeni",
@@ -1010,7 +1238,9 @@
   {
     "slug": "betaine",
     "inci": "Betaine",
-    "aliases": ["Trimethylglycine"],
+    "aliases": [
+      "Trimethylglycine"
+    ],
     "trName": "Betain (Şeker Pancarı Nemlendiricisi)",
     "category": "Nemlendirici",
     "role": "Hücre içi su dengesini koruyan ozmolit nemlendirici ve yatıştırıcı",
@@ -1024,7 +1254,9 @@
   {
     "slug": "sodium-pca",
     "inci": "Sodium PCA",
-    "aliases": ["PCA", "Sodyum PCA"],
+    "aliases": [
+      "Sodyum PCA"
+    ],
     "trName": "Sodyum PCA (Doğal Nem Faktörü)",
     "category": "Nemlendirici",
     "role": "Cildin kendi nem tutucu mekanizmasında yer alan fizyolojik hümektan",
@@ -1038,7 +1270,10 @@
   {
     "slug": "arginine",
     "inci": "Arginine",
-    "aliases": ["L-Arginine", "Arjinin"],
+    "aliases": [
+      "L-Arginine",
+      "Arjinin"
+    ],
     "trName": "Arjinin (Onarıcı Amino Asit)",
     "category": "Bariyer Onarıcı",
     "role": "Bariyer onarımı ve pH dengesini destekleyen temel amino asit",
@@ -1052,49 +1287,61 @@
   {
     "slug": "glycine",
     "inci": "Glycine",
-    "aliases": ["Alanine", "Serine", "Proline"],
-    "trName": "Cilt Yapıtaşı Amino Asitler (Glisin / Alanin / Serin)",
+    "aliases": [
+      "Aminoacetic Acid",
+      "Glisin"
+    ],
+    "trName": "Glisin (Temel Kolajen Amino Asidi)",
     "category": "Nemlendirici",
-    "role": "Doğal nem faktörünü (NMF) ve kolajen matrisini besleyen amino asit grubu",
+    "role": "Kolajen yapısının ana halkasını ve doğal nem faktörünü destekleyen amino asit",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Kolajen liflerinin en bol yapıtaşlarını oluşturur; tüm cilt tiplerinde gözenek tıkamadan su tutma kapasitesini ve bariyer esnekliğini artırır."
+    "note": "Ciltteki kolajen peptit zincirlerinin yaklaşık üçte birini oluşturan en küçük amino asittir; gözenek tıkamadan su tutma kapasitesini ve bariyer esnekliğini destekler."
   },
   {
     "slug": "linoleic-acid",
     "inci": "Linoleic Acid",
-    "aliases": ["Phospholipids", "Linolenic Acid", "Vitamin F"],
-    "trName": "Linoleik Asit & Fosfolipitler (Bariyer Lipidi)",
+    "aliases": [
+      "Vitamin F",
+      "Omega-6 Fatty Acid",
+      "Linoleik Asit"
+    ],
+    "trName": "Linoleik Asit (Omega-6 Bariyer Yağ Asidi)",
     "category": "Bariyer Onarıcı",
-    "role": "Seramid sentezine katılan esansiyel omega-6 yağ asidi ve hücre zarı lipidi",
+    "role": "Seramid sentezine katılan ve sebum akışkanlığını dengeleyen esansiyel yağ asidi",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Akneye yatkın ciltlerin sebumunda sıklıkla eksik olduğu bilinen hafif yağ asididir; hem kuru bariyeri onarır hem de gözenek tıkanmasını önlemeye yardımcı olur."
+    "note": "Akneye yatkın ciltlerin sebumunda sıklıkla düşük bulunan hafif omega-6 yağ asididir; hem kuru cilt bariyerini onarır hem de gözenek içi tıkanma eğilimini azaltmaya yardımcı olur."
   },
   {
     "slug": "trehalose",
     "inci": "Trehalose",
-    "aliases": ["Sucrose", "Mannitol", "Xylitol", "Rhamnose", "Maltodextrin"],
-    "trName": "Trehaloz & Prebiyotik Nem Şekerleri",
+    "aliases": [
+      "Mycose",
+      "Trehaloz"
+    ],
+    "trName": "Trehaloz (Hücre Koruyucu Nem Şekeri)",
     "category": "Nemlendirici",
-    "role": "Kuruluk stresine karşı hücre koruyucu ve su bağlayıcı bitkisel şeker",
+    "role": "Kuruluk stresine karşı üst deri nemini kilitleyen doğal disakkarit şeker",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Çöl bitkilerinin susuzluğa dayanmasını sağlayan doğal şeker molekülleridir; cildi kurutmadan nem kalkanı oluşturur ve antioksidan koruma sunar."
+    "note": "Diriliş bitkilerinin susuzluğa dayanmasını sağlayan biyomimetik şeker molekülüdür; cildi ağırlaştırmadan nem kalkanı oluşturur."
   },
   {
     "slug": "saccharide-isomerate",
     "inci": "Saccharide Isomerate",
-    "aliases": ["Pentavitin"],
+    "aliases": [
+      "Pentavitin"
+    ],
     "trName": "Sakkarit İzomerat (Uzun Süreli Nem Mıknatısı)",
     "category": "Nemlendirici",
     "role": "Keratine bağlanarak yıkamayla bile akıp gitmeyen derin nemlendirici",
@@ -1108,21 +1355,27 @@
   {
     "slug": "biosaccharide-gum-1",
     "inci": "Biosaccharide Gum-1",
-    "aliases": ["Tamarindus Indica Seed Gum"],
-    "trName": "Bitkisel Polisakkarit Nemlendirici (Biyosakkarit)",
+    "aliases": [
+      "Fucogel",
+      "Biyosakkarit Gam-1"
+    ],
+    "trName": "Biyosakkarit Gam-1 (Yatıştırıcı Nem Filmi)",
     "category": "Nemlendirici",
-    "role": "İpeksi nem filmi oluşturan ve hassasiyeti azaltan doğal polisakkarit",
+    "role": "İpeksi nem filmi oluşturan ve gerginlik hissini yatıştıran polisakkarit",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Bitkisel fermantasyon veya tohum özlerinden elde edilir; hyaluronik aside benzer biçimde cilde anında konfor ve yumuşaklık verir."
+    "note": "Bitkisel sorbitol ve fukoz fermantasyonuyla üretilir; hassas ciltlerde ve göz çevresinde anında yatıştırıcı, su tutucu bir yüzey konforu sağlar."
   },
   {
     "slug": "panax-ginseng-root-extract",
     "inci": "Panax Ginseng Root Extract",
-    "aliases": ["Ginseng Extract", "Ginseng Özü"],
+    "aliases": [
+      "Ginseng Extract",
+      "Ginseng Özü"
+    ],
     "trName": "Ginseng Kökü Özü",
     "category": "Antioksidan",
     "role": "Canlandırıcı, ton eşitleyici ve mikrosirkülasyon destekleyici bitkisel öz",
@@ -1136,21 +1389,27 @@
   {
     "slug": "camellia-sinensis-leaf-extract",
     "inci": "Camellia Sinensis Leaf Extract",
-    "aliases": ["Epigallocatechin Gallatyl Glucoside", "Gallyl Glucoside", "EGCG", "Yeşil Çay Özü"],
-    "trName": "Yeşil Çay Özü & EGCG (Güçlü Antioksidan)",
+    "aliases": [
+      "Green Tea Leaf Extract",
+      "Yeşil Çay Özü"
+    ],
+    "trName": "Yeşil Çay Yaprağı Özü",
     "category": "Antioksidan",
-    "role": "Kızarıklık, ödem ve UV kaynaklı oksidatif stres karşıtı polifenol",
+    "role": "Kızarıklık, sebum oksidasyonu ve serbest radikal karşıtı polifenol özü",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Yeşil çayın ana polifenolü olan EGCG; hem göz çevresi şişkinliğinde hem de yağlı ve hassas ciltlerin yatıştırılmasında bilimsel etkinliğe sahiptir."
+    "note": "Doğal kateşin polifenolleri sayesinde güneş ve çevre kirliliği kaynaklı oksidatif stresi azaltır; yağlı, hassas ve göz çevresi bakımında cildi sakinleştirir."
   },
   {
     "slug": "glycyrrhiza-glabra-root-extract",
     "inci": "Glycyrrhiza Glabra Root Extract",
-    "aliases": ["Dipotassium Glycyrrhizate", "Glabridin", "Meyan Kökü Özü"],
+    "aliases": [
+      "Licorice Root Extract",
+      "Meyan Kökü Özü"
+    ],
     "trName": "Meyan Kökü Özü (Leke & Kızarıklık Karşıtı)",
     "category": "Aktif Bileşen",
     "role": "Tirozinaz baskılayıcı nazik aydınlatıcı ve yatıştırıcı bitkisel aktif",
@@ -1164,7 +1423,11 @@
   {
     "slug": "hamamelis-virginiana-leaf-water",
     "inci": "Hamamelis Virginiana Leaf Water",
-    "aliases": ["Hamamelis Virginiana Extract", "Witch Hazel", "Cadı Fındığı Suyu"],
+    "aliases": [
+      "Witch Hazel",
+      "Witch Hazel Water",
+      "Cadı Fındığı Suyu"
+    ],
     "trName": "Cadı Fındığı Suyu (Witch Hazel)",
     "category": "Yatıştırıcı",
     "role": "Gözenek sıkılaştırıcı ve fazla sebumu dengeleyici bitkisel hidrosol",
@@ -1178,7 +1441,9 @@
   {
     "slug": "rosa-damascena-flower-water",
     "inci": "Rosa Damascena Flower Water",
-    "aliases": ["Gül Suyu"],
+    "aliases": [
+      "Gül Suyu"
+    ],
     "trName": "Gül Suyu (Rosa Damascena Hidrosolü)",
     "category": "Yatıştırıcı",
     "role": "Ferahlatıcı, hafif nemlendirici ve yatıştırıcı çiçek suyu",
@@ -1192,7 +1457,11 @@
   {
     "slug": "salix-alba-bark-water",
     "inci": "Salix Alba Bark Water",
-    "aliases": ["Salix Alba Bark Extract", "Beyaz Söğüt Kabuğu"],
+    "aliases": [
+      "Willow Bark Water",
+      "Beyaz Söğüt Kabuğu Suyu",
+      "Beyaz Söğüt Kabuğu"
+    ],
     "trName": "Beyaz Söğüt Kabuğu Suyu",
     "category": "Yatıştırıcı",
     "role": "Doğal salisin içeren gözenek arındırıcı ve sakinleştirici bitkisel baz",
@@ -1206,8 +1475,11 @@
   {
     "slug": "silybum-marianum-fruit-extract",
     "inci": "Silybum Marianum Fruit Extract",
-    "aliases": ["Silymarin", "Devedikeni Özü"],
-    "trName": "Devedikeni Meyve Özü (Silimarin)",
+    "aliases": [
+      "Milk Thistle Fruit Extract",
+      "Devedikeni Özü"
+    ],
+    "trName": "Devedikeni Meyve Özü",
     "category": "Aktif Bileşen",
     "role": "Sebum oksidasyonunu ve siyah nokta oluşumunu azaltan antioksidan öz",
     "risk": "low",
@@ -1220,21 +1492,28 @@
   {
     "slug": "glycine-soja-seed-extract",
     "inci": "Glycine Soja Seed Extract",
-    "aliases": ["Chlorella Vulgaris Extract", "Styrax Japonicus Branch/Fruit/Leaf Extract", "Hydrolyzed Rice Protein"],
-    "trName": "Bitkisel Protein & Mikroalg Antioksidan Özü",
+    "aliases": [
+      "Soybean Seed Extract",
+      "Soya Tohumu Özü"
+    ],
+    "trName": "Soya Tohumu Özü (Antioksidan Bitkisel Öz)",
     "category": "Antioksidan",
-    "role": "Cilt canlılığını ve nem bariyerini destekleyen botanik öz",
+    "role": "İzoflavon ve amino asitlerce zengin nem ve elastikiyet destekleyici botanik öz",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Amino asit ve antioksidan açısından zengin bitkisel/mikroalg özütüdür; göz çevresi ve günlük bakım ürünlerinde yorgunluk görünümünü azaltır."
+    "note": "Soya tohumundan elde edilen antioksidan özüttür; cilt bariyerini çevresel strese karşı destekler ve ton eşitsizliği bakımına katkıda bulunur."
   },
   {
     "slug": "glutathione",
     "inci": "Glutathione",
-    "aliases": ["Oxidized Glutathione", "Glutatyon"],
+    "aliases": [
+      "GSH",
+      "L-Glutathione",
+      "Glutatyon"
+    ],
     "trName": "Glutatyon (Ton Eşitleyici Antioksidan)",
     "category": "Antioksidan",
     "role": "Leke görünümü ve matlık karşıtı güçlü tripeptit antioksidan",
@@ -1248,7 +1527,9 @@
   {
     "slug": "acetyl-tetrapeptide-5",
     "inci": "Acetyl Tetrapeptide-5",
-    "aliases": ["Eyeseryl"],
+    "aliases": [
+      "Eyeseryl"
+    ],
     "trName": "Asetil Tetrapeptit-5 (Göz Çevresi Peptidi)",
     "category": "Aktif Bileşen",
     "role": "Göz altı torbalanması ve ödem görünümünü hedefleyen özel peptit",
@@ -1262,7 +1543,10 @@
   {
     "slug": "simmondsia-chinensis-seed-oil",
     "inci": "Simmondsia Chinensis Seed Oil",
-    "aliases": ["Jojoba Oil", "Jojoba Yağı"],
+    "aliases": [
+      "Jojoba Oil",
+      "Jojoba Yağı"
+    ],
     "trName": "Jojoba Yağı",
     "category": "Yumuşatıcı",
     "role": "İnsan sebumuna en yakın yapıda, dengeleyici sıvı bitkisel mum",
@@ -1276,7 +1560,10 @@
   {
     "slug": "rosa-canina-fruit-oil",
     "inci": "Rosa Canina Fruit Oil",
-    "aliases": ["Rosehip Oil", "Kuşburnu Çekirdeği Yağı"],
+    "aliases": [
+      "Rosehip Oil",
+      "Kuşburnu Çekirdeği Yağı"
+    ],
     "trName": "Kuşburnu Çekirdeği Yağı",
     "category": "Yumuşatıcı",
     "role": "Linoleik asit ve antioksidan zengini yenileyici kuru bitkisel yağ",
@@ -1290,22 +1577,28 @@
   {
     "slug": "prunus-armeniaca-kernel-oil",
     "inci": "Prunus Armeniaca Kernel Oil",
-    "aliases": ["Hydrogenated Vegetable Oil", "Kayısı Çekirdeği Yağı"],
-    "trName": "Kayısı Çekirdeği & Bitkisel Bakım Yağı",
+    "aliases": [
+      "Apricot Kernel Oil",
+      "Kayısı Çekirdeği Yağı"
+    ],
+    "trName": "Kayısı Çekirdeği Yağı",
     "category": "Yumuşatıcı",
-    "role": "Kuruluk ve gerginliği azaltan besleyici yumuşatıcı lipit",
+    "role": "Oleik ve linoleik yağ asitlerince zengin, yumuşatıcı bitkisel çekirdek yağı",
     "risk": "low",
     "comedogenic": 2,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Oleik ve linoleik yağ asitlerince zengindir; kuru ciltlerde ve ince yapılı göz çevresinde yumuşak, koruyucu bir katman oluşturur."
+    "note": "İnce dokusuyla kuru ciltlerde ve göz çevresi kremlerinde gerginliği azaltır, cilt yüzeyine ağırlaştırmayan esnek bir yumuşaklık kazandırır."
   },
   {
     "slug": "cera-alba",
     "inci": "Cera Alba",
-    "aliases": ["Beeswax", "Synthetic Beeswax", "Balmumu"],
-    "trName": "Balmumu (Koruyucu Bariyer Mumu)",
+    "aliases": [
+      "Beeswax",
+      "Balmumu"
+    ],
+    "trName": "Balmumu (Cera Alba)",
     "category": "Yumuşatıcı",
     "role": "Su kaybını önleyen kıvam verici ve koruyucu mum bazı",
     "risk": "low",
@@ -1318,21 +1611,26 @@
   {
     "slug": "copper-sulfate",
     "inci": "Copper Sulfate",
-    "aliases": ["Zinc Sulfate"],
-    "trName": "Bakır / Çinko Sülfat (Onarıcı Mineral Tuz)",
+    "aliases": [
+      "Cupric Sulfate",
+      "Bakır Sülfat"
+    ],
+    "trName": "Bakır Sülfat (Arındırıcı Onarım Minerali)",
     "category": "Bariyer Onarıcı",
-    "role": "Tahriş olmuş cilt yüzeyini arındıran ve onarımı destekleyen mineral ikilisi",
+    "role": "Tahriş olmuş cilt yüzeyinde mikrobiyal dengeyi koruyan mineral tuz",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Klasik Fransız eczane 'Cica' kremlerinde bakteri üremesini sınırlayıp bariyer onarımını hızlandırmak için sinerjik olarak kullanılır."
+    "note": "Onarıcı eczane kremlerinde genellikle çinko sülfatla birlikte düşük oranda kullanılır; hasar görmüş bariyerin hijyenik biçimde toparlanmasına yardımcı olur."
   },
   {
     "slug": "piroctone-olamine",
     "inci": "Piroctone Olamine",
-    "aliases": ["Octopirox"],
+    "aliases": [
+      "Octopirox"
+    ],
     "trName": "Pirokton Olamin (Kepek Karşıtı Aktif)",
     "category": "Aktif Bileşen",
     "role": "Saç derisindeki kepek ve pullanma kaynaklı mikroorganizmaları dengeleyici aktif",
@@ -1346,7 +1644,10 @@
   {
     "slug": "butyl-methoxydibenzoylmethane",
     "inci": "Butyl Methoxydibenzoylmethane",
-    "aliases": ["Avobenzone", "Avobenzon"],
+    "aliases": [
+      "Avobenzone",
+      "Avobenzon"
+    ],
     "trName": "Avobenzon (Organik UVA Filtresi)",
     "category": "UV Filtresi",
     "role": "Yaşlanma ve leke kaynaklı uzun dalga UVA ışınlarını emen kimyasal filtre",
@@ -1360,7 +1661,10 @@
   {
     "slug": "ethylhexyl-salicylate",
     "inci": "Ethylhexyl Salicylate",
-    "aliases": ["Octisalate", "Oktisalat"],
+    "aliases": [
+      "Octisalate",
+      "Oktisalat"
+    ],
     "trName": "Etilheksil Salisilat (Organik UVB Filtresi)",
     "category": "UV Filtresi",
     "role": "SPF değerini destekleyen ve diğer UV filtrelerini çözen organik filtre",
@@ -1374,21 +1678,26 @@
   {
     "slug": "methylene-bis-benzotriazolyl-tetramethylbutylphenol",
     "inci": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol",
-    "aliases": ["Tinosorb M", "Bisoctrizole", "Drometrizole Trisiloxane", "Mexoryl XL", "Phenylene Bis-Diphenyltriazine", "TriAsorB"],
-    "trName": "Tinosorb M / Yeni Nesil Geniş Spektrum UV Filtresi",
+    "aliases": [
+      "Tinosorb M",
+      "Bisoctrizole"
+    ],
+    "trName": "Tinosorb M (Geniş Spektrumlu Hibrit UV Filtresi)",
     "category": "UV Filtresi",
-    "role": "Hem UVA hem UVB ve yüksek enerjili görünür ışığa karşı fotostabil koruma",
+    "role": "Mikro-partikül yapısıyla UVA ve UVB ışınlarını hem emen hem yansıtan fotostabil filtre",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": false,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Avrupa dermokozmetik güneş koruyucularında kullanılan yüksek molekül ağırlıklı modern UV filtresidir; cilt emilimi çok düşüktür ancak hamilelikte hekim görüşü veya mineral filtre tercih edilir."
+    "note": "Yüksek molekül ağırlığı sayesinde cilt emilimi son derece düşük olan modern Avrupa UV filtresidir; hamilelik döneminde ise ilk tercih olarak mineral filtreler veya hekim görüşü önerilir."
   },
   {
     "slug": "dicaprylyl-carbonate",
     "inci": "Dicaprylyl Carbonate",
-    "aliases": ["Diisopropyl Sebacate", "Pentaerythrityl Tetraethylhexanoate", "Isohexadecane"],
+    "aliases": [
+      "Dikaprilil Karbonat"
+    ],
     "trName": "Dikaprilil Karbonat (Hafif Kuru Yağ Yumuşatıcısı)",
     "category": "Yumuşatıcı",
     "role": "Yağlı his bırakmadan kadifemsi yayılım sağlayan hafif ester yumuşatıcı",
@@ -1402,7 +1711,10 @@
   {
     "slug": "oryza-sativa-starch",
     "inci": "Oryza Sativa Starch",
-    "aliases": ["Rice Starch", "Pirinç Nişastası"],
+    "aliases": [
+      "Rice Starch",
+      "Pirinç Nişastası"
+    ],
     "trName": "Pirinç Nişastası (Doğal Matlaştırıcı)",
     "category": "Kıvam Artırıcı",
     "role": "Fazla sebumu emen ve pudramsı dokunuş veren bitkisel nişasta",
@@ -1416,7 +1728,9 @@
   {
     "slug": "sodium-methyl-cocoyl-taurate",
     "inci": "Sodium Methyl Cocoyl Taurate",
-    "aliases": ["Sodium Lauroyl Methyl Isethionate", "Cocamidopropyl Hydroxysultaine", "Lauryl Betaine", "Laureth-5 Carboxylic Acid", "Sodium Hydrolyzed Potato Starch Dodecenylsuccinate"],
+    "aliases": [
+      "Sodyum Metil Kokoil Taurat"
+    ],
     "trName": "Sodyum Metil Kokoil Taurat (Nazik Sülfatsız Temizleyici)",
     "category": "Yüzey Aktif",
     "role": "Cilt bariyerini kurutmadan kremsi köpük üreten amino asit bazlı temizleyici",
@@ -1430,35 +1744,42 @@
   {
     "slug": "zinc-coceth-sulfate",
     "inci": "Zinc Coceth Sulfate",
-    "aliases": ["Laureth-7", "Potassium Oleate"],
-    "trName": "Yumuşatılmış Temizleyici Yüzey Aktif",
+    "aliases": [
+      "Çinko Koket Sülfat"
+    ],
+    "trName": "Çinko Koket Sülfat (Sebum Dengeleyici Nazik Temizleyici)",
     "category": "Yüzey Aktif",
-    "role": "Yağ ve kiri çözerek suyla kolayca durulanmasını sağlayan temizleyici ajan",
+    "role": "Yağlı ve akneye eğilimli ciltleri tahriş etmeden arındıran çinko tuzlu yüzey aktif",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Klasik sert sülfatlara kıyasla cilt toleransı yükseltilmiş veya bitkisel yağ sabunlarıyla dengelenmiş durulanan temizleyici bileşenidir."
+    "note": "Klasik sert sülfatlara kıyasla cilt ve göz toleransı belirgin biçimde yumuşatılmış, aynı zamanda çinko içeriğiyle aşırı sebumu dengeleyen dermokozmetik temizleyici ajandır."
   },
   {
     "slug": "polyglyceryl-4-caprate",
     "inci": "Polyglyceryl-4 Caprate",
-    "aliases": ["Polyglyceryl-2 Sesquiisostearate", "Isoceteth-20", "Ceteareth-60 Myristyl Glycol", "Behentrimonium Methosulfate"],
-    "trName": "Poligliseril Ester (Nazik Emülgatör & Yumuşatıcı)",
+    "aliases": [
+      "Poligliseril-4 Kaprat"
+    ],
+    "trName": "Poligliseril-4 Kaprat (PEG İçermeyen Nazik Çözündürücü)",
     "category": "Emülgatör",
-    "role": "Su bazlı serum ve kremlerde yağda çözünen maddeleri homojen dağıtan yardımcı",
+    "role": "Su bazlı jel ve toniklerde yağda çözünen bileşenleri homojen dağıtan bitkisel ester",
     "risk": "low",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "PEG içermeyen bitkisel esterler veya hafif emülsiyon dengeleyiciler olarak formülün ayrışmasını önler ve yumuşak sürüm sağlar."
+    "note": "Bitkisel gliserin ve kaprik asitten elde edilen PEG'siz yumuşak emülgatördür; göz çevresi jelleri ve hassas temizleyicilerde cildi yormadan pürüzsüz doku sağlar."
   },
   {
     "slug": "dimethyl-isosorbide",
     "inci": "Dimethyl Isosorbide",
-    "aliases": ["Ethoxydiglycol", "Ethyl Hexanediol", "PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin", "Methyl Gluceth-20"],
+    "aliases": [
+      "DMI",
+      "Dimetil İzosorbit"
+    ],
     "trName": "Dimetil İzosorbit (Aktif Taşıyıcı Çözücü)",
     "category": "Çözücü",
     "role": "Etken maddelerin çözünürlüğünü ve cilde nüfuzunu artıran yüksek saflıkta çözücü",
@@ -1472,7 +1793,9 @@
   {
     "slug": "hydroxyacetophenone",
     "inci": "Hydroxyacetophenone",
-    "aliases": ["SymSave H"],
+    "aliases": [
+      "SymSave H"
+    ],
     "trName": "Hidroksiasetofenon (Antioksidan Stabilizatör)",
     "category": "Antioksidan",
     "role": "Yatıştırıcı antioksidan ve koruyucu sistem güçlendirici",
@@ -1486,7 +1809,9 @@
   {
     "slug": "chlorphenesin",
     "inci": "Chlorphenesin",
-    "aliases": ["Dehydroacetic Acid", "Cetylpyridinium Chloride"],
+    "aliases": [
+      "Klorfenezin"
+    ],
     "trName": "Klorfenezin (Kozmetik Koruyucu)",
     "category": "Koruyucu",
     "role": "Su bazlı krem ve serumlarda mikrobiyal bozulmayı önleyen koruyucu",
@@ -1500,7 +1825,9 @@
   {
     "slug": "benzyl-alcohol",
     "inci": "Benzyl Alcohol",
-    "aliases": ["Benzil Alkol"],
+    "aliases": [
+      "Benzil Alkol"
+    ],
     "trName": "Benzil Alkol (Koruyucu)",
     "category": "Koruyucu",
     "role": "Doğal ve dermokozmetik formüllerde onaylı koruyucu bileşen",
@@ -1514,8 +1841,11 @@
   {
     "slug": "tromethamine",
     "inci": "Tromethamine",
-    "aliases": ["Triethanolamine", "Aminomethyl Propanol", "Trisodium Ethylenediamine Disuccinate"],
-    "trName": "Trometamin (pH ve Stabilite Düzenleyici)",
+    "aliases": [
+      "TRIS",
+      "Trometamin"
+    ],
+    "trName": "Trometamin (pH Tamponlayıcı)",
     "category": "pH Düzenleyici",
     "role": "Asitli veya jel formüllerin pH değerini ciltle uyumlu aralıkta sabitleyen tamponlayıcı",
     "risk": "low",
@@ -1524,5 +1854,2486 @@
     "fragrance": false,
     "dryingAlcohol": false,
     "note": "Karbomer jellerinin kıvam alması ve AHA toniklerinin aşırı keskin pH değerlerinin dengelenmesi için çok düşük oranda kullanılır."
+  },
+  {
+    "slug": "hyaluronic-acid",
+    "inci": "Hyaluronic Acid",
+    "aliases": [
+      "Hyaluronan",
+      "Hyaluronik Asit"
+    ],
+    "trName": "Hyaluronik Asit",
+    "category": "Nemlendirici",
+    "role": "Yüzey nemini hapseden ve bariyer konforunu artıran doğal polisakkarit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildin kendi hücre dışı matrisinde doğal olarak bulunan güçlü su tutucu moleküldür; tüm cilt tiplerinde yağlandırmadan nem dolgunluğu sağlar."
+  },
+  {
+    "slug": "hydrolyzed-hyaluronic-acid",
+    "inci": "Hydrolyzed Hyaluronic Acid",
+    "aliases": [
+      "Low Molecular Weight Hyaluronic Acid",
+      "Hidrolize Hyaluronik Asit"
+    ],
+    "trName": "Hidrolize Hyaluronik Asit (Düşük Moleküllü)",
+    "category": "Nemlendirici",
+    "role": "Üst derinin daha alt katmanlarına inebilen küçük moleküllü nem tutucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Enzimatik olarak küçültülmüş hyaluronik asit zincirleridir; standart sodyum hyaluronatla birlikte kullanıldığında çok katmanlı nemlendirme ve ince çizgi dolgunluğu sunar."
+  },
+  {
+    "slug": "ceramide-eop",
+    "inci": "Ceramide EOP",
+    "aliases": [
+      "Ceramide 1",
+      "Seramid EOP"
+    ],
+    "trName": "Seramid EOP",
+    "category": "Bariyer Onarıcı",
+    "role": "Lipit katmanlarını birbirine bağlayan temel bariyer seramidi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Eskiden Seramid 1 olarak adlandırılan uzun zincirli seramid türüdür; Seramid NP ve AP ile birlikte cilt bariyerinin su kaybına karşı sızdırmazlığını güçlendirir."
+  },
+  {
+    "slug": "sphingosine",
+    "inci": "Sphingosine",
+    "aliases": [
+      "Sfingozin"
+    ],
+    "trName": "Sfingozin (Bariyer Lipidi Öncüsü)",
+    "category": "Bariyer Onarıcı",
+    "role": "Doğal seramid sentezini ve mikrobiyom dengesini destekleyen sfingolipit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Üst derinin koruyucu lipit yapısında doğal olarak yer alan yapıtaşıdır; hassas ve kuruluğa eğilimli ciltlerde bariyer direncini destekler."
+  },
+  {
+    "slug": "hydroxyethyl-urea",
+    "inci": "Hydroxyethyl Urea",
+    "aliases": [
+      "Hydrovance",
+      "Hidroksietil Üre"
+    ],
+    "trName": "Hidroksietil Üre",
+    "category": "Nemlendirici",
+    "role": "Yapışkanlık bırakmadan yoğun su tutan nazik üre türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Klasik ürenin nem bağlama gücünü soyucu veya batma yapıcı etki olmadan sunan modern hümektandır; hassas ve nemsiz cilt losyonlarında konforlu bir bitiş verir."
+  },
+  {
+    "slug": "sodium-carboxymethyl-beta-glucan",
+    "inci": "Sodium Carboxymethyl Beta-Glucan",
+    "aliases": [
+      "Sodyum Karboksimetil Beta-Glukan"
+    ],
+    "trName": "Sodyum Karboksimetil Beta-Glukan",
+    "category": "Yatıştırıcı",
+    "role": "Suda kolay çözünen, kızarıklık ve kuruluk karşıtı yatıştırıcı polisakkarit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Maya kaynaklı beta-glukanın su bazlı serum ve emülsiyonlarla uyumlu türevidir; çevresel strese maruz kalan hassas cilt bariyerini sakinleştirir."
+  },
+  {
+    "slug": "1-2-hexanediol",
+    "inci": "1,2-Hexanediol",
+    "aliases": [
+      "1,2-Heksandiol"
+    ],
+    "trName": "1,2-Heksandiol (Nemlendirici Çözücü)",
+    "category": "Nemlendirici",
+    "role": "İpeksi yayılım sağlayan hümektan çözücü ve koruyucu sistem destekleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Modern dermokozmetik ve Kore cilt bakım formüllerinde cildi nemlendirirken koruyucu ihtiyacını azaltmak için kullanılan yüksek toleranslı diol bileşenidir."
+  },
+  {
+    "slug": "caprylyl-glycol",
+    "inci": "Caprylyl Glycol",
+    "aliases": [
+      "1,2-Octanediol",
+      "Kaprilil Glikol"
+    ],
+    "trName": "Kaprilil Glikol",
+    "category": "Nemlendirici",
+    "role": "Cilt yumuşatıcı nem tutucu ve antimikrobiyal stabilite destekleyici",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel kaprilik asitten türetilen çok işlevli hümektandır; hem krem ve serumlara yumuşaklık verir hem de fenoksietanol gibi koruyucuların düşük oranda yeterli olmasını sağlar."
+  },
+  {
+    "slug": "hexylene-glycol",
+    "inci": "Hexylene Glycol",
+    "aliases": [
+      "2-Methyl-2,4-pentanediol",
+      "Heksilen Glikol"
+    ],
+    "trName": "Heksilen Glikol",
+    "category": "Çözücü",
+    "role": "Formül akışkanlığını ve aktif çözünürlüğünü düzenleyen yardımcı çözücü",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Temizleme jellerinde ve toniklerde yağda çözünen kirleri veya aktifleri homojenleştirmek için düşük oranda kullanılan yardımcı çözücüdür."
+  },
+  {
+    "slug": "alcohol",
+    "inci": "Alcohol",
+    "aliases": [
+      "Ethanol",
+      "Ethyl Alcohol",
+      "Etil Alkol"
+    ],
+    "trName": "Etil Alkol (Uçucu Alkol)",
+    "category": "Çözücü Alkol",
+    "role": "Bitkisel özleri çözen, hızlı buharlaşan ve yağ arındıran uçucu alkol",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": true,
+    "note": "Tonik ve akışkan sıvılarda anında ferahlık ve hızlı kuruma sağlar; ancak listenin ilk sıralarında yüksek oranda bulunduğunda kuru ve hassas cilt bariyerini gerebilir."
+  },
+  {
+    "slug": "isopropyl-alcohol",
+    "inci": "Isopropyl Alcohol",
+    "aliases": [
+      "Isopropanol",
+      "2-Propanol",
+      "İzopropil Alkol"
+    ],
+    "trName": "İzopropil Alkol (Kurutucu Çözücü Alkol)",
+    "category": "Çözücü Alkol",
+    "role": "Yağ çözücü ve hızlı uçucu teknik alkol",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": true,
+    "note": "Güçlü yağ sökücü yapısı nedeniyle cilt yüzeyindeki koruyucu lipitleri kurutabilir; yüz bakımında bariyeri hassas ve kuru ciltlerin kaçınması önerilir."
+  },
+  {
+    "slug": "capryloyl-salicylic-acid",
+    "inci": "Capryloyl Salicylic Acid",
+    "aliases": [
+      "LHA",
+      "Lipo Hydroxy Acid",
+      "Kapriloil Salisilik Asit"
+    ],
+    "trName": "Kapriloil Salisilik Asit (LHA)",
+    "category": "Eksfoliyan",
+    "role": "Klasik BHA'ya göre daha yavaş ve nazik nüfuz eden yağda çözünür gözenek soyucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Salisilik asidin yağ zinciri eklenmiş lipofilik türevidir; cilt pH'ına yakın aralıkta hücre hücre mikro-eksfoliasyon sağlar, hamilelik döneminde salisilat türevi olduğu için hekime danışılmalıdır."
+  },
+  {
+    "slug": "betaine-salicylate",
+    "inci": "Betaine Salicylate",
+    "aliases": [
+      "Betain Salisilat"
+    ],
+    "trName": "Betain Salisilat (Nazik BHA Türevi)",
+    "category": "Eksfoliyan",
+    "role": "Nemlendirici betain ile dengelenmiş, hassas cilt uyumlu gözenek arındırıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Salisilik asidin şeker pancarı türevli betain ile birleştirilmiş yumuşak formudur; siyah nokta ve sebum kontrolü sunarken hamilelik döneminde salisilat içeriği nedeniyle danışarak kullanılmalıdır."
+  },
+  {
+    "slug": "sodium-lactate",
+    "inci": "Sodium Lactate",
+    "aliases": [
+      "Sodyum Laktat"
+    ],
+    "trName": "Sodyum Laktat (Doğal Nem Faktörü Tuzu)",
+    "category": "Nemlendirici",
+    "role": "Cildin kendi Doğal Nemlendirici Faktöründe (NMF) bulunan su bağlayıcı ve pH tamponu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Laktik asidin nötralize edilmiş sodyum tuzudur; soyucu asit gibi davranmaz, aksine cildin su tutma kapasitesini güçlü biçimde artırır."
+  },
+  {
+    "slug": "ammonium-lactate",
+    "inci": "Ammonium Lactate",
+    "aliases": [
+      "Amonyum Laktat"
+    ],
+    "trName": "Amonyum Laktat",
+    "category": "Nemlendirici",
+    "role": "Çok kuru ve pürüzlü cilt yüzeyini yumuşatan nemlendirici laktat tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Özellikle yoğun kuruluk, pullanma ve keratozis pilaris (tavuk derisi görünümü) hedefli vücut losyonlarında sertleşmiş üst deriyi nemlendirerek yumuşatır."
+  },
+  {
+    "slug": "3-o-ethyl-ascorbic-acid",
+    "inci": "3-O-Ethyl Ascorbic Acid",
+    "aliases": [
+      "Ethyl Ascorbic Acid",
+      "Etil Askorbik Asit"
+    ],
+    "trName": "Etil Askorbik Asit (Stabil C Vitamini Türevi)",
+    "category": "Antioksidan",
+    "role": "Hem suda hem yağda çözünebilen, oksidasyona dayanıklı leke karşıtı C vitamini",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf askorbik aside göre ışık ve havaya çok daha dayanıklıdır; daha nötr pH'ta çalıştığı için hassas ciltlerde batma riski düşüktür ve ton eşitlemede etkilidir."
+  },
+  {
+    "slug": "sodium-ascorbyl-phosphate",
+    "inci": "Sodium Ascorbyl Phosphate",
+    "aliases": [
+      "SAP",
+      "Sodyum Askorbil Fosfat"
+    ],
+    "trName": "Sodyum Askorbil Fosfat (Nazik C Vitamini Türevi)",
+    "category": "Antioksidan",
+    "role": "Akneye yatkın ve hassas ciltlerle uyumlu, suda çözünür antioksidan C vitamini tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltte enzimlerle aktif C vitaminine dönüşür; hem aydınlatıcı antioksidan koruma sunar hem de sebum oksidasyonunu azaltarak sivilce eğilimli ciltleri destekler."
+  },
+  {
+    "slug": "ascorbyl-glucoside",
+    "inci": "Ascorbyl Glucoside",
+    "aliases": [
+      "AA2G",
+      "Askorbil Glukozit"
+    ],
+    "trName": "Askorbil Glukozit (Stabil C Vitamini Türevi)",
+    "category": "Antioksidan",
+    "role": "Glikozla stabilize edilmiş, kademeli salınımlı aydınlatıcı antioksidan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Su bazlı serumlarda bozulmadan uzun süre stabil kalan C vitamini türevidir; cildi tahriş etmeden ışıltı ve serbest radikal koruması sağlar."
+  },
+  {
+    "slug": "retinal",
+    "inci": "Retinal",
+    "aliases": [
+      "Retinaldehyde",
+      "Retinaldehit"
+    ],
+    "trName": "Retinal (Retinaldehit)",
+    "category": "Aktif Bileşen",
+    "role": "Retinole göre tek dönüşüm adımıyla çalışan hızlı hücre yenileyici retinoid",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltte retinoik aside retinolden daha hızlı dönüşen güçlü A vitamini türevidir; yalnızca gece kademeli alıştırmayla ve gündüz SPF 50 ile kullanılmalı, hamilelikte kesinlikle kaçınılmalıdır."
+  },
+  {
+    "slug": "retinyl-palmitate",
+    "inci": "Retinyl Palmitate",
+    "aliases": [
+      "Vitamin A Palmitate",
+      "Retinil Palmitat"
+    ],
+    "trName": "Retinil Palmitat (A Vitamini Esteri)",
+    "category": "Aktif Bileşen",
+    "role": "Düşük tahriş potansiyelli, antioksidan özellikli başlangıç seviyesi retinoid esteri",
+    "risk": "med",
+    "comedogenic": 1,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf retinole kıyasla çok daha yumuşak etkilidir ancak A vitamini türevi olduğu için hamilelik ve emzirme dönemindeki bakım rutinlerinde önerilmez."
+  },
+  {
+    "slug": "hydroxypinacolone-retinoate",
+    "inci": "Hydroxypinacolone Retinoate",
+    "aliases": [
+      "HPR",
+      "Granactive Retinoid",
+      "Hidroksipinakolon Retinoat"
+    ],
+    "trName": "Hidroksipinakolon Retinoat (HPR / Yeni Nesil Retinoid)",
+    "category": "Aktif Bileşen",
+    "role": "Dönüşüm gerektirmeden çalışan, soyulma riski düşük modern retinoid esteri",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Klasik retinole göre daha az kuruluk ve kızarıklık yaparak ince çizgi ve gözenek bakımı sunar; tüm retinoidler gibi gece uygulanmalı ve hamilelikte kullanılmamalıdır."
+  },
+  {
+    "slug": "arbutin",
+    "inci": "Arbutin",
+    "aliases": [
+      "Beta-Arbutin",
+      "Beta Arbutin"
+    ],
+    "trName": "Arbutin (Beta-Arbutin)",
+    "category": "Aktif Bileşen",
+    "role": "Ayıüzümü bitkisi kaynaklı tirozinaz baskılayıcı leke karşıtı aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Koyu leke ve ton eşitsizliği görünümünü aydınlatmaya yardımcı olur; hidrokinon glikoziti yapısı nedeniyle hamilelik ve emzirme döneminde kaçınılması önerilir."
+  },
+  {
+    "slug": "potassium-azeloyl-diglycinate",
+    "inci": "Potassium Azeloyl Diglycinate",
+    "aliases": [
+      "PAD",
+      "Azeclair",
+      "Potasyum Azeloil Diglisinat"
+    ],
+    "trName": "Potasyum Azeloil Diglisinat (Azelaik Asit Türevi)",
+    "category": "Aktif Bileşen",
+    "role": "Suda çözünür, kızarıklık yatıştırıcı ve sebum dengeleyici yeni nesil aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Azelaik asidin glisin amino asidiyle birleştirilmiş hafif, su bazlı formudur; pütürlü doku yaratmadan parlama, kızarıklık ve leke görünümünü dengeler."
+  },
+  {
+    "slug": "zinc-gluconate",
+    "inci": "Zinc Gluconate",
+    "aliases": [
+      "Çinko Glukonat"
+    ],
+    "trName": "Çinko Glukonat",
+    "category": "Aktif Bileşen",
+    "role": "Sebum dengeleyici, yatıştırıcı ve onarım destekleyici organik çinko tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hem yağlı cilt temizleyicilerinde aşırı parlamayı kontrol etmek hem de onarıcı kremlerde kızarıklık ve tahrişi sakinleştirmek için güvenle kullanılır."
+  },
+  {
+    "slug": "palmitoyl-tetrapeptide-7",
+    "inci": "Palmitoyl Tetrapeptide-7",
+    "aliases": [
+      "Palmitoil Tetrapeptit-7"
+    ],
+    "trName": "Palmitoil Tetrapeptit-7 (Yatıştırıcı Sinyal Peptidi)",
+    "category": "Aktif Bileşen",
+    "role": "Mikro-hassasiyet kaynaklı elastikiyet kaybını azaltan dörtlü amino asit zinciri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Genellikle Palmitoyl Tripeptide-1 ile birlikte (Matrixyl 3000 ikilisi olarak) yaşlanma karşıtı serumlarda cilt sıkılığını ve bariyer konforunu destekler."
+  },
+  {
+    "slug": "acetyl-hexapeptide-8",
+    "inci": "Acetyl Hexapeptide-8",
+    "aliases": [
+      "Argireline",
+      "Acetyl Hexapeptide-3",
+      "Asetil Hekzapeptit-8"
+    ],
+    "trName": "Asetil Hekzapeptit-8 (Argireline / Mimik Peptidi)",
+    "category": "Aktif Bileşen",
+    "role": "Alın ve göz çevresi mimik çizgilerinin görünümünü yumuşatan biyomimetik peptit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Tahriş yapmayan su bazlı bir nöropeptittir; nemlendirici bazlarla birlikte düzenli kullanımda yüzeysel ifade çizgilerinin daha pürüzsüz görünmesine yardımcı olur."
+  },
+  {
+    "slug": "copper-tripeptide-1",
+    "inci": "Copper Tripeptide-1",
+    "aliases": [
+      "GHK-Cu",
+      "Bakır Peptit",
+      "Bakır Tripeptit-1"
+    ],
+    "trName": "Bakır Tripeptit-1 (GHK-Cu / Onarıcı Bakır Peptit)",
+    "category": "Aktif Bileşen",
+    "role": "Doku onarımı, bariyer yenilenmesi ve sıkılık sinyali veren bakır bağlı peptit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güçlü bir onarıcı ve yaşlanma karşıtı aktiftir; yapısının bozulmaması için düşük pH'lı direkt asitler (AHA/BHA) ve saf askorbik asitle aynı öğünde katmanlanmamalıdır."
+  },
+  {
+    "slug": "tocopheryl-acetate",
+    "inci": "Tocopheryl Acetate",
+    "aliases": [
+      "Vitamin E Acetate",
+      "Tokoferil Asetat"
+    ],
+    "trName": "Tokoferil Asetat (Stabil E Vitamini Esteri)",
+    "category": "Antioksidan",
+    "role": "Oksidasyona dayanıklı antioksidan ve bariyer yumuşatıcı E vitamini formu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf tokoferole kıyasla raf ömrü boyunca çok daha uzun süre stabil kalan ester formudur; cildi serbest radikallere karşı korur ve nem kaybını azaltır."
+  },
+  {
+    "slug": "tocopheryl-glucoside",
+    "inci": "Tocopheryl Glucoside",
+    "aliases": [
+      "Tokoferil Glukozit"
+    ],
+    "trName": "Tokoferil Glukozit (Ön-E Vitamini Türevi)",
+    "category": "Antioksidan",
+    "role": "Güneş koruyucularda kademeli serbest radikal kalkanı sunan fotostabil E vitamini",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt enzimleriyle yavaşça aktif E vitaminine dönüşerek özellikle dermokozmetik güneş kremlerinde uzun süreli fotokoruyucu antioksidan destek sağlar."
+  },
+  {
+    "slug": "asiaticoside",
+    "inci": "Asiaticoside",
+    "aliases": [
+      "Asiatikozit"
+    ],
+    "trName": "Asiatikozit (Centella Aktif Molekülü)",
+    "category": "Bariyer Onarıcı",
+    "role": "Centella Asiatica bitkisinden saflaştırılan kolajen ve bariyer onarıcı triterpen",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Madekasositle birlikte Cica kremlerinin kalbini oluşturan izole aktif bileşendir; kızarıklık, hassasiyet ve bariyer hasarında hızlı yatıştırma sunar."
+  },
+  {
+    "slug": "centella-asiatica-leaf-water",
+    "inci": "Centella Asiatica Leaf Water",
+    "aliases": [
+      "Cica Leaf Water",
+      "Centella Yaprak Suyu"
+    ],
+    "trName": "Centella Asiatica Yaprak Suyu",
+    "category": "Yatıştırıcı",
+    "role": "Kızarık ve hassas ciltleri ağırlaştırmadan sakinleştiren bitkisel hidrosol baz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yatıştırıcı tonik ve serumlarda saf su yerine veya suyla birlikte kullanılan, yağlı ve akneye yatkın ciltlerle tam uyumlu Cica yaprak suyudur."
+  },
+  {
+    "slug": "chamomilla-recutita-flower-extract",
+    "inci": "Chamomilla Recutita Flower Extract",
+    "aliases": [
+      "Matricaria Recutita Flower Extract",
+      "Chamomilla Recutita (Matricaria) Flower Extract",
+      "Papatya Özü"
+    ],
+    "trName": "Alman Papatyası Çiçeği Özü",
+    "category": "Yatıştırıcı",
+    "role": "Doğal bisabolol ve flavonoid içeren hassasiyet karşıtı çiçek özütü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hassas cilt toniklerinden hipoalerjenik bebek ürünlerine kadar kızarıklık ve gerginlik hissini yatıştırmak için kullanılan nazik botanik özdür."
+  },
+  {
+    "slug": "aloe-barbadensis-leaf-extract",
+    "inci": "Aloe Barbadensis Leaf Extract",
+    "aliases": [
+      "Aloe Vera Extract",
+      "Aloe Vera Yaprak Özü"
+    ],
+    "trName": "Aloe Vera Yaprak Özü",
+    "category": "Yatıştırıcı",
+    "role": "Cildi nemlendiren ve temizleyicilerin kurutucu etkisini yumuşatan bitkisel öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Aloe vera yaprağından elde edilen polisakkarit zengini özüttür; hem cilt bakımında hem de hassas cilt uyumlu temizlik ürünlerinde bariyer konforunu korur."
+  },
+  {
+    "slug": "aloe-barbadensis-leaf-water",
+    "inci": "Aloe Barbadensis Leaf Water",
+    "aliases": [
+      "Aloe Vera Leaf Water",
+      "Aloe Vera Yaprak Hidrosolü"
+    ],
+    "trName": "Aloe Vera Yaprak Hidrosolü",
+    "category": "Yatıştırıcı",
+    "role": "Asitli tonik ve serumlarda tahrişi dengeleyen su kadar hafif yatıştırıcı baz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Eksfoliyan toniklerde ve su bazlı nemlendiricilerde gözenek tıkamadan ferahlatıcı nem desteği sağlamak amacıyla tercih edilir."
+  },
+  {
+    "slug": "aloe-barbadensis-leaf-juice-powder",
+    "inci": "Aloe Barbadensis Leaf Juice Powder",
+    "aliases": [
+      "Aloe Vera Tozu"
+    ],
+    "trName": "Aloe Vera Yaprak Suyu Tozu",
+    "category": "Yatıştırıcı",
+    "role": "Konsantre kurutulmuş formda yatıştırıcı ve nem tutucu aloe vera bileşeni",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Suyunun uçurulmasıyla elde edildiği için içerik listesinin alt sıralarında çok düşük oranda yer alsa dahi yüksek miktarda aloe vera jelini temsil eder."
+  },
+  {
+    "slug": "isopropyl-palmitate",
+    "inci": "Isopropyl Palmitate",
+    "aliases": [
+      "İzopropil Palmitat"
+    ],
+    "trName": "İzopropil Palmitat",
+    "category": "Yumuşatıcı",
+    "role": "Kremlere kolay sürüm ve yumuşaklık veren, yüksek komedojenik ester",
+    "risk": "med",
+    "comedogenic": 4,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kuru vücut derisinde hızlı yumuşaklık sağlar ancak gözenek tıkama potansiyeli yüksek (4/5) olduğundan yağlı ve sivilceye yatkın yüz derisinde önerilmez."
+  },
+  {
+    "slug": "myristyl-myristate",
+    "inci": "Myristyl Myristate",
+    "aliases": [
+      "Miristil Miristat"
+    ],
+    "trName": "Miristil Miristat",
+    "category": "Yumuşatıcı",
+    "role": "Zengin, kadifemsi krem dokusu veren fakat gözenek tıkayabilen mum esteri",
+    "risk": "med",
+    "comedogenic": 5,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çok kuru cilt kremlerinde besleyici kıvam oluşturur; ancak 5/5 komedojenik derecesi nedeniyle akne ve kapalı komedona eğilimli ciltler yüz bölgesinde kaçınmalıdır."
+  },
+  {
+    "slug": "cyclopentasiloxane",
+    "inci": "Cyclopentasiloxane",
+    "aliases": [
+      "Cyclomethicone",
+      "Decamethylcyclopentasiloxane",
+      "Siklopentasiloksan"
+    ],
+    "trName": "Siklopentasiloksan (Uçucu İpeksi Silikon)",
+    "category": "Yumuşatıcı",
+    "role": "Sürümü kolaylaştırıp cilt yüzeyinden ağırlık bırakmadan buharlaşan hafif silikon",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güneş kremleri ve serumların pürüzsüzce dağılmasını sağladıktan sonra uçarak gözenek içinde birikmez; yağlı his bırakmayan ipeksi bir bitiş sunar."
+  },
+  {
+    "slug": "dimethicone-crosspolymer",
+    "inci": "Dimethicone Crosspolymer",
+    "aliases": [
+      "Dimetikon Çapraz Polimeri"
+    ],
+    "trName": "Dimetikon Çapraz Polimeri (Kadifemsi Silikon Elastomer)",
+    "category": "Kıvam Artırıcı",
+    "role": "İnce çizgileri optik olarak yumuşatan ve parlamayı dengeleyen silikon jel ağı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Göz jelleri ve su bazlı nemlendiricilerde yapışkanlığı gidererek pürüzsüz, mat-kadifemsi bir doku oluşturur ve gözenekleri tıkamaz."
+  },
+  {
+    "slug": "paraffinum-liquidum",
+    "inci": "Paraffinum Liquidum",
+    "aliases": [
+      "Mineral Oil",
+      "Liquid Paraffin",
+      "Mineral Yağ",
+      "Sıvı Parafin"
+    ],
+    "trName": "Mineral Yağ (Sıvı Parafin)",
+    "category": "Yumuşatıcı",
+    "role": "Transepidermal su kaybını önleyen, inert ve hipoalerjenik bariyer koruyucu yağ",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Farmasötik saflıktaki mineral yağ okside olmaz ve alerji tetikleme riski bitkisel yağlardan düşüktür; atopik ve çok kuru cilt kremlerinde güvenli nem kalkanı kurar."
+  },
+  {
+    "slug": "cera-microcristallina",
+    "inci": "Cera Microcristallina",
+    "aliases": [
+      "Microcrystalline Wax",
+      "Mikrokristalin Mum"
+    ],
+    "trName": "Mikrokristalin Mum",
+    "category": "Yumuşatıcı",
+    "role": "Yoğun merhem ve dudak kremlerinde su kaybını kilitleyen esnek koruyucu mum",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Formülün yağ ve su fazlarının ayrışmasını önlerken soğuk ve kuruluğa karşı cilt yüzeyinde koruyucu bir bariyer oluşturur."
+  },
+  {
+    "slug": "cetyl-alcohol",
+    "inci": "Cetyl Alcohol",
+    "aliases": [
+      "Hexadecanol",
+      "1-Hexadecanol",
+      "Setil Alkol"
+    ],
+    "trName": "Setil Alkol (Faydalı Yağ Alkolü)",
+    "category": "Yumuşatıcı",
+    "role": "Cildi kurutmayan, kremlere yumuşaklık ve kadifemsi kıvam veren bitkisel yağ alkolü",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "İsmindeki 'alkol' ifadesi kimyasal yapısından gelir; uçucu/kurutucu alkol değildir. Aksine hassas ve kuru cilt kremlerinde bariyeri yumuşatan klasik bir bileşendir."
+  },
+  {
+    "slug": "stearyl-alcohol",
+    "inci": "Stearyl Alcohol",
+    "aliases": [
+      "Octadecanol",
+      "1-Octadecanol",
+      "Stearil Alkol"
+    ],
+    "trName": "Stearil Alkol (Faydalı Yağ Alkolü)",
+    "category": "Yumuşatıcı",
+    "role": "Emülsiyonları stabilize eden ve nemi cilde hapseden uzun zincirli yağ alkolü",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel stearik asitten elde edilen, cildi asla kurutmayan yumuşatıcı yağ alkolüdür; nemlendiricilere kaygan ve pürüzsüz bir sürüm kazandırır."
+  },
+  {
+    "slug": "behenyl-alcohol",
+    "inci": "Behenyl Alcohol",
+    "aliases": [
+      "Docosanol",
+      "Behenil Alkol"
+    ],
+    "trName": "Behenil Alkol (Bariyer Dostu Yağ Alkolü)",
+    "category": "Yumuşatıcı",
+    "role": "Ağırlaştırmadan nemi koruyan, gözenek dostu uzun zincirli yağ alkolü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "22 karbonlu uzun zincir yapısı sayesinde diğer yağ alkollerine kıyasla komedojenik potansiyeli en düşük olan, hassas ve akneye yatkın ciltlerle uyumlu yumuşatıcıdır."
+  },
+  {
+    "slug": "myristyl-alcohol",
+    "inci": "Myristyl Alcohol",
+    "aliases": [
+      "Tetradecanol",
+      "Miristil Alkol"
+    ],
+    "trName": "Miristil Alkol (Yumuşatıcı Yağ Alkolü)",
+    "category": "Yumuşatıcı",
+    "role": "Krem dokusunu zenginleştiren ve cilt yüzeyini yumuşatan yağ alkolü",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Uçucu alkollerin aksine cildi kurutmaz; su-yağ emülsiyonlarına dengeli kıvam verir ve kuruluk kaynaklı pürüzlülüğü yumuşatır."
+  },
+  {
+    "slug": "acrylates-c10-30-alkyl-acrylate-crosspolymer",
+    "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+    "aliases": [
+      "Akrilat Çapraz Polimeri"
+    ],
+    "trName": "Akrilat / C10-30 Alkil Akrilat Çapraz Polimeri",
+    "category": "Kıvam Artırıcı",
+    "role": "Yağsız jel krem ve güneş koruyucularda homojen dağılım sağlayan kıvamlaştırıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çok düşük oranlarda dahi su ve yağ damlacıklarını bir arada tutarak akışkan losyonlara ferah, gözenek tıkamayan bir jel dokusu kazandırır."
+  },
+  {
+    "slug": "sodium-polyacrylate",
+    "inci": "Sodium Polyacrylate",
+    "aliases": [
+      "Sodyum Poliakrilat"
+    ],
+    "trName": "Sodyum Poliakrilat (Jel Kıvamlaştırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Su tutma kapasitesi yüksek, ipeksi jel dokusu oluşturan stabilizatör polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Özellikle esans ve jel kremlerde ağır yağlara gerek kalmadan pürüzsüz, kaygan bir uygulama hissi vermek için kullanılır."
+  },
+  {
+    "slug": "glyceryl-stearate-se",
+    "inci": "Glyceryl Stearate SE",
+    "aliases": [
+      "Self-Emulsifying Glyceryl Stearate",
+      "Gliseril Stearat SE"
+    ],
+    "trName": "Gliseril Stearat SE (Öz-Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Ek yardımcıya gerek duymadan su ve yağ fazını birleştiren yumuşatıcı emülgatör",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Az miktarda potasyum/sodyum stearat içeren kendi kendine emülsifiye olabilen gliseril stearat formudur; kremlere mat ve yumuşak bir doku verir."
+  },
+  {
+    "slug": "peg-100-stearate",
+    "inci": "PEG-100 Stearate",
+    "aliases": [
+      "PEG-100 Stearat"
+    ],
+    "trName": "PEG-100 Stearat (Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Zengin nemlendirici kremlerin faz ayrışmasını önleyen klasik su-yağ emülgatörü",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çoğunlukla Glyceryl Stearate ile ikili olarak kullanılır; yüksek molekül ağırlığı sayesinde cilt yüzeyinde kalır ve tahriş yapmadan stabil krem yapısı kurar."
+  },
+  {
+    "slug": "ceteareth-20",
+    "inci": "Ceteareth-20",
+    "aliases": [
+      "Setearet-20"
+    ],
+    "trName": "Setearet-20 (Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Yağ alkolleriyle birlikte pürüzsüz losyon ve krem dokusu kuran emülgatör",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dermokozmetik bariyer kremlerinde yaygın kullanılan emülgatördür; tek başına değil fakat yoğun komedojenik yağlarla birleştiğinde çok yağlı ciltlerde dikkatli izlenmelidir."
+  },
+  {
+    "slug": "polysorbate-20",
+    "inci": "Polysorbate 20",
+    "aliases": [
+      "Tween 20",
+      "PEG-20 Sorbitan Laurate",
+      "Polisorbat 20"
+    ],
+    "trName": "Polisorbat 20 (Nazik Çözündürücü & Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Su bazlı tonik ve temizleyicilerde az miktardaki yağları berrak biçimde çözen yardımcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sorbitol türevli nazik bir iyonik olmayan yüzey aktiftir; tonik ve yüz yıkama jellerinde bulanıklığı ve faz ayrışmasını önler."
+  },
+  {
+    "slug": "ammonium-laureth-sulfate",
+    "inci": "Ammonium Laureth Sulfate",
+    "aliases": [
+      "ALES",
+      "Amonyum Lauret Sülfat"
+    ],
+    "trName": "Amonyum Lauret Sülfat (ALES)",
+    "category": "Yüzey Aktif",
+    "role": "Şampuan ve duş jellerinde bol köpük üreten anyonik temizleyici",
+    "risk": "med",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "SLS'ye göre daha büyük moleküllü ve daha az tahriş edici bir sülfat temizleyicisidir; ancak çok kuru veya atopik yüz derisinde sülfatsız alternatifler daha konforludur."
+  },
+  {
+    "slug": "coco-betaine",
+    "inci": "Coco-Betaine",
+    "aliases": [
+      "Koko-Betain"
+    ],
+    "trName": "Koko-Betain (Nazik Amfoterik Temizleyici)",
+    "category": "Yüzey Aktif",
+    "role": "Hindistan cevizi yağ asitlerinden elde edilen yumuşak köpük destekleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yüz yıkama jellerinde ana yüzey aktifin sertliğini kırmak, ince kremsi köpük oluşturmak ve durulama sonrası gerginliği azaltmak için kullanılır."
+  },
+  {
+    "slug": "decyl-glucoside",
+    "inci": "Decyl Glucoside",
+    "aliases": [
+      "Desil Glukozit"
+    ],
+    "trName": "Desil Glukozit (Ultra Nazik Şeker Temizleyicisi)",
+    "category": "Yüzey Aktif",
+    "role": "Mısır şekeri ve bitkisel yağ alkollerinden üretilen sülfatsız temizleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt bariyerinin lipitlerine zarar vermeden arındırma yaptığı için hassas yüz jelleri, günlük şampuanlar ve güneş kremlerinde (Tinosorb M dağıtıcısı olarak) yer alır."
+  },
+  {
+    "slug": "lauryl-glucoside",
+    "inci": "Lauryl Glucoside",
+    "aliases": [
+      "Lauril Glukozit"
+    ],
+    "trName": "Lauril Glukozit (Bitkisel Yüzey Aktif)",
+    "category": "Yüzey Aktif",
+    "role": "Köpük kalitesini ve kıvamı destekleyen şeker bazlı iyonik olmayan temizleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Biyobozunur alkil poliglukozit ailesindendir; göz ve cilt toleransı çok yüksek olduğu için sülfatsız temizleyicilerde güvenle tercih edilir."
+  },
+  {
+    "slug": "caprylyl-capryl-glucoside",
+    "inci": "Caprylyl/Capryl Glucoside",
+    "aliases": [
+      "Kaprilil/Kapril Glukozit"
+    ],
+    "trName": "Kaprilil / Kapril Glukozit (Misel Temizleyici)",
+    "category": "Yüzey Aktif",
+    "role": "Misel sularda ve nazik jellerde makyaj ile yağı çözen şeker türevli temizleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal ve hassas cilt formüllerinde hem yumuşak misel arındırıcı hem de bitkisel özleri su içinde berraklaştırıcı olarak görev yapar."
+  },
+  {
+    "slug": "sodium-cocoyl-isethionate",
+    "inci": "Sodium Cocoyl Isethionate",
+    "aliases": [
+      "SCI",
+      "Baby Foam",
+      "Sodyum Kokoil İzetiyonat"
+    ],
+    "trName": "Sodyum Kokoil İzetiyonat (SCI / İpeksi Syndet Temizleyici)",
+    "category": "Yüzey Aktif",
+    "role": "Sabun ve sülfat içermeden yoğun, kremsi köpük veren ultra nazik yüzey aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sektörde 'bebek köpüğü' olarak anılan hindistan cevizi türevli temizleyicidir; suyun sertliğinden etkilenmez ve yıkama sonrası cildi kurutmaz."
+  },
+  {
+    "slug": "sodium-lauroyl-sarcosinate",
+    "inci": "Sodium Lauroyl Sarcosinate",
+    "aliases": [
+      "Sodyum Lauroil Sarkozinat"
+    ],
+    "trName": "Sodyum Lauroil Sarkozinat (Amino Asit Türevli Temizleyici)",
+    "category": "Yüzey Aktif",
+    "role": "Fazla yağı ve güneş kremini bariyeri yormadan arındıran amino asit yüzey aktifi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sarkozin amino asidinden türetilen sülfatsız köpürtücüdür; normal, karma ve yağlı cilt temizleyicilerinde etkili ama nazik bir arındırma dengesi kurar."
+  },
+  {
+    "slug": "poloxamer-184",
+    "inci": "Poloxamer 184",
+    "aliases": [
+      "Poloksamer 184"
+    ],
+    "trName": "Poloksamer 184 (Misel Temizleyici Polimer)",
+    "category": "Yüzey Aktif",
+    "role": "Göz yakmadan makyaj ve kiri mıknatıs gibi hapseden misel oluşturucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Eczane tipi hassas misel suların (ör. Sensibio H2O) imza temizleyici moleküllerindendir; cilt lipitleriyle uyumlu yapısı sayesinde durulanmayan formüllerde yüksek tolerans sunar."
+  },
+  {
+    "slug": "disodium-laureth-sulfosuccinate",
+    "inci": "Disodium Laureth Sulfosuccinate",
+    "aliases": [
+      "Disodyum Lauret Sülfosüksinat"
+    ],
+    "trName": "Disodyum Lauret Sülfosüksinat (Sülfatsız Nazik Köpürtücü)",
+    "category": "Yüzey Aktif",
+    "role": "İsmine rağmen SLS/SLES sülfat grubundan olmayan, büyük moleküllü yumuşak temizleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Molekül boyutu büyük olduğu için üst deriye sızıp tahriş yaratmaz; hassas saç derisi şampuanlarında ve pH 5.5 yüz temizleyicilerinde sıkça kullanılır."
+  },
+  {
+    "slug": "sodium-lauryl-sulfoacetate",
+    "inci": "Sodium Lauryl Sulfoacetate",
+    "aliases": [
+      "SLSA",
+      "Sodyum Lauril Sülfoasetat"
+    ],
+    "trName": "Sodyum Lauril Sülfoasetat (SLSA / Nazik Köpürtücü)",
+    "category": "Yüzey Aktif",
+    "role": "SLS ile karıştırılmaması gereken, büyük moleküllü bariyer dostu temizleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hindistan cevizi ve palm yağ asitlerinden türetilen hidrofilik temizleyicidir; cildi germeden zengin köpük verir ve sülfatsız şampuanlarda güvenle kullanılır."
+  },
+  {
+    "slug": "stannous-fluoride",
+    "inci": "Stannous Fluoride",
+    "aliases": [
+      "Tin(II) Fluoride",
+      "Kalay Florür"
+    ],
+    "trName": "Kalay Florür (Stannous Fluoride)",
+    "category": "Aktif Bileşen",
+    "role": "Mine çürüğü, diş hassasiyeti ve plak bakterilerine karşı çok yönlü florür tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Diş macunlarında hem mineyi asit erozyonuna karşı güçlendiren hem de açık dentin kanallarını kapatarak sıcak-soğuk hassasiyetini azaltan klinik onaylı mineraldir."
+  },
+  {
+    "slug": "olaflur",
+    "inci": "Olaflur",
+    "aliases": [
+      "Amine Fluoride",
+      "Amin Florür"
+    ],
+    "trName": "Olaflur (Amin Florür)",
+    "category": "Aktif Bileşen",
+    "role": "Diş yüzeyine hızla tutunarak uzun süreli çürük kalkanı oluşturan organik florür",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yüzey aktif benzeri moleküler yapısı sayesinde diş aralarına homojen yayılır ve kalsiyum florür koruyucu tabakasının hızla oluşmasını destekler."
+  },
+  {
+    "slug": "diethylamino-hydroxybenzoyl-hexyl-benzoate",
+    "inci": "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+    "aliases": [
+      "Uvinul A Plus",
+      "DHHB"
+    ],
+    "trName": "Uvinul A Plus (Yeni Nesil Organik UVA Filtresi)",
+    "category": "UV Filtresi",
+    "role": "Leke ve foto-yaşlanma kaynaklı uzun dalga UVA ışınlarına karşı fotostabil filtre",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Avobenzonun aksine güneş altında bozulmadan saatlerce yüksek UVA koruması sunan modern Avrupa filtresidir; hamilelik ve emzirme döneminde ise mineral filtreler öncelikli önerilir."
+  },
+  {
+    "slug": "titanium-dioxide",
+    "inci": "Titanium Dioxide",
+    "aliases": [
+      "CI 77891",
+      "Titanyum Dioksit"
+    ],
+    "trName": "Titanyum Dioksit (Mineral UV Filtresi)",
+    "category": "UV Filtresi",
+    "role": "UVB ve kısa dalga UVA ışınlarını cilt yüzeyinden yansıtan fiziksel mineral kalkan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt tarafından emilmeyen inert yapısıyla hamilelik döneminde, bebeklerde, göz çevresinde ve rozasea eğilimli çok hassas ciltlerde en güvenli güneş koruyucu filtrelerdendir."
+  },
+  {
+    "slug": "homosalate",
+    "inci": "Homosalate",
+    "aliases": [
+      "Homomenthyl Salicylate",
+      "Homosalat"
+    ],
+    "trName": "Homosalat (Organik UVB Filtresi)",
+    "category": "UV Filtresi",
+    "role": "UVB ışınlarını emen ve diğer katı UV filtrelerini çözen klasik kimyasal filtre",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güneş kremlerinin kolay yayılmasına yardım eder ancak AB Bilimsel Komitesi konsantrasyon sınırlarını sıkılaştırmıştır; hamilelik döneminde mineral UV filtreleri tercih edilmelidir."
+  },
+  {
+    "slug": "benzophenone-3",
+    "inci": "Benzophenone-3",
+    "aliases": [
+      "Oxybenzone",
+      "Oksibenzon"
+    ],
+    "trName": "Oksibenzon (Benzofenon-3 / Eski Nesil UV Filtresi)",
+    "category": "UV Filtresi",
+    "role": "Yüksek alerji ve cilt emilimi nedeniyle kullanımı azalan eski nesil UV filtresi",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Foto-alerjik kontakt dermatit ve sistemik emilim kaygıları nedeniyle modern dermokozmetik güneş kremlerinde yerini Tinosorb/Uvinul veya mineral filtrelere bırakmıştır; hamilelikte kaçınılmalıdır."
+  },
+  {
+    "slug": "ethylhexyl-methoxycinnamate",
+    "inci": "Ethylhexyl Methoxycinnamate",
+    "aliases": [
+      "Octinoxate",
+      "Octyl Methoxycinnamate",
+      "Oktinoksat"
+    ],
+    "trName": "Oktinoksat (Etilheksil Metoksisinamat / UVB Filtresi)",
+    "category": "UV Filtresi",
+    "role": "İnce ve beyaz iz bırakmayan doku sağlayan klasik organik UVB filtresi",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kozmetik açıdan zarif bir sürüm sunsa da ışık altında stabilitesi yeni nesil filtrelere göre daha düşüktür; çok hassas ciltlerde ve hamilelik döneminde mineral filtreler önerilir."
+  },
+  {
+    "slug": "drometrizole-trisiloxane",
+    "inci": "Drometrizole Trisiloxane",
+    "aliases": [
+      "Mexoryl XL"
+    ],
+    "trName": "Mexoryl XL (Fotostabil UVA/UVB Filtresi)",
+    "category": "UV Filtresi",
+    "role": "Yağ fazında çözünerek suya dayanıklı geniş spektrum koruma kuran siloksan UV filtresi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güneş altında bozulmayan ve cilt toleransı yüksek modern dermokozmetik UV filtresidir; hamilelik ve emzirme rutininde ise mineral filtreli koruyucular ilk tercihtir."
+  },
+  {
+    "slug": "phenylene-bis-diphenyltriazine",
+    "inci": "Phenylene Bis-Diphenyltriazine",
+    "aliases": [
+      "TriAsorB"
+    ],
+    "trName": "TriAsorB (Mavi Işık & Geniş Spektrum UV Filtresi)",
+    "category": "UV Filtresi",
+    "role": "UVB, uzun UVA ve yüksek enerjili görünür mavi ışığa (HEV) karşı ultra geniş filtre",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt yüzeyinde kalacak biçimde tasarlanmış yeni nesil fotostabil organik filtredir; leke korumasında çok güçlüdür, hamilelik döneminde ise hekim görüşü veya mineral filtre önerilir."
+  },
+  {
+    "slug": "ethylhexylglycerin",
+    "inci": "Ethylhexylglycerin",
+    "aliases": [
+      "Octoxyglycerin",
+      "Etilheksilgliserin"
+    ],
+    "trName": "Etilheksilgliserin (Nemlendirici Koruyucu Destekleyici)",
+    "category": "Koruyucu",
+    "role": "Cildi yumuşatırken ana koruyucuların etkinliğini artıran gliserin türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Klasik sert bir koruyucu değil, cilt bakım hissi veren çok işlevli yardımcıdır; genellikle fenoksietanol ile eşleşerek düşük koruyucu oranıyla güvenli raf ömrü sağlar."
+  },
+  {
+    "slug": "sodium-benzoate",
+    "inci": "Sodium Benzoate",
+    "aliases": [
+      "E211",
+      "Sodyum Benzoat"
+    ],
+    "trName": "Sodyum Benzoat (Nazik Koruyucu Tuz)",
+    "category": "Koruyucu",
+    "role": "Asidik pH aralığındaki su bazlı ürünlerde küf ve bakteri önleyici koruyucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gıda ve doğal/organik sertifikalı kozmetiklerde en yaygın onaylı koruyucu tuzlardandır; düşük pH'lı temizleyicilerde ve toniklerde formül hijyenini korur."
+  },
+  {
+    "slug": "potassium-sorbate",
+    "inci": "Potassium Sorbate",
+    "aliases": [
+      "E202",
+      "Potasyum Sorbat"
+    ],
+    "trName": "Potasyum Sorbat (Nazik Koruyucu Tuz)",
+    "category": "Koruyucu",
+    "role": "Maya ve küf oluşumunu engelleyen, ciltle uyumlu sorbik asit tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çoğunlukla sodyum benzoat ile birlikte parabensiz dermokozmetik ve botanik formüllerin mikrobiyal güvenliğini sağlamak için düşük oranda kullanılır."
+  },
+  {
+    "slug": "methylchloroisothiazolinone",
+    "inci": "Methylchloroisothiazolinone",
+    "aliases": [
+      "MCI",
+      "MCI/MI",
+      "Kathon CG",
+      "Metilkloroizotiazolinon"
+    ],
+    "trName": "Metilkloroizotiazolinon (MCI)",
+    "category": "Koruyucu",
+    "role": "Yüksek alerjik kontakt dermatit potansiyelli izotiazolinon koruyucu",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "AB ve Türkiye mevzuatında durulanmayan kremlerde yasaklanmıştır; şampuan veya sıvı sabun gibi durulanan ürünlerde de hassas, egzamalı ciltlerin ve hamilelerin kaçınması önerilir."
+  },
+  {
+    "slug": "dmdm-hydantoin",
+    "inci": "DMDM Hydantoin",
+    "aliases": [
+      "DMDM Hidantoin"
+    ],
+    "trName": "DMDM Hidantoin (Formaldehit Salıcı Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Zamanla eser miktarda formaldehit salarak mikroorganizma önleyen eski nesil koruyucu",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Formaldehit alerjisi veya hassas cilt bariyeri olan kişilerde kontakt dermatit tetikleyebilir; modern temiz formüllerde yerini çok daha nazik koruyucu sistemlere bırakmıştır."
+  },
+  {
+    "slug": "propylparaben",
+    "inci": "Propylparaben",
+    "aliases": [
+      "E216",
+      "Propilparaben"
+    ],
+    "trName": "Propilparaben (Paraben Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Mantar ve bakteri üremesini durduran klasik paraben esteri",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yasal üst sınırlar dahilinde regüle edilmiş olsa da endokrin hassasiyet tartışmaları nedeniyle hamilelik döneminde ve hassas cilt rutinlerinde parabensiz alternatifler önerilir."
+  },
+  {
+    "slug": "ethylparaben",
+    "inci": "Ethylparaben",
+    "aliases": [
+      "E214",
+      "Etilparaben"
+    ],
+    "trName": "Etilparaben (Paraben Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Su bazlı emülsiyonların raf ömrünü koruyan kısa zincirli paraben",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kısa zincirli paraben grubundadır; genel kozmetik mevzuatında belirli oranlarda izinli olmakla birlikte hamilelik ve emzirme döneminde ihtiyatlı yaklaşım gereği kaçınılması tercih edilir."
+  },
+  {
+    "slug": "butylparaben",
+    "inci": "Butylparaben",
+    "aliases": [
+      "Bütilparaben"
+    ],
+    "trName": "Bütilparaben (Uzun Zincirli Paraben)",
+    "category": "Koruyucu",
+    "role": "Yağ fazında da etkin çalışan ancak kısıtlamaları sıkılaştırılmış paraben türevi",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kısa zincirli parabenlere kıyasla östrojenik aktivite potansiyeli daha yakından izlenen koruyucudur; bebek bakımında ve hamilelik döneminde kullanılmamalıdır."
+  },
+  {
+    "slug": "dehydroacetic-acid",
+    "inci": "Dehydroacetic Acid",
+    "aliases": [
+      "DHA Koruyucu",
+      "Dehidroasetik Asit"
+    ],
+    "trName": "Dehidroasetik Asit (Onaylı Nazik Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Küf ve maya üremesini önleyen, organik sertifikalı kozmetiklerde onaylı koruyucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çoğunlukla Benzyl Alcohol ile düşük oranda eşleşerek paraben veya izotiazolinon içermeyen su bazlı serumların taze kalmasını sağlar."
+  },
+  {
+    "slug": "cetylpyridinium-chloride",
+    "inci": "Cetylpyridinium Chloride",
+    "aliases": [
+      "CPC",
+      "Setilpiridinyum Klorür"
+    ],
+    "trName": "Setilpiridinyum Klorür (Antimikrobiyal Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Ağız bakım sularında plak karşıtı, toniklerde hijyen koruyucu kuaterner bileşik",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çok düşük konsantrasyonlarda bakteriyel bozulmayı önler; ağız gargaralarında plak kontrolü, durulanmayan toniklerde ise yardımcı koruyucu olarak yer alır."
+  },
+  {
+    "slug": "aroma",
+    "inci": "Aroma",
+    "aliases": [
+      "Flavor",
+      "Tat ve Aroma Verici"
+    ],
+    "trName": "Aroma (Ağız & Dudak Bakımı Tat/Koku Vericisi)",
+    "category": "Koku Verici",
+    "role": "Diş macunu ve dudak ürünlerinde ferah tat/koku sağlayan aroma karışımı",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Diş macunlarında nane ferahlığı veya dudak balmlarında tat vermek için kullanılır; ağız çevresi (perioral) dermatit veya koku hassasiyeti olan kişilerde aromasız ürünler tercih edilebilir."
+  },
+  {
+    "slug": "limonene",
+    "inci": "Limonene",
+    "aliases": [
+      "D-Limonene",
+      "Limonen"
+    ],
+    "trName": "Limonen (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Narenciye kokusu veren, etikette açıkça yazılması zorunlu uçucu koku bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Hava ile temas ettiğinde okside olarak hassas ve alerjik ciltlerde kızarıklık tetikleyebilir; AB/TR mevzuatı gereği belirli eşiği aştığında etikette ayrıca belirtilir."
+  },
+  {
+    "slug": "citronellol",
+    "inci": "Citronellol",
+    "aliases": [
+      "Sitronellol"
+    ],
+    "trName": "Sitronellol (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Gül ve sardunya notalı parfümlerde bulunan beyan zorunlu koku bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Doğrudan bir cilt bakım işlevi yoktur; parfüm alerjisi, rozasea veya egzama eğilimi olan kullanıcıları bilgilendirmek amacıyla etikette ayrı listelenir."
+  },
+  {
+    "slug": "geraniol",
+    "inci": "Geraniol",
+    "aliases": [
+      "Geranyol"
+    ],
+    "trName": "Geraniol (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Çiçeksi parfüm ve uçucu yağlarda yer alan beyan zorunlu koku bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Doğal uçucu yağlarda da bulunabilen koku molekülüdür; bariyeri zayıf veya göz çevresi gibi ince derili bölgelerde parfümsüz alternatifler daha güvenlidir."
+  },
+  {
+    "slug": "citral",
+    "inci": "Citral",
+    "aliases": [
+      "Geranial",
+      "Neral",
+      "Sitral"
+    ],
+    "trName": "Sitral (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Limon otu ve narenciye esanslarında bulunan beyan zorunlu koku bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Koku duyarlılığı olan bireylerde kontakt hassasiyet riski taşıdığı için kozmetik etiketlerinde açıkça beyan edilen 26 alerjen arasındadır."
+  },
+  {
+    "slug": "hexyl-cinnamal",
+    "inci": "Hexyl Cinnamal",
+    "aliases": [
+      "Hexyl Cinnamaldehyde",
+      "Heksil Sinnamal"
+    ],
+    "trName": "Heksil Sinnamal (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Yasemin benzeri çiçeksi koku veren beyan zorunlu parfüm bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Şampuan, krem ve losyon parfümlerinde sıkça yer alır; koku alerjisi veya hassas cilt bariyeri olan kişiler parfümsüz formülleri tercih etmelidir."
+  },
+  {
+    "slug": "benzyl-salicylate",
+    "inci": "Benzyl Salicylate",
+    "aliases": [
+      "Benzil Salisilat"
+    ],
+    "trName": "Benzil Salisilat (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Parfüm sabitleyici ve çiçeksi koku verici beyan zorunlu alerjen",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Soyucu salisilik asit (BHA) değildir; parfüm karışımlarının kalıcılığını artıran aromatik esterdir ve koku hassasiyeti olan ciltlerde dikkat gerektirir."
+  },
+  {
+    "slug": "coumarin",
+    "inci": "Coumarin",
+    "aliases": [
+      "Kumarin"
+    ],
+    "trName": "Kumarin (Beyan Zorunlu Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "Vanilya ve tonka fasulyesi benzeri sıcak koku notası veren beyan zorunlu alerjen",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Parfümlü vücut ve yüz ürünlerinde koku alerjisi bulunan tüketicilerin kolayca ayırt edebilmesi için etiketin sonunda ayrıca belirtilir."
+  },
+  {
+    "slug": "sodium-citrate",
+    "inci": "Sodium Citrate",
+    "aliases": [
+      "Trisodium Citrate",
+      "Sodyum Sitrat"
+    ],
+    "trName": "Sodyum Sitrat (Tamponlayıcı pH Tuzu)",
+    "category": "pH Düzenleyici",
+    "role": "Sitrik asitle birlikte formül pH'ını ciltle uyumlu dengede sabitleyen mineral tuz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ürünün raf ömrü boyunca pH kayması yaşamasını önler ve sert sudaki metal iyonlarını hafifçe bağlayarak formül stabilitesini destekler."
+  },
+  {
+    "slug": "sodium-hydroxide",
+    "inci": "Sodium Hydroxide",
+    "aliases": [
+      "Sodyum Hidroksit"
+    ],
+    "trName": "Sodyum Hidroksit (pH Dengeleyici Baz)",
+    "category": "pH Düzenleyici",
+    "role": "Fazla asidik formülleri cildin doğal pH aralığına (pH 4.5–5.5) nötralize eden baz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf halde güçlü bir baz olsa da kozmetik etiketlerinin sonunda eser miktarda yer alır; karbomer jellerini kıvamlandırmak ve AHA/temizleyici pH'ını cildi yakmayacak düzeye ayarlamak için kullanılır."
+  },
+  {
+    "slug": "disodium-edta",
+    "inci": "Disodium EDTA",
+    "aliases": [
+      "Disodyum EDTA"
+    ],
+    "trName": "Disodyum EDTA (Şelatlayıcı Stabilizatör)",
+    "category": "Stabilizatör",
+    "role": "Sudaki ağır metal iyonlarını bağlayarak ürünün bozulmasını önleyen şelatlayıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt tarafından emilmeyen düşük oranlı bir formül koruyucu yardımcısıdır; musluk suyundaki demir ve bakır iyonlarının antioksidanları veya temizleyicileri bozmasını engeller."
+  },
+  {
+    "slug": "triethanolamine",
+    "inci": "Triethanolamine",
+    "aliases": [
+      "TEA",
+      "Trietanolamin"
+    ],
+    "trName": "Trietanolamin (pH ve Emülsiyon Düzenleyici)",
+    "category": "pH Düzenleyici",
+    "role": "Asidik jel ve toniklerin pH seviyesini yumuşatan klasik nötralize edici baz",
+    "risk": "med",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "AB mevzuatında saflık ve maksimum kullanım oranı sıkı biçimde sınırlandırılmıştır; genellikle %1'in altında pH tamponu olarak yer alır ancak çok reaktif ciltlerde hafif hassasiyet yapabilir."
+  },
+  {
+    "slug": "aminomethyl-propanol",
+    "inci": "Aminomethyl Propanol",
+    "aliases": [
+      "AMP",
+      "Aminometil Propanol"
+    ],
+    "trName": "Aminometil Propanol (pH Dengeleyici)",
+    "category": "pH Düzenleyici",
+    "role": "Jel, tonik ve göz ürünlerinde pH değerini hassas biçimde sabitleyen tamponlayıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çok düşük konsantrasyonlarda (%0.1–1) asitliği cildin tolere edebileceği konforlu aralığa çekmek ve formül berraklığını korumak için kullanılır."
+  },
+  {
+    "slug": "trisodium-ethylenediamine-disuccinate",
+    "inci": "Trisodium Ethylenediamine Disuccinate",
+    "aliases": [
+      "EDDS",
+      "Natrlquest E30",
+      "Trisodyum Etilendiamin Disüksinat"
+    ],
+    "trName": "Trisodyum Etilendiamin Disüksinat (Biyobozunur Şelatlayıcı)",
+    "category": "Stabilizatör",
+    "role": "Metal iyonlarını bağlayarak antioksidan ve asit formüllerini koruyan doğa dostu şelatlayıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Klasik EDTA'ya modern ve kolay biyobozunur bir alternatiftir; formülün renk, koku ve aktif etkinliğinin zamanla bozulmasını önler."
+  },
+  {
+    "slug": "hydrogenated-starch-hydrolysate",
+    "inci": "Hydrogenated Starch Hydrolysate",
+    "aliases": [
+      "HSH",
+      "Hidrojene Nişasta Hidrolizatı"
+    ],
+    "trName": "Hidrojene Nişasta Hidrolizatı (Nem Tutucu)",
+    "category": "Nemlendirici",
+    "role": "Bitkisel nişastadan elde edilen, cildin kurumasını önleyen su bağlayıcı poliol",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Alkolsüz yatıştırıcı toniklerde ve jel temizleyicilerde su kaybını azaltarak yıkama veya silme sonrası yumuşak, gergin olmayan bir his bırakır."
+  },
+  {
+    "slug": "palmitic-acid",
+    "inci": "Palmitic Acid",
+    "aliases": [
+      "Hexadecanoic Acid",
+      "Palmitik Asit"
+    ],
+    "trName": "Palmitik Asit (Cilt Bariyeri Yağ Asidi)",
+    "category": "Emülgatör",
+    "role": "Cildin kendi koruyucu lipit örtüsünde doğal olarak bulunan yumuşatıcı yağ asidi",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Seramidler ve kolesterolle birlikte üst deri bariyerini destekler; krem ve göz kremlerine kadifemsi kıvam ve koruyucu yumuşaklık kazandırır."
+  },
+  {
+    "slug": "maris-sal",
+    "inci": "Maris Sal",
+    "aliases": [
+      "Sea Salt",
+      "Deniz Tuzu"
+    ],
+    "trName": "Deniz Tuzu (Maris Sal)",
+    "category": "Kıvam Artırıcı",
+    "role": "Magnezyum ve iz minerallerce zengin arındırıcı ve kıvam dengeleyici doğal tuz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saç derisi, vücut ve temizleme formüllerinde hem mineral desteği sağlamak hem de doğal viskoziteyi ayarlamak amacıyla kullanılır."
+  },
+  {
+    "slug": "hydroxypropyl-methylcellulose",
+    "inci": "Hydroxypropyl Methylcellulose",
+    "aliases": [
+      "Hypromellose",
+      "HPMC",
+      "Hidroksipropil Metilselüloz"
+    ],
+    "trName": "Hidroksipropil Metilselüloz (Bitkisel Kıvamlaştırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Sülfatsız yıkama jellerine ve serumlara yumuşak jel dokusu veren selüloz türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Göz damlalarında dahi kullanılan yüksek saflıkta bitkisel polimerdir; gözenek tıkamaz ve köpüğün daha kaygan, nazik hissedilmesini sağlar."
+  },
+  {
+    "slug": "cellulose-gum",
+    "inci": "Cellulose Gum",
+    "aliases": [
+      "Carboxymethyl Cellulose",
+      "Sodium Carboxymethylcellulose",
+      "Selüloz Gam"
+    ],
+    "trName": "Selüloz Gam (Doğal Kıvamlaştırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Su bazlı jel, maske ve diş macunlarında homojen kıvam sağlayan bitkisel lif türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitki hücre duvarındaki selülozdan elde edilen tamamen inert, gözenek tıkamayan ve tüm cilt profilleriyle uyumlu kıvam dengeleyicidir."
+  },
+  {
+    "slug": "silica",
+    "inci": "Silica",
+    "aliases": [
+      "Silicon Dioxide",
+      "Silika"
+    ],
+    "trName": "Silika (Sebum Emici & Matlaştırıcı Mineral)",
+    "category": "Kıvam Artırıcı",
+    "role": "Fazla sebumu sünger gibi emerek parlama karşıtı ipeksi-mat bitiş veren mineral",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gözenekleri tıkamayan küresel mineral tozları sayesinde özellikle su bazlı güneş kremlerinde ve göz kremlerinde yağlı parlamayı kontrol altına alır."
+  },
+  {
+    "slug": "saccharomyces-ferment",
+    "inci": "Saccharomyces Ferment",
+    "aliases": [
+      "Saccharomyces Ferment Filtrate",
+      "Maya Ferment Özü"
+    ],
+    "trName": "Saccharomyces Maya Ferment Özü",
+    "category": "Bariyer Onarıcı",
+    "role": "Amino asit, peptit ve antioksidanlarca zengin nemlendirici maya postbiyotiği",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Fermantasyon sayesinde küçülen besleyici moleküller cilde hızla emilir; mat görünümü canlandırır ve yıkama/bakım ürünlerinde bariyer konforunu destekler."
+  },
+  {
+    "slug": "vitreoscilla-ferment",
+    "inci": "Vitreoscilla Ferment",
+    "aliases": [
+      "Vitreoscilla Ferment Özü"
+    ],
+    "trName": "Vitreoscilla Termal Postbiyotik Fermenti",
+    "category": "Bariyer Onarıcı",
+    "role": "Termal su kaynaklı mikroorganizmadan elde edilen, cilt savunmasını güçlendiren postbiyotik",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Özellikle dermokozmetik güneş koruyucu ve onarıcı serilerde UV ve hava kirliliği kaynaklı bariyer yorgunluğunu yatıştırmak için kullanılır."
+  },
+  {
+    "slug": "aquaphilus-dolomiae-ferment-filtrate",
+    "inci": "Aquaphilus Dolomiae Ferment Filtrate",
+    "aliases": [
+      "C+-Restore",
+      "Aquaphilus Dolomiae Postbiyotik Özü"
+    ],
+    "trName": "Aquaphilus Dolomiae Postbiyotik Ferment Filtratı",
+    "category": "Bariyer Onarıcı",
+    "role": "Termal su florasından izole edilen, tahriş olmuş üst deriyi hızla onarıcı postbiyotik aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Avène termal suyuna özgü mikrofloradan geliştirilen patentli postbiyotiktir; hassas, kızarık ve işlem görmüş cilt bariyerinin yenilenmesini destekler."
+  },
+  {
+    "slug": "lactobacillus-ferment",
+    "inci": "Lactobacillus Ferment",
+    "aliases": [
+      "Lactobacillus Ferment Lysate",
+      "Laktobasil Fermenti"
+    ],
+    "trName": "Laktobasil Postbiyotik Fermenti",
+    "category": "Bariyer Onarıcı",
+    "role": "Cilt mikrobiyomunu dengeleyen ve kızarıklık eğilimini yatıştıran probiyotik türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Canlı bakteri içermez; yararlı laktik bakterilerin ürettiği yatıştırıcı peptit ve organik bileşenlerle hassas cilt bariyerini sakinleştirir."
+  },
+  {
+    "slug": "pca",
+    "inci": "PCA",
+    "aliases": [
+      "Pyrrolidone Carboxylic Acid",
+      "Pirolidon Karboksilik Asit"
+    ],
+    "trName": "PCA (Doğal Nemlendirici Faktör Bileşeni)",
+    "category": "Nemlendirici",
+    "role": "Üst derinin fizyolojik su tutma sisteminde görev alan nem bağlayıcı molekül",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sağlıklı ciltteki doğal nem faktörünün (NMF) yaklaşık %12'sini oluşturan temel hümektan ailesindendir; kuruluk kaynaklı gerginliği hızla dengeler."
+  },
+  {
+    "slug": "alanine",
+    "inci": "Alanine",
+    "aliases": [
+      "L-Alanine",
+      "Alanin"
+    ],
+    "trName": "Alanin (Doğal Nem Faktörü Amino Asidi)",
+    "category": "Nemlendirici",
+    "role": "Cilt yüzeyinin su dengesini ve pürüzsüzlüğünü koruyan biyomimetik amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Diğer NMF amino asitleriyle (glisin, serin, prolin) birlikte çalıştığında gözenekleri ağırlaştırmadan uzun süreli fizyolojik nemlendirme sağlar."
+  },
+  {
+    "slug": "serine",
+    "inci": "Serine",
+    "aliases": [
+      "L-Serine",
+      "Serin"
+    ],
+    "trName": "Serin (Bariyer ve NMF Amino Asidi)",
+    "category": "Nemlendirici",
+    "role": "Doğal nem faktöründe en yüksek oranda bulunan su bağlayıcı ve seramid öncüsü amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildin kendi amino asit havuzunun başrol oyuncularındandır; hem suyu üst deride tutar hem de lipit bariyer sentezine yapıtaşı desteği verir."
+  },
+  {
+    "slug": "proline",
+    "inci": "Proline",
+    "aliases": [
+      "L-Proline",
+      "Prolin"
+    ],
+    "trName": "Prolin (Kolajen Yapıtaşı Amino Asit)",
+    "category": "Nemlendirici",
+    "role": "Glisinle birlikte kolajen sarmalını ve cilt esnekliğini destekleyen nemlendirici amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Nemsiz ve esnekliğini yitirmiş ciltlerde su tutma kapasitesini artırarak daha dolgun, yumuşak bir cilt dokusu oluşmasına katkıda bulunur."
+  },
+  {
+    "slug": "linolenic-acid",
+    "inci": "Linolenic Acid",
+    "aliases": [
+      "Alpha-Linolenic Acid",
+      "Omega-3 Fatty Acid",
+      "Linolenik Asit"
+    ],
+    "trName": "Linolenik Asit (Omega-3 Onarıcı Yağ Asidi)",
+    "category": "Bariyer Onarıcı",
+    "role": "Kızarıklık ve kuruluk kaynaklı bariyer hassasiyetini yatıştıran esansiyel omega-3 lipidi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Vücudun tek başına üretemediği temel çoklu doymamış yağ asitlerindendir; yıpranmış lipit katmanını besleyerek cilt konforunu geri kazandırır."
+  },
+  {
+    "slug": "phospholipids",
+    "inci": "Phospholipids",
+    "aliases": [
+      "Hydrogenated Lecithin",
+      "Fosfolipitler"
+    ],
+    "trName": "Fosfolipitler (Hücre Zarı Bariyer Lipidi)",
+    "category": "Bariyer Onarıcı",
+    "role": "Hücre zarlarıyla özdeş yapıda, nemi hapseden ve aktif taşıyan biyomimetik lipit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hem su hem yağ seven çift yönlü yapısıyla cildi yağlandırmadan bariyer bütünlüğünü onarır ve diğer nemlendiricilerin emilimini iyileştirir."
+  },
+  {
+    "slug": "sucrose",
+    "inci": "Sucrose",
+    "aliases": [
+      "Sükroz",
+      "Sakkaroz"
+    ],
+    "trName": "Sükroz (Bitkisel Nemlendirici Şeker)",
+    "category": "Nemlendirici",
+    "role": "Yüzeydeki su kaybını azaltan ve asitli formülleri yumuşatan doğal disakkarit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Şeker kamışı veya pancarından elde edilen doğal hümektandır; tonik ve temizleyicilerde cildin kurumasını önlemeye yardımcı olur."
+  },
+  {
+    "slug": "mannitol",
+    "inci": "Mannitol",
+    "aliases": [
+      "Mannit"
+    ],
+    "trName": "Mannitol (Antioksidan Şeker Alkolü)",
+    "category": "Nemlendirici",
+    "role": "Serbest radikalleri yakalayan ve nem tutan yatıştırıcı poliol şekeri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Özellikle Bioderma gibi dermokozmetik güneş ve hassas cilt serilerinde (ksilitol ve ramnoz ile birlikte) cildin UV ve dış stres toleransını artırmak için kullanılır."
+  },
+  {
+    "slug": "xylitol",
+    "inci": "Xylitol",
+    "aliases": [
+      "Ksilitol"
+    ],
+    "trName": "Ksilitol (Bariyer ve Mikrobiyom Dostu Nem Şekeri)",
+    "category": "Nemlendirici",
+    "role": "Seramid sentezini ve üst deri su kanallarını (akuaporin) destekleyen doğal poliol",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Huş ağacı veya bitkisel liflerden elde edilir; hem cilt bariyerinin nem tutma gücünü artırır hem de ağız bakım ürünlerinde çürük karşıtı denge sağlar."
+  },
+  {
+    "slug": "rhamnose",
+    "inci": "Rhamnose",
+    "aliases": [
+      "Ramnoz"
+    ],
+    "trName": "Ramnoz (Yatıştırıcı Bitkisel Deoksi-Şeker)",
+    "category": "Yatıştırıcı",
+    "role": "Hassasiyet sinyallerini sakinleştiren ve cilt yenilenmesini destekleyen doğal şeker",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel kökenli yatıştırıcı monosakkarittir; hassas cilt güneş kremlerinde ve yaşlanma karşıtı bakımlarda kızarıklık olmadan konfor ve sıkılık desteği sunar."
+  },
+  {
+    "slug": "maltodextrin",
+    "inci": "Maltodextrin",
+    "aliases": [
+      "Maltodekstrin"
+    ],
+    "trName": "Maltodekstrin (Bitkisel Aktif Taşıyıcı & Nem Destekleyici)",
+    "category": "Nemlendirici",
+    "role": "Hassas antioksidan özleri stabilize eden ve tahrişi tamponlayan bitkisel polisakkarit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Nişastadan elde edilen hafif karbonhidrat polimeridir; yüksek oranlı kafein veya bitki özü içeren serumlarda aktiflerin bozulmadan cilde taşınmasını sağlar."
+  },
+  {
+    "slug": "tamarindus-indica-seed-gum",
+    "inci": "Tamarindus Indica Seed Gum",
+    "aliases": [
+      "Tamarind Seed Polysaccharide",
+      "Demirhindi Tohumu Özü"
+    ],
+    "trName": "Demirhindi Tohumu Polisakkariti",
+    "category": "Nemlendirici",
+    "role": "Bitkisel hyaluronik asit alternatifi olarak kadifemsi nem filmi kuran tohum özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Demirhindi çekirdeklerinden elde edilen doğal polisakkarittir; su bazlı serumlara yapışkan olmayan ipeksi bir yoğunluk ve elastik nem kazandırır."
+  },
+  {
+    "slug": "epigallocatechin-gallatyl-glucoside",
+    "inci": "Epigallocatechin Gallatyl Glucoside",
+    "aliases": [
+      "EGCG",
+      "EGCG Glucoside",
+      "EGCG Glukozit"
+    ],
+    "trName": "EGCG Glukozit (Stabil Yeşil Çay Polifenolü)",
+    "category": "Antioksidan",
+    "role": "Göz çevresi şişkinliği, kızarıklık ve UV hasarına karşı suda stabil EGCG türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yeşil çayın en güçlü antioksidanı olan EGCG'nin su bazlı serumlarda hızla kahverengileşip bozulmaması için glikozla stabilize edilmiş yüksek teknolojili formudur."
+  },
+  {
+    "slug": "gallyl-glucoside",
+    "inci": "Gallyl Glucoside",
+    "aliases": [
+      "Gallil Glukozit"
+    ],
+    "trName": "Gallil Glukozit (Yatıştırıcı Polifenol Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Göz altı yorgunluk görünümünü ve kızarıklığı hedefleyen bitkisel gallik asit türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Meşe ve çay polifenollerinden esinlenen stabil antioksidandır; kafein ve EGCG ile birlikte göz çevresindeki koyu halka ve ödem görünümünün aydınlanmasına destek olur."
+  },
+  {
+    "slug": "dipotassium-glycyrrhizate",
+    "inci": "Dipotassium Glycyrrhizate",
+    "aliases": [
+      "Dipotasyum Glisirizat"
+    ],
+    "trName": "Dipotasyum Glisirizat (Meyan Kökü Yatıştırıcı Tuzu)",
+    "category": "Yatıştırıcı",
+    "role": "Kızarıklık, yanma ve sebum dengesizliğini hızla yatıştıran suda çözünür meyan kökü aktifi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Meyan kökündeki glisirizik asidin saf potasyum tuzudur; çok hassas, rozasea veya akneye eğilimli ciltlerde bariyer konforunu artıran en güvenilir yatıştırıcılardandır."
+  },
+  {
+    "slug": "glabridin",
+    "inci": "Glabridin",
+    "aliases": [
+      "Meyan Kökü Glabridini"
+    ],
+    "trName": "Glabridin (Saflaştırılmış Meyan Kökü Leke Aktifi)",
+    "category": "Aktif Bileşen",
+    "role": "Melanin üretimini nazikçe baskılayan yüksek saflıkta aydınlatıcı antioksidan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Meyan kökünün leke açıcı gücünden sorumlu ana izoflavandır; hidrokinon veya arbutinin aksine hamilelik döneminde ve hassas ciltlerde de güvenli bir aydınlatıcıdır."
+  },
+  {
+    "slug": "hamamelis-virginiana-extract",
+    "inci": "Hamamelis Virginiana Extract",
+    "aliases": [
+      "Witch Hazel Extract",
+      "Cadı Fındığı Özü"
+    ],
+    "trName": "Cadı Fındığı Özü (Hamamelis Ekstresi)",
+    "category": "Yatıştırıcı",
+    "role": "Tanen ve polifenol içeriğiyle gözenek görünümünü ve aşırı yağı dengeleyen bitkisel öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Alkolsüz formüle edildiğinde yağlı ve karma ciltleri kurutmadan ferahlatır ve yüzeydeki fazla sebumu dengeler."
+  },
+  {
+    "slug": "salix-alba-bark-extract",
+    "inci": "Salix Alba Bark Extract",
+    "aliases": [
+      "Willow Bark Extract",
+      "Beyaz Söğüt Kabuğu Özü"
+    ],
+    "trName": "Beyaz Söğüt Kabuğu Özü",
+    "category": "Yatıştırıcı",
+    "role": "Doğal salisin ve polifenoller içeren gözenek yatıştırıcı bitkisel kabuk özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf salisilik asitten farklı olarak ciltte salisilik aside dönüşmez; doğrudan soyucu olmaktan ziyade yağlı ve kızarık ciltleri nazikçe yatıştırıcı antioksidan işlev görür."
+  },
+  {
+    "slug": "silymarin",
+    "inci": "Silymarin",
+    "aliases": [
+      "Silimarin"
+    ],
+    "trName": "Silimarin (Devedikeni Antioksidan Aktifi)",
+    "category": "Aktif Bileşen",
+    "role": "Sebum peroksidasyonunu önleyerek siyah nokta ve leke oluşumunu sınırlayan flavonolignan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Devedikeni tohumundan saflaştırılan güçlü antioksidandır; hem yağlı/akneli ciltlerde sebumun bozulup gözenek tıkamasını azaltır hem de C vitamini serumlarını destekler."
+  },
+  {
+    "slug": "chlorella-vulgaris-extract",
+    "inci": "Chlorella Vulgaris Extract",
+    "aliases": [
+      "Green Microalgae Extract",
+      "Klorofil Mikroalg Özü"
+    ],
+    "trName": "Chlorella Vulgaris Mikroalg Özü",
+    "category": "Antioksidan",
+    "role": "Amino asit ve peptitlerce zengin, göz çevresi morluk ve yorgunluk karşıtı mikroalg özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Tatlı su yeşil mikroalginden elde edilir; ince yapılı göz çevresi derisinde mikrosirkülasyon konforunu ve nem bariyerini destekler."
+  },
+  {
+    "slug": "styrax-japonicus-branch-fruit-leaf-extract",
+    "inci": "Styrax Japonicus Branch/Fruit/Leaf Extract",
+    "aliases": [
+      "Japanese Snowbell Extract",
+      "Japon Kar Çanı Özü"
+    ],
+    "trName": "Japon Kar Çanı Bitkisi Özü (Styrax Japonicus)",
+    "category": "Yatıştırıcı",
+    "role": "Düşük pH'lı temizleyicilerde cildi sakinleştiren antioksidan botanik öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kore dermokozmetik temizleme jellerinde yıkama sırasında oluşabilecek oksidatif stresi ve kızarıklığı yatıştırmak için kullanılan geleneksel bitki özütüdür."
+  },
+  {
+    "slug": "hydrolyzed-rice-protein",
+    "inci": "Hydrolyzed Rice Protein",
+    "aliases": [
+      "Rice Peptides",
+      "Hidrolize Pirinç Proteini"
+    ],
+    "trName": "Hidrolize Pirinç Proteini (Bitkisel Peptitler)",
+    "category": "Nemlendirici",
+    "role": "Nem tutma kapasitesini ve cilt elastikiyetini destekleyen düşük moleküllü pirinç peptitleri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Pirinç proteinlerinin küçük amino asit dizilerine ayrıştırılmış vegan formudur; yaşlanma karşıtı güneş kremleri ve serumlarda gözenek tıkamadan dolgunluk hissi verir."
+  },
+  {
+    "slug": "oxidized-glutathione",
+    "inci": "Oxidized Glutathione",
+    "aliases": [
+      "GSSG",
+      "Okside Glutatyon"
+    ],
+    "trName": "Okside Glutatyon (Stabil Antioksidan Peptit)",
+    "category": "Antioksidan",
+    "role": "Su bazlı formüllerde bozulmadan ton eşitleme ve ışıltı sağlayan stabil glutatyon",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Klasik indirgenmiş glutatyon sulu ortamda hızla bozulurken okside formu (GSSG) kararlılığını korur ve koyu halka ile leke görünümünün aydınlanmasına yardımcı olur."
+  },
+  {
+    "slug": "hydrogenated-vegetable-oil",
+    "inci": "Hydrogenated Vegetable Oil",
+    "aliases": [
+      "Hidrojene Bitkisel Yağ"
+    ],
+    "trName": "Hidrojene Bitkisel Yağ (Koruyucu Yumuşatıcı Baz)",
+    "category": "Yumuşatıcı",
+    "role": "Onarıcı kremlere kremsi yoğunluk veren ve nem kaybını azaltan bitkisel lipit",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel yağların oksidasyona dayanıklı yarı katı hale getirilmiş saf formudur; çatlamış ve bariyeri zayıflamış kuru cilt üzerinde yatıştırıcı bir örtü oluşturur."
+  },
+  {
+    "slug": "synthetic-beeswax",
+    "inci": "Synthetic Beeswax",
+    "aliases": [
+      "Sentetik Balmumu"
+    ],
+    "trName": "Sentetik Balmumu (Vegan Kıvam & Bariyer Mumu)",
+    "category": "Yumuşatıcı",
+    "role": "Arı ürünü alerjeni içermeden pürüzsüz kıvam ve nem kilidi sağlayan vegan mum",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal balmumundaki polen/propolis kalıntısı riskini taşımadığı için hassas göz kremlerinde yüksek saflık ve stabil doku amacıyla tercih edilir."
+  },
+  {
+    "slug": "zinc-sulfate",
+    "inci": "Zinc Sulfate",
+    "aliases": [
+      "Çinko Sülfat"
+    ],
+    "trName": "Çinko Sülfat (Yatıştırıcı Onarım Minerali)",
+    "category": "Bariyer Onarıcı",
+    "role": "Tahriş olmuş cilt yüzeyini sakinleştiren ve arındıran mineral çinko tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Fransız dermokozmetik 'Cica' onarım kremlerinde bakır sülfat ve çinko oksitle birlikte kızarık, çatlamış veya işlem görmüş cildin hızla toparlanmasını destekler."
+  },
+  {
+    "slug": "diisopropyl-sebacate",
+    "inci": "Diisopropyl Sebacate",
+    "aliases": [
+      "Diizopropil Sebakat"
+    ],
+    "trName": "Diizopropil Sebakat (Ultra Hafif Yumuşatıcı Ester)",
+    "category": "Yumuşatıcı",
+    "role": "Organik UV filtrelerini ağırlık yapmadan çözen, su kadar ince dokulu ester",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hint yağı türevli sebakik asitten elde edilir; yeni nesil görünmez güneş sıvılarının (fluid) beyaz iz ve yağlı tabaka bırakmadan dağılmasını sağlar."
+  },
+  {
+    "slug": "pentaerythrityl-tetraethylhexanoate",
+    "inci": "Pentaerythrityl Tetraethylhexanoate",
+    "aliases": [
+      "Pentaeritritil Tetraetilhekzanoat"
+    ],
+    "trName": "Pentaeritritil Tetraetilhekzanoat (İpeksi Ester Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Göz ve yüz kremlerine yastıksı yumuşaklık kazandıran komedojenik olmayan ester",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt sıcaklığıyla hızla bütünleşerek nemi hapseden, yapışkanlık veya parlama yaratmadan konforlu bir koruyucu film oluşturan modern yumuşatıcıdır."
+  },
+  {
+    "slug": "isohexadecane",
+    "inci": "Isohexadecane",
+    "aliases": [
+      "İzohekzadekan"
+    ],
+    "trName": "İzohekzadekan (Yağsız Hissiyatlı Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Ağır yağların yerine pudramsı, kuru ve kaygan sürüm sağlayan hafif hidrokarbon",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gözenek tıkamayan hafif yapısı sayesinde göz kremleri, güneş koruyucular ve yağlı cilt emülsiyonlarında ipeksi, ağırlıksız bir bitiş sunar."
+  },
+  {
+    "slug": "sodium-lauroyl-methyl-isethionate",
+    "inci": "Sodium Lauroyl Methyl Isethionate",
+    "aliases": [
+      "SLMI",
+      "Sodyum Lauroil Metil İzetiyonat"
+    ],
+    "trName": "Sodyum Lauroil Metil İzetiyonat (Ultra Nazik Yüzey Aktif)",
+    "category": "Yüzey Aktif",
+    "role": "Suda berrak çözünen, cilt bariyerine sızmayan sülfatsız temizleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Büyük molekül boyutu sayesinde yıkama sırasında üst derinin lipit yapısını bozmaz; düşük pH'lı hassas yüz yıkama jellerinin en konforlu modern temizleyicilerindendir."
+  },
+  {
+    "slug": "cocamidopropyl-hydroxysultaine",
+    "inci": "Cocamidopropyl Hydroxysultaine",
+    "aliases": [
+      "CAHS",
+      "Kokamidopropil Hidroksisültain"
+    ],
+    "trName": "Kokamidopropil Hidroksisültain (Köpük Yumuşatıcı Yüzey Aktif)",
+    "category": "Yüzey Aktif",
+    "role": "Temizleyicilerin tahriş potansiyelini düşüren hindistan cevizi türevli amfoterik ajan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Düşük pH'lı salisilik asitli yüz yıkama jellerinde bile stabil, yumuşak bir köpük üreterek cildin aşırı kurumasını önlemeye yardımcı olur."
+  },
+  {
+    "slug": "lauryl-betaine",
+    "inci": "Lauryl Betaine",
+    "aliases": [
+      "Lauril Betain"
+    ],
+    "trName": "Lauril Betain (Nazik Köpük Düzenleyici)",
+    "category": "Yüzey Aktif",
+    "role": "Sabunsuz temizleme jellerinde arındırma konforunu artıran amfoterik yüzey aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Diğer nazik yüzey aktiflerle birlikte çalıştığında gözeneklerdeki fazla sebumu cildi germeden uzaklaştıran ince bir köpük dokusu kurar."
+  },
+  {
+    "slug": "laureth-5-carboxylic-acid",
+    "inci": "Laureth-5 Carboxylic Acid",
+    "aliases": [
+      "Lauret-5 Karboksilik Asit"
+    ],
+    "trName": "Lauret-5 Karboksilik Asit (Cilt pH'ı Uyumlu Temizleyici)",
+    "category": "Yüzey Aktif",
+    "role": "Asidik fizyolojik pH'ta hassas saç derisini kurutmadan temizleyen yüzey aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sülfatsız dermokozmetik şampuanlarda kaşıntıya ve hassasiyete eğilimli saç derisini sertleştirmeden ipeksi biçimde arındırmak için tercih edilir."
+  },
+  {
+    "slug": "sodium-hydrolyzed-potato-starch-dodecenylsuccinate",
+    "inci": "Sodium Hydrolyzed Potato Starch Dodecenylsuccinate",
+    "aliases": [
+      "Nişasta Türevli Nazik Yüzey Aktif"
+    ],
+    "trName": "Patates Nişastası Türevli Nazik Temizleyici",
+    "category": "Yüzey Aktif",
+    "role": "Cilt bariyerinin nem dengesini koruyarak temizlik sağlayan biyopolimer yüzey aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hidrolize patates nişastasından geliştirilen büyük moleküllü temizleyici yardımcıdır; aktif asit içeren yüz yıkama jellerinde kuruluk ve gerginliği belirgin biçimde azaltır."
+  },
+  {
+    "slug": "laureth-7",
+    "inci": "Laureth-7",
+    "aliases": [
+      "Lauret-7"
+    ],
+    "trName": "Lauret-7 (İyonik Olmayan Temizleyici Yüzey Aktif)",
+    "category": "Yüzey Aktif",
+    "role": "Düşük sıcaklıkta dahi yağ lekelerini çözen, kolay durulanan temizleyici ajan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Özellikle hipoalerjenik bebek çamaşır deterjanlarında kumaş üzerinde kalıntı bırakmadan yağ ve kirleri suyla uzaklaştırmak için kullanılır."
+  },
+  {
+    "slug": "potassium-oleate",
+    "inci": "Potassium Oleate",
+    "aliases": [
+      "Potasyum Oleat"
+    ],
+    "trName": "Potasyum Oleat (Bitkisel Yağ Asidi Sabunu)",
+    "category": "Yüzey Aktif",
+    "role": "Bitkisel oleik asitten elde edilen biyobozunur sıvı sabun bileşeni",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ekolojik ve bebek uyumlu sıvı çamaşır/temizlik ürünlerinde köpüğü dengeleyen ve doğal yağ çözme gücü sunan yumuşak bitkisel sabun tuzudur."
+  },
+  {
+    "slug": "polyglyceryl-2-sesquiisostearate",
+    "inci": "Polyglyceryl-2 Sesquiisostearate",
+    "aliases": [
+      "Poligliseril-2 Seskiizostearat"
+    ],
+    "trName": "Poligliseril-2 Seskiizostearat (Onarıcı Krem Emülgatörü)",
+    "category": "Emülgatör",
+    "role": "Suya dayanıklı, bariyer koruyucu merhem dokusu kuran PEG'siz emülgatör",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Su-içinde-yağ (W/O) tipi yoğun Cica ve bariyer onarım kremlerinde cildi dış tahrişten koruyan nefes alabilir, uzun ömürlü bir emülsiyon oluşturur."
+  },
+  {
+    "slug": "isoceteth-20",
+    "inci": "Isoceteth-20",
+    "aliases": [
+      "İzosetet-20"
+    ],
+    "trName": "İzosetet-20 (Berraklaştırıcı Çözündürücü)",
+    "category": "Emülgatör",
+    "role": "Su bazlı serumlarda az miktardaki lipofilik bileşenleri şeffaf biçimde dağıtan yardımcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yağsız su bazlı aktif serumlarda (ör. yüksek oranlı niasinamid formüllerinde) pürüzsüz ve homojen sıvı yapısını korumak için düşük oranda yer alır."
+  },
+  {
+    "slug": "ceteareth-60-myristyl-glycol",
+    "inci": "Ceteareth-60 Myristyl Glycol",
+    "aliases": [
+      "Setearet-60 Miristil Glikol"
+    ],
+    "trName": "Setearet-60 Miristil Glikol (Jel Kıvam Düzenleyici)",
+    "category": "Emülgatör",
+    "role": "Yüz yıkama jellerine tuz eklemeden pürüzsüz, akmayan jel kıvamı veren yardımcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Özellikle hassas ve akneye eğilimli ciltler için üretilen dermokozmetik temizleme jellerinde ipeksi, kolay durulanan bir akışkanlık sağlar."
+  },
+  {
+    "slug": "behentrimonium-methosulfate",
+    "inci": "Behentrimonium Methosulfate",
+    "aliases": [
+      "BTMS",
+      "Behentrimonyum Metosülfat"
+    ],
+    "trName": "Behentrimonyum Metosülfat (İpeksi Bakım Emülgatörü)",
+    "category": "Emülgatör",
+    "role": "İsmine rağmen kurutucu sülfat olmayan, kolza yağı türevli ultra yumuşak emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sert temizleyici sülfatlarla (SLS/SLES) hiçbir ilgisi yoktur; CeraVe göz ve bariyer kremleri ile saç kremlerinde cilde kadifemsi, yatıştırıcı bir doku kazandırır."
+  },
+  {
+    "slug": "ethoxydiglycol",
+    "inci": "Ethoxydiglycol",
+    "aliases": [
+      "Diethylene Glycol Monoethyl Ether",
+      "Transcutol",
+      "Etoksidiglikol"
+    ],
+    "trName": "Etoksidiglikol (Aktif Emilim Destekleyici Çözücü)",
+    "category": "Çözücü",
+    "role": "Suda veya yağda zor çözünen aktiflerin serum içinde kristalleşmeden dağılmasını sağlayan çözücü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yüksek konsantrasyonlu aktif serumlarda (ör. C vitamini, niasinamid) ince ve homojen doku kurmak için kozmetik güvenlik sınırları dahilinde kullanılır."
+  },
+  {
+    "slug": "ethyl-hexanediol",
+    "inci": "Ethyl Hexanediol",
+    "aliases": [
+      "2-Ethyl-1,3-hexanediol",
+      "Etil Heksandiol"
+    ],
+    "trName": "Etil Heksandiol (Nemlendirici Diol Çözücü)",
+    "category": "Çözücü",
+    "role": "Esans ve kremlerde nem tutmayı ve koruyucu stabiliteyi destekleyen yumuşak çözücü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Salyangoz özlü esanslar ve BHA tonikleri gibi su bazlı formüllerde yapışkanlığı azaltıp kaygan, nemli bir sürüm sağlamak amacıyla tercih edilir."
+  },
+  {
+    "slug": "peg-ppg-polybutylene-glycol-8-5-3-glycerin",
+    "inci": "PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin",
+    "aliases": [
+      "Polibütilen Glikol Gliserin Hümektanı"
+    ],
+    "trName": "PEG/PPG/Polibütilen Glikol-8/5/3 Gliserin",
+    "category": "Nemlendirici",
+    "role": "Yapışkanlık hissini ortadan kaldırarak uzun süreli su tutan gelişmiş gliserin türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Minimalist hyaluronik asit serumlarında (ör. Vichy Minéral 89) yağ eklemeden yastıksı, dolgun ve hızla emilen bir nem dokusu oluşturur."
+  },
+  {
+    "slug": "methyl-gluceth-20",
+    "inci": "Methyl Gluceth-20",
+    "aliases": [
+      "Metil Gluset-20"
+    ],
+    "trName": "Metil Gluset-20 (Mısır Şekeri Türevli Hümektan)",
+    "category": "Nemlendirici",
+    "role": "Glikozdan elde edilen, su bazlı jellerde ipeksi nem ve yatışma sağlayan su tutucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gliserinin zaman zaman bırakabildiği yapışkan hissi dengeler, gözenek tıkamaz ve hassas yüz/göz çevresi serumlarında pürüzsüz bir konfor sunar."
   }
 ]
