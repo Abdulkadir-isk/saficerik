@@ -7,18 +7,18 @@ export default function Footer() {
 
   return (
     <footer className="mt-14 border-t border-hairline bg-linen/60 sm:mt-20">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16 xl:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Sol: Marka Kimliği & Manifesto */}
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="group inline-flex min-h-[44px] items-center font-serif text-2xl font-medium tracking-tight text-ink sm:min-h-0"
+              className="group inline-flex min-h-[44px] items-center font-display text-2xl font-semibold tracking-tight text-ink sm:min-h-0"
             >
               Saf
-              <em className="italic text-botanical transition-colors group-hover:text-terracotta-ink">
+              <span className="text-botanical transition-colors group-hover:text-terracotta-ink">
                 İçerik
-              </em>
+              </span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone">
               Kozmetik, dermokozmetik ve kişisel bakım etiketlerinin arkasındaki

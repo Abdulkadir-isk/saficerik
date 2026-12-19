@@ -1,6 +1,6 @@
 export type RiskLevel = "low" | "med" | "high";
 
-export type ComedogenicRating = 0 | 1 | 2 | 3 | 4 | 5;
+type ComedogenicRating = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type ProductScope = "kozmetik" | "hijyen" | "temizlik";
 
@@ -65,7 +65,7 @@ export interface Product {
   name: string;
   badge: string;
   inci: string;
-  symbols?: string[];
+  symbols?: PackagingSymbolId[];
 }
 
 export interface ClashRule {
@@ -93,11 +93,14 @@ export interface ParsedIngredientItem {
   ingredient: Ingredient | null;
 }
 
+export type BlacklistMatcher = "fragrance" | "dryingAlcohol" | "sulfate";
+
 export interface BlacklistEntry {
   id: string;
   label: string;
   slug?: string;
   terms: string[];
+  matcher?: BlacklistMatcher;
 }
 
 export type PaoMonths = 3 | 6 | 12 | 18 | 24;
@@ -125,7 +128,7 @@ export interface ScoreOptions {
 }
 
 export interface ScoreWarning {
-  severity: "high" | "med" | "info";
+  severity: "high" | "med";
   title: string;
   description: string;
   ingredientSlug?: string;
@@ -147,7 +150,7 @@ export interface ScoredIngredientItem extends ParsedIngredientItem {
   blacklistLabel?: string;
 }
 
-export interface ScoreCounts {
+interface ScoreCounts {
   total: number;
   matched: number;
   unmatched: number;
@@ -160,10 +163,6 @@ export interface ScoreCounts {
   base: number;
   /** Dikkat gerektiren bileşen sayısı */
   caution: number;
-  /** Türkçe alan takma adları (UI kolaylığı için) */
-  faydali: number;
-  temel: number;
-  dikkat: number;
 }
 
 export type UnreliabilityReason =
@@ -200,6 +199,7 @@ export interface ScoreResult {
 
 export interface CleanAlternativesOptions {
   categorySlug?: string;
+  scope?: ProductScope;
   excludeSlug?: string;
   profile?: SkinProfile;
   blacklist?: BlacklistEntry[];

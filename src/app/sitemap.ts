@@ -5,56 +5,56 @@ import {
   getAllIngredients,
 } from "@/lib/data";
 
-const BASE_URL = "https://saficerik.com.tr";
+import { DATA_LAST_UPDATED, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = DATA_LAST_UPDATED;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: SITE_URL,
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/katalog`,
+      url: `${SITE_URL}/katalog`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/kiyasla`,
+      url: `${SITE_URL}/kiyasla`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/muadil`,
+      url: `${SITE_URL}/muadil`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/rutin`,
+      url: `${SITE_URL}/rutin`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/rafim`,
+      url: `${SITE_URL}/rafim`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/sozluk`,
+      url: `${SITE_URL}/sozluk`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/semboller`,
+      url: `${SITE_URL}/semboller`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const ingredientRoutes: MetadataRoute.Sitemap = getAllIngredients().map(
     (ingredient) => ({
-      url: `${BASE_URL}/icerik/${ingredient.slug}`,
+      url: `${SITE_URL}/icerik/${ingredient.slug}`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const brandRoutes: MetadataRoute.Sitemap = getAllBrands().map((brand) => ({
-    url: `${BASE_URL}/marka/${brand.slug}`,
+    url: `${SITE_URL}/marka/${brand.slug}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.7,
@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const categoryRoutes: MetadataRoute.Sitemap = getAllCategories().map(
     (category) => ({
-      url: `${BASE_URL}/kategori/${category.slug}`,
+      url: `${SITE_URL}/kategori/${category.slug}`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.7,

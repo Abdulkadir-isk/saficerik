@@ -148,18 +148,18 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-hairline bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-10 xl:px-12">
         {/* Sol: Çerçevesiz Editöryal Safİçerik Wordmark */}
         <Link
           href="/"
           className="group inline-flex min-h-[44px] shrink-0 items-center gap-0.5"
           aria-label="Safİçerik Ana Sayfa"
         >
-          <span className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-[26px]">
+          <span className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-[26px]">
             Saf
-            <em className="italic text-botanical transition-colors group-hover:text-terracotta-ink">
+            <span className="text-botanical transition-colors group-hover:text-terracotta-ink">
               İçerik
-            </em>
+            </span>
           </span>
         </Link>
 
@@ -424,7 +424,7 @@ export default function Header() {
           aria-label="Mobil ana menü"
           className="border-t border-hairline bg-canvas px-4 pb-6 pt-4 sm:px-6 lg:hidden"
         >
-          <div className="mx-auto max-w-7xl space-y-5">
+          <div className="mx-auto max-w-[1440px] space-y-5">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
                 Keşfet &amp; Analiz

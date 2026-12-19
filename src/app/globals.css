@@ -38,16 +38,16 @@
     background-color: #FAF9F6;
     color: #181816;
     overflow-x: clip;
-    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-newsreader), Georgia, serif;
+    font-family: var(--font-bricolage), system-ui, -apple-system, sans-serif;
     color: #181816;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   h1,

@@ -46,12 +46,12 @@ function shiftDaysFromToday(daysOffset: number): string {
   return toLocalDateInputValue(d);
 }
 
-type ShelfStatus = "fresh" | "expiring_soon" | "expired";
+type ShelfStatus = "fresh" | "warning" | "critical" | "expired";
 
 interface ComputedShelfStatus {
   status: ShelfStatus;
   daysRemaining: number;
-  elapsedPercent: number;
+  remainingPercent: number;
   countdownLabel: string;
   expiryFormatted: string;
 }
@@ -75,18 +75,21 @@ function computeShelfStatus(entry: ShelfProductEntry): ComputedShelfStatus {
     (expiry.getTime() - now.getTime()) / msPerDay
   );
   const daysRemaining = Number.isFinite(rawRemaining) ? rawRemaining : 0;
-  const daysElapsed = totalDays - daysRemaining;
-  const rawPct = Math.round((daysElapsed / totalDays) * 100);
-  const elapsedPercent = Math.max(
-    0,
-    Math.min(100, Number.isFinite(rawPct) ? rawPct : 0)
-  );
+
+  const rawRemainingPct =
+    daysRemaining <= 0 ? 0 : (daysRemaining / totalDays) * 100;
+  const remainingPercent =
+    daysRemaining <= 0
+      ? 0
+      : Math.max(1, Math.min(100, Math.round(rawRemainingPct)));
 
   let status: ShelfStatus = "fresh";
   if (daysRemaining < 0) {
     status = "expired";
-  } else if (daysRemaining <= 30) {
-    status = "expiring_soon";
+  } else if (daysRemaining === 0 || rawRemainingPct < 15) {
+    status = "critical";
+  } else if (rawRemainingPct <= 40) {
+    status = "warning";
   }
 
   let countdownLabel = "";
@@ -114,37 +117,50 @@ function computeShelfStatus(entry: ShelfProductEntry): ComputedShelfStatus {
   return {
     status,
     daysRemaining,
-    elapsedPercent,
+    remainingPercent,
     countdownLabel,
     expiryFormatted,
   };
 }
 
-function getStatusUiMeta(status: ShelfStatus) {
+function getStatusUiMeta(status: ShelfStatus, daysRemaining: number) {
   if (status === "expired") {
     return {
       badgeLabel: "Süresi Doldu",
       pillClass: "bg-risk-wash text-risk",
       dotClass: "bg-risk",
+      trackClass: "bg-risk-wash ring-1 ring-inset ring-risk/20",
       barClass: "bg-risk",
       countdownClass: "text-risk",
     };
   }
-  if (status === "expiring_soon") {
+  if (status === "critical") {
     return {
-      badgeLabel: "Son 30 Gün",
+      badgeLabel: daysRemaining === 0 ? "Bugün Doluyor" : "Kritik",
+      pillClass: "bg-risk-wash text-risk",
+      dotClass: "bg-risk",
+      trackClass: "bg-risk-wash",
+      barClass: "bg-risk",
+      countdownClass: "text-risk",
+    };
+  }
+  if (status === "warning") {
+    return {
+      badgeLabel: "Yaklaşıyor",
       pillClass: "bg-caution-wash text-caution",
       dotClass: "bg-caution",
+      trackClass: "bg-linen",
       barClass: "bg-caution",
       countdownClass: "text-caution",
     };
   }
   return {
-    badgeLabel: "Taze",
+    badgeLabel: "Güvenli",
     pillClass: "bg-safe-wash text-safe",
     dotClass: "bg-safe",
+    trackClass: "bg-linen",
     barClass: "bg-safe",
-    countdownClass: "text-ink",
+    countdownClass: "text-safe",
   };
 }
 
@@ -550,7 +566,10 @@ export default function ShelfTrackerClient({
           ) : (
             <div className="divide-y divide-hairline border-b border-t border-hairline">
               {sortedItems.map(({ entry, computed }) => {
-                const ui = getStatusUiMeta(computed.status);
+                const ui = getStatusUiMeta(
+                  computed.status,
+                  computed.daysRemaining
+                );
                 const openedFormatted = new Date(
                   `${entry.openedAt}T12:00:00`
                 ).toLocaleDateString("tr-TR", {
@@ -610,28 +629,31 @@ export default function ShelfTrackerClient({
                       </div>
                     </div>
 
-                    {/* Alt Satır: Kalan Gün İlerleme Çubuğu & Tarihler */}
+                    {/* Alt Satır: Renkli PAO Kalan Ömür Geri Sayım Çubuğu & Tarihler */}
                     <div className="mt-4 sm:pl-[50px]">
                       <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
                         <span className={`font-semibold ${ui.countdownClass}`}>
                           {computed.countdownLabel}
                         </span>
-                        <span className="font-mono text-xs tabular-nums text-stone">
-                          %{computed.elapsedPercent} süre geçti
+                        <span className={`font-mono text-xs font-medium tabular-nums ${ui.countdownClass}`}>
+                          {computed.status === "expired" ||
+                          computed.daysRemaining === 0
+                            ? "Kalan ömür: %0"
+                            : `%${computed.remainingPercent} ömür kaldı`}
                         </span>
                       </div>
 
                       <div
                         role="progressbar"
-                        aria-valuenow={computed.elapsedPercent}
+                        aria-valuenow={computed.remainingPercent}
                         aria-valuemin={0}
                         aria-valuemax={100}
-                        aria-label={`${entry.name} kullanım süresinin yüzde ${computed.elapsedPercent} kadarı geçti`}
-                        className="mt-2 h-2 w-full overflow-hidden rounded-full bg-linen"
+                        aria-label={`${entry.name} kalan kullanım ömrü yüzde ${computed.remainingPercent}`}
+                        className={`mt-2 h-2.5 w-full overflow-hidden rounded-full ${ui.trackClass}`}
                       >
                         <div
                           className={`h-full rounded-full transition-[width] duration-300 ease-out ${ui.barClass}`}
-                          style={{ width: `${computed.elapsedPercent}%` }}
+                          style={{ width: `${computed.remainingPercent}%` }}
                         />
                       </div>
 

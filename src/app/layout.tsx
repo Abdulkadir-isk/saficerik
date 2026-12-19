@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import {
+  Bricolage_Grotesque,
   JetBrains_Mono,
-  Newsreader,
-  Plus_Jakarta_Sans,
+  Manrope,
 } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  weight: ["500", "600", "700"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-plus-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -27,14 +29,29 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const DEFAULT_TITLE = "Safİçerik — Türkçe Kozmetik Etiket ve INCI Analizi";
+const DEFAULT_DESCRIPTION =
+  "Kozmetik ürünlerin içindekiler (INCI) listesini cilt tipinize göre analiz edin, etken madde çakışmalarını kontrol edin ve sade Türkçe içerik sözlüğünü keşfedin.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saficerik.com.tr"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Safİçerik — Türkçe Kozmetik Etiket ve INCI Analizi",
+    default: DEFAULT_TITLE,
     template: "%s | Safİçerik",
   },
-  description:
-    "Kozmetik ürünlerin içindekiler (INCI) listesini cilt tipinize göre analiz edin, etken madde çakışmalarını kontrol edin ve sade Türkçe içerik sözlüğünü keşfedin.",
+  description: DEFAULT_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Safİçerik",
+    locale: "tr_TR",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
@@ -45,13 +62,9 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      suppressHydrationWarning
-      className={`${newsreader.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body
-        suppressHydrationWarning
-        className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased"
-      >
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
         <a
           href="#icerik"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-botanical focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-surface"

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
   getAllBrands,
   getBrandBySlug,
   getProductsByBrand,
 } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 
 interface BrandPageProps {
   params: Promise<{ slug: string }>;
@@ -71,9 +73,34 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
 
   const products = getProductsByBrand(brand.slug);
   const otherBrands = getAllBrands().filter((b) => b.slug !== brand.slug);
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Ana Sayfa",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Katalog",
+        item: `${SITE_URL}/katalog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: brand.name,
+        item: `${SITE_URL}/marka/${brand.slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link

@@ -1,12 +1,42 @@
 "use client";
 
 import { handleRovingKeyDown } from "@/lib/roving";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
+import {
+  PACKAGING_THEMES,
+  resolvePackagingForm,
+} from "@/components/packaging3d/packagingConfig";
 import { normalizeInciKey, parseInci } from "@/lib/parser";
+import { getScoreTone } from "@/lib/scoreTone";
+import { scoreIngredients } from "@/lib/scorer";
+import {
+  DEFAULT_USER_PREFERENCES,
+  getStoredBlacklist,
+  getStoredPreferences,
+  subscribeBlacklist,
+  subscribePreferences,
+  updateStoredPreferences,
+} from "@/lib/storage";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
-import type { Ingredient, Product, ProductScope } from "@/lib/types";
+import {
+  SKIN_PROFILE_LABELS,
+  type BlacklistEntry,
+  type Ingredient,
+  type ParsedIngredientItem,
+  type Product,
+  type ProductScope,
+  type ScoreResult,
+  type SkinProfile,
+} from "@/lib/types";
+
+const PROFILE_ORDER: SkinProfile[] = [
+  "oily",
+  "dry_sensitive",
+  "combo",
+  "pregnant",
+];
 
 type ScopeFilter = ProductScope | "all";
 
@@ -54,11 +84,76 @@ export default function CatalogBrowser({
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
+  const [profile, setProfile] = useState<SkinProfile>(
+    DEFAULT_USER_PREFERENCES.profile
+  );
+  const [fragranceFree, setFragranceFree] = useState<boolean>(
+    DEFAULT_USER_PREFERENCES.fragranceFree
+  );
+  const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
+
+  useEffect(() => {
+    const syncBlacklist = () => setBlacklist(getStoredBlacklist());
+    const syncPrefs = () => {
+      const prefs = getStoredPreferences();
+      setProfile(prefs.profile);
+      setFragranceFree(prefs.fragranceFree);
+    };
+
+    syncBlacklist();
+    syncPrefs();
+
+    const unsubBlacklist = subscribeBlacklist(syncBlacklist);
+    const unsubPrefs = subscribePreferences(syncPrefs);
+
+    return () => {
+      unsubBlacklist();
+      unsubPrefs();
+    };
+  }, []);
+
+  const handleProfileChange = (nextProfile: SkinProfile) => {
+    setProfile(nextProfile);
+    updateStoredPreferences({ profile: nextProfile });
+  };
+
+  const parsedByProductId = useMemo(() => {
+    const map = new Map<string, ParsedIngredientItem[]>();
+    for (const product of products) {
+      map.set(product.id, parseInci(product.inci, ingredients));
+    }
+    return map;
+  }, [products, ingredients]);
+
+  const packagingByProductId = useMemo(() => {
+    const map = new Map<string, (typeof PACKAGING_THEMES)[keyof typeof PACKAGING_THEMES]>();
+    for (const product of products) {
+      const formId = resolvePackagingForm({
+        categorySlug: product.categorySlug,
+        categoryLabel: product.category,
+        productName: product.name,
+      });
+      map.set(product.id, PACKAGING_THEMES[formId]);
+    }
+    return map;
+  }, [products]);
+
+  const scoresByProductId = useMemo(() => {
+    const map = new Map<string, ScoreResult>();
+    for (const product of products) {
+      const parsed = parsedByProductId.get(product.id) ?? [];
+      map.set(
+        product.id,
+        scoreIngredients(parsed, { profile, fragranceFree, blacklist })
+      );
+    }
+    return map;
+  }, [products, parsedByProductId, profile, fragranceFree, blacklist]);
 
   const productSearchIndex = useMemo(() => {
     const map = new Map<string, string>();
     for (const product of products) {
-      const parsed = parseInci(product.inci, ingredients);
+      const parsed = parsedByProductId.get(product.id) ?? [];
       const trTerms = parsed
         .map((p) =>
           p.ingredient
@@ -73,7 +168,7 @@ export default function CatalogBrowser({
       map.set(product.id, combined);
     }
     return map;
-  }, [products, ingredients]);
+  }, [products, parsedByProductId]);
 
   const scopeCounts = useMemo(() => {
     return {
@@ -203,21 +298,58 @@ export default function CatalogBrowser({
           Marka &amp; Kategori Kataloğu
         </span>
 
-        <div className="mt-2.5 max-w-2xl">
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-            Katalog &amp; Markalar
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-            Popüler ürünleri kapsam, marka, kategori veya Türkçe etken madde
-            adına göre süzün; tek tıkla tam INCI çözümlemesine veya yan yana
-            kıyaslamaya geçin.
-          </p>
+        <div className="mt-2.5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+              Katalog &amp; Markalar
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
+              Popüler ürünleri kapsam, marka, kategori veya Türkçe etken madde
+              adına göre süzün; tek tıkla tam INCI çözümlemesine veya yan yana
+              kıyaslamaya geçin.
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone lg:text-right">
+              Canlı Profil Seçici
+            </span>
+            <div
+              role="radiogroup"
+              onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
+              aria-label="Canlı cilt profili seçimi"
+              className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-1.5 lg:justify-end"
+            >
+              {PROFILE_ORDER.map((key) => {
+                const selected = profile === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => handleProfileChange(key)}
+                    className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
+                      selected
+                        ? "bg-botanical font-semibold text-surface"
+                        : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
+                    }`}
+                  >
+                    {SKIN_PROFILE_LABELS[key]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Üstte Sade Faz Sekmeleri */}
         <div
           role="tablist"
-          onKeyDown={(e) => handleRovingKeyDown(e, '[role="tab"]')}
+          onKeyDown={(e) =>
+            handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
+          }
           aria-label="Ürün kapsamı faz seçici"
           className="mt-6 flex flex-wrap items-center gap-2"
         >
@@ -379,6 +511,15 @@ export default function CatalogBrowser({
           <strong className="font-mono font-semibold tabular-nums text-ink">
             {filteredProducts.length}
           </strong>
+          <span className="mx-2 text-hairline" aria-hidden="true">
+            ·
+          </span>
+          <span>
+            Profil:{" "}
+            <strong className="font-semibold text-ink">
+              {SKIN_PROFILE_LABELS[profile]}
+            </strong>
+          </span>
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -432,6 +573,12 @@ export default function CatalogBrowser({
         <div role="tabpanel" id="catalog-panel" aria-labelledby={`catalog-tab-${selectedScope}`} className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
           {filteredProducts.map((product) => {
             const { preview, remaining } = formatInciPreview(product.inci, 6);
+            const packagingTheme =
+              packagingByProductId.get(product.id) ?? PACKAGING_THEMES.dropper;
+            const scoreResult = scoresByProductId.get(product.id);
+            const scoreTone = scoreResult
+              ? getScoreTone(scoreResult.score, scoreResult.isReliable)
+              : null;
 
             return (
               <article
@@ -439,22 +586,68 @@ export default function CatalogBrowser({
                 className="flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
               >
                 <div>
+                  {/* Üst Rozet Satırı: Sol Ambalaj & Kategori Atmosfer Rengi / Sağ Canlı Profil Skoru */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link
+                      href={`/kategori/${product.categorySlug}`}
+                      aria-label={`${product.category} kategorisi, ${packagingTheme.formLabel}`}
+                      className="group inline-flex min-h-[44px] min-w-0 max-w-full items-center focus-visible:rounded-full lg:min-h-0"
+                    >
+                      <span
+                        className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium text-ink transition-opacity group-hover:opacity-90"
+                        style={{
+                          backgroundColor: packagingTheme.wash,
+                          borderColor: `${packagingTheme.accent}33`,
+                        }}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: packagingTheme.accent }}
+                        />
+                        <span className="truncate">
+                          {product.category} · {packagingTheme.formLabel}
+                        </span>
+                      </span>
+                    </Link>
+
+                    {scoreResult && scoreTone && (
+                      <span
+                        aria-label={
+                          scoreResult.isReliable
+                            ? `${SKIN_PROFILE_LABELS[profile]} profili uyum skoru 100 üzerinden ${scoreResult.score}`
+                            : `${SKIN_PROFILE_LABELS[profile]} profili için güvenilir skor üretilemedi`
+                        }
+                        title={
+                          scoreResult.isReliable
+                            ? `${SKIN_PROFILE_LABELS[profile]}: ${scoreResult.verdict}`
+                            : "Güvenilir skor üretilemedi"
+                        }
+                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums ${scoreTone.pill}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${scoreTone.dot}`}
+                        />
+                        <span>
+                          {scoreResult.isReliable
+                            ? `${scoreResult.score}/100`
+                            : "—/100"}
+                        </span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-2.5 flex items-center">
                     <Link
                       href={`/marka/${product.brandSlug}`}
                       className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical underline-offset-4 hover:underline"
                     >
                       {product.brand}
                     </Link>
-                    <Link
-                      href={`/kategori/${product.categorySlug}`}
-                      className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
-                    >
-                      {product.category}
-                    </Link>
                   </div>
 
-                  <h2 className="mt-2 font-serif text-xl font-medium leading-snug text-ink">
+                  <h2 className="mt-1.5 font-serif text-xl font-medium leading-snug text-ink">
                     {product.name}
                   </h2>
 

@@ -1,0 +1,229 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { normalizeInciKey } from "@/lib/parser";
+import {
+  BLACKLIST_STORAGE_KEY,
+  QUICK_BLACKLIST_PRESETS,
+  SHELF_STORAGE_KEY,
+  getStoredBlacklist,
+  getStoredShelf,
+  parseShelfEntries,
+  subscribeShelf,
+  validateShelfEntry,
+} from "@/lib/storage";
+
+function createLocalStorageMock(initial: Record<string, string> = {}) {
+  const store = new Map<string, string>(Object.entries(initial));
+  return {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      store.set(key, value);
+    },
+    removeItem: (key: string) => {
+      store.delete(key);
+    },
+    clear: () => {
+      store.clear();
+    },
+  };
+}
+
+describe("storage blacklist presets and legacy migration (A & D)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("has no duplicate preset terms after normalizeInciKey", () => {
+    for (const preset of QUICK_BLACKLIST_PRESETS) {
+      const normalizedTerms = preset.terms.map((term) => normalizeInciKey(term));
+      const uniqueTerms = new Set(normalizedTerms);
+      expect(
+        uniqueTerms.size,
+        `Preset ${preset.id} has duplicate normalized terms: ${normalizedTerms.join(", ")}`
+      ).toBe(normalizedTerms.length);
+    }
+  });
+
+  it("assigns matcher metadata to fragrance, dryingAlcohol, and sulfate presets", () => {
+    const byId = new Map(
+      QUICK_BLACKLIST_PRESETS.map((preset) => [
+        preset.id,
+        preset as { matcher?: string },
+      ])
+    );
+
+    expect(byId.get("preset-parfum")?.matcher).toBe("fragrance");
+    expect(byId.get("preset-alcohol-denat")?.matcher).toBe("dryingAlcohol");
+    expect(byId.get("preset-sulfate")?.matcher).toBe("sulfate");
+  });
+
+  it("maps legacy localStorage preset IDs to matcher on read", () => {
+    const legacyEntries = [
+      {
+        id: "preset-parfum",
+        label: "Parfüm",
+        slug: "parfum",
+        terms: ["parfum", "fragrance", "aroma", "parfüm", "linalool", "limonene"],
+      },
+      {
+        id: "preset-alcohol-denat",
+        label: "Kurutucu Alkol",
+        slug: "alcohol-denat",
+        terms: ["alcohol denat"],
+      },
+      {
+        id: "preset-sulfate",
+        label: "SLS / SLES (Sülfat)",
+        slug: "sodium-lauryl-sulfate",
+        terms: ["sodium lauryl sulfate"],
+      },
+      {
+        id: "custom-niacinamide",
+        label: "Niacinamide",
+        terms: ["niacinamide"],
+      },
+    ];
+
+    const storage = createLocalStorageMock({
+      [BLACKLIST_STORAGE_KEY]: JSON.stringify(legacyEntries),
+    });
+
+    vi.stubGlobal("window", {
+      localStorage: storage,
+    });
+
+    const loaded = getStoredBlacklist() as Array<{
+      id: string;
+      matcher?: string;
+    }>;
+
+    expect(loaded.map((entry) => [entry.id, entry.matcher])).toEqual([
+      ["preset-parfum", "fragrance"],
+      ["preset-alcohol-denat", "dryingAlcohol"],
+      ["preset-sulfate", "sulfate"],
+      ["custom-niacinamide", undefined],
+    ]);
+  });
+
+  it("uses Turkish locale lowercasing for legacy string blacklist IDs", () => {
+    const storage = createLocalStorageMock({
+      [BLACKLIST_STORAGE_KEY]: JSON.stringify(["İSOPROPİL", "Parfüm"]),
+    });
+    vi.stubGlobal("window", {
+      localStorage: storage,
+    });
+
+    const loaded = getStoredBlacklist();
+    expect(loaded.map((entry) => entry.id)).toEqual([
+      "custom-isopropil",
+      "custom-parfüm",
+    ]);
+  });
+
+  it("validates shelf entries strictly and fills missing createdAt from openedAt", () => {
+    const shelfData = [
+      {
+        id: "ok-1",
+        name: "Nemlendirici",
+        category: "Nemlendirici",
+        openedAt: "2026-01-15",
+        paoMonths: 12,
+        createdAt: 1700000000000,
+      },
+      {
+        id: "ok-no-created",
+        name: "Serum",
+        category: "Serum",
+        openedAt: "2026-02-10",
+        paoMonths: 6,
+      },
+      {
+        id: "bad-date",
+        name: "Bozuk Tarih",
+        category: "Serum",
+        openedAt: "not-a-date",
+        paoMonths: 6,
+        createdAt: 1,
+      },
+      {
+        id: "bad-pao",
+        name: "Bozuk PAO",
+        category: "Serum",
+        openedAt: "2026-02-10",
+        paoMonths: 9,
+        createdAt: 1,
+      },
+      {
+        id: "bad-cat",
+        name: "Kategori Eksik",
+        openedAt: "2026-02-10",
+        paoMonths: 6,
+        createdAt: 1,
+      },
+    ];
+
+    const storage = createLocalStorageMock({
+      [SHELF_STORAGE_KEY]: JSON.stringify(shelfData),
+    });
+    vi.stubGlobal("window", {
+      localStorage: storage,
+    });
+
+    const loaded = getStoredShelf();
+    expect(loaded.map((item) => item.id)).toEqual(["ok-1", "ok-no-created"]);
+    expect(loaded[1]?.createdAt).toBe(Date.parse("2026-02-10"));
+  });
+
+  it("notifies subscribeShelf listeners when storage event key is null (localStorage.clear)", () => {
+    const listeners = new Map<string, Set<(event: unknown) => void>>();
+    vi.stubGlobal("window", {
+      localStorage: createLocalStorageMock(),
+      addEventListener: (type: string, fn: (event: unknown) => void) => {
+        const set = listeners.get(type) ?? new Set();
+        set.add(fn);
+        listeners.set(type, set);
+      },
+      removeEventListener: (type: string, fn: (event: unknown) => void) => {
+        listeners.get(type)?.delete(fn);
+      },
+    });
+
+    const onChange = vi.fn();
+    const unsubscribe = subscribeShelf(onChange);
+
+    for (const fn of listeners.get("storage") ?? []) {
+      fn({ key: null });
+    }
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    unsubscribe();
+  });
+
+  it("exports pure validateShelfEntry and parseShelfEntries helpers", () => {
+    expect(parseShelfEntries("not-an-array")).toEqual([]);
+    expect(
+      validateShelfEntry({
+        id: "ok",
+        name: "Krem",
+        category: "Nemlendirici",
+        openedAt: "2026-03-01",
+        paoMonths: 24,
+      })
+    ).toEqual({
+      id: "ok",
+      name: "Krem",
+      category: "Nemlendirici",
+      openedAt: "2026-03-01",
+      paoMonths: 24,
+      createdAt: Date.parse("2026-03-01"),
+    });
+    expect(
+      validateShelfEntry({
+        id: "bad",
+        name: "Krem",
+        category: "Nemlendirici",
+        openedAt: "invalid",
+        paoMonths: 12,
+      })
+    ).toBeNull();
+  });
+});

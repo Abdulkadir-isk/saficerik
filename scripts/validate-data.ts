@@ -1,0 +1,306 @@
+import {
+  getAllIngredients,
+  getAllProducts,
+  getAllSymbols,
+  getClashRules,
+} from "@/lib/data";
+import { IGNORED_BASE_SLUGS } from "@/lib/dupes";
+import { normalizeInciKey, parseInci } from "@/lib/parser";
+import {
+  COMBO_SYNERGY_SLUGS,
+  DRY_SENSITIVE_SYNERGY_SLUGS,
+  FRAGRANCE_BLACKLIST_SLUG,
+  OILY_SYNERGY_SLUGS,
+  STRONG_ACTIVES_FOR_SENSITIVE,
+  SULFATE_BLACKLIST_SLUGS,
+} from "@/lib/scorer";
+import { ROUTINE_ACTIVES } from "@/lib/types";
+
+const VALID_RISK_LEVELS = new Set(["low", "med", "high"]);
+
+const errors: string[] = [];
+
+function addError(message: string): void {
+  errors.push(message);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+const ingredients = getAllIngredients();
+const products = getAllProducts();
+const symbols = getAllSymbols();
+const clashes = getClashRules();
+
+// 1. inci-db kontrolleri
+const ingredientSlugs = new Set<string>();
+const keyOwners = new Map<string, Map<string, string>>();
+
+function registerKey(
+  rawKey: string,
+  slug: string,
+  source: string
+): void {
+  const normalized = normalizeInciKey(rawKey);
+  if (!normalized) {
+    addError(`inci-db [${slug}]: ${source} alanı boş normalize anahtar üretti ("${rawKey}").`);
+    return;
+  }
+
+  let owners = keyOwners.get(normalized);
+  if (!owners) {
+    owners = new Map<string, string>();
+    keyOwners.set(normalized, owners);
+  }
+  if (!owners.has(slug)) {
+    owners.set(slug, `${source}: "${rawKey}"`);
+  }
+}
+
+for (const ing of ingredients) {
+  const label = isNonEmptyString(ing.slug) ? ing.slug : "(slug eksik)";
+
+  if (!isNonEmptyString(ing.slug)) {
+    addError(`inci-db: boş slug tespit edildi (inci: "${ing.inci}").`);
+  } else if (ingredientSlugs.has(ing.slug)) {
+    addError(`inci-db: tekrarlanan slug "${ing.slug}".`);
+  } else {
+    ingredientSlugs.add(ing.slug);
+  }
+
+  const requiredStrings: Array<[string, unknown]> = [
+    ["inci", ing.inci],
+    ["trName", ing.trName],
+    ["category", ing.category],
+    ["role", ing.role],
+    ["note", ing.note],
+  ];
+  for (const [field, value] of requiredStrings) {
+    if (!isNonEmptyString(value)) {
+      addError(`inci-db [${label}]: zorunlu alan "${field}" boş.`);
+    }
+  }
+
+  if (!Array.isArray(ing.aliases)) {
+    addError(`inci-db [${label}]: "aliases" dizi olmalı.`);
+  } else {
+    for (const alias of ing.aliases) {
+      if (!isNonEmptyString(alias)) {
+        addError(`inci-db [${label}]: boş alias değeri bulundu.`);
+      }
+    }
+  }
+
+  if (typeof ing.pregnancySafe !== "boolean") {
+    addError(`inci-db [${label}]: "pregnancySafe" boolean olmalı.`);
+  }
+  if (typeof ing.fragrance !== "boolean") {
+    addError(`inci-db [${label}]: "fragrance" boolean olmalı.`);
+  }
+  if (typeof ing.dryingAlcohol !== "boolean") {
+    addError(`inci-db [${label}]: "dryingAlcohol" boolean olmalı.`);
+  }
+
+  if (!VALID_RISK_LEVELS.has(ing.risk)) {
+    addError(
+      `inci-db [${label}]: geçersiz risk değeri "${String(ing.risk)}" (beklenen: low | med | high).`
+    );
+  }
+
+  if (
+    !Number.isInteger(ing.comedogenic) ||
+    ing.comedogenic < 0 ||
+    ing.comedogenic > 5
+  ) {
+    addError(
+      `inci-db [${label}]: geçersiz comedogenic değeri "${String(ing.comedogenic)}" (beklenen: 0–5 tam sayı).`
+    );
+  }
+
+  if (isNonEmptyString(ing.slug)) {
+    if (isNonEmptyString(ing.inci)) {
+      registerKey(ing.inci, ing.slug, "inci");
+    }
+    if (Array.isArray(ing.aliases)) {
+      for (const alias of ing.aliases) {
+        if (isNonEmptyString(alias)) {
+          registerKey(alias, ing.slug, "alias");
+        }
+      }
+    }
+    if (isNonEmptyString(ing.trName)) {
+      registerKey(ing.trName, ing.slug, "trName");
+    }
+  }
+}
+
+// 2. normalizeInciKey ile farklı slug'lar arası çakışma kontrolü
+for (const [key, owners] of keyOwners.entries()) {
+  if (owners.size > 1) {
+    const details = Array.from(owners.entries())
+      .map(([slug, source]) => `${slug} (${source})`)
+      .join(", ");
+    addError(`inci-db anahtar çakışması "${key}": ${details}`);
+  }
+}
+
+// 3. scorer.ts ve dupes.ts içinde sabit yazılı tüm slug'ların kontrolü
+const hardcodedSlugGroups: Array<[string, Iterable<string>]> = [
+  ["scorer.ts OILY_SYNERGY_SLUGS", OILY_SYNERGY_SLUGS],
+  ["scorer.ts DRY_SENSITIVE_SYNERGY_SLUGS", DRY_SENSITIVE_SYNERGY_SLUGS],
+  ["scorer.ts COMBO_SYNERGY_SLUGS", COMBO_SYNERGY_SLUGS],
+  ["scorer.ts STRONG_ACTIVES_FOR_SENSITIVE", STRONG_ACTIVES_FOR_SENSITIVE],
+  ["scorer.ts SULFATE_BLACKLIST_SLUGS", SULFATE_BLACKLIST_SLUGS],
+  ["scorer.ts FRAGRANCE_BLACKLIST_SLUG", [FRAGRANCE_BLACKLIST_SLUG]],
+  ["dupes.ts IGNORED_BASE_SLUGS", IGNORED_BASE_SLUGS],
+];
+
+for (const [groupName, slugs] of hardcodedSlugGroups) {
+  for (const slug of slugs) {
+    if (!ingredientSlugs.has(slug)) {
+      addError(`${groupName}: "${slug}" slug'ı inci-db içinde bulunamadı.`);
+    }
+  }
+}
+
+// 4. products kontrolleri
+const symbolIds = new Set<string>(symbols.map((s) => s.id));
+const productSlugs = new Set<string>();
+const brandBySlug = new Map<string, string>();
+const categoryBySlug = new Map<string, { category: string; scope: string }>();
+const usedIngredientSlugs = new Set<string>();
+
+let totalTokens = 0;
+let matchedTokens = 0;
+
+for (const product of products) {
+  const label = isNonEmptyString(product.slug) ? product.slug : "(slug eksik)";
+
+  if (!isNonEmptyString(product.slug)) {
+    addError(`products: boş slug tespit edildi (ürün: "${product.name}").`);
+  } else if (productSlugs.has(product.slug)) {
+    addError(`products: tekrarlanan slug "${product.slug}".`);
+  } else {
+    productSlugs.add(product.slug);
+  }
+
+  const existingBrand = brandBySlug.get(product.brandSlug);
+  if (existingBrand !== undefined && existingBrand !== product.brand) {
+    addError(
+      `products [${label}]: brandSlug "${product.brandSlug}" farklı marka adlarına sahip ("${existingBrand}" vs "${product.brand}").`
+    );
+  } else {
+    brandBySlug.set(product.brandSlug, product.brand);
+  }
+
+  const existingCategory = categoryBySlug.get(product.categorySlug);
+  if (
+    existingCategory !== undefined &&
+    (existingCategory.category !== product.category ||
+      existingCategory.scope !== product.scope)
+  ) {
+    addError(
+      `products [${label}]: categorySlug "${product.categorySlug}" tutarsız kategori/scope değerine sahip ("${existingCategory.category}/${existingCategory.scope}" vs "${product.category}/${product.scope}").`
+    );
+  } else {
+    categoryBySlug.set(product.categorySlug, {
+      category: product.category,
+      scope: product.scope,
+    });
+  }
+
+  if (product.symbols) {
+    for (const symbolId of product.symbols) {
+      if (!symbolIds.has(symbolId)) {
+        addError(
+          `products [${label}]: bilinmeyen sembol kimliği "${symbolId}".`
+        );
+      }
+    }
+  }
+
+  const parsed = parseInci(product.inci, ingredients);
+  totalTokens += parsed.length;
+  for (const item of parsed) {
+    if (item.matched && item.ingredient) {
+      matchedTokens += 1;
+      usedIngredientSlugs.add(item.ingredient.slug);
+    } else {
+      addError(
+        `products [${label}]: eşleşmeyen INCI token'ı #${item.position} "${item.raw}".`
+      );
+    }
+  }
+}
+
+// 5. clashes kontrolleri
+const validActives = new Set<string>(ROUTINE_ACTIVES);
+const expectedPairCount =
+  (ROUTINE_ACTIVES.length * (ROUTINE_ACTIVES.length - 1)) / 2;
+const seenPairs = new Set<string>();
+
+function makePairKey(a: string, b: string): string {
+  return [a, b].sort((x, y) => x.localeCompare(y, "tr")).join(" || ");
+}
+
+for (const rule of clashes) {
+  if (!Array.isArray(rule.pair) || rule.pair.length !== 2) {
+    addError(`clashes: geçersiz pair yapısı: ${JSON.stringify(rule.pair)}.`);
+    continue;
+  }
+
+  const [first, second] = rule.pair;
+  if (!validActives.has(first)) {
+    addError(`clashes: bilinmeyen aktif madde adı "${first}".`);
+  }
+  if (!validActives.has(second)) {
+    addError(`clashes: bilinmeyen aktif madde adı "${second}".`);
+  }
+  if (first === second) {
+    addError(`clashes: aynı maddenin kendisiyle çifti bulundu ("${first}").`);
+  }
+
+  if (validActives.has(first) && validActives.has(second) && first !== second) {
+    const key = makePairKey(first, second);
+    if (seenPairs.has(key)) {
+      addError(`clashes: tekrarlanan çift "${key}".`);
+    } else {
+      seenPairs.add(key);
+    }
+  }
+}
+
+if (seenPairs.size !== expectedPairCount) {
+  addError(
+    `clashes: benzersiz çift sayısı ${seenPairs.size}, beklenen ${expectedPairCount}.`
+  );
+  for (let i = 0; i < ROUTINE_ACTIVES.length; i += 1) {
+    for (let j = i + 1; j < ROUTINE_ACTIVES.length; j += 1) {
+      const key = makePairKey(ROUTINE_ACTIVES[i], ROUTINE_ACTIVES[j]);
+      if (!seenPairs.has(key)) {
+        addError(`clashes: eksik çift "${key}".`);
+      }
+    }
+  }
+}
+
+// 6. Bilgi: hiçbir üründe geçmeyen madde sayısı
+const unusedIngredients = ingredients.filter(
+  (ing) => !usedIngredientSlugs.has(ing.slug)
+);
+
+if (errors.length > 0) {
+  console.error(`Veri doğrulama HATALI (${errors.length} hata):`);
+  for (const error of errors) {
+    console.error(`  - ${error}`);
+  }
+  process.exit(1);
+}
+
+console.log(
+  `Veri doğrulama başarılı: ${ingredients.length} INCI, ${products.length} ürün, ${matchedTokens}/${totalTokens} eşleşme, ${seenPairs.size}/${expectedPairCount} çift.`
+);
+console.log(
+  `Bilgi: Hiçbir üründe geçmeyen madde sayısı: ${unusedIngredients.length}.`
+);

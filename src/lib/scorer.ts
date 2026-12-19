@@ -22,7 +22,7 @@ const BENEFICIAL_CATEGORIES = new Set([
   "UV Filtresi",
 ]);
 
-const OILY_SYNERGY_SLUGS = new Set([
+export const OILY_SYNERGY_SLUGS = new Set([
   "niacinamide",
   "salicylic-acid",
   "capryloyl-salicylic-acid",
@@ -36,7 +36,7 @@ const OILY_SYNERGY_SLUGS = new Set([
   "centella-asiatica-leaf-water",
 ]);
 
-const DRY_SENSITIVE_SYNERGY_SLUGS = new Set([
+export const DRY_SENSITIVE_SYNERGY_SLUGS = new Set([
   "ceramide-np",
   "ceramide-ap",
   "ceramide-eop",
@@ -54,7 +54,7 @@ const DRY_SENSITIVE_SYNERGY_SLUGS = new Set([
   "butyrospermum-parkii-butter",
 ]);
 
-const COMBO_SYNERGY_SLUGS = new Set([
+export const COMBO_SYNERGY_SLUGS = new Set([
   "niacinamide",
   "sodium-hyaluronate",
   "hyaluronic-acid",
@@ -68,7 +68,7 @@ const COMBO_SYNERGY_SLUGS = new Set([
   "centella-asiatica-leaf-water",
 ]);
 
-const STRONG_ACTIVES_FOR_SENSITIVE = new Set([
+export const STRONG_ACTIVES_FOR_SENSITIVE = new Set([
   "retinol",
   "retinal",
   "glycolic-acid",
@@ -76,6 +76,14 @@ const STRONG_ACTIVES_FOR_SENSITIVE = new Set([
   "benzoyl-peroxide",
   "sodium-lauryl-sulfate",
   "melaleuca-alternifolia-leaf-oil",
+]);
+
+export const FRAGRANCE_BLACKLIST_SLUG = "parfum";
+
+export const SULFATE_BLACKLIST_SLUGS = new Set([
+  "sodium-lauryl-sulfate",
+  "sodium-laureth-sulfate",
+  "ammonium-laureth-sulfate",
 ]);
 
 function escalateRisk(current: RiskLevel, target: RiskLevel): RiskLevel {
@@ -91,7 +99,7 @@ function getVerdictLabel(score: number): string {
 }
 
 function isFragranceBlacklistRule(entry: BlacklistEntry): boolean {
-  if (entry.id === "preset-parfum" || entry.slug === "parfum") {
+  if (entry.matcher === "fragrance" || entry.slug === FRAGRANCE_BLACKLIST_SLUG) {
     return true;
   }
   return entry.terms.some((term) => {
@@ -113,13 +121,13 @@ function formatMatchedItemName(item: ParsedIngredientItem): string {
 }
 
 /**
- * Ayrıştırılmış bir bileşenin kullanıcının kişisel kara listesiyle eşleşip eşleşmediğini denetler.
+ * Ayrıştırılmış bir bileşenin kullanıcının kişisel kara listesinde eşleştiği TÜM kuralları döndürür.
  */
-function findMatchingBlacklistEntry(
+function findMatchingBlacklistEntries(
   item: ParsedIngredientItem,
   blacklist: BlacklistEntry[]
-): BlacklistEntry | null {
-  if (blacklist.length === 0) return null;
+): BlacklistEntry[] {
+  if (blacklist.length === 0) return [];
 
   const ing = item.ingredient;
   const candidateKeys: string[] = [];
@@ -135,28 +143,34 @@ function findMatchingBlacklistEntry(
     }
   }
 
+  const matches: BlacklistEntry[] = [];
+
   for (const entry of blacklist) {
     if (isFragranceBlacklistRule(entry) && ing?.fragrance) {
-      return entry;
+      matches.push(entry);
+      continue;
     }
 
     if (entry.slug && ing?.slug === entry.slug) {
-      return entry;
+      matches.push(entry);
+      continue;
     }
 
-    if (entry.id === "preset-alcohol-denat" && ing?.dryingAlcohol) {
-      return entry;
+    if (entry.matcher === "dryingAlcohol" && ing?.dryingAlcohol) {
+      matches.push(entry);
+      continue;
     }
 
     if (
-      entry.id === "preset-sulfate" &&
-      (ing?.slug === "sodium-lauryl-sulfate" ||
-        ing?.slug === "sodium-laureth-sulfate" ||
-        ing?.slug === "ammonium-laureth-sulfate")
+      entry.matcher === "sulfate" &&
+      ing?.slug !== undefined &&
+      SULFATE_BLACKLIST_SLUGS.has(ing.slug)
     ) {
-      return entry;
+      matches.push(entry);
+      continue;
     }
 
+    let termMatched = false;
     for (const rawTerm of entry.terms) {
       const termKey = normalizeInciKey(rawTerm);
       if (!termKey) continue;
@@ -172,16 +186,26 @@ function findMatchingBlacklistEntry(
 
       for (const candidate of candidateKeys) {
         if (candidate === termKey) {
-          return entry;
+          termMatched = true;
+          break;
         }
         if (termKey.length >= 4 && candidate.includes(termKey)) {
-          return entry;
+          termMatched = true;
+          break;
         }
       }
+
+      if (termMatched) {
+        break;
+      }
+    }
+
+    if (termMatched) {
+      matches.push(entry);
     }
   }
 
-  return null;
+  return matches;
 }
 
 interface AggregatedBlacklistHit {
@@ -203,9 +227,6 @@ export function scoreIngredients(
 ): ScoreResult {
   const { profile, fragranceFree = false } = options;
   const activeBlacklist = options.blacklist ?? [];
-  const hasFragranceBlacklistRule = activeBlacklist.some(
-    isFragranceBlacklistRule
-  );
   const parsedItems = typeof input === "string" ? parseInci(input) : input;
 
   if (parsedItems.length === 0) {
@@ -228,9 +249,6 @@ export function scoreIngredients(
         beneficial: 0,
         base: 0,
         caution: 0,
-        faydali: 0,
-        temel: 0,
-        dikkat: 0,
       },
       warnings: [],
       items: [],
@@ -239,6 +257,8 @@ export function scoreIngredients(
 
   let rawScore = 82;
   let totalPositiveBonus = 0;
+  let fragrancePenaltyApplied = false;
+  let sensitiveFragrancePenaltyApplied = false;
   const warnings: ScoreWarning[] = [];
   const seenWarningKeys = new Set<string>();
 
@@ -285,24 +305,33 @@ export function scoreIngredients(
     }
   };
 
-  const scoredItems: ScoredIngredientItem[] = parsedItems.map((item, idx) => {
-    const isCore = idx < 5;
+  const scoredItems: ScoredIngredientItem[] = parsedItems.map((item) => {
+    const isCore = item.isCore;
     const ing = item.ingredient;
-    const matchedBlacklist = findMatchingBlacklistEntry(item, activeBlacklist);
+    const matchedBlacklistEntries = findMatchingBlacklistEntries(
+      item,
+      activeBlacklist
+    );
+    const isBlacklisted = matchedBlacklistEntries.length > 0;
+    const blacklistLabel = isBlacklisted
+      ? matchedBlacklistEntries.map((entry) => entry.label).join(", ")
+      : undefined;
 
     // Sözlük dışı bileşen kontrolü
     if (!ing) {
-      if (matchedBlacklist) {
-        recordBlacklistHit(matchedBlacklist, item, isCore);
+      if (isBlacklisted) {
+        for (const entry of matchedBlacklistEntries) {
+          recordBlacklistHit(entry, item, isCore);
+        }
 
         return {
           ...item,
           isCore,
           group: "caution",
           effectiveRisk: "high",
-          reasons: [`Kişisel kara listenizde (${matchedBlacklist.label})`],
+          reasons: [`Kişisel kara listenizde (${blacklistLabel})`],
           blacklisted: true,
-          blacklistLabel: matchedBlacklist.label,
+          blacklistLabel,
         };
       }
 
@@ -320,10 +349,12 @@ export function scoreIngredients(
     const coreWeight = isCore ? 1.35 : 1;
 
     // 0. Kişisel Kara Liste Kontrolü (Kural başına tek -20 ceza, tüm eşleşen satırlarda rozet)
-    if (matchedBlacklist) {
+    if (isBlacklisted) {
       effectiveRisk = "high";
-      recordBlacklistHit(matchedBlacklist, item, isCore);
-      reasons.push(`Kişisel kara listenizde (${matchedBlacklist.label})`);
+      for (const entry of matchedBlacklistEntries) {
+        recordBlacklistHit(entry, item, isCore);
+      }
+      reasons.push(`Kişisel kara listenizde (${blacklistLabel})`);
     }
 
     // 1. Genel baz risk cezası
@@ -340,17 +371,22 @@ export function scoreIngredients(
       });
     } else if (ing.risk === "med") {
       rawScore -= 5 * coreWeight;
+      reasons.push("Orta düzey dikkat gerektiren bileşen");
     }
 
     // 2. Parfümsüz (fragranceFree) tercihi kontrolü
-    // Kullanıcı hem Parfümsüz anahtarını açmış hem de kara listeye Parfüm eklemişse çift ceza uygulanmaz
+    // Ürün başına yalnızca 1 kez -20 puan; koku kara liste kuralı eşleştiyse çift ceza uygulanmaz
     if (ing.fragrance) {
-      const coveredByBlacklist =
-        Boolean(matchedBlacklist) || hasFragranceBlacklistRule;
+      const coveredByBlacklist = matchedBlacklistEntries.some(
+        isFragranceBlacklistRule
+      );
 
       if (fragranceFree && !coveredByBlacklist) {
         effectiveRisk = escalateRisk(effectiveRisk, "high");
-        rawScore -= 15;
+        if (!fragrancePenaltyApplied) {
+          rawScore -= 20;
+          fragrancePenaltyApplied = true;
+        }
         reasons.push("Parfümsüz tercihinize aykırı koku bileşeni");
         addWarning(`frag-pref-${ing.slug}`, {
           severity: "high",
@@ -371,11 +407,13 @@ export function scoreIngredients(
       if (!ing.pregnancySafe) {
         effectiveRisk = "high";
         rawScore -= 26 * coreWeight;
-        reasons.push("Hamilelik ve emzirme döneminde önerilmez; hekime danışılmalıdır");
+        reasons.push(
+          "Hamilelik/emzirmede dikkat: kullanmadan önce hekime danışın"
+        );
         addWarning(`preg-${ing.slug}`, {
           severity: "high",
           title: `Hamilelik / Emzirme Uyarısı: ${ing.trName}`,
-          description: `${ing.trName} (${ing.inci}) hamilelik veya emzirme rutininde kaçınılması ya da hekim onayıyla kullanılması önerilen bir bileşendir.`,
+          description: `${ing.trName} (${ing.inci}) — hamilelik/emzirmede dikkat: kullanmadan önce hekime danışın.`,
           ingredientSlug: ing.slug,
           ingredientName: ing.trName,
           isCore,
@@ -411,7 +449,7 @@ export function scoreIngredients(
         });
       }
 
-      if (OILY_SYNERGY_SLUGS.has(ing.slug) && !matchedBlacklist) {
+      if (OILY_SYNERGY_SLUGS.has(ing.slug) && !isBlacklisted) {
         totalPositiveBonus += isCore ? 4 : 2.5;
       }
     }
@@ -435,7 +473,11 @@ export function scoreIngredients(
 
       if (ing.fragrance) {
         effectiveRisk = escalateRisk(effectiveRisk, "med");
-        rawScore -= 9;
+        if (!sensitiveFragrancePenaltyApplied) {
+          rawScore -= 9;
+          sensitiveFragrancePenaltyApplied = true;
+        }
+        reasons.push("Kuru ve hassas ciltte kızarıklık veya batma tetikleyebilir");
         addWarning(`sens-frag-${ing.slug}`, {
           severity: "med",
           title: `Hassas Ciltte Koku Uyarısı: ${ing.trName}`,
@@ -462,7 +504,7 @@ export function scoreIngredients(
         });
       }
 
-      if (DRY_SENSITIVE_SYNERGY_SLUGS.has(ing.slug) && !matchedBlacklist) {
+      if (DRY_SENSITIVE_SYNERGY_SLUGS.has(ing.slug) && !isBlacklisted) {
         totalPositiveBonus += isCore ? 3.5 : 2;
       }
     }
@@ -497,7 +539,7 @@ export function scoreIngredients(
         });
       }
 
-      if (COMBO_SYNERGY_SLUGS.has(ing.slug) && !matchedBlacklist) {
+      if (COMBO_SYNERGY_SLUGS.has(ing.slug) && !isBlacklisted) {
         totalPositiveBonus += isCore ? 3 : 2;
       }
     }
@@ -505,7 +547,7 @@ export function scoreIngredients(
     // 4. Grup sınıflandırması (faydalı / temel / dikkat) ve pozitif katkı
     let group: IngredientGroup = "base";
     if (
-      matchedBlacklist ||
+      isBlacklisted ||
       effectiveRisk === "high" ||
       effectiveRisk === "med" ||
       reasons.length > 0
@@ -522,8 +564,8 @@ export function scoreIngredients(
       group,
       effectiveRisk,
       reasons,
-      blacklisted: Boolean(matchedBlacklist),
-      blacklistLabel: matchedBlacklist?.label,
+      blacklisted: isBlacklisted,
+      blacklistLabel,
     };
   });
 
@@ -544,16 +586,16 @@ export function scoreIngredients(
     });
   }
 
-  // Pozitif katkıyı üst sınırla (max +18) ekle ki gerçek risk cezaları maskelenmesin
-  rawScore += Math.min(18, totalPositiveBonus);
+  // Pozitif katkıyı yumuşak üst sınırla (asimptotik max +18) ekle:
+  // yüksek bonuslarda 100 tavanına yapışmayı önler, sıralamayı korur ve düşük bonusları şişirmez
+  rawScore += 18 * (1 - Math.exp(-totalPositiveBonus / 18));
 
   const finalScore = Math.max(0, Math.min(100, Math.round(rawScore)));
 
-  // Kara liste uyarılarını en üste, ardından high -> med -> info olarak sırala
+  // Kara liste uyarılarını en üste, ardından high -> med olarak sırala
   const severityOrder: Record<ScoreWarning["severity"], number> = {
     high: 0,
     med: 1,
-    info: 2,
   };
   warnings.sort((a, b) => {
     if (Boolean(a.isBlacklist) !== Boolean(b.isBlacklist)) {
@@ -614,9 +656,6 @@ export function scoreIngredients(
       beneficial: beneficialCount,
       base: baseCount,
       caution: cautionCount,
-      faydali: beneficialCount,
-      temel: baseCount,
-      dikkat: cautionCount,
     },
     warnings,
     items: scoredItems,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import DictionaryBrowser from "@/components/DictionaryBrowser";
-import { getAllIngredients, getIngredientProductCounts } from "@/lib/data";
+import { getIngredientProductCounts } from "@/lib/catalog";
+import { getAllIngredients } from "@/lib/data";
 
 const ingredientCount = getAllIngredients().length;
 

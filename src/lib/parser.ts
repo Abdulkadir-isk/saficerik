@@ -1,7 +1,24 @@
+import { CORE_COUNT } from "./constants";
 import { getAllIngredients } from "./data";
 import type { Ingredient, MatchedField, ParsedIngredientItem } from "./types";
 
 const NUMERIC_COMMA_PLACEHOLDER = "__NUM_COMMA__";
+
+const OPTIONAL_TAIL_START_REGEX =
+  /(?:^|[\s,.;])(?:\(\s*(?:\+\/-|±)\s*\)?|\[\s*(?:\+\/-|±)\s*\]?|\+\/-|±|(?:may\s+contain|peut\s+contenir|[iİı][çc]ereb[iİı]l[iİı]r)\b)/i;
+
+const OPTIONAL_TAIL_PREFIX_REGEX =
+  /^(?:[\s,.;:\-–—]+|\(\s*(?:\+\/-|±)\s*\)|\[\s*(?:\+\/-|±)\s*\]|\(\s*(?:\+\/-|±)|\+\/-|±|(?:may\s+contain|peut\s+contenir|[iİı][çc]ereb[iİı]l[iİı]r)\b)+/i;
+
+export interface SplitInciSections {
+  mainText: string;
+  optionalText: string;
+}
+
+export interface ParsedInciWithOptional {
+  items: ParsedIngredientItem[];
+  optionalIngredients: string[];
+}
 
 /**
  * Türkçe ve İngilizce karakterleri (özellikle İ/I/ı/i farkını) güvenli biçimde
@@ -11,13 +28,9 @@ export function normalizeInciKey(input: string): string {
   return input
     .replace(/[İIı]/g, "i")
     .normalize("NFKD")
-    .replace(/\u0307/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/%/g, " ")
-    .replace(/\b\d+(\.\d+)?\s*(mg|ml|ppm)?\b/g, (match) => {
-      // "1,2-hexanediol" veya "c10-30" veya "peg-100" veya "b5" gibi kimyasal kodları koru
-      return match;
-    })
     .replace(/^[\s*•·\-–—.:;()[\]]+|[\s*•·\-–—.:;()[\]]+$/g, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -38,16 +51,110 @@ function stripPercentageAnnotations(token: string): string {
 }
 
 /**
- * Etiket metninin başındaki "İçindekiler:", "Ingredients:", "INCI:" gibi
- * başlık öneklerini kaldırır.
+ * Etiket metninin başındaki "İçindekiler:", "İÇİNDEKİLER ", "Ingredients ",
+ * "INCI:" gibi başlık öneklerini (iki nokta olmadan da) kaldırır.
  */
 function stripLeadingHeader(rawText: string): string {
   return rawText
     .replace(
-      /^\s*(içindekiler|icindekiler|bileşenler|bilesenler|ingredients|inci\s*listesi|inci)\s*[:\-–—]\s*/i,
+      /^\s*(?:[iİı][çc][iİı]ndek[iİı]ler|b[iİı]le[şs]enler|ingredients|[iİı]nc[iİı]\s+l[iİı]stes[iİı]|[iİı]nc[iİı])(?:\s*[:\-–—]\s*|\s+)/i,
       ""
     )
     .trim();
+}
+
+/**
+ * "+/-", "(+/-)", "May contain", "Peut contenir", "İçerebilir" işaretlerinden
+ * sonraki opsiyonel renklendirici kuyruğunu ana içerik listesinden ayırır.
+ */
+export function splitInciOptionalTail(rawText: string): SplitInciSections {
+  const match = rawText.match(OPTIONAL_TAIL_START_REGEX);
+  if (!match || typeof match.index !== "number") {
+    return { mainText: rawText, optionalText: "" };
+  }
+
+  const mainText = rawText
+    .slice(0, match.index)
+    .replace(/[\s,.;:\-–—]+$/g, "")
+    .trim();
+
+  let optionalText = rawText
+    .slice(match.index)
+    .replace(OPTIONAL_TAIL_PREFIX_REGEX, "")
+    .trim();
+
+  // "(+/- CI 77891, CI 77492)" gibi kuyruğun tamamını saran dengesiz kapanış parantezini temizle
+  const openCount = (optionalText.match(/\(/g) ?? []).length;
+  const closeCount = (optionalText.match(/\)/g) ?? []).length;
+  if (closeCount > openCount && optionalText.endsWith(")")) {
+    optionalText = optionalText.slice(0, -1).trim();
+  }
+
+  return { mainText, optionalText };
+}
+
+/**
+ * "1,2-Hexanediol", "1,3-Propanediol", "2-Ethyl-1,3-hexanediol" gibi
+ * kimyasal önek desenlerindeki rakam arası virgülü geçici yer tutucuyla korur.
+ */
+function protectChemicalCommaPrefixes(text: string): string {
+  return text.replace(/\b(\d),(\d)-/g, `$1${NUMERIC_COMMA_PLACEHOLDER}$2-`);
+}
+
+/**
+ * Yalnızca parantez dışındaki virgül, noktalı virgül, satır sonu veya madde
+ * işaretlerinde böler; "Aqua (Water, Eau)" tek madde olarak korunur.
+ */
+function splitOutsideParentheses(text: string): string[] {
+  const protectedText = protectChemicalCommaPrefixes(text);
+  const tokens: string[] = [];
+  let current = "";
+  let parenDepth = 0;
+
+  for (let i = 0; i < protectedText.length; i += 1) {
+    const ch = protectedText[i];
+
+    if (ch === "(") {
+      parenDepth += 1;
+      current += ch;
+      continue;
+    }
+
+    if (ch === ")") {
+      if (parenDepth > 0) {
+        parenDepth -= 1;
+      }
+      current += ch;
+      continue;
+    }
+
+    if (
+      parenDepth === 0 &&
+      (ch === "," || ch === ";" || ch === "\r" || ch === "\n" || ch === "•")
+    ) {
+      const cleanedToken = current
+        .replace(new RegExp(NUMERIC_COMMA_PLACEHOLDER, "g"), ",")
+        .replace(/^[\s.\-–—*]+|[\s.]+$/g, "")
+        .trim();
+      if (cleanedToken.length > 0) {
+        tokens.push(cleanedToken);
+      }
+      current = "";
+      continue;
+    }
+
+    current += ch;
+  }
+
+  const trailingToken = current
+    .replace(new RegExp(NUMERIC_COMMA_PLACEHOLDER, "g"), ",")
+    .replace(/^[\s.\-–—*]+|[\s.]+$/g, "")
+    .trim();
+  if (trailingToken.length > 0) {
+    tokens.push(trailingToken);
+  }
+
+  return tokens;
 }
 
 interface LookupEntry {
@@ -55,11 +162,21 @@ interface LookupEntry {
   matchedBy: Exclude<MatchedField, null>;
 }
 
+const ingredientLookupCache = new WeakMap<
+  Ingredient[],
+  Map<string, LookupEntry>
+>();
+
 /**
- * Hızlı ve deterministik eşleştirme için bellekte arama haritası üretir.
- * Öncelik sırası: inci -> alias -> trName
+ * Hızlı ve deterministik eşleştirme için bellekte arama haritası üretir ve
+ * WeakMap ile önbelleğe alır. Öncelik sırası: inci -> alias -> trName
  */
 function buildIngredientLookup(ingredients: Ingredient[]): Map<string, LookupEntry> {
+  const cached = ingredientLookupCache.get(ingredients);
+  if (cached) {
+    return cached;
+  }
+
   const map = new Map<string, LookupEntry>();
 
   for (const ingredient of ingredients) {
@@ -94,6 +211,7 @@ function buildIngredientLookup(ingredients: Ingredient[]): Map<string, LookupEnt
     }
   }
 
+  ingredientLookupCache.set(ingredients, map);
   return map;
 }
 
@@ -102,7 +220,7 @@ function buildIngredientLookup(ingredients: Ingredient[]): Map<string, LookupEnt
  * Tam eşleşme bulunamazsa "Aqua / Water" veya "Parfum (Fragrance)" gibi
  * çoklu yazımların alt parçalarını dener.
  */
-export function matchSingleIngredient(
+function matchSingleIngredient(
   rawToken: string,
   lookup?: Map<string, LookupEntry>
 ): { cleaned: string; matchedBy: MatchedField; ingredient: Ingredient | null } {
@@ -144,75 +262,52 @@ export function matchSingleIngredient(
 }
 
 /**
- * Virgül (,), noktalı virgül (;) veya satır sonu (\n) ile ayrılmış INCI metnini temizler,
- * sırasını korur, ilk 5 bileşeni isCore: true (ANA) olarak işaretler ve
- * inci / aliases / trName alanlarıyla büyük-küçük harf duyarsız eşleştirir.
+ * Ana INCI listesini ve varsa opsiyonel renklendirici kuyruğunu (+/- vb.) birlikte ayrıştırır.
+ * Opsiyonel maddeler skor ve ANA sıralamasına dahil edilmez.
  */
-export function parseInci(
+export function parseInciWithOptional(
   rawText: string,
   customIngredients?: Ingredient[]
-): ParsedIngredientItem[] {
+): ParsedInciWithOptional {
   if (!rawText || !rawText.trim()) {
-    return [];
+    return { items: [], optionalIngredients: [] };
   }
 
   const ingredients = customIngredients ?? getAllIngredients();
   const lookup = buildIngredientLookup(ingredients);
 
   const withoutHeader = stripLeadingHeader(rawText);
+  const { mainText, optionalText } = splitInciOptionalTail(withoutHeader);
 
-  // "1,2-Hexanediol", "1,3-Propanediol" gibi kimyasal adlardaki rakam arası virgülü koru
-  const protectedText = withoutHeader.replace(
-    /(\d),(\d)/g,
-    `$1${NUMERIC_COMMA_PLACEHOLDER}$2`
-  );
-
-  const rawTokens = protectedText
-    .split(/[,;\r\n•]+/)
-    .map((token) =>
-      token
-        .replace(new RegExp(NUMERIC_COMMA_PLACEHOLDER, "g"), ",")
-        .replace(/^[\s.\-–—*]+|[\s.]+$/g, "")
-        .trim()
-    )
-    .filter((token) => token.length > 0);
-
-  return rawTokens.map((raw, index) => {
+  const items = splitOutsideParentheses(mainText).map((raw, index) => {
     const { cleaned, matchedBy, ingredient } = matchSingleIngredient(raw, lookup);
     return {
       raw,
       cleaned,
       position: index + 1,
-      isCore: index < 5,
+      isCore: index < CORE_COUNT,
       matched: ingredient !== null,
       matchedBy,
       ingredient,
     };
   });
+
+  const optionalIngredients = optionalText
+    ? splitOutsideParentheses(optionalText)
+    : [];
+
+  return { items, optionalIngredients };
 }
 
 /**
- * Sözlük ve arama kutuları için hem Türkçe ad (trName), hem INCI, hem de aliases
- * üzerinden büyük/küçük harf duyarsız arama yapar.
+ * Virgül (,), noktalı virgül (;) veya satır sonu (\n) ile ayrılmış INCI metnini temizler,
+ * sırasını korur, ilk 5 bileşeni isCore: true (ANA) olarak işaretler ve
+ * inci / aliases / trName alanlarıyla büyük-küçük harf duyarsız eşleştirir.
+ * Opsiyonel renklendirici kuyruğu (+/- vb.) ana listeye dahil edilmez.
  */
-export function searchIngredients(
-  query: string,
+export function parseInci(
+  rawText: string,
   customIngredients?: Ingredient[]
-): Ingredient[] {
-  const ingredients = customIngredients ?? getAllIngredients();
-  const normalizedQuery = normalizeInciKey(query);
-
-  if (!normalizedQuery) {
-    return ingredients;
-  }
-
-  return ingredients.filter((item) => {
-    if (normalizeInciKey(item.trName).includes(normalizedQuery)) return true;
-    if (normalizeInciKey(item.inci).includes(normalizedQuery)) return true;
-    if (item.aliases.some((alias) => normalizeInciKey(alias).includes(normalizedQuery))) {
-      return true;
-    }
-    if (normalizeInciKey(item.category).includes(normalizedQuery)) return true;
-    return false;
-  });
+): ParsedIngredientItem[] {
+  return parseInciWithOptional(rawText, customIngredients).items;
 }

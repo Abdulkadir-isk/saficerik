@@ -41,11 +41,12 @@ Tüketiciyi pazarlama vaatlerine veya bağlamdan kopuk "kimyasal korkusuna" bır
   - `0–100` cilt uyum skoru motoru (`src/lib/scorer.ts`): İlk 5 sıradaki `ANA` bileşenler (`isCore: true`) fayda ve risk hesabında yüksek ağırlık taşır. Aynı kişisel kara liste kuralı (ör. `"Parfüm"`) formülde birden fazla bileşenle (`Parfum`, `Linalool`, `Limonene`) eşleşse dahi skordan yalnızca **1 kez `-20` puan** düşülür; kullanıcı hem `Parfümsüz` tercihini açmış hem kara listeye `Parfüm` eklemişse çift ceza uygulanmaz.
   - Hamilelik/emzirme güvenlik kuralları: Retinol, Salisilik Asit, Benzoil Peroksit, Alfa Arbutin, Paraben, MI ve tüm kimyasal/organik UV filtreleri (`Octocrylene`, `Avobenzone`, `Ethylhexyl Salicylate`, `Tinosorb S`, `Tinosorb M`, `Uvinul T 150` vb.) `pregnancySafe: false` olarak işaretlenir; mineral UV filtreleri (`Zinc Oxide`, `Titanium Dioxide`) ve `Bakuchiol` güvenli kabul edilir.
   - Tarayıcı içi dinamik `tesseract.js` OCR etiket okuma ve satır sonu tire/başlık temizleme.
-  - Programatik SSG SEO sayfaları: `/icerik/[slug]`, `/marka/[slug]`, `/kategori/[slug]`, dinamik `sitemap.ts` ve `robots.ts` (`150` statik sayfa).
+  - `Packaging3DStage` (`three.js` ile prosedürel 3D ambalaj önizlemesi; `next/dynamic` ile dinamik yüklenir, ekran dışında ve gizli sekmede duraklatılır).
+  - Programatik SSG SEO sayfaları: `/icerik/[slug]`, `/marka/[slug]`, `/kategori/[slug]`, dinamik `sitemap.ts` ve `robots.ts` (`298` statik sayfa; `icon.svg` ile `299` build çıktısı).
 - **Teknik ve mimari kısıtlar:**
   - **Yığın sınırları:** Next.js `15` (App Router, `Promise<{ slug }>` async params, SSG), React `19`, TypeScript (`strict`), Tailwind CSS `3.4` (Tailwind v3.4 korunur; v4 kullanılmaz).
   - **Tekil veri katmanı:** Hiçbir sayfa veya bileşen `src/data/*.json` dosyalarını doğrudan okumaz; tüm veri erişimi `src/lib/data.ts` üzerinden geçer.
-  - **SSR & Hydration güvenliği:** `scorer.ts` saf (pure) tutulur; `localStorage` (`saficerik_blacklist`, `saficerik_shelf`) yalnızca istemcide `useEffect` sonrasında okunur.
+  - **SSR & Hydration güvenliği:** `scorer.ts` saf (pure) tutulur; `localStorage` (`saficerik_blacklist`, `saficerik_preferences`, `saficerik_shelf`) yalnızca istemcide `useEffect` sonrasında okunur.
   - **Tıbbi sorumluluk sınırı:** Analizler yalnızca kozmetik içerik okuryazarlığı amaçlıdır; tıbbi teşhis veya dermatolojik tedavi önerisi yerine geçmez.
 - **Terminoloji kuralları:**
   - Navigasyon ve araç adları sade Türkçe tutulur (`Etiket Analizi`, `Katalog`, `Ürün Kıyasla`, `Muadil Bulucu`, `Rutin Kontrolü`, `İçerik Sözlüğü`, `Ambalaj İşaretleri`, `Rafım`).
@@ -67,11 +68,11 @@ Tüketiciyi pazarlama vaatlerine veya bağlamdan kopuk "kimyasal korkusuna" bır
 ## Evidence on Hand
 
 - **Doğrulanmış yerel veri kaynakları:**
-  - `src/data/inci-db.json` — `109` INCI bileşeni monografı (Türkçe ad, INCI, alias listesi, kategori, rol, `0–5` komedojenik derece, risk düzeyi, hamilelik güvenliği, parfüm/kurutucu alkol bayrakları ve Türkçe açıklama notu; katalogdaki tüm ürün bileşenleriyle `%100` eşleşmeli).
+  - `src/data/inci-db.json` — `257` INCI bileşeni monografı (Türkçe ad, INCI, alias listesi, kategori, rol, `0–5` komedojenik derece, risk düzeyi, hamilelik güvenliği, parfüm/kurutucu alkol bayrakları ve Türkçe açıklama notu; katalogdaki tüm ürün bileşenleriyle `%100` eşleşmeli).
   - `src/data/products.json` — Türkiye pazarında satılan gerçek INCI listeli `55` ürün (`50` kozmetik, `3` kişisel hijyen, `2` ev temizlik; `18` marka, `10` kategori; mağaza alanı içermez).
   - `src/data/clashes.json` — `8` aktif madde (`Retinol`, `AHA`, `BHA`, `Saf C Vitamini`, `Niacinamide`, `Hyaluronik Asit`, `Benzoil Peroksit`, `Peptitler`) arasında `28` çakışma ve birlikte kullanım kuralı.
   - `src/data/symbols.json` — `9` kozmetik ambalaj sembolü açıklaması ve tüketici aksiyon rehberi (`pao-6m`, `pao-12m`, `hourglass`, `booklet`, `e-mark`, `cruelty-free`, `vegan`, `uva-circle`, `recycle`).
-- **Mevcut olmayan kanıtlar (uydurulmamalı):** Kullanıcı yorumları veya yıldız puanları, klinik/dermatolojik onay sertifikaları, ürün fiyatları/stok verileri, ürün ambalaj fotoğrafları ve canlı affiliate URL'leri depoda bulunmamaktadır; gerçek veri sağlanmadan üretilmemelidir.
+- **Mevcut olmayan kanıtlar (uydurulmamalı):** Kullanıcı yorumları veya yıldız puanları, klinik/dermatolojik onay sertifikaları, ürün fiyatları/stok verileri, gerçek ürün fotoğrafları (3D ambalaj temsilidir, belirli bir ürünün birebir görüntüsü değildir) ve canlı affiliate URL'leri depoda bulunmamaktadır; gerçek veri sağlanmadan üretilmemelidir.
 
 ## Product Principles
 

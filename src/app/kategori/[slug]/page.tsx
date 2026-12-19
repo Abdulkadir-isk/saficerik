@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
   getAllCategories,
   getCategoryBySlug,
   getProductsByCategory,
 } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -75,9 +77,34 @@ export default async function CategoryDetailPage({
   const otherCategories = getAllCategories().filter(
     (c) => c.slug !== category.slug
   );
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Ana Sayfa",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Katalog",
+        item: `${SITE_URL}/katalog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: category.name,
+        item: `${SITE_URL}/kategori/${category.slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link

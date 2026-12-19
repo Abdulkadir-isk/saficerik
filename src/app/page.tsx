@@ -19,20 +19,24 @@ function AnalyzerFallback() {
     <div
       role="status"
       aria-label="Etiket analizi yükleniyor"
-      className="mx-auto max-w-7xl animate-pulse px-4 pb-6 pt-8 motion-reduce:animate-none sm:px-6 sm:pt-12 lg:px-8"
+      className="mx-auto max-w-[1440px] animate-pulse px-4 pb-12 pt-8 motion-reduce:animate-none sm:px-6 sm:pt-10 lg:px-10 xl:px-12"
     >
-      <div className="border-b border-hairline pb-8">
-        <div className="h-3.5 w-52 rounded-full bg-linen" />
-        <div className="mt-3 h-10 w-full max-w-xl rounded-xl bg-linen" />
-        <div className="mt-3 h-4 w-full max-w-lg rounded-lg bg-linen/80" />
-      </div>
-
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="h-[460px] rounded-2xl bg-linen/80 lg:col-span-4" />
-        <div className="space-y-6 lg:col-span-8">
-          <div className="h-32 rounded-2xl bg-linen/60" />
-          <div className="h-24 rounded-2xl bg-linen/50" />
-          <div className="h-80 rounded-2xl bg-linen/60" />
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+        <div className="space-y-5 lg:col-span-7">
+          <div className="h-7 w-52 rounded-full bg-linen" />
+          <div className="h-12 w-full max-w-xl rounded-xl bg-linen" />
+          <div className="h-5 w-full max-w-lg rounded-lg bg-linen/80" />
+          <div className="h-[440px] rounded-2xl border border-hairline bg-surface" />
+        </div>
+        <div className="space-y-5 lg:col-span-5">
+          <div className="h-64 rounded-2xl border border-hairline bg-surface" />
+          <div className="h-56 rounded-2xl border border-hairline bg-surface" />
+          <div className="grid grid-cols-2 gap-3.5">
+            <div className="h-20 rounded-2xl border border-hairline bg-surface" />
+            <div className="h-20 rounded-2xl border border-hairline bg-surface" />
+            <div className="h-20 rounded-2xl border border-hairline bg-surface" />
+            <div className="h-20 rounded-2xl border border-hairline bg-surface" />
+          </div>
         </div>
       </div>
     </div>

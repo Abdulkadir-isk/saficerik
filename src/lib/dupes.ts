@@ -1,4 +1,5 @@
-import { getAllIngredients, getAllProducts } from "./data";
+import { getParsedProductInci } from "./catalog";
+import { getAllProducts, getProductBySlug } from "./data";
 import { parseInci } from "./parser";
 import { scoreIngredients } from "./scorer";
 import type {
@@ -12,7 +13,7 @@ import type {
 /**
  * Benzerlik hesabında hariç tutulacak evrensel baz çözücüler, pH düzenleyiciler ve şelatlayıcılar.
  */
-const IGNORED_BASE_SLUGS = new Set([
+export const IGNORED_BASE_SLUGS = new Set([
   "aqua",
   "glycerin",
   "citric-acid",
@@ -35,8 +36,10 @@ const MEDIUM_VALUE_CATEGORIES = new Set(["Yüzey Aktif", "Yumuşatıcı"]);
 
 export interface DupeMatch {
   product: Product;
-  /** 0–99 arası ağırlıklı içerik benzerlik yüzdesi */
+  /** 12–98 arası saf ağırlıklı Jaccard içerik benzerlik yüzdesi (kategori bonusu hariç) */
   similarity: number;
+  /** Aynı kategori sıralama bonusunun uygulanıp uygulanmadığı */
+  categoryBonusApplied: boolean;
   /** Seçilen cilt profili, parfümsüz tercihi ve kara listeye göre muadilin uyum skoru */
   compatibilityScore: number;
   /** Muadilin uyum skoru güvenilir biçimde üretilebildi mi? */
@@ -69,6 +72,8 @@ interface WeightedFeatureMap {
   activeIngredients: Ingredient[];
 }
 
+const productFeaturesCache = new Map<string, WeightedFeatureMap>();
+
 function getIngredientWeight(item: ParsedIngredientItem): number {
   const ing = item.ingredient;
   const coreBoost = item.isCore ? 1.25 : 1.0;
@@ -94,11 +99,9 @@ function getIngredientWeight(item: ParsedIngredientItem): number {
   return 0.55;
 }
 
-function extractFeatures(
-  inciText: string,
-  allIngredients: Ingredient[]
+function extractFeaturesFromParsed(
+  parsed: ParsedIngredientItem[]
 ): WeightedFeatureMap {
-  const parsed = parseInci(inciText, allIngredients);
   const weights = new Map<string, number>();
   const ingredientsByKey = new Map<string, Ingredient>();
   const activeIngredients: Ingredient[] = [];
@@ -130,7 +133,7 @@ function extractFeatures(
         seenActives.add(ing.slug);
         activeIngredients.push(ing);
       }
-    } else if (item.cleaned && !IGNORED_BASE_SLUGS.has(item.cleaned)) {
+    } else if (item.cleaned) {
       const key = `raw:${item.cleaned}`;
       const weight = getIngredientWeight(item);
       if (weight > (weights.get(key) ?? 0)) {
@@ -147,6 +150,17 @@ function extractFeatures(
     hasHighComedogenic,
     activeIngredients,
   };
+}
+
+function getCachedProductFeatures(product: Product): WeightedFeatureMap {
+  const cached = productFeaturesCache.get(product.slug);
+  if (cached) {
+    return cached;
+  }
+
+  const features = extractFeaturesFromParsed(getParsedProductInci(product));
+  productFeaturesCache.set(product.slug, features);
+  return features;
 }
 
 function buildDifferenceHighlights(
@@ -169,6 +183,10 @@ function buildDifferenceHighlights(
 
   if (target.hasHighComedogenic && !candidate.hasHighComedogenic) {
     diffs.push("Hedef üründeki yüksek komedojenik bileşen bu muadilde yok.");
+  } else if (!target.hasHighComedogenic && candidate.hasHighComedogenic) {
+    diffs.push(
+      "Bu üründe hedef formülden farklı olarak yüksek komedojenik bileşen yer alıyor."
+    );
   }
 
   const targetActiveSlugs = new Set(
@@ -207,9 +225,20 @@ function buildDifferenceHighlights(
   return diffs.slice(0, 3);
 }
 
+interface PreliminaryDupe {
+  product: Product;
+  features: WeightedFeatureMap;
+  similarity: number;
+  categoryBonusApplied: boolean;
+  rankScore: number;
+  sharedActives: Ingredient[];
+  sharedBaseCount: number;
+}
+
 /**
  * Baz çözücüler (aqua, glycerin, citric-acid) hariç tutularak ağırlıklı Jaccard
  * örtüşmesine göre en yakın katalog muadillerini hesaplar.
+ * Kategori bonusu benzerlik yüzdesini şişirmez; yalnızca sıralamada kullanılır.
  */
 export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
   const {
@@ -222,18 +251,21 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
   } = options;
 
   const allProducts = getAllProducts();
-  const allIngredients = getAllIngredients();
-
   const targetProduct = targetProductSlug
-    ? allProducts.find((p) => p.slug === targetProductSlug)
+    ? getProductBySlug(targetProductSlug)
     : undefined;
 
-  const sourceInci = targetProduct ? targetProduct.inci : (customInci ?? "");
-  if (!sourceInci.trim()) {
-    return [];
+  let targetFeatures: WeightedFeatureMap;
+  if (targetProduct) {
+    targetFeatures = getCachedProductFeatures(targetProduct);
+  } else {
+    const sourceInci = customInci ?? "";
+    if (!sourceInci.trim()) {
+      return [];
+    }
+    targetFeatures = extractFeaturesFromParsed(parseInci(sourceInci));
   }
 
-  const targetFeatures = extractFeatures(sourceInci, allIngredients);
   if (targetFeatures.weights.size === 0) {
     return [];
   }
@@ -242,10 +274,10 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
     (p) => p.slug !== targetProduct?.slug
   );
 
-  const matches: DupeMatch[] = [];
+  const preliminary: PreliminaryDupe[] = [];
 
   for (const candidate of candidates) {
-    const candidateFeatures = extractFeatures(candidate.inci, allIngredients);
+    const candidateFeatures = getCachedProductFeatures(candidate);
     if (candidateFeatures.weights.size === 0) continue;
 
     const allKeys = new Set<string>([
@@ -282,16 +314,7 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
       continue;
     }
 
-    let rawRatio = intersectionWeight / unionWeight;
-
-    // Hedef ürün katalogdaysa ve aynı ürün kategorisindeyse fonksiyonel kullanım uyumu bonusu
-    if (
-      targetProduct &&
-      candidate.categorySlug === targetProduct.categorySlug
-    ) {
-      rawRatio = Math.min(0.98, rawRatio * 1.18 + 0.06);
-    }
-
+    const rawRatio = intersectionWeight / unionWeight;
     const similarity = Math.max(12, Math.min(98, Math.round(rawRatio * 100)));
 
     // Çok düşük alakasız eşleşmeleri (ör. bulaşık deterjanı ile yüz serumu) ele
@@ -299,40 +322,69 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
       continue;
     }
 
-    const scoreResult = scoreIngredients(candidate.inci, {
-      profile,
-      fragranceFree,
-      blacklist,
-    });
-    const blacklistMatches = Array.from(
-      new Set(
-        scoreResult.items
-          .filter((item) => item.blacklisted && item.blacklistLabel)
-          .map((item) => item.blacklistLabel as string)
-      )
+    // Hedef ürün katalogdaysa ve aynı ürün kategorisindeyse fonksiyonel kullanım uyumu sıralama bonusu
+    const categoryBonusApplied = Boolean(
+      targetProduct && candidate.categorySlug === targetProduct.categorySlug
     );
+    const rankScore = categoryBonusApplied
+      ? Math.min(0.98, rawRatio * 1.18 + 0.06)
+      : rawRatio;
 
-    matches.push({
+    preliminary.push({
       product: candidate,
+      features: candidateFeatures,
       similarity,
-      compatibilityScore: scoreResult.score,
-      isScoreReliable: scoreResult.isReliable,
-      blacklistMatches,
+      categoryBonusApplied,
+      rankScore,
       sharedActives,
       sharedBaseCount,
-      differences: buildDifferenceHighlights(targetFeatures, candidateFeatures),
     });
   }
 
-  return matches
-    .sort((a, b) => {
-      if (b.similarity !== a.similarity) {
-        return b.similarity - a.similarity;
-      }
-      if (a.isScoreReliable !== b.isScoreReliable) {
-        return a.isScoreReliable ? -1 : 1;
-      }
-      return b.compatibilityScore - a.compatibilityScore;
+  // Skor hesabını yalnızca sıralamada önde gelen limit * 2 aday için çalıştır
+  const topCandidates = preliminary
+    .sort((a, b) => b.rankScore - a.rankScore)
+    .slice(0, Math.max(0, limit * 2));
+
+  return topCandidates
+    .map((entry) => {
+      const scoreResult = scoreIngredients(getParsedProductInci(entry.product), {
+        profile,
+        fragranceFree,
+        blacklist,
+      });
+      const blacklistMatches = Array.from(
+        new Set(
+          scoreResult.items
+            .filter((item) => item.blacklisted && item.blacklistLabel)
+            .map((item) => item.blacklistLabel as string)
+        )
+      );
+
+      return {
+        rankScore: entry.rankScore,
+        match: {
+          product: entry.product,
+          similarity: entry.similarity,
+          categoryBonusApplied: entry.categoryBonusApplied,
+          compatibilityScore: scoreResult.score,
+          isScoreReliable: scoreResult.isReliable,
+          blacklistMatches,
+          sharedActives: entry.sharedActives,
+          sharedBaseCount: entry.sharedBaseCount,
+          differences: buildDifferenceHighlights(targetFeatures, entry.features),
+        } satisfies DupeMatch,
+      };
     })
-    .slice(0, limit);
+    .sort((a, b) => {
+      if (b.rankScore !== a.rankScore) {
+        return b.rankScore - a.rankScore;
+      }
+      if (a.match.isScoreReliable !== b.match.isScoreReliable) {
+        return a.match.isScoreReliable ? -1 : 1;
+      }
+      return b.match.compatibilityScore - a.match.compatibilityScore;
+    })
+    .slice(0, limit)
+    .map((entry) => entry.match);
 }

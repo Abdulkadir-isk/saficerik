@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import { findProductDupes } from "@/lib/dupes";
+import { getScoreTone } from "@/lib/scoreTone";
 import {
   getStoredBlacklist,
   getStoredPreferences,
@@ -48,25 +49,6 @@ const PROFILE_ORDER: SkinProfile[] = [
   "combo",
   "pregnant",
 ];
-
-function getCompatTone(score: number) {
-  if (score >= 75) {
-    return {
-      dot: "bg-safe",
-      text: "text-safe",
-    };
-  }
-  if (score >= 55) {
-    return {
-      dot: "bg-caution",
-      text: "text-caution",
-    };
-  }
-  return {
-    dot: "bg-risk",
-    text: "text-risk",
-  };
-}
 
 interface DupeFinderClientProps {
   products: Product[];
@@ -238,7 +220,9 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
         <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
           <div
             role="tablist"
-            onKeyDown={(e) => handleRovingKeyDown(e, '[role="tab"]')}
+            onKeyDown={(e) =>
+              handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
+            }
             aria-label="Hedef belirleme yöntemi"
             className="flex w-full max-w-full rounded-full bg-surface/75 p-1 sm:inline-flex sm:w-auto sm:self-start"
           >
@@ -477,7 +461,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 differences,
               } = match;
 
-              const compatTone = getCompatTone(compatibilityScore);
+              const compatTone = getScoreTone(compatibilityScore);
               const compareHref =
                 mode === "catalog"
                   ? `/kiyasla?a=${selectedTargetProduct.slug}&b=${product.slug}`

@@ -15,12 +15,14 @@ import type { BlacklistEntry } from "@/lib/types";
 interface BlacklistManagerProps {
   defaultOpen?: boolean;
   embedded?: boolean;
+  surface?: "linen" | "white";
   onChange?: (entries: BlacklistEntry[]) => void;
 }
 
 export default function BlacklistManager({
   defaultOpen = false,
   embedded = false,
+  surface = "linen",
   onChange,
 }: BlacklistManagerProps) {
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
@@ -131,7 +133,12 @@ export default function BlacklistManager({
     ? "border-t border-hairline pt-4"
     : "rounded-2xl bg-linen/80 p-5 sm:p-6";
 
-  const chipSurfaceClass = embedded ? "bg-surface/80" : "bg-surface";
+  const chipSurfaceClass =
+    surface === "white"
+      ? "border border-hairline bg-canvas"
+      : embedded
+        ? "bg-surface/80"
+        : "bg-surface";
 
   return (
     <section

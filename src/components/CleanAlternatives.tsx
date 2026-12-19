@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import { getCleanAlternatives } from "@/lib/data";
+import { getCleanAlternatives, getParsedProductInci } from "@/lib/catalog";
+import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
 import {
   SKIN_PROFILE_LABELS,
@@ -16,25 +17,6 @@ interface CleanAlternativesProps {
   excludeSlug?: string;
   blacklist?: BlacklistEntry[];
   onSelectProduct: (product: Product) => void;
-}
-
-function getAlternativeBadgeTone(score: number) {
-  if (score >= 75) {
-    return {
-      pillClass: "bg-safe-wash text-safe",
-      dotClass: "bg-safe",
-    };
-  }
-  if (score >= 55) {
-    return {
-      pillClass: "bg-caution-wash text-caution",
-      dotClass: "bg-caution",
-    };
-  }
-  return {
-    pillClass: "bg-risk-wash text-risk",
-    dotClass: "bg-risk",
-  };
 }
 
 export default function CleanAlternatives({
@@ -103,12 +85,12 @@ export default function CleanAlternatives({
         className={`mt-7 grid grid-cols-1 divide-y divide-hairline border-t border-hairline pt-6 ${gridColsClass} md:divide-x md:divide-y-0`}
       >
         {alternatives.map((product, idx) => {
-          const altScore = scoreIngredients(product.inci, {
+          const altScore = scoreIngredients(getParsedProductInci(product), {
             profile,
             fragranceFree: true,
             blacklist,
           }).score;
-          const badgeTone = getAlternativeBadgeTone(altScore);
+          const badgeTone = getScoreTone(altScore);
           const isFirst = idx === 0;
           const isLast = idx === alternatives.length - 1;
 
@@ -134,11 +116,11 @@ export default function CleanAlternatives({
                     {product.category}
                   </span>
                   <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums ${badgeTone.pillClass}`}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums ${badgeTone.pill}`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full ${badgeTone.dotClass}`}
+                      className={`h-1.5 w-1.5 rounded-full ${badgeTone.dot}`}
                     />
                     <span>{altScore}/100</span>
                   </span>

@@ -4,6 +4,8 @@ import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import FormulaRingChart from "@/components/FormulaRingChart";
+import { getScoreTone } from "@/lib/scoreTone";
 import {
   SKIN_PROFILE_LABELS,
   type ScoredIngredientItem,
@@ -13,31 +15,10 @@ import {
 interface ReportCardProps {
   result: ScoreResult;
   sourceTitle?: string | null;
+  optionalIngredients?: string[];
 }
 
 type FilterMode = "all" | "core" | "caution";
-
-function getScoreTone(score: number) {
-  if (score >= 75) {
-    return {
-      scoreTextClass: "text-safe",
-      dotClass: "bg-safe",
-      pillClass: "bg-safe-wash text-safe",
-    };
-  }
-  if (score >= 55) {
-    return {
-      scoreTextClass: "text-caution",
-      dotClass: "bg-caution",
-      pillClass: "bg-caution-wash text-caution",
-    };
-  }
-  return {
-    scoreTextClass: "text-risk",
-    dotClass: "bg-risk",
-    pillClass: "bg-risk-wash text-risk",
-  };
-}
 
 function getItemStatusMeta(item: ScoredIngredientItem) {
   if (item.blacklisted) {
@@ -103,7 +84,11 @@ function formatPosition(pos: number): string {
   return pos < 10 ? `#0${pos}` : `#${pos}`;
 }
 
-export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
+export default function ReportCard({
+  result,
+  sourceTitle,
+  optionalIngredients = [],
+}: ReportCardProps) {
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [showStickyBar, setShowStickyBar] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -227,11 +212,11 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
 
             {isReliable ? (
               <span
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pillClass}`}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.pill}`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone.dotClass}`}
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone.dot}`}
                 />
                 <span className="font-mono tabular-nums">{score}/100</span>
                 <span className="sr-only sm:not-sr-only sm:font-sans sm:font-medium">
@@ -281,7 +266,7 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
               <div className="mt-2 flex flex-wrap items-baseline gap-3.5">
                 <div className="flex items-baseline">
                   <span
-                    className={`font-mono text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl ${tone.scoreTextClass}`}
+                    className={`font-mono text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl ${tone.text}`}
                   >
                     {score}
                   </span>
@@ -291,11 +276,11 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
                 </div>
 
                 <span
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold ${tone.pillClass}`}
+                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold ${tone.pill}`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${tone.dotClass}`}
+                    className={`h-1.5 w-1.5 rounded-full ${tone.dot}`}
                   />
                   <span>{verdict}</span>
                 </span>
@@ -407,6 +392,9 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
           </div>
         </div>
 
+        {/* Etkileşimli Dairesel Formül Halkası (F1 güvenilirlik uyarısı aktifse temiz gizlenir) */}
+        <FormulaRingChart result={result} />
+
         {!isReliable && (
           <div
             role="status"
@@ -514,7 +502,10 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
       </div>
 
       {/* 3. Hızlı Filtreli Çift Katmanlı Bileşen Çözümlemesi (Yalnızca divide-y divide-hairline) */}
-      <div className="border-t border-hairline pt-8">
+      <div
+        id="bilesen-cozumlemesi"
+        className="scroll-mt-24 border-t border-hairline pt-8"
+      >
         <div className="flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-serif text-2xl font-medium text-ink">
@@ -534,7 +525,9 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
           {/* Tümü | İlk 5 ANA | Dikkat Hızlı Görünüm Filtresi */}
           <div
             role="tablist"
-            onKeyDown={(e) => handleRovingKeyDown(e, '[role="tab"]')}
+            onKeyDown={(e) =>
+              handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
+            }
             aria-label="Bileşen görünüm filtresi"
             className="flex w-full max-w-full rounded-full bg-linen p-1 sm:inline-flex sm:w-auto sm:shrink-0 sm:self-auto"
           >
@@ -763,6 +756,22 @@ export default function ReportCard({ result, sourceTitle }: ReportCardProps) {
             })}
           </div>
         )}
+
+        {optionalIngredients.length > 0 && (
+          <p className="mt-5 border-l-2 border-hairline py-1 pl-3 text-xs leading-relaxed text-stone">
+            <span className="font-semibold text-ink">
+              Opsiyonel / Renklendirici ({optionalIngredients.length}):
+            </span>{" "}
+            <span className="font-mono text-[11px]">
+              {optionalIngredients.join(", ")}
+            </span>{" "}
+            — skor hesabına ve ilk 5 ANA sıralamasına dahil edilmedi.
+          </p>
+        )}
+
+        <p className="mt-5 text-xs text-stone">
+          Bu analiz tıbbi tavsiye yerine geçmez.
+        </p>
       </div>
       </div>
     </section>

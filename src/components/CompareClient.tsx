@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeftRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import { parseInci } from "@/lib/parser";
+import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
 import {
   getStoredBlacklist,
@@ -63,28 +64,6 @@ function getItemKey(item: ScoredIngredientItem): string {
   return item.ingredient
     ? `slug:${item.ingredient.slug}`
     : `raw:${item.cleaned || item.raw.toLowerCase()}`;
-}
-
-function getScoreTone(score: number) {
-  if (score >= 75) {
-    return {
-      text: "text-safe",
-      dot: "bg-safe",
-      pill: "bg-safe-wash text-safe",
-    };
-  }
-  if (score >= 55) {
-    return {
-      text: "text-caution",
-      dot: "bg-caution",
-      pill: "bg-caution-wash text-caution",
-    };
-  }
-  return {
-    text: "text-risk",
-    dot: "bg-risk",
-    pill: "bg-risk-wash text-risk",
-  };
 }
 
 function pickCounterpartProduct(
@@ -251,56 +230,116 @@ export default function CompareClient({
   }, [resultA, resultB]);
 
   const winnerSummary = useMemo(() => {
-    const diff = resultA.score - resultB.score;
-    const fragA = resultA.items.some((i) => i.ingredient?.fragrance);
-    const fragB = resultB.items.some((i) => i.ingredient?.fragrance);
-    const alcA = resultA.items.some((i) => i.ingredient?.dryingAlcohol);
-    const alcB = resultB.items.some((i) => i.ingredient?.dryingAlcohol);
-
-    const notes: string[] = [];
-    if (fragA !== fragB) {
-      notes.push(
-        fragA
-          ? `${productB.brand} parfümsüz formülüyle öne çıkarken ${productA.brand} koku bileşeni içeriyor.`
-          : `${productA.brand} parfümsüz formülüyle öne çıkarken ${productB.brand} koku bileşeni içeriyor.`
-      );
-    }
-    if (alcA !== alcB) {
-      notes.push(
-        alcA
-          ? `${productA.brand} kurutucu uçucu alkol içeriyor; ${productB.brand} alkolsüz.`
-          : `${productB.brand} kurutucu uçucu alkol içeriyor; ${productA.brand} alkolsüz.`
-      );
-    }
-    if (notes.length === 0) {
-      notes.push(
-        `İki ürün ${diffBreakdown.shared.length} ortak madde paylaşıyor; seçim yaparken aktif konsantrasyon sırasına ve doku tercihinize odaklanabilirsiniz.`
-      );
-    }
-
     if (!resultA.isReliable || !resultB.isReliable) {
       return {
         winner: "tie" as const,
+        pointGap: null as number | null,
+        badgeLabel: "Güvenilir Değil",
+        badgeTone: "bg-linen text-stone",
         headline: "Karşılaştırma için güvenilir skor üretilemedi",
         detail:
           "Ürünlerden en az birinde sözlük eşleşmesi %50'nin altında kaldığı veya ilk 5 ANA bileşenden biri tanımlanamadığı için sayısal puan karşılaştırması gizlendi.",
       };
     }
 
-    if (Math.abs(diff) <= 2) {
+    const diff = resultA.score - resultB.score;
+    const fragA = resultA.items.some((i) => i.ingredient?.fragrance);
+    const fragB = resultB.items.some((i) => i.ingredient?.fragrance);
+    const alcA = resultA.items.some((i) => i.ingredient?.dryingAlcohol);
+    const alcB = resultB.items.some((i) => i.ingredient?.dryingAlcohol);
+
+    if (diff === 0) {
+      let tieReason = `İki ürün ${diffBreakdown.shared.length} ortak bileşen paylaşıyor; doku ve konsantrasyon sırasına göre tercih yapabilirsiniz.`;
+      if (fragA !== fragB) {
+        tieReason = fragA
+          ? `Toplam skorlar eşit olsa da ${productB.brand} parfümsüz formülüyle hassasiyet riskini azaltıyor.`
+          : `Toplam skorlar eşit olsa da ${productA.brand} parfümsüz formülüyle hassasiyet riskini azaltıyor.`;
+      } else if (alcA !== alcB) {
+        tieReason = alcA
+          ? `Toplam skorlar eşit olsa da ${productB.brand} kurutucu uçucu alkol içermemesiyle öne çıkıyor.`
+          : `Toplam skorlar eşit olsa da ${productA.brand} kurutucu uçucu alkol içermemesiyle öne çıkıyor.`;
+      }
+
       return {
         winner: "tie" as const,
-        headline: `${SKIN_PROFILE_LABELS[profile]} profili için baş başa uyum (${resultA.score} vs ${resultB.score})`,
-        detail: notes.join(" "),
+        pointGap: 0,
+        badgeLabel: "Eşit Skor",
+        badgeTone: "bg-linen text-ink",
+        headline: `${SKIN_PROFILE_LABELS[profile]} profilinde iki ürün eşit (${resultA.score}/100)`,
+        detail: tieReason,
       };
     }
 
-    const winnerProduct = diff > 0 ? productA : productB;
+    const winnerIsA = diff > 0;
+    const winnerProduct = winnerIsA ? productA : productB;
+    const loserProduct = winnerIsA ? productB : productA;
+    const winnerResult = winnerIsA ? resultA : resultB;
+    const loserResult = winnerIsA ? resultB : resultA;
+    const winnerHasFrag = winnerIsA ? fragA : fragB;
+    const loserHasFrag = winnerIsA ? fragB : fragA;
+    const winnerHasAlc = winnerIsA ? alcA : alcB;
+    const loserHasAlc = winnerIsA ? alcB : alcA;
     const pointGap = Math.abs(diff);
+
+    const winnerBlacklist = winnerResult.warnings.filter((w) => w.isBlacklist).length;
+    const loserBlacklist = loserResult.warnings.filter((w) => w.isBlacklist).length;
+    const winnerPregUnsafe = winnerResult.items.filter(
+      (i) => i.ingredient && !i.ingredient.pregnancySafe
+    ).length;
+    const loserPregUnsafe = loserResult.items.filter(
+      (i) => i.ingredient && !i.ingredient.pregnancySafe
+    ).length;
+    const winnerComedoHigh = winnerResult.items.filter(
+      (i) => i.ingredient && i.ingredient.comedogenic >= 4
+    ).length;
+    const loserComedoHigh = loserResult.items.filter(
+      (i) => i.ingredient && i.ingredient.comedogenic >= 4
+    ).length;
+    const winnerHighWarnings = winnerResult.warnings.filter(
+      (w) => w.severity === "high"
+    ).length;
+    const loserHighWarnings = loserResult.warnings.filter(
+      (w) => w.severity === "high"
+    ).length;
+
+    let reason: string;
+    if (winnerBlacklist < loserBlacklist) {
+      reason =
+        winnerBlacklist === 0
+          ? `Kişisel kara listenizdeki bileşenleri içermemesi sayesinde ${loserProduct.brand} ürününün önüne geçiyor.`
+          : `Kişisel kara listenizdeki kurallarla ${loserBlacklist - winnerBlacklist} adet daha az çakışma içeriyor.`;
+    } else if (profile === "pregnant" && winnerPregUnsafe < loserPregUnsafe) {
+      reason =
+        winnerPregUnsafe === 0
+          ? "Hamilelik/emzirmede dikkat gerektiren bileşen içermemesi farkı oluşturuyor."
+          : `Hamilelik/emzirmede dikkat gerektiren ${loserPregUnsafe - winnerPregUnsafe} adet daha az bileşen barındırıyor.`;
+    } else if (!winnerHasFrag && loserHasFrag) {
+      reason = `Parfümsüz formülüyle ${loserProduct.brand} ürününe kıyasla daha düşük hassasiyet riski sunuyor.`;
+    } else if (!winnerHasAlc && loserHasAlc) {
+      reason = "Kurutucu uçucu alkol içermemesi sayesinde cilt bariyerini daha nazik koruyor.";
+    } else if (
+      (profile === "oily" || profile === "combo") &&
+      winnerComedoHigh < loserComedoHigh
+    ) {
+      reason = `Gözenek tıkama potansiyeli yüksek ${loserComedoHigh - winnerComedoHigh} adet daha az bileşen içeriyor.`;
+    } else if (winnerResult.counts.caution < loserResult.counts.caution) {
+      reason = `Seçili profilde ${loserResult.counts.caution - winnerResult.counts.caution} adet daha az dikkat gerektiren bileşen barındırıyor.`;
+    } else if (winnerResult.counts.beneficial > loserResult.counts.beneficial) {
+      reason = `Formülünde ${winnerResult.counts.beneficial - loserResult.counts.beneficial} adet daha fazla faydalı bileşen yer alıyor.`;
+    } else if (winnerHighWarnings < loserHighWarnings) {
+      reason = `Seçili profilde ${loserHighWarnings - winnerHighWarnings} adet daha az yüksek dikkat uyarısı üretiyor.`;
+    } else {
+      reason =
+        "İlk 5 ANA bileşen ağırlığı ve risk dengesi açısından seçili profile daha uyumlu görünüyor.";
+    }
+
     return {
-      winner: diff > 0 ? ("A" as const) : ("B" as const),
-      headline: `${SKIN_PROFILE_LABELS[profile]} profilinde ${winnerProduct.brand} — ${winnerProduct.name} +${pointGap} puan önde`,
-      detail: notes.join(" "),
+      winner: winnerIsA ? ("A" as const) : ("B" as const),
+      pointGap,
+      badgeLabel: `+${pointGap} puan önde`,
+      badgeTone: "bg-safe-wash text-safe",
+      headline: `${winnerProduct.brand} — ${winnerProduct.name} (+${pointGap} puan)`,
+      detail: reason,
     };
   }, [
     productA,
@@ -591,18 +630,33 @@ export default function CompareClient({
         </div>
       </section>
 
-      {/* 3. Kazanım / Karşılaştırma Özeti (border-l-2 Şerit) */}
+      {/* 3. Seçili Profilin İçin Öne Çıkan Özet Bandı */}
       <section
         aria-live="polite"
-        className="mt-8 border-l-2 border-botanical py-1 pl-4 sm:pl-5"
+        aria-label="Seçili profilin için öne çıkan ürün özeti"
+        className="mt-8 rounded-2xl border border-hairline border-l-4 border-l-botanical bg-surface px-5 py-4 sm:px-6 sm:py-5"
       >
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
-          Karşılaştırma Özeti
-        </span>
-        <h2 className="mt-1 font-serif text-xl font-medium text-ink sm:text-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+              Seçili Profilin İçin Öne Çıkan
+            </span>
+            <span className="rounded-full bg-botanical-wash px-2.5 py-0.5 text-[11px] font-medium text-botanical">
+              {SKIN_PROFILE_LABELS[profile]}
+            </span>
+          </div>
+
+          <span
+            className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 font-mono text-xs font-semibold tabular-nums ${winnerSummary.badgeTone}`}
+          >
+            {winnerSummary.badgeLabel}
+          </span>
+        </div>
+
+        <h2 className="mt-2 font-serif text-xl font-medium text-ink sm:text-2xl">
           {winnerSummary.headline}
         </h2>
-        <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-stone sm:text-sm">
+        <p className="mt-1 max-w-3xl text-xs leading-relaxed text-stone sm:text-sm">
           {winnerSummary.detail}
         </p>
       </section>

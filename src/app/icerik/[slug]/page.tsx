@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
-import {
-  getAllIngredients,
-  getIngredientBySlug,
-  getProductsByIngredient,
-} from "@/lib/data";
+import { getProductsByIngredient } from "@/lib/catalog";
+import { getAllIngredients, getIngredientBySlug } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 import type { RiskLevel } from "@/lib/types";
 
 interface IngredientPageProps {
@@ -34,9 +33,9 @@ export async function generateMetadata({
 
   return {
     title: {
-      absolute: `${ingredient.trName} (${ingredient.inci}) Nedir? Cilde Zararlı mı? | Safİçerik`,
+      absolute: `${ingredient.trName} (${ingredient.inci}) Nedir, Ne İşe Yarar? | Safİçerik`,
     },
-    description: `${ingredient.trName} (${ingredient.inci}) ne işe yarar, gözenek tıkar mı (${ingredient.comedogenic}/5) ve hamilelikte güvenli mi? ${ingredient.note}`,
+    description: `${ingredient.trName} (${ingredient.inci}) ne işe yarar, cilde uygun mu (${ingredient.comedogenic}/5 komedojenik) ve hamilelik/emzirmede nasıl değerlendirilir? ${ingredient.note}`,
     alternates: {
       canonical: `/icerik/${ingredient.slug}`,
     },
@@ -87,9 +86,53 @@ export default async function IngredientDetailPage({
 
   const relatedProducts = getProductsByIngredient(ingredient.slug);
   const riskMeta = getRiskSemanticMeta(ingredient.risk);
+  const pageUrl = `${SITE_URL}/icerik/${ingredient.slug}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "DefinedTerm",
+        "@id": `${pageUrl}#term`,
+        name: ingredient.trName,
+        alternateName: [ingredient.inci, ...ingredient.aliases],
+        description: ingredient.note,
+        url: pageUrl,
+        inDefinedTermSet: {
+          "@type": "DefinedTermSet",
+          name: "Safİçerik Türkçe INCI Sözlüğü",
+          url: `${SITE_URL}/sozluk`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Ana Sayfa",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "İçerik Sözlüğü",
+            item: `${SITE_URL}/sozluk`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: ingredient.trName,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <JsonLd data={jsonLd} />
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link
@@ -236,13 +279,13 @@ export default async function IngredientDetailPage({
               <span>
                 {ingredient.pregnancySafe
                   ? "Hamile Dostu"
-                  : "Dikkat / Danışılmalı"}
+                  : "Dikkat / Hekime Danışın"}
               </span>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-stone">
               {ingredient.pregnancySafe
                 ? "Genel kozmetik kullanım oranlarında güvenli kabul edilir"
-                : "Hamilelik veya emzirme rutininde hekime danışılmalıdır"}
+                : "Hamilelik/emzirmede dikkat: kullanmadan önce hekime danışın"}
             </p>
           </div>
         </div>
@@ -264,6 +307,9 @@ export default async function IngredientDetailPage({
             </span>
             <p className="mt-2.5 border-l-2 border-botanical py-0.5 pl-5 text-sm leading-relaxed text-ink sm:text-base">
               {ingredient.note}
+            </p>
+            <p className="mt-3 pl-5 text-xs text-stone">
+              Bu analiz tıbbi tavsiye yerine geçmez.
             </p>
           </div>
         </div>

@@ -6,10 +6,10 @@ import { ArrowRight, X } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
 import { getSymbolById } from "@/lib/data";
 import { handleRovingKeyDown } from "@/lib/roving";
-import type { PackagingSymbol } from "@/lib/types";
+import type { PackagingSymbol, PackagingSymbolId } from "@/lib/types";
 
 interface ProductSymbolRowProps {
-  symbols?: string[];
+  symbols?: PackagingSymbolId[];
   className?: string;
 }
 

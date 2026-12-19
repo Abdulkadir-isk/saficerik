@@ -1,3 +1,5 @@
+> **ARŞİV — güncel değil; güncel referanslar GEMINI.md, DESIGN.md, PRODUCT.md**
+
 # Safİçerik — Google Antigravity Nihai Proje & Kurulum Planı
 
 **Domain:** `saficerik.com` veya `saficerik.com.tr` *(Natro'da müsait doğrulandı)*

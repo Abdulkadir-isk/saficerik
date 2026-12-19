@@ -2,7 +2,6 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
@@ -39,9 +38,20 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-newsreader)", "Georgia", "serif"],
+        display: [
+          "var(--font-bricolage)",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+        serif: [
+          "var(--font-bricolage)",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
         sans: [
-          "var(--font-plus-jakarta)",
+          "var(--font-manrope)",
           "system-ui",
           "-apple-system",
           "sans-serif",

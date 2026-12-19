@@ -1,25 +1,38 @@
 import type { KeyboardEvent } from "react";
 
-const NAV_KEYS = [
+export type RovingOrientation = "horizontal" | "vertical" | "both";
+
+const HORIZONTAL_KEYS = new Set(["ArrowLeft", "ArrowRight", "Home", "End"]);
+const VERTICAL_KEYS = new Set(["ArrowUp", "ArrowDown", "Home", "End"]);
+const ALL_NAV_KEYS = new Set([
   "ArrowRight",
   "ArrowDown",
   "ArrowLeft",
   "ArrowUp",
   "Home",
   "End",
-];
+]);
+
+function getAllowedKeys(orientation: RovingOrientation): Set<string> {
+  if (orientation === "horizontal") return HORIZONTAL_KEYS;
+  if (orientation === "vertical") return VERTICAL_KEYS;
+  return ALL_NAV_KEYS;
+}
 
 /**
  * WAI-ARIA roving-tabindex klavye gezintisi (radiogroup, tablist, toolbar).
  * Ok tuşları listeyi döngüsel gezer, Home/End ilk/son öğeye gider.
  * `activate: true` ise odaklanan öğe seçilir (radyo ve otomatik etkinleşen sekmeler).
+ * `orientation: "horizontal"` ise yukarı/aşağı oklar sayfa kaydırmasını engellemez.
  */
 export function handleRovingKeyDown(
   event: KeyboardEvent<HTMLElement>,
   selector: string,
-  activate = true
+  activate = true,
+  orientation: RovingOrientation = "both"
 ): void {
-  if (!NAV_KEYS.includes(event.key)) return;
+  const allowedKeys = getAllowedKeys(orientation);
+  if (!allowedKeys.has(event.key)) return;
   if (event.altKey || event.ctrlKey || event.metaKey) return;
 
   const items = Array.from(
