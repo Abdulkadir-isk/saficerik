@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Card from "@/components/ui/Card";
 import { getCleanAlternatives, getParsedProductInci } from "@/lib/catalog";
 import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
@@ -52,9 +53,10 @@ export default function CleanAlternatives({
         : "md:grid-cols-3";
 
   return (
-    <section
+    <Card
+      as="section"
       aria-label="Parfümsüz ve Temiz Alternatif Önerileri"
-      className="mt-12 rounded-2xl bg-linen p-6 sm:p-8"
+      className="mt-8 p-6 sm:p-8"
     >
       <div className="max-w-2xl">
         <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-safe">
@@ -80,35 +82,22 @@ export default function CleanAlternatives({
         </p>
       </div>
 
-      {/* İç kutu olmadan ince çizgilerle ayrılan 3 sütunlu keten bant */}
-      <div
-        className={`mt-7 grid grid-cols-1 divide-y divide-hairline border-t border-hairline pt-6 ${gridColsClass} md:divide-x md:divide-y-0`}
-      >
-        {alternatives.map((product, idx) => {
+      {/* Kart içi alt öğeler: kenarlıksız bg-linen dolgu */}
+      <div className={`mt-6 grid grid-cols-1 gap-4 ${gridColsClass}`}>
+        {alternatives.map((product) => {
           const altScore = scoreIngredients(getParsedProductInci(product), {
             profile,
             fragranceFree: true,
             blacklist,
           }).score;
           const badgeTone = getScoreTone(altScore);
-          const isFirst = idx === 0;
-          const isLast = idx === alternatives.length - 1;
-
-          const colSpacing =
-            isFirst && isLast
-              ? ""
-              : isFirst
-                ? "pb-5 md:pb-0 md:pr-6"
-                : isLast
-                  ? "pt-5 md:pt-0 md:pl-6"
-                  : "py-5 md:py-0 md:px-6";
 
           return (
             <button
               key={product.id}
               type="button"
               onClick={() => onSelectProduct(product)}
-              className={`group flex min-h-[44px] min-w-0 flex-col justify-between text-left transition-colors ${colSpacing}`}
+              className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl bg-linen p-4 text-left transition-colors hover:bg-brand-wash/60"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -126,10 +115,10 @@ export default function CleanAlternatives({
                   </span>
                 </div>
 
-                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
+                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                   {product.brand}
                 </div>
-                <h3 className="mt-1 font-serif text-lg font-medium leading-snug text-ink transition-colors group-hover:text-botanical">
+                <h3 className="mt-1 font-serif text-lg font-medium leading-snug text-ink transition-colors group-hover:text-brand">
                   {product.name}
                 </h3>
 
@@ -138,7 +127,7 @@ export default function CleanAlternatives({
                 </p>
               </div>
 
-              <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
+              <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                 <span className="underline-offset-4 group-hover:underline">
                   Bu Formülü İncele
                 </span>
@@ -151,6 +140,6 @@ export default function CleanAlternatives({
           );
         })}
       </div>
-    </section>
+    </Card>
   );
 }

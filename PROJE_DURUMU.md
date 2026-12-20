@@ -6,7 +6,7 @@
 
 ## 1. Mevcut Sistem Özeti
 
-* **Tasarım Sistemi:** Premium Kozmetik Estetiği + Modern SaaS + Laboratuvar Görsel Dili (`#FAF9F6` sıcak kırık beyaz zemin, `#F2EFE9` ham keten ikincil bantlar, `#FFFFFF` ince `#E6E2D8` kenarlıklı yükseltilmiş kartlar, `#26463B` botanik adaçayı marka vurgusu, `#B55A3F` ilk 5 `ANA` bileşen terracotta vurgusu).
+* **Tasarım Sistemi:** Premium Kozmetik Estetiği + Modern SaaS + Laboratuvar Görsel Dili — tekil renk kaynağı `src/lib/theme.ts` (**Transformative Teal & Alabaster**: `#F4F7F6` alabaster zemin `canvas`, `#E6F0EE` ikincil bantlar `linen`, `#FFFFFF` ince `#CFE0DD` dekoratif `hairline` kenarlıklı yükseltilmiş kartlar, `#768C8E` form alanı sınırı `field`, `#0E2426` `ink`, `#475F62` `stone`, `#0F6B70` / `#0B5357` / `#DCF2F1` `brand` marka vurgusu, `#C85A32` / `#B04F2C` (`terracotta-ink`) / `#FBECE6` ilk 5 `ANA` bileşen terracotta vurgusu ve değişmeyen `safe` `#1E6B4B` / `caution` `#9A5B13` / `risk` `#B42318` anlamsal üçlüsü).
 * **Veri Katmanı (`src/lib/data.ts`):**
   * **INCI Sözlüğü (`src/data/inci-db.json`):** Tekil kimyasal bazında ayrıştırılmış **`257`** bileşen monografı (`/icerik/[slug]`).
   * **Ürün Kataloğu (`src/data/products.json`):** **`55`** gerçek INCI listeli ürün (`50` kozmetik, `3` kişisel hijyen, `2` ev temizlik; `18` marka, `10` kategori) — `parser.ts` üzerinde **`766/766` (`%100`)** doğrudan INCI eşleşmesi.

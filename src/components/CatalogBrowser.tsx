@@ -1,14 +1,27 @@
 "use client";
 
-import { handleRovingKeyDown } from "@/lib/roving";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import {
+  ArrowRight,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import FormulaFlagBadges from "@/components/FormulaFlagBadges";
+import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
   PACKAGING_THEMES,
   resolvePackagingForm,
 } from "@/components/packaging3d/packagingConfig";
-import { normalizeInciKey, parseInci } from "@/lib/parser";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
+import { getParsedProductInci } from "@/lib/catalog";
+import { VISIBLE_CATALOG_SCOPES } from "@/lib/constants";
+import type { FormulaFlags } from "@/lib/formulaFlags";
+import { normalizeInciKey } from "@/lib/parser";
+import { handleRovingKeyDown } from "@/lib/roving";
 import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
 import {
@@ -17,13 +30,10 @@ import {
   getStoredPreferences,
   subscribeBlacklist,
   subscribePreferences,
-  updateStoredPreferences,
 } from "@/lib/storage";
-import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
   SKIN_PROFILE_LABELS,
   type BlacklistEntry,
-  type Ingredient,
   type ParsedIngredientItem,
   type Product,
   type ProductScope,
@@ -31,30 +41,20 @@ import {
   type SkinProfile,
 } from "@/lib/types";
 
-const PROFILE_ORDER: SkinProfile[] = [
-  "oily",
-  "dry_sensitive",
-  "combo",
-  "pregnant",
-];
-
 type ScopeFilter = ProductScope | "all";
 
-interface ScopeOption {
-  value: ScopeFilter;
-  label: string;
-}
+const SCOPE_LABELS: Record<ProductScope, string> = {
+  kozmetik: "Kozmetik & Dermokozmetik",
+  hijyen: "Kişisel Hijyen",
+  temizlik: "Ev Temizlik",
+};
 
-const SCOPE_OPTIONS: ScopeOption[] = [
-  { value: "kozmetik", label: "Kozmetik & Dermokozmetik" },
-  { value: "hijyen", label: "Kişisel Hijyen" },
-  { value: "temizlik", label: "Ev Temizlik" },
-  { value: "all", label: "Tümü" },
-];
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface CatalogBrowserProps {
   products: Product[];
-  ingredients: Ingredient[];
+  flagsByProductId: Record<string, FormulaFlags>;
 }
 
 function formatInciPreview(inci: string, maxItems = 6): {
@@ -78,12 +78,17 @@ function formatInciPreview(inci: string, maxItems = 6): {
 
 export default function CatalogBrowser({
   products,
-  ingredients,
+  flagsByProductId,
 }: CatalogBrowserProps) {
-  const [selectedScope, setSelectedScope] = useState<ScopeFilter>("kozmetik");
+  const visibleScopes = VISIBLE_CATALOG_SCOPES;
+  const showScopeTabs = visibleScopes.length > 1;
+  const defaultScope: ScopeFilter = visibleScopes[0] ?? "kozmetik";
+
+  const [selectedScope, setSelectedScope] = useState<ScopeFilter>(defaultScope);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [profile, setProfile] = useState<SkinProfile>(
     DEFAULT_USER_PREFERENCES.profile
   );
@@ -91,6 +96,11 @@ export default function CatalogBrowser({
     DEFAULT_USER_PREFERENCES.fragranceFree
   );
   const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
+
+  const filterTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const sheetPanelRef = useRef<HTMLDivElement | null>(null);
+  const mobileCategoryRef = useRef<HTMLSelectElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const syncBlacklist = () => setBlacklist(getStoredBlacklist());
@@ -112,21 +122,81 @@ export default function CatalogBrowser({
     };
   }, []);
 
-  const handleProfileChange = (nextProfile: SkinProfile) => {
-    setProfile(nextProfile);
-    updateStoredPreferences({ profile: nextProfile });
-  };
+  const closeMobileFilters = useCallback(() => {
+    setMobileFiltersOpen(false);
+    requestAnimationFrame(() => {
+      filterTriggerRef.current?.focus();
+    });
+  }, []);
 
+  // Mobil alt panel açıkken odak tuzağı, Escape ile kapanma, body kaydırma kilidi ve masaüstünde otomatik kapanma
+  useEffect(() => {
+    if (!mobileFiltersOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    requestAnimationFrame(() => {
+      mobileCategoryRef.current?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMobileFilters();
+        return;
+      }
+
+      if (event.key === "Tab" && sheetPanelRef.current) {
+        const focusables = Array.from(
+          sheetPanelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileFiltersOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    mediaQuery.addEventListener("change", handleViewportChange);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      mediaQuery.removeEventListener("change", handleViewportChange);
+    };
+  }, [mobileFiltersOpen, closeMobileFilters]);
+
+  // Modül seviyesinde önbelleğe alınan INCI ayrıştırmasını kullan (her render'da yeniden ayrıştırma yok)
   const parsedByProductId = useMemo(() => {
     const map = new Map<string, ParsedIngredientItem[]>();
     for (const product of products) {
-      map.set(product.id, parseInci(product.inci, ingredients));
+      map.set(product.id, getParsedProductInci(product));
     }
     return map;
-  }, [products, ingredients]);
+  }, [products]);
 
   const packagingByProductId = useMemo(() => {
-    const map = new Map<string, (typeof PACKAGING_THEMES)[keyof typeof PACKAGING_THEMES]>();
+    const map = new Map<
+      string,
+      (typeof PACKAGING_THEMES)[keyof typeof PACKAGING_THEMES]
+    >();
     for (const product of products) {
       const formId = resolvePackagingForm({
         categorySlug: product.categorySlug,
@@ -150,6 +220,7 @@ export default function CatalogBrowser({
     return map;
   }, [products, parsedByProductId, profile, fragranceFree, blacklist]);
 
+  // Arama indeksi: marka, ad, kategori, INCI, Türkçe bileşen adları ve türetilmiş bulgular
   const productSearchIndex = useMemo(() => {
     const map = new Map<string, string>();
     for (const product of products) {
@@ -161,31 +232,33 @@ export default function CatalogBrowser({
             : ""
         )
         .join(" ");
+      const flagTerms = (flagsByProductId[product.id]?.badges ?? [])
+        .map((b) => b.label)
+        .join(" ");
 
       const combined = normalizeInciKey(
-        `${product.brand} ${product.name} ${product.category} ${product.badge} ${product.inci} ${trTerms}`
+        `${product.brand} ${product.name} ${product.category} ${product.inci} ${trTerms} ${flagTerms}`
       );
       map.set(product.id, combined);
     }
     return map;
-  }, [products, parsedByProductId]);
+  }, [products, parsedByProductId, flagsByProductId]);
 
-  const scopeCounts = useMemo(() => {
-    return {
-      kozmetik: products.filter((p) => p.scope === "kozmetik").length,
-      hijyen: products.filter((p) => p.scope === "hijyen").length,
-      temizlik: products.filter((p) => p.scope === "temizlik").length,
-      all: products.length,
-    };
-  }, [products]);
+  const visibleProducts = useMemo(() => {
+    const allowed = new Set<ProductScope>(visibleScopes);
+    return products.filter((product) => allowed.has(product.scope));
+  }, [products, visibleScopes]);
 
   const scopedProducts = useMemo(() => {
-    if (selectedScope === "all") return products;
-    return products.filter((product) => product.scope === selectedScope);
-  }, [products, selectedScope]);
+    if (!showScopeTabs || selectedScope === "all") return visibleProducts;
+    return visibleProducts.filter((product) => product.scope === selectedScope);
+  }, [visibleProducts, selectedScope, showScopeTabs]);
 
   const availableCategories = useMemo(() => {
-    const map = new Map<string, { slug: string; name: string; count: number }>();
+    const map = new Map<
+      string,
+      { slug: string; name: string; count: number }
+    >();
     for (const product of scopedProducts) {
       const current = map.get(product.categorySlug);
       if (current) {
@@ -204,7 +277,10 @@ export default function CatalogBrowser({
   }, [scopedProducts]);
 
   const availableBrands = useMemo(() => {
-    const map = new Map<string, { slug: string; name: string; count: number }>();
+    const map = new Map<
+      string,
+      { slug: string; name: string; count: number }
+    >();
     for (const product of scopedProducts) {
       const current = map.get(product.brandSlug);
       if (current) {
@@ -227,8 +303,8 @@ export default function CatalogBrowser({
 
     const nextPool =
       nextScope === "all"
-        ? products
-        : products.filter((p) => p.scope === nextScope);
+        ? visibleProducts
+        : visibleProducts.filter((p) => p.scope === nextScope);
 
     if (
       selectedCategory !== "all" &&
@@ -246,17 +322,19 @@ export default function CatalogBrowser({
   };
 
   const handleResetFilters = () => {
-    setSelectedScope("kozmetik");
+    setSelectedScope(defaultScope);
     setSearchQuery("");
     setSelectedCategory("all");
     setSelectedBrand("all");
   };
 
+  const activeSheetFilterCount =
+    (selectedCategory !== "all" ? 1 : 0) + (selectedBrand !== "all" ? 1 : 0);
+
   const hasActiveFilters =
-    selectedScope !== "kozmetik" ||
+    (showScopeTabs && selectedScope !== defaultScope) ||
     searchQuery.trim() !== "" ||
-    selectedCategory !== "all" ||
-    selectedBrand !== "all";
+    activeSheetFilterCount > 0;
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = normalizeInciKey(searchQuery);
@@ -291,143 +369,154 @@ export default function CatalogBrowser({
   ]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-      {/* 1. Editöryal Başlık & Üst Faz Sekmeleri */}
-      <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+    <PageContainer className="pb-10 pt-5 sm:pt-6">
+      {/* 1. Kompakt Editöryal Başlık */}
+      <header className="border-b border-hairline pb-4 sm:pb-5">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Marka &amp; Kategori Kataloğu
         </span>
 
-        <div className="mt-2.5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Katalog &amp; Markalar
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-              Popüler ürünleri kapsam, marka, kategori veya Türkçe etken madde
-              adına göre süzün; tek tıkla tam INCI çözümlemesine veya yan yana
-              kıyaslamaya geçin.
-            </p>
-          </div>
-
-          <div className="shrink-0">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone lg:text-right">
-              Canlı Profil Seçici
-            </span>
-            <div
-              role="radiogroup"
-              onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
-              aria-label="Canlı cilt profili seçimi"
-              className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-1.5 lg:justify-end"
-            >
-              {PROFILE_ORDER.map((key) => {
-                const selected = profile === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => handleProfileChange(key)}
-                    className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
-                      selected
-                        ? "bg-botanical font-semibold text-surface"
-                        : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
-                    }`}
-                  >
-                    {SKIN_PROFILE_LABELS[key]}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        <div className="mt-1.5 flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
+          <h1 className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl lg:text-[34px] lg:leading-[1.12]">
+            Katalog &amp; Markalar
+          </h1>
+          <p className="max-w-2xl text-xs leading-relaxed text-stone sm:text-sm">
+            Kozmetik ve dermokozmetik ürünleri marka, kategori veya etken
+            maddeye göre süzün; analizden türetilmiş formül bulgularıyla
+            karşılaştırın.
+          </p>
         </div>
 
-        {/* Üstte Sade Faz Sekmeleri */}
-        <div
-          role="tablist"
-          onKeyDown={(e) =>
-            handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
-          }
-          aria-label="Ürün kapsamı faz seçici"
-          className="mt-6 flex flex-wrap items-center gap-2"
-        >
-          {SCOPE_OPTIONS.map((option) => {
-            const active = selectedScope === option.value;
-            const count = scopeCounts[option.value];
+        {/* Çoklu kapsam açıldığında (VISIBLE_CATALOG_SCOPES.length > 1) faz sekmeleri */}
+        {showScopeTabs && (
+          <div
+            role="tablist"
+            onKeyDown={(e) =>
+              handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
+            }
+            aria-label="Ürün kapsamı faz seçici"
+            className="mt-4 flex flex-wrap items-center gap-2"
+          >
+            {[...visibleScopes, "all" as const].map((scopeValue) => {
+              const active = selectedScope === scopeValue;
+              const label =
+                scopeValue === "all" ? "Tümü" : SCOPE_LABELS[scopeValue];
+              const count =
+                scopeValue === "all"
+                  ? visibleProducts.length
+                  : visibleProducts.filter((p) => p.scope === scopeValue)
+                      .length;
 
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                id={`catalog-tab-${option.value}`}
-                aria-controls="catalog-panel"
-                tabIndex={active ? 0 : -1}
-                onClick={() => handleScopeChange(option.value)}
-                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-4 py-2 text-xs transition-colors sm:text-sm lg:min-h-0 ${
-                  active
-                    ? "bg-botanical font-semibold text-surface"
-                    : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
-                }`}
-              >
-                <span>{option.label}</span>
-                <span
-                  className={`font-mono text-xs ${
-                    active ? "text-surface/80" : "text-stone"
+              return (
+                <button
+                  key={scopeValue}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  id={`catalog-tab-${scopeValue}`}
+                  aria-controls="catalog-panel"
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => handleScopeChange(scopeValue)}
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-4 py-2 text-xs transition-colors sm:text-sm lg:min-h-0 ${
+                    active
+                      ? "bg-brand font-semibold text-surface"
+                      : "bg-linen font-medium text-ink hover:bg-brand-wash hover:text-brand"
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  <span>{label}</span>
+                  <span
+                    className={`font-mono text-xs ${
+                      active ? "text-surface/80" : "text-stone"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </header>
 
-      {/* 2. Keten Filtre Bandı: Arama + Kategori + Çerçevesiz Marka Hapları */}
+      {/* 2. Kompakt Yapışkan Filtre Çubuğu (≥1024px tek satır ≤72px, <1024px arama + "Filtreler" düğmesi) */}
       <section
         aria-label="Katalog filtreleri"
-        className="mt-8 rounded-2xl bg-linen/80 p-5 sm:p-6"
+        data-testid="catalog-filter-bar"
+        className="sticky top-[var(--header-h)] z-30 mt-4 rounded-2xl border border-hairline bg-surface/95 px-3 py-2.5 shadow-card backdrop-blur-md lg:flex lg:h-[64px] lg:items-center lg:gap-2.5 lg:py-0"
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <label
-              htmlFor="catalog-search"
-              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
-            >
-              Ürün, Marka veya Etken Madde Ara
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          {/* Arama Girişi */}
+          <div className="relative min-w-0 flex-1">
+            <label htmlFor="catalog-search" className="sr-only">
+              Ürün, marka veya etken madde ara
             </label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone"
-                aria-hidden="true"
-              />
-              <input
-                id="catalog-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Örn: CeraVe, güneş kremi, niasinamid, parfümsüz..."
-                className="min-h-[44px] w-full rounded-xl bg-surface py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-stone lg:min-h-0"
-              />
-            </div>
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone"
+              aria-hidden="true"
+            />
+            <input
+              id="catalog-search"
+              ref={searchInputRef}
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Ürün, marka veya etken ara — örn. CeraVe, niasinamid, parfümsüz..."
+              className="min-h-[44px] w-full rounded-xl border border-field bg-canvas py-2 pl-9 pr-9 text-sm text-ink placeholder:text-stone transition-colors focus:border-brand focus:bg-surface lg:h-10 lg:min-h-0"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  searchInputRef.current?.focus();
+                }}
+                aria-label="Aramayı temizle"
+                className="absolute right-1 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-stone transition-colors hover:bg-linen hover:text-ink"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
-          <div className="md:col-span-5">
-            <label
-              htmlFor="catalog-category"
-              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
-            >
-              Kategori
+          {/* Mobil & Tablet (<1024px): "Filtreler" düğmesi (seçili filtre sayısı rozetli) */}
+          <button
+            ref={filterTriggerRef}
+            type="button"
+            aria-expanded={mobileFiltersOpen}
+            aria-controls="catalog-mobile-filter-sheet"
+            aria-haspopup="dialog"
+            data-testid="catalog-mobile-filter-trigger"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors lg:hidden ${
+              activeSheetFilterCount > 0
+                ? "bg-brand text-surface hover:bg-brand-deep"
+                : "bg-linen text-ink hover:bg-brand-wash hover:text-brand"
+            }`}
+          >
+            <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Filtreler</span>
+            {activeSheetFilterCount > 0 && (
+              <span
+                data-testid="catalog-mobile-filter-count"
+                className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-surface/20 px-1.5 font-mono text-[11px] font-semibold tabular-nums text-surface"
+              >
+                {activeSheetFilterCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {/* Masaüstü (≥1024px): Kategori select + Marka select + Sıfırla (tek satır) */}
+        <div className="hidden lg:flex lg:shrink-0 lg:items-center lg:gap-2.5">
+          <div className="w-[215px] xl:w-[235px]">
+            <label htmlFor="catalog-category-desktop" className="sr-only">
+              Kategori seç
             </label>
             <select
-              id="catalog-category"
+              id="catalog-category-desktop"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink lg:min-h-0"
+              className="h-10 w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
             >
               <option value="all">
                 Tüm Kategoriler ({scopedProducts.length})
@@ -439,73 +528,155 @@ export default function CatalogBrowser({
               ))}
             </select>
           </div>
-        </div>
 
-        {/* Çerçevesiz Marka Hapları */}
-        <div className="mt-5 border-t border-hairline pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-              Markalar ({availableBrands.length})
-            </span>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
-              >
-                Filtreleri sıfırla
-              </button>
-            )}
-          </div>
-
-          <div role="group" aria-label="Marka filtresi" className="mt-2.5 flex flex-wrap gap-2 lg:gap-1.5">
-            <button
-              type="button"
-              aria-pressed={selectedBrand === "all"}
-              onClick={() => setSelectedBrand("all")}
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1 ${
-                selectedBrand === "all"
-                  ? "bg-botanical font-semibold text-surface"
-                  : "bg-surface/85 font-medium text-ink hover:bg-surface"
-              }`}
+          <div className="w-[205px] xl:w-[225px]">
+            <label htmlFor="catalog-brand-desktop" className="sr-only">
+              Marka seç
+            </label>
+            <select
+              id="catalog-brand-desktop"
+              value={selectedBrand}
+              onChange={(e) => setSelectedBrand(e.target.value)}
+              className="h-10 w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
             >
-              Tüm Markalar
-            </button>
-
-            {availableBrands.map((brand) => {
-              const active = selectedBrand === brand.slug;
-              return (
-                <button
-                  key={brand.slug}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() =>
-                    setSelectedBrand(active ? "all" : brand.slug)
-                  }
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1 ${
-                    active
-                      ? "bg-botanical font-semibold text-surface"
-                      : "bg-surface/85 font-medium text-ink hover:bg-surface"
-                  }`}
-                >
-                  <span>{brand.name}</span>
-                  <span
-                    className={`font-mono text-[11px] ${
-                      active ? "text-surface/80" : "text-stone"
-                    }`}
-                  >
-                    {brand.count}
-                  </span>
-                </button>
-              );
-            })}
+              <option value="all">
+                Tüm Markalar ({availableBrands.length})
+              </option>
+              {availableBrands.map((brand) => (
+                <option key={brand.slug} value={brand.slug}>
+                  {brand.name} ({brand.count})
+                </option>
+              ))}
+            </select>
           </div>
+
+          <button
+            type="button"
+            disabled={!hasActiveFilters}
+            onClick={handleResetFilters}
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-linen px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Sıfırla</span>
+          </button>
         </div>
       </section>
 
+      {/* Mobil & Tablet (<1024px) Alt Panel (Bottom Sheet, odak tuzağı ve Escape ile kapanma) */}
+      {mobileFiltersOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            aria-hidden="true"
+            onClick={closeMobileFilters}
+            className="fixed inset-0 bg-ink/40 backdrop-blur-[2px]"
+          />
+
+          <div
+            ref={sheetPanelRef}
+            id="catalog-mobile-filter-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="catalog-mobile-filter-title"
+            className="fixed inset-x-0 bottom-0 z-10 max-h-[85vh] overflow-y-auto rounded-t-2xl border-t border-hairline bg-surface p-5 pb-6 shadow-popover"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-hairline pb-3.5">
+              <div>
+                <h2
+                  id="catalog-mobile-filter-title"
+                  className="font-display text-lg font-semibold text-ink"
+                >
+                  Katalog Filtreleri
+                </h2>
+                <p className="text-xs text-stone">
+                  Kategori ve marka seçerek sonuçları daraltın.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeMobileFilters}
+                aria-label="Filtre panelini kapat"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linen text-ink transition-colors hover:bg-brand-wash hover:text-brand"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-4">
+              <div>
+                <label
+                  htmlFor="catalog-category-mobile"
+                  className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
+                >
+                  Kategori
+                </label>
+                <select
+                  ref={mobileCategoryRef}
+                  id="catalog-category-mobile"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
+                >
+                  <option value="all">
+                    Tüm Kategoriler ({scopedProducts.length})
+                  </option>
+                  {availableCategories.map((cat) => (
+                    <option key={cat.slug} value={cat.slug}>
+                      {cat.name} ({cat.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="catalog-brand-mobile"
+                  className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
+                >
+                  Marka
+                </label>
+                <select
+                  id="catalog-brand-mobile"
+                  value={selectedBrand}
+                  onChange={(e) => setSelectedBrand(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
+                >
+                  <option value="all">
+                    Tüm Markalar ({availableBrands.length})
+                  </option>
+                  {availableBrands.map((brand) => (
+                    <option key={brand.slug} value={brand.slug}>
+                      {brand.name} ({brand.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center gap-2.5">
+              <button
+                type="button"
+                disabled={!hasActiveFilters}
+                onClick={handleResetFilters}
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-linen px-4 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Sıfırla</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={closeMobileFilters}
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-surface transition-colors hover:bg-brand-deep"
+              >
+                Sonuçları Gör ({filteredProducts.length})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 3. Sonuç Sayısı & Seçili Marka/Kategori Sayfası Kısayolları */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
         <p aria-live="polite" className="text-xs text-stone">
           Gösterilen ürün:{" "}
           <strong className="font-mono font-semibold tabular-nums text-ink">
@@ -526,7 +697,7 @@ export default function CatalogBrowser({
           {selectedBrand !== "all" && (
             <Link
               href={`/marka/${selectedBrand}`}
-              className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0"
+              className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"
             >
               <span>Marka Sayfasına Git</span>
               <ArrowRight
@@ -539,7 +710,7 @@ export default function CatalogBrowser({
           {selectedCategory !== "all" && (
             <Link
               href={`/kategori/${selectedCategory}`}
-              className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0"
+              className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"
             >
               <span>Kategori Sayfasına Git</span>
               <ArrowRight
@@ -551,9 +722,16 @@ export default function CatalogBrowser({
         </div>
       </div>
 
-      {/* 4. Geniş max-w-7xl 3 Sütunlu Editöryal Ürün Izgarası (Kutu Yok — Üst İnce Çizgili Monograf) */}
+      {/* 4. 3 Sütunlu Kenarlıklı Ürün Kartları Izgarası */}
       {filteredProducts.length === 0 ? (
-        <div role="tabpanel" id="catalog-panel" aria-labelledby={`catalog-tab-${selectedScope}`} className="mt-6 border-l-2 border-hairline py-8 pl-6">
+        <Card
+          id="catalog-panel"
+          role={showScopeTabs ? "tabpanel" : undefined}
+          aria-labelledby={
+            showScopeTabs ? `catalog-tab-${selectedScope}` : undefined
+          }
+          className="mt-4 p-6 sm:p-8"
+        >
           <p className="font-serif text-xl font-medium text-ink">
             Eşleşen ürün bulunamadı
           </p>
@@ -564,13 +742,20 @@ export default function CatalogBrowser({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+            className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
           >
             Filtreleri Sıfırla
           </button>
-        </div>
+        </Card>
       ) : (
-        <div role="tabpanel" id="catalog-panel" aria-labelledby={`catalog-tab-${selectedScope}`} className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <div
+          id="catalog-panel"
+          role={showScopeTabs ? "tabpanel" : undefined}
+          aria-labelledby={
+            showScopeTabs ? `catalog-tab-${selectedScope}` : undefined
+          }
+          className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
+        >
           {filteredProducts.map((product) => {
             const { preview, remaining } = formatInciPreview(product.inci, 6);
             const packagingTheme =
@@ -579,14 +764,17 @@ export default function CatalogBrowser({
             const scoreTone = scoreResult
               ? getScoreTone(scoreResult.score, scoreResult.isReliable)
               : null;
+            const flags = flagsByProductId[product.id];
 
             return (
-              <article
+              <Card
+                as="article"
+                interactive
                 key={product.id}
-                className="flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
+                className="flex min-w-0 flex-col justify-between p-5 sm:p-6"
               >
                 <div>
-                  {/* Üst Rozet Satırı: Sol Ambalaj & Kategori Atmosfer Rengi / Sağ Canlı Profil Skoru */}
+                  {/* Üst Rozet Satırı: Sol Ambalaj & Kategori / Sağ Canlı Profil Skoru */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link
                       href={`/kategori/${product.categorySlug}`}
@@ -594,10 +782,9 @@ export default function CatalogBrowser({
                       className="group inline-flex min-h-[44px] min-w-0 max-w-full items-center focus-visible:rounded-full lg:min-h-0"
                     >
                       <span
-                        className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium text-ink transition-opacity group-hover:opacity-90"
+                        className="inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium text-ink transition-opacity group-hover:opacity-90"
                         style={{
                           backgroundColor: packagingTheme.wash,
-                          borderColor: `${packagingTheme.accent}33`,
                         }}
                       >
                         <span
@@ -641,7 +828,7 @@ export default function CatalogBrowser({
                   <div className="mt-2.5 flex items-center">
                     <Link
                       href={`/marka/${product.brandSlug}`}
-                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical underline-offset-4 hover:underline"
+                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand underline-offset-4 hover:underline"
                     >
                       {product.brand}
                     </Link>
@@ -651,15 +838,12 @@ export default function CatalogBrowser({
                     {product.name}
                   </h2>
 
-                  <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-stone">
-                    <span
-                      aria-hidden="true"
-                      className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
-                    />
-                    <span>{product.badge}</span>
-                  </div>
+                  {/* Analizden Türetilmiş Formül Bulgu Rozetleri (pazarlama iddiası yok) */}
+                  {flags && (
+                    <FormulaFlagBadges flags={flags} className="mt-3" />
+                  )}
 
-                  <div className="mt-4 border-l-2 border-hairline py-0.5 pl-3">
+                  <div className="mt-3.5 rounded-xl bg-linen px-3.5 py-2.5">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                       INCI Önizlemesi
                     </span>
@@ -676,11 +860,11 @@ export default function CatalogBrowser({
                   <ProductSymbolRow symbols={product.symbols} />
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 pt-2">
                   <Link
                     href={`/kiyasla?a=${product.slug}`}
                     aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:min-h-0 lg:min-w-0"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
                   >
                     Kıyasla
                   </Link>
@@ -688,7 +872,7 @@ export default function CatalogBrowser({
                   <Link
                     href={`/?product=${product.slug}`}
                     aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
                   >
                     <span>Etiketi Çözümle</span>
                     <ArrowRight
@@ -697,11 +881,11 @@ export default function CatalogBrowser({
                     />
                   </Link>
                 </div>
-              </article>
+              </Card>
             );
           })}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }

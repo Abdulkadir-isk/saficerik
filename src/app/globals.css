@@ -3,31 +3,33 @@
 @tailwind utilities;
 
 :root {
-  accent-color: #26463B;
-  --bg-canvas: #FAF9F6;
-  --bg-linen: #F2EFE9;
-  --bg-surface: #FFFFFF;
-  --line-hairline: #E6E2D8;
-  --text-ink: #181816;
-  --text-stone: #5C5952;
-  --brand-botanical: #26463B;
-  --brand-botanical-deep: #1C352C;
-  --brand-botanical-wash: #E8F0EC;
-  --brand-terracotta: #B55A3F;
-  --brand-terracotta-ink: #9E4A31;
-  --brand-terracotta-wash: #F7ECE8;
-  --semantic-safe: #1E6B4B;
-  --semantic-safe-wash: #E7F4EE;
-  --semantic-caution: #9A5B13;
-  --semantic-caution-wash: #FEF3E2;
-  --semantic-risk: #B42318;
-  --semantic-risk-wash: #FDECEB;
+  --header-h: 65px;
+  accent-color: theme("colors.brand.DEFAULT");
+  --bg-canvas: theme("colors.canvas");
+  --bg-linen: theme("colors.linen");
+  --bg-surface: theme("colors.surface");
+  --line-hairline: theme("colors.hairline");
+  --line-field: theme("colors.field");
+  --text-ink: theme("colors.ink");
+  --text-stone: theme("colors.stone");
+  --brand-primary: theme("colors.brand.DEFAULT");
+  --brand-deep: theme("colors.brand.deep");
+  --brand-wash: theme("colors.brand.wash");
+  --brand-terracotta: theme("colors.terracotta.DEFAULT");
+  --brand-terracotta-ink: theme("colors.terracotta.ink");
+  --brand-terracotta-wash: theme("colors.terracotta.wash");
+  --semantic-safe: theme("colors.safe.DEFAULT");
+  --semantic-safe-wash: theme("colors.safe.wash");
+  --semantic-caution: theme("colors.caution.DEFAULT");
+  --semantic-caution-wash: theme("colors.caution.wash");
+  --semantic-risk: theme("colors.risk.DEFAULT");
+  --semantic-risk-wash: theme("colors.risk.wash");
 }
 
 @layer base {
   html {
-    background-color: #FAF9F6;
-    color: #181816;
+    background-color: theme("colors.canvas");
+    color: theme("colors.ink");
     scroll-behavior: smooth;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -35,8 +37,8 @@
   }
 
   body {
-    background-color: #FAF9F6;
-    color: #181816;
+    background-color: theme("colors.canvas");
+    color: theme("colors.ink");
     overflow-x: clip;
     font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
   }
@@ -46,7 +48,7 @@
   h3,
   h4 {
     font-family: var(--font-bricolage), system-ui, -apple-system, sans-serif;
-    color: #181816;
+    color: theme("colors.ink");
     letter-spacing: -0.02em;
   }
 
@@ -58,17 +60,17 @@
 
   input,
   textarea {
-    caret-color: #26463B;
+    caret-color: theme("colors.brand.DEFAULT");
   }
 
   ::selection {
-    background-color: #E8F0EC;
-    color: #26463B;
+    background-color: theme("colors.brand.wash");
+    color: theme("colors.brand.DEFAULT");
   }
 
   /* F13: tüm etkileşimli öğeler için tek tip klavye odak halkası */
   :focus-visible {
-    outline: 2px solid #26463B;
+    outline: 2px solid theme("colors.brand.DEFAULT");
     outline-offset: 2px;
   }
 

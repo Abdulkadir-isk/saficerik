@@ -6,12 +6,31 @@ import Link from "next/link";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import BlacklistManager from "@/components/BlacklistManager";
 import SymbolIcon from "@/components/SymbolIcon";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
+import { normalizeInciKey, parseInci } from "@/lib/parser";
+import { getScoreTone } from "@/lib/scoreTone";
+import { scoreIngredients } from "@/lib/scorer";
 import {
+  DEFAULT_USER_PREFERENCES,
+  getStoredBlacklist,
+  getStoredPreferences,
   getStoredShelf,
   saveStoredShelf,
+  subscribeBlacklist,
+  subscribePreferences,
   subscribeShelf,
 } from "@/lib/storage";
-import type { PaoMonths, Product, ShelfProductEntry } from "@/lib/types";
+import {
+  SKIN_PROFILE_LABELS,
+  type BlacklistEntry,
+  type Ingredient,
+  type PaoMonths,
+  type Product,
+  type ScoreResult,
+  type ShelfProductEntry,
+  type SkinProfile,
+} from "@/lib/types";
 
 const PAO_OPTIONS: PaoMonths[] = [3, 6, 12, 18, 24];
 
@@ -166,13 +185,22 @@ function getStatusUiMeta(status: ShelfStatus, daysRemaining: number) {
 
 interface ShelfTrackerClientProps {
   catalogProducts: Product[];
+  ingredients: Ingredient[];
 }
 
 export default function ShelfTrackerClient({
   catalogProducts,
+  ingredients,
 }: ShelfTrackerClientProps) {
   const [shelfItems, setShelfItems] = useState<ShelfProductEntry[]>([]);
   const [hydrated, setHydrated] = useState<boolean>(false);
+  const [profile, setProfile] = useState<SkinProfile>(
+    DEFAULT_USER_PREFERENCES.profile
+  );
+  const [fragranceFree, setFragranceFree] = useState<boolean>(
+    DEFAULT_USER_PREFERENCES.fragranceFree
+  );
+  const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
 
   const [selectedCatalogSlug, setSelectedCatalogSlug] = useState<string>("");
   const [productName, setProductName] = useState<string>("");
@@ -189,12 +217,32 @@ export default function ShelfTrackerClient({
     const today = toLocalDateInputValue(new Date());
     setTodayValue(today);
     setOpenedAt(today);
-    const sync = () => {
+    const syncShelf = () => {
       setShelfItems(getStoredShelf());
     };
-    sync();
+    const syncPrefs = () => {
+      const prefs = getStoredPreferences();
+      setProfile(prefs.profile);
+      setFragranceFree(prefs.fragranceFree);
+    };
+    const syncBlacklist = () => {
+      setBlacklist(getStoredBlacklist());
+    };
+
+    syncShelf();
+    syncPrefs();
+    syncBlacklist();
     setHydrated(true);
-    return subscribeShelf(sync);
+
+    const unsubShelf = subscribeShelf(syncShelf);
+    const unsubPrefs = subscribePreferences(syncPrefs);
+    const unsubBlacklist = subscribeBlacklist(syncBlacklist);
+
+    return () => {
+      unsubShelf();
+      unsubPrefs();
+      unsubBlacklist();
+    };
   }, []);
 
   const cosmeticCatalog = useMemo(
@@ -307,20 +355,58 @@ export default function ShelfTrackerClient({
     saveStoredShelf(next);
   };
 
+  const catalogBySlug = useMemo(() => {
+    const map = new Map<string, Product>();
+    for (const product of catalogProducts) {
+      map.set(product.slug, product);
+    }
+    return map;
+  }, [catalogProducts]);
+
   const sortedItems = useMemo(() => {
     return shelfItems
-      .map((entry) => ({
-        entry,
-        computed: computeShelfStatus(entry),
-      }))
+      .map((entry) => {
+        const matchedProduct =
+          (entry.productSlug ? catalogBySlug.get(entry.productSlug) : undefined) ??
+          catalogProducts.find(
+            (p) =>
+              normalizeInciKey(p.name) === normalizeInciKey(entry.name) &&
+              (!entry.brand ||
+                normalizeInciKey(p.brand) === normalizeInciKey(entry.brand))
+          );
+
+        let scoreResult: ScoreResult | null = null;
+        if (matchedProduct) {
+          const parsed = parseInci(matchedProduct.inci, ingredients);
+          scoreResult = scoreIngredients(parsed, {
+            profile,
+            fragranceFree,
+            blacklist,
+          });
+        }
+
+        return {
+          entry,
+          computed: computeShelfStatus(entry),
+          scoreResult,
+        };
+      })
       .sort((a, b) => a.computed.daysRemaining - b.computed.daysRemaining);
-  }, [shelfItems]);
+  }, [
+    shelfItems,
+    catalogBySlug,
+    catalogProducts,
+    ingredients,
+    profile,
+    fragranceFree,
+    blacklist,
+  ]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       {/* 1. Editöryal Başlık Şeridi */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           PAO &amp; Açılış Tarihi Takipçisi
         </span>
 
@@ -345,8 +431,8 @@ export default function ShelfTrackerClient({
       {/* 2. İki Sütunlu Raf Sahnesi: Sol 5 Sütun Ekleme Masası + Gömülü Kara Liste / Sağ 7 Sütun İnce Çizgili Raf Listesi */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:items-start lg:gap-10">
         {/* SOL 5 SÜTUN: PAO Ürün Ekleme Formu & Gömülü BlacklistManager */}
-        <aside className="min-w-0 lg:col-span-5 lg:sticky lg:top-24">
-          <div className="rounded-2xl bg-linen/80 p-5 sm:p-6">
+        <aside className="min-w-0 lg:col-span-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+          <Card className="p-5 sm:p-6">
             <h2 className="font-serif text-xl font-medium text-ink">
               Rafıma Yeni Ürün Ekle
             </h2>
@@ -367,7 +453,7 @@ export default function ShelfTrackerClient({
                   id="shelf-catalog-select"
                   value={selectedCatalogSlug}
                   onChange={(e) => handleCatalogQuickSelect(e.target.value)}
-                  className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink sm:text-sm lg:min-h-0"
+                  className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand sm:text-sm lg:min-h-0"
                 >
                   <option value="">— Özel ürün adı yazacağım —</option>
                   {cosmeticCatalog.map((p) => (
@@ -392,7 +478,7 @@ export default function ShelfTrackerClient({
                     value={brandName}
                     onChange={(e) => setBrandName(e.target.value)}
                     placeholder="Örn: CeraVe"
-                    className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone lg:min-h-0"
+                    className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
                   />
                 </div>
 
@@ -407,7 +493,7 @@ export default function ShelfTrackerClient({
                     id="shelf-category-select"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink lg:min-h-0"
+                    className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
                   >
                     {SHELF_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -432,7 +518,7 @@ export default function ShelfTrackerClient({
                   value={productName}
                   onChange={(e) => setProductName(e.target.value)}
                   placeholder="Örn: C Vitamini Aydınlatıcı Serum"
-                  className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone lg:min-h-0"
+                  className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
                 />
               </div>
 
@@ -450,7 +536,7 @@ export default function ShelfTrackerClient({
                   max={todayValue || undefined}
                   value={openedAt}
                   onChange={(e) => setOpenedAt(e.target.value)}
-                  className="block min-h-[44px] w-full min-w-0 max-w-full rounded-xl bg-surface px-3.5 py-2 text-sm font-medium text-ink lg:min-h-0"
+                  className="block min-h-[44px] w-full min-w-0 max-w-full rounded-xl bg-surface px-3.5 py-2 text-sm font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
                 />
               </div>
 
@@ -477,8 +563,8 @@ export default function ShelfTrackerClient({
                         onClick={() => setPaoMonths(m)}
                         className={`flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl py-2 font-mono text-xs font-semibold transition-colors ${
                           selected
-                            ? "bg-botanical text-surface"
-                            : "bg-surface/85 text-ink hover:bg-surface"
+                            ? "bg-brand text-surface"
+                            : "bg-linen text-ink hover:bg-brand-wash hover:text-brand"
                         }`}
                       >
                         <SymbolIcon id={`pao-${m}m`} className="h-4 w-4" />
@@ -492,7 +578,7 @@ export default function ShelfTrackerClient({
               <button
                 type="submit"
                 disabled={!productName.trim()}
-                className="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>Rafa Kaydet</span>
@@ -501,9 +587,9 @@ export default function ShelfTrackerClient({
 
             {/* Gömülü Kişisel Kara Listem */}
             <div className="mt-5">
-              <BlacklistManager embedded />
+              <BlacklistManager embedded surface="white" />
             </div>
-          </div>
+          </Card>
         </aside>
 
         {/* SAĞ 7 SÜTUN: İnce Çizgili Raf Listesi */}
@@ -524,7 +610,7 @@ export default function ShelfTrackerClient({
             <div
               role="status"
               aria-live="polite"
-              className="mb-5 flex flex-wrap items-center justify-between gap-3 border-l-2 border-botanical py-1 pl-4 text-xs text-stone"
+              className="mb-5 flex flex-wrap items-center justify-between gap-3 border-l-2 border-brand py-1 pl-4 text-xs text-stone"
             >
               <span>
                 <strong className="font-semibold text-ink">
@@ -535,7 +621,7 @@ export default function ShelfTrackerClient({
               <button
                 type="button"
                 onClick={handleUndoDelete}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
               >
                 Geri Al
               </button>
@@ -543,8 +629,8 @@ export default function ShelfTrackerClient({
           )}
 
           {sortedItems.length === 0 ? (
-            <div className="border-l-2 border-hairline py-8 pl-6">
-              <SymbolIcon id="pao-12m" className="h-9 w-9 text-botanical" />
+            <Card className="p-6 sm:p-8">
+              <SymbolIcon id="pao-12m" className="h-9 w-9 text-brand" />
               <h3 className="mt-3 font-serif text-2xl font-medium text-ink">
                 Rafınızda henüz kayıtlı bir ürün yok
               </h3>
@@ -557,19 +643,22 @@ export default function ShelfTrackerClient({
                 <button
                   type="button"
                   onClick={handleAddSampleProducts}
-                  className="mt-5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm"
+                  className="mt-5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep sm:text-sm"
                 >
                   3 Örnek Ürün Yükle
                 </button>
               )}
-            </div>
+            </Card>
           ) : (
-            <div className="divide-y divide-hairline border-b border-t border-hairline">
-              {sortedItems.map(({ entry, computed }) => {
+            <div className="space-y-4">
+              {sortedItems.map(({ entry, computed, scoreResult }) => {
                 const ui = getStatusUiMeta(
                   computed.status,
                   computed.daysRemaining
                 );
+                const scoreTone = scoreResult
+                  ? getScoreTone(scoreResult.score, scoreResult.isReliable)
+                  : null;
                 const openedFormatted = new Date(
                   `${entry.openedAt}T12:00:00`
                 ).toLocaleDateString("tr-TR", {
@@ -579,19 +668,19 @@ export default function ShelfTrackerClient({
                 });
 
                 return (
-                  <article key={entry.id} className="py-6">
-                    {/* Üst Satır: SymbolIcon + Ürün Başlığı + Durum Etiketi & Silme */}
+                  <Card as="article" key={entry.id} className="p-5 sm:p-6">
+                    {/* Üst Satır: SymbolIcon + Ürün Başlığı + Durum & Canlı Profil Skoru & Silme */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                       <div className="flex min-w-0 items-start gap-3.5">
                         <SymbolIcon
                           id={`pao-${entry.paoMonths}m`}
-                          className="mt-0.5 h-9 w-9 shrink-0 text-botanical"
+                          className="mt-0.5 h-9 w-9 shrink-0 text-brand"
                         />
 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             {entry.brand && (
-                              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
+                              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                                 {entry.brand}
                               </span>
                             )}
@@ -606,7 +695,34 @@ export default function ShelfTrackerClient({
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
+                      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 sm:justify-end">
+                        {scoreResult && scoreTone && (
+                          <span
+                            data-testid="shelf-score-badge"
+                            aria-label={
+                              scoreResult.isReliable
+                                ? `${SKIN_PROFILE_LABELS[profile]} profili uyum skoru 100 üzerinden ${scoreResult.score}`
+                                : `${SKIN_PROFILE_LABELS[profile]} profili için güvenilir skor üretilemedi`
+                            }
+                            title={
+                              scoreResult.isReliable
+                                ? `${SKIN_PROFILE_LABELS[profile]}: ${scoreResult.verdict}`
+                                : "Güvenilir skor üretilemedi"
+                            }
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-semibold tabular-nums ${scoreTone.pill}`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`h-1.5 w-1.5 rounded-full ${scoreTone.dot}`}
+                            />
+                            <span>
+                              {scoreResult.isReliable
+                                ? `${scoreResult.score}/100`
+                                : "—/100"}
+                            </span>
+                          </span>
+                        )}
+
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${ui.pillClass}`}
                         >
@@ -667,7 +783,7 @@ export default function ShelfTrackerClient({
                           <Link
                             href={`/?product=${entry.productSlug}`}
                             aria-label={`${entry.name} etiketini çözümle`}
-                            className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline lg:min-h-0"
+                            className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
                           >
                             <span>Etiketi Çözümle</span>
                             <ArrowRight
@@ -678,13 +794,13 @@ export default function ShelfTrackerClient({
                         )}
                       </div>
                     </div>
-                  </article>
+                  </Card>
                 );
               })}
             </div>
           )}
         </section>
       </div>
-    </div>
+    </PageContainer>
   );
 }

@@ -1,4 +1,5 @@
 import type { ScoredIngredientItem, ScoreResult } from "@/lib/types";
+import { THEME_CHART_COLORS } from "@/lib/theme";
 
 export interface RingSlice {
   id: string;
@@ -20,7 +21,7 @@ export const SHOWCASE_SLICES: RingSlice[] = [
     slug: "niacinamide",
     label: "Niasinamid",
     inci: "Niacinamide",
-    color: "#26463B",
+    color: THEME_CHART_COLORS.showcase.primary,
     shareWeight: 30,
     isCore: true,
   },
@@ -29,7 +30,7 @@ export const SHOWCASE_SLICES: RingSlice[] = [
     slug: "panthenol",
     label: "Pantenol (B5)",
     inci: "Panthenol",
-    color: "#558B76",
+    color: THEME_CHART_COLORS.showcase.secondary,
     shareWeight: 26,
   },
   {
@@ -37,7 +38,7 @@ export const SHOWCASE_SLICES: RingSlice[] = [
     slug: "sodium-hyaluronate",
     label: "Hyaluronik Asit",
     inci: "Sodium Hyaluronate",
-    color: "#B55A3F",
+    color: THEME_CHART_COLORS.showcase.accent,
     shareWeight: 24,
   },
   {
@@ -45,15 +46,15 @@ export const SHOWCASE_SLICES: RingSlice[] = [
     slug: "tocopherol",
     label: "E Vitamini",
     inci: "Tocopherol",
-    color: "#8C877C",
+    color: THEME_CHART_COLORS.showcase.neutral,
     shareWeight: 20,
   },
 ];
 
-const ACTIVE_BOTANICAL_PALETTE = ["#26463B", "#1E6B4B", "#4F8370", "#7FA697"];
-const CAUTION_PALETTE = ["#9A5B13", "#B55A3F"];
-const RISK_COLOR = "#B42318";
-const OTHER_SLICE_COLOR = "#CFCBC1";
+const ACTIVE_BRAND_PALETTE = THEME_CHART_COLORS.activeBrandPalette;
+const CAUTION_PALETTE = THEME_CHART_COLORS.cautionPalette;
+const RISK_COLOR = THEME_CHART_COLORS.riskColor;
+const OTHER_SLICE_COLOR = THEME_CHART_COLORS.otherSlice;
 
 function getShortTurkishName(trName: string): string {
   return trName.split("(")[0]?.trim() || trName.trim();
@@ -235,7 +236,7 @@ export function buildAnalysisRingData(result: ScoreResult): ComputedAnalysisRing
       cautionColorIdx += 1;
     } else {
       color =
-        ACTIVE_BOTANICAL_PALETTE[safeColorIdx % ACTIVE_BOTANICAL_PALETTE.length];
+        ACTIVE_BRAND_PALETTE[safeColorIdx % ACTIVE_BRAND_PALETTE.length];
       safeColorIdx += 1;
     }
 

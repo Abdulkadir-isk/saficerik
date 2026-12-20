@@ -1,6 +1,10 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { THEME_3D_COLORS, THEME_COLORS } from "@/lib/theme";
 import { PACKAGING_THEMES, type PackagingFormId } from "./packagingConfig";
+
+const MAT = THEME_3D_COLORS.materials;
+const LBL = THEME_3D_COLORS.label;
 
 /**
  * Minimalist apothecary/kozmetik ön etiket dokusu üretir.
@@ -22,13 +26,13 @@ function createEditorialLabelTexture(
 
   const bg =
     variant === "dark"
-      ? "#1F2429"
+      ? LBL.darkBg
       : variant === "tinted"
         ? washHex
-        : "#FAF8F3";
-  const ink = variant === "dark" ? "#F4F1EA" : "#1D1D1B";
-  const muted = variant === "dark" ? "rgba(244,241,234,0.48)" : "rgba(29,29,27,0.34)";
-  const accent = variant === "dark" ? "#E8DFD1" : accentHex;
+        : LBL.lightBg;
+  const ink = variant === "dark" ? LBL.darkInk : LBL.lightInk;
+  const muted = variant === "dark" ? LBL.darkMuted : LBL.lightMuted;
+  const accent = variant === "dark" ? LBL.darkAccent : accentHex;
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 512);
@@ -147,7 +151,7 @@ export function disposeObject3D(root: THREE.Object3D): void {
 
 function makeGlassMaterial(tintHex: string, transmission = 0.84, roughness = 0.06): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#FFFFFF").lerp(new THREE.Color(tintHex), 0.14),
+    color: new THREE.Color(THEME_COLORS.surface).lerp(new THREE.Color(tintHex), 0.14),
     transmission,
     opacity: 1,
     transparent: true,
@@ -234,7 +238,7 @@ function buildDropper(accent: string, wash: string, liquidTint: string, capColor
 
   // İç cam pipet çubuğu + mikro damla
   const pipetteMat = new THREE.MeshPhysicalMaterial({
-    color: "#F8FBF9",
+    color: MAT.pipetteGlass,
     roughness: 0.15,
     metalness: 0.05,
     clearcoat: 1,
@@ -252,7 +256,7 @@ function buildDropper(accent: string, wash: string, liquidTint: string, capColor
   const labelTex = createEditorialLabelTexture(accent, wash, labelCode, "light");
   const labelMat = new THREE.MeshStandardMaterial({
     map: labelTex ?? undefined,
-    color: labelTex ? "#FFFFFF" : "#FAF8F3",
+    color: labelTex ? THEME_COLORS.surface : LBL.lightBg,
     roughness: 0.72,
     metalness: 0.02,
   });
@@ -264,12 +268,12 @@ function buildDropper(accent: string, wash: string, liquidTint: string, capColor
   g.add(labelMesh);
 
   // Fırçalanmış metal yaka + kabartma bilezik
-  const collarMat = makeMetalMaterial("#C9BEB0", 0.22);
+  const collarMat = makeMetalMaterial(MAT.collarMetal, 0.22);
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.285, 0.24, 40), collarMat);
   collar.position.y = 0.74;
   g.add(collar);
 
-  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.282, 0.014, 12, 40), makeMetalMaterial("#DFD5C7", 0.18));
+  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.282, 0.014, 12, 40), makeMetalMaterial(MAT.collarMetalLight, 0.18));
   collarRing.rotation.x = Math.PI / 2;
   collarRing.position.y = 0.85;
   g.add(collarRing);
@@ -325,7 +329,7 @@ function buildJar(accent: string, wash: string, liquidTint: string, capColor: st
     new THREE.CylinderGeometry(0.926, 0.926, 0.5, 52, 1, true, -Math.PI * 0.48, Math.PI * 0.96),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.72,
     })
   );
@@ -335,7 +339,7 @@ function buildJar(accent: string, wash: string, liquidTint: string, capColor: st
   // Metalik ayırıcı şerit
   const trimRing = new THREE.Mesh(
     new THREE.TorusGeometry(0.87, 0.018, 12, 48),
-    makeMetalMaterial("#D8C9B4", 0.2)
+    makeMetalMaterial(MAT.jarTrimMetal, 0.2)
   );
   trimRing.rotation.x = Math.PI / 2;
   trimRing.position.y = 0.41;
@@ -374,7 +378,7 @@ function buildTube(accent: string, wash: string, _liquidTint: string, capColor: 
   // Flip-top kapak şeridi
   const flipLine = new THREE.Mesh(
     new THREE.TorusGeometry(0.33, 0.012, 10, 40),
-    makeMetalMaterial("#E5D6C0", 0.24)
+    makeMetalMaterial(MAT.tubeFlipMetal, 0.24)
   );
   flipLine.rotation.x = Math.PI / 2;
   flipLine.position.y = -0.75;
@@ -428,7 +432,7 @@ function buildTube(accent: string, wash: string, _liquidTint: string, capColor: 
     frontPatchGeo,
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.65,
     })
   );
@@ -473,7 +477,7 @@ function buildPump(accent: string, wash: string, liquidTint: string, capColor: s
     new THREE.CylinderGeometry(0.576, 0.576, 0.88, 48, 1, true, -Math.PI * 0.52, Math.PI * 1.04),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.68,
     })
   );
@@ -491,7 +495,7 @@ function buildPump(accent: string, wash: string, liquidTint: string, capColor: s
   // Pompa piston sapı
   const stem = new THREE.Mesh(
     new THREE.CylinderGeometry(0.075, 0.075, 0.26, 24),
-    makeMetalMaterial("#D8D4CC", 0.2)
+    makeMetalMaterial(MAT.pumpStemMetal, 0.2)
   );
   stem.position.y = 0.94;
   g.add(stem);
@@ -558,7 +562,7 @@ function buildBottle(accent: string, wash: string, liquidTint: string, capColor:
     new THREE.CylinderGeometry(0.516, 0.516, 0.92, 48, 1, true, -Math.PI * 0.52, Math.PI * 1.04),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.72,
     })
   );
@@ -568,7 +572,7 @@ function buildBottle(accent: string, wash: string, liquidTint: string, capColor:
   // Boyun metalik halka
   const neckRing = new THREE.Mesh(
     new THREE.TorusGeometry(0.235, 0.016, 12, 36),
-    makeMetalMaterial("#DECFC5", 0.2)
+    makeMetalMaterial(MAT.bottleNeckMetal, 0.2)
   );
   neckRing.rotation.x = Math.PI / 2;
   neckRing.position.y = 0.75;
@@ -603,7 +607,7 @@ function buildLipstick(accent: string, _wash: string, liquidTint: string, capCol
   // Alt taban metalik şerit
   const baseTrim = new THREE.Mesh(
     new RoundedBoxGeometry(0.635, 0.06, 0.635, 4, 0.02),
-    makeMetalMaterial("#D8B88C", 0.18)
+    makeMetalMaterial(MAT.champagneMetal, 0.18)
   );
   baseTrim.position.y = -0.14;
   bodyGroup.add(baseTrim);
@@ -611,7 +615,7 @@ function buildLipstick(accent: string, _wash: string, liquidTint: string, capCol
   // Fırçalanmış şampanya metalik orta silindir
   const metalTube = new THREE.Mesh(
     new THREE.CylinderGeometry(0.235, 0.24, 0.68, 40),
-    makeMetalMaterial("#DFC49C", 0.16)
+    makeMetalMaterial(MAT.champagneMetalLight, 0.16)
   );
   metalTube.position.y = 0.22;
   bodyGroup.add(metalTube);
@@ -677,14 +681,14 @@ function buildMascara(accent: string, _wash: string, _liquidTint: string, capCol
 
   const tubeNeck = new THREE.Mesh(
     new THREE.CylinderGeometry(0.14, 0.16, 0.26, 32),
-    makeMetalMaterial("#D3D8DF", 0.18)
+    makeMetalMaterial(MAT.mascaraNeckMetal, 0.18)
   );
   tubeNeck.position.y = 0.8;
   tubeGroup.add(tubeNeck);
 
   const tubeBand = new THREE.Mesh(
     new THREE.CylinderGeometry(0.226, 0.226, 0.1, 40),
-    makeMetalMaterial("#C8CFD9", 0.2)
+    makeMetalMaterial(MAT.mascaraBandMetal, 0.2)
   );
   tubeBand.position.y = 0.54;
   tubeGroup.add(tubeBand);
@@ -705,13 +709,13 @@ function buildMascara(accent: string, _wash: string, _liquidTint: string, capCol
 
   const stem = new THREE.Mesh(
     new THREE.CylinderGeometry(0.026, 0.026, 0.95, 16),
-    makeMetalMaterial("#DDE2E8", 0.16)
+    makeMetalMaterial(MAT.mascaraStemMetal, 0.16)
   );
   stem.position.y = -0.12;
   wandGroup.add(stem);
 
   // Kıl dokulu maskara fırça başlığı (kademeli halka kümeleri)
-  const bristleMat = makeMatteCosmeticMaterial("#161B24", 0.82);
+  const bristleMat = makeMatteCosmeticMaterial(MAT.mascaraBristle, 0.82);
   const ringCount = 11;
   for (let i = 0; i < ringCount; i += 1) {
     const t = i / (ringCount - 1);
@@ -747,7 +751,7 @@ function buildCompact(accent: string, wash: string, liquidTint: string, capColor
   // İç metalik çerçeve kenarı
   const innerRim = new THREE.Mesh(
     new RoundedBoxGeometry(1.18, 0.05, 1.08, 4, 0.03),
-    makeMetalMaterial("#DECBB8", 0.22)
+    makeMetalMaterial(MAT.compactRimMetal, 0.22)
   );
   innerRim.position.y = -0.295;
   g.add(innerRim);
@@ -780,7 +784,7 @@ function buildCompact(accent: string, wash: string, liquidTint: string, capColor
 
   // Yansıtıcı iç ayna yüzeyi
   const mirrorMat = new THREE.MeshPhysicalMaterial({
-    color: "#F6F4F0",
+    color: MAT.compactMirror,
     metalness: 0.97,
     roughness: 0.04,
     clearcoat: 1,
@@ -842,7 +846,7 @@ function buildNailPolish(accent: string, _wash: string, liquidTint: string, capC
 
   const capRing = new THREE.Mesh(
     new THREE.TorusGeometry(0.198, 0.012, 10, 36),
-    makeMetalMaterial("#DEC8CE", 0.2)
+    makeMetalMaterial(MAT.nailCapMetal, 0.2)
   );
   capRing.rotation.x = Math.PI / 2;
   capRing.position.y = 0.15;
@@ -885,7 +889,7 @@ function buildSpray(accent: string, wash: string, liquidTint: string, capColor: 
     new THREE.CylinderGeometry(0.486, 0.486, 0.88, 48, 1, true, -Math.PI * 0.52, Math.PI * 1.04),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.65,
     })
   );
@@ -895,7 +899,7 @@ function buildSpray(accent: string, wash: string, liquidTint: string, capColor: 
   // Fırçalanmış metal atomizer yakası
   const collar = new THREE.Mesh(
     new THREE.CylinderGeometry(0.21, 0.22, 0.2, 36),
-    makeMetalMaterial("#D4D1DC", 0.18)
+    makeMetalMaterial(MAT.sprayCollarMetal, 0.18)
   );
   collar.position.y = 0.86;
   g.add(collar);
@@ -910,7 +914,7 @@ function buildSpray(accent: string, wash: string, liquidTint: string, capColor: 
 
   const nozzleDot = new THREE.Mesh(
     new THREE.CylinderGeometry(0.032, 0.032, 0.04, 18),
-    makeMetalMaterial("#ECEBF2", 0.25)
+    makeMetalMaterial(MAT.sprayNozzleMetal, 0.25)
   );
   nozzleDot.rotation.x = Math.PI / 2;
   nozzleDot.position.set(0, 1.08, 0.17);
@@ -985,7 +989,7 @@ function buildStick(accent: string, wash: string, liquidTint: string, capColor: 
     new THREE.PlaneGeometry(0.76, 0.82),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.68,
     })
   );
@@ -1012,7 +1016,7 @@ function buildPencil(accent: string, _wash: string, liquidTint: string, capColor
   // Alt metalik uç kapak (ferrule)
   const ferrule = new THREE.Mesh(
     new THREE.CylinderGeometry(0.144, 0.142, 0.24, 24),
-    makeMetalMaterial("#D7C3A8", 0.2)
+    makeMetalMaterial(MAT.pencilFerruleMetal, 0.2)
   );
   ferrule.position.y = -1.24;
   pencilAxis.add(ferrule);
@@ -1020,7 +1024,7 @@ function buildPencil(accent: string, _wash: string, liquidTint: string, capColor
   // Gövde ortası zarif altın şerit
   const ring = new THREE.Mesh(
     new THREE.CylinderGeometry(0.146, 0.146, 0.06, 24),
-    makeMetalMaterial("#DFCBB0", 0.18)
+    makeMetalMaterial(MAT.pencilRingMetal, 0.18)
   );
   ring.position.y = 0.42;
   pencilAxis.add(ring);
@@ -1028,7 +1032,7 @@ function buildPencil(accent: string, _wash: string, liquidTint: string, capColor
   // Yontulmuş doğal sedir ahşap koni
   const woodCone = new THREE.Mesh(
     new THREE.ConeGeometry(0.14, 0.46, 24),
-    makeMatteCosmeticMaterial("#D8B894", 0.72)
+    makeMatteCosmeticMaterial(MAT.pencilWood, 0.72)
   );
   woodCone.position.y = 1.01;
   pencilAxis.add(woodCone);
@@ -1109,7 +1113,7 @@ function buildSheetMask(accent: string, wash: string, _liquidTint: string, _capC
     artGeo,
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.45,
       metalness: 0.12,
     })
@@ -1136,7 +1140,7 @@ function buildBar(accent: string, wash: string, liquidTint: string, _capColor: s
   // Organik yuvarlatılmış soğuk işlem zeytin sabunu kalıbı
   const soapGeo = new RoundedBoxGeometry(1.66, 1.06, 0.56, 6, 0.22);
   const soapMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(liquidTint).lerp(new THREE.Color("#E5E8DA"), 0.28),
+    color: new THREE.Color(liquidTint).lerp(new THREE.Color(MAT.soapBlend), 0.28),
     roughness: 0.78,
     metalness: 0.0,
     clearcoat: 0.06,
@@ -1150,7 +1154,7 @@ function buildBar(accent: string, wash: string, liquidTint: string, _capColor: s
   const band = new THREE.Mesh(
     new RoundedBoxGeometry(0.66, 1.09, 0.59, 4, 0.05),
     new THREE.MeshStandardMaterial({
-      color: "#F4EFE6",
+      color: MAT.soapBandPaper,
       roughness: 0.82,
     })
   );
@@ -1161,7 +1165,7 @@ function buildBar(accent: string, wash: string, liquidTint: string, _capColor: s
     new THREE.PlaneGeometry(0.58, 0.86),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.8,
     })
   );
@@ -1188,7 +1192,7 @@ function buildBox(accent: string, wash: string, _liquidTint: string, capColor: s
   // Mimari karton kutu gövdesi
   const boxBody = new THREE.Mesh(
     new RoundedBoxGeometry(1.48, 1.88, 0.74, 4, 0.045),
-    makeMatteCosmeticMaterial("#FAF8F3", 0.64)
+    makeMatteCosmeticMaterial(MAT.boxCardboard, 0.64)
   );
   g.add(boxBody);
 
@@ -1214,7 +1218,7 @@ function buildBox(accent: string, wash: string, _liquidTint: string, capColor: s
     new THREE.PlaneGeometry(1.24, 1.24),
     new THREE.MeshStandardMaterial({
       map: labelTex ?? undefined,
-      color: "#FFFFFF",
+      color: THEME_COLORS.surface,
       roughness: 0.7,
     })
   );

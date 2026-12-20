@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShelfTrackerClient from "@/components/ShelfTrackerClient";
-import { getAllProducts } from "@/lib/data";
+import { getAllIngredients, getAllProducts } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Ürün Rafım — Kozmetik Açılış Tarihi ve PAO (6M/12M) Sayacı",
@@ -13,6 +13,12 @@ export const metadata: Metadata = {
 
 export default function RafimPage() {
   const catalogProducts = getAllProducts();
+  const ingredients = getAllIngredients();
 
-  return <ShelfTrackerClient catalogProducts={catalogProducts} />;
+  return (
+    <ShelfTrackerClient
+      catalogProducts={catalogProducts}
+      ingredients={ingredients}
+    />
+  );
 }

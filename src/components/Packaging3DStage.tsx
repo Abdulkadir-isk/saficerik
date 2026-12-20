@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { FlaskConical, Move3d } from "lucide-react";
+import { THEME_3D_COLORS, THEME_COLORS } from "@/lib/theme";
 import {
   buildPackagingGroup,
   createContactShadowTexture,
@@ -78,7 +79,7 @@ export default function Packaging3DStage({
     renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(THEME_3D_COLORS.clearColor, 0);
 
     const canvas = renderer.domElement;
     canvas.style.width = "100%";
@@ -106,10 +107,14 @@ export default function Packaging3DStage({
     renderer.setSize(initialW, initialH, false);
 
     // 3 Noktalı Stüdyo Işıklandırma (Hemisphere + Key Directional + Rim + Yumuşak Vurgu)
-    const hemiLight = new THREE.HemisphereLight(0xfffdf8, 0xd8d2c6, 1.15);
+    const hemiLight = new THREE.HemisphereLight(
+      THEME_3D_COLORS.lights.hemiSky,
+      THEME_3D_COLORS.lights.hemiGround,
+      1.15
+    );
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.85);
+    const keyLight = new THREE.DirectionalLight(THEME_3D_COLORS.lights.key, 1.85);
     keyLight.position.set(3.8, 5.4, 4.4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -125,7 +130,10 @@ export default function Packaging3DStage({
 
     const activeTheme = PACKAGING_THEMES[formRef.current];
     const rimLight = new THREE.DirectionalLight(
-      new THREE.Color("#FFFFFF").lerp(new THREE.Color(activeTheme.accent), 0.22),
+      new THREE.Color(THEME_COLORS.surface).lerp(
+        new THREE.Color(activeTheme.accent),
+        0.22
+      ),
       1.15
     );
     rimLight.position.set(-4.0, 2.8, -3.4);
@@ -144,7 +152,7 @@ export default function Packaging3DStage({
     // Yumuşak zemin gölgesi (Directional ShadowMaterial + Radyal Temas Gölgesi)
     const shadowReceiverGeo = new THREE.PlaneGeometry(7, 7);
     const shadowReceiverMat = new THREE.ShadowMaterial({
-      color: 0x181816,
+      color: THEME_3D_COLORS.lights.shadow,
       opacity: 0.08,
     });
     const shadowReceiver = new THREE.Mesh(shadowReceiverGeo, shadowReceiverMat);
@@ -478,7 +486,10 @@ export default function Packaging3DStage({
 
     if (rimLightRef.current) {
       rimLightRef.current.color.copy(
-        new THREE.Color("#FFFFFF").lerp(new THREE.Color(nextTheme.accent), 0.22)
+        new THREE.Color(THEME_COLORS.surface).lerp(
+          new THREE.Color(nextTheme.accent),
+          0.22
+        )
       );
     }
     if (accentLightRef.current) {
@@ -503,7 +514,7 @@ export default function Packaging3DStage({
         aria-label={`${theme.formLabel} — ${theme.themeName} laboratuvar önizlemesi`}
         className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl ${className}`}
         style={{
-          background: `radial-gradient(circle at 50% 42%, #FFFFFF 0%, ${theme.wash} 72%)`,
+          background: `radial-gradient(circle at 50% 42%, ${THEME_COLORS.surface} 0%, ${theme.wash} 72%)`,
         }}
       >
         <div

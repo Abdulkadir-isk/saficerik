@@ -63,7 +63,7 @@ function getItemStatusMeta(item: ScoredIngredientItem) {
 
   return {
     label: "Temel Baz",
-    dotClass: "bg-[#B8B2A6]",
+    dotClass: "bg-stone/45",
     textClass: "text-stone",
   };
 }
@@ -196,7 +196,7 @@ export default function ReportCard({
   return (
     <section ref={sectionRef} aria-label="İçerik Analiz Raporu">
       {/* İnce, Çerçevesiz, Sabit (Sticky) Mobil Özet Çubuğu — Sıfır CLS */}
-      <div className="sticky top-16 z-30 -mx-4 h-0 overflow-visible sm:-mx-6 lg:hidden">
+      <div className="sticky top-[var(--header-h)] z-30 -mx-5 h-0 overflow-visible sm:-mx-7 lg:hidden">
         <div
           aria-hidden={!showStickyBar}
           className={`border-b border-hairline bg-canvas/95 px-4 py-2.5 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out sm:px-6 ${
@@ -305,7 +305,7 @@ export default function ReportCard({
                 Profil: {SKIN_PROFILE_LABELS[profile]}
               </span>
               {fragranceFree && (
-                <span className="rounded-full bg-botanical-wash px-3 py-1 font-medium text-botanical">
+                <span className="rounded-full bg-brand-wash px-3 py-1 font-medium text-brand">
                   Parfümsüz Tercihi Açık
                 </span>
               )}
@@ -339,7 +339,7 @@ export default function ReportCard({
               )}
               {counts.base > 0 && (
                 <div
-                  className="h-full bg-[#BEB8AC] transition-[width] duration-300 ease-out"
+                  className="h-full bg-stone/45 transition-[width] duration-300 ease-out"
                   style={{ width: `${baseWidth}%` }}
                 />
               )}
@@ -366,7 +366,7 @@ export default function ReportCard({
               <div className="inline-flex items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[#BEB8AC]"
+                  className="h-1.5 w-1.5 rounded-full bg-stone/45"
                 />
                 <span className="text-stone">Baz</span>
                 <span className="font-mono font-medium tabular-nums text-ink">
@@ -600,7 +600,7 @@ export default function ReportCard({
             <button
               type="button"
               onClick={() => setFilterMode("all")}
-              className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center text-xs font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0"
+              className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0"
             >
               Tüm bileşenleri göster ({counts.total})
             </button>
@@ -638,14 +638,14 @@ export default function ReportCard({
                       {ing ? (
                         <Link
                           href={`/icerik/${ing.slug}`}
-                          className="group inline-flex items-baseline gap-1 transition-colors hover:text-botanical"
+                          className="group inline-flex items-baseline gap-1 transition-colors hover:text-brand"
                         >
                           <span className="underline-offset-4 group-hover:underline">
                             {ing.trName}
                           </span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
+                            className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-brand"
                           />
                         </Link>
                       ) : (

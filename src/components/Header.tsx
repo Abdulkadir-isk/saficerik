@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Clock, Menu, X } from "lucide-react";
+import PageContainer from "@/components/ui/PageContainer";
 import { getAllIngredients } from "@/lib/data";
 import { getStoredShelf, subscribeShelf } from "@/lib/storage";
 
@@ -147,8 +148,8 @@ export default function Header() {
   const isShelfActive = pathname.startsWith("/rafim");
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-hairline bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-10 xl:px-12">
+    <header className="sticky top-0 z-50 h-[var(--header-h)] w-full border-b border-hairline bg-canvas/95 backdrop-blur-md">
+      <PageContainer className="flex h-full items-center justify-between gap-3 sm:gap-6">
         {/* Sol: Çerçevesiz Editöryal Safİçerik Wordmark */}
         <Link
           href="/"
@@ -157,7 +158,7 @@ export default function Header() {
         >
           <span className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-[26px]">
             Saf
-            <span className="text-botanical transition-colors group-hover:text-terracotta-ink">
+            <span className="text-brand transition-colors group-hover:text-terracotta-ink">
               İçerik
             </span>
           </span>
@@ -181,7 +182,7 @@ export default function Header() {
             {isAnalyzeActive && (
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 right-0 h-[2px] bg-botanical"
+                className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand"
               />
             )}
           </Link>
@@ -198,7 +199,7 @@ export default function Header() {
             {isCatalogActive && (
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 right-0 h-[2px] bg-botanical"
+                className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand"
               />
             )}
           </Link>
@@ -229,7 +230,7 @@ export default function Header() {
               {isToolsActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-botanical"
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand"
                 />
               )}
             </button>
@@ -239,7 +240,7 @@ export default function Header() {
                 id="nav-popover-tools"
                 className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-2"
               >
-                <div className="divide-y divide-hairline/70 rounded-2xl bg-surface p-2 shadow-[0_18px_44px_-12px_rgba(24,24,22,0.14)]">
+                <div className="divide-y divide-hairline/70 rounded-2xl bg-surface p-2 shadow-popover">
                   {TOOL_ITEMS.map((item) => {
                     const active = matchesAnyPrefix(
                       pathname,
@@ -257,14 +258,14 @@ export default function Header() {
                             {active && (
                               <span
                                 aria-hidden="true"
-                                className="h-1.5 w-1.5 rounded-full bg-botanical"
+                                className="h-1.5 w-1.5 rounded-full bg-brand"
                               />
                             )}
                             <span
                               className={`text-sm ${
                                 active
-                                  ? "font-semibold text-botanical"
-                                  : "font-medium text-ink group-hover:text-botanical group-focus-visible:text-botanical"
+                                  ? "font-semibold text-brand"
+                                  : "font-medium text-ink group-hover:text-brand group-focus-visible:text-brand"
                               }`}
                             >
                               {item.label}
@@ -276,7 +277,7 @@ export default function Header() {
                         </div>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-botanical group-focus-visible:opacity-100"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-brand group-focus-visible:opacity-100"
                         />
                       </Link>
                     );
@@ -312,7 +313,7 @@ export default function Header() {
               {isGuideActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-botanical"
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand"
                 />
               )}
             </button>
@@ -322,7 +323,7 @@ export default function Header() {
                 id="nav-popover-guide"
                 className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-2"
               >
-                <div className="divide-y divide-hairline/70 rounded-2xl bg-surface p-2 shadow-[0_18px_44px_-12px_rgba(24,24,22,0.14)]">
+                <div className="divide-y divide-hairline/70 rounded-2xl bg-surface p-2 shadow-popover">
                   {GUIDE_ITEMS.map((item) => {
                     const active = matchesAnyPrefix(
                       pathname,
@@ -340,14 +341,14 @@ export default function Header() {
                             {active && (
                               <span
                                 aria-hidden="true"
-                                className="h-1.5 w-1.5 rounded-full bg-botanical"
+                                className="h-1.5 w-1.5 rounded-full bg-brand"
                               />
                             )}
                             <span
                               className={`text-sm ${
                                 active
-                                  ? "font-semibold text-botanical"
-                                  : "font-medium text-ink group-hover:text-botanical group-focus-visible:text-botanical"
+                                  ? "font-semibold text-brand"
+                                  : "font-medium text-ink group-hover:text-brand group-focus-visible:text-brand"
                               }`}
                             >
                               {item.label}
@@ -359,7 +360,7 @@ export default function Header() {
                         </div>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-botanical group-focus-visible:opacity-100"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-brand group-focus-visible:opacity-100"
                         />
                       </Link>
                     );
@@ -381,8 +382,8 @@ export default function Header() {
             }
             className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors sm:px-4 lg:min-h-[40px] ${
               isShelfActive
-                ? "bg-botanical text-surface"
-                : "bg-linen text-ink hover:bg-botanical-wash hover:text-botanical"
+                ? "bg-brand text-surface"
+                : "bg-linen text-ink hover:bg-brand-wash hover:text-brand"
             }`}
           >
             <Clock aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
@@ -390,7 +391,7 @@ export default function Header() {
             {shelfCount !== null && shelfCount > 0 && (
               <span
                 className={`font-mono text-xs tabular-nums ${
-                  isShelfActive ? "text-surface/85" : "text-botanical"
+                  isShelfActive ? "text-surface/85" : "text-brand"
                 }`}
               >
                 ({shelfCount})
@@ -406,7 +407,7 @@ export default function Header() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? "Menüyü kapat" : "Menüyü aç"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-linen text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-linen text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -415,16 +416,16 @@ export default function Header() {
             )}
           </button>
         </div>
-      </div>
+      </PageContainer>
 
       {/* Mobil & Tablet (< 1024px) Editöryal Çekmece — Çerçevesiz Yatay Çizgiler */}
       {mobileMenuOpen && (
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobil ana menü"
-          className="border-t border-hairline bg-canvas px-4 pb-6 pt-4 sm:px-6 lg:hidden"
+          className="border-t border-hairline bg-canvas pb-6 pt-4 lg:hidden"
         >
-          <div className="mx-auto max-w-[1440px] space-y-5">
+          <PageContainer className="space-y-5">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
                 Keşfet &amp; Analiz
@@ -436,15 +437,15 @@ export default function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
                       isAnalyzeActive
-                        ? "font-semibold text-botanical"
-                        : "font-medium text-ink hover:text-botanical"
+                        ? "font-semibold text-brand"
+                        : "font-medium text-ink hover:text-brand"
                     }`}
                   >
                     <span>Etiket Analizi</span>
                     {isAnalyzeActive && (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-botanical"
+                        className="h-1.5 w-1.5 rounded-full bg-brand"
                       />
                     )}
                   </Link>
@@ -455,15 +456,15 @@ export default function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
                       isCatalogActive
-                        ? "font-semibold text-botanical"
-                        : "font-medium text-ink hover:text-botanical"
+                        ? "font-semibold text-brand"
+                        : "font-medium text-ink hover:text-brand"
                     }`}
                   >
                     <span>Ürün &amp; Marka Kataloğu</span>
                     {isCatalogActive && (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-botanical"
+                        className="h-1.5 w-1.5 rounded-full bg-brand"
                       />
                     )}
                   </Link>
@@ -489,8 +490,8 @@ export default function Header() {
                           <span
                             className={`text-sm transition-colors ${
                               active
-                                ? "font-semibold text-botanical"
-                                : "font-medium text-ink group-hover:text-botanical"
+                                ? "font-semibold text-brand"
+                                : "font-medium text-ink group-hover:text-brand"
                             }`}
                           >
                             {item.label}
@@ -498,7 +499,7 @@ export default function Header() {
                           {active && (
                             <span
                               aria-hidden="true"
-                              className="h-1.5 w-1.5 rounded-full bg-botanical"
+                              className="h-1.5 w-1.5 rounded-full bg-brand"
                             />
                           )}
                         </div>
@@ -526,15 +527,15 @@ export default function Header() {
                         onClick={() => setMobileMenuOpen(false)}
                         className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
                           active
-                            ? "font-semibold text-botanical"
-                            : "font-medium text-ink hover:text-botanical"
+                            ? "font-semibold text-brand"
+                            : "font-medium text-ink hover:text-brand"
                         }`}
                       >
                         <span>{item.label}</span>
                         {active && (
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-botanical"
+                            className="h-1.5 w-1.5 rounded-full bg-brand"
                           />
                         )}
                       </Link>
@@ -547,8 +548,8 @@ export default function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
                       isShelfActive
-                        ? "font-semibold text-botanical"
-                        : "font-medium text-ink hover:text-botanical"
+                        ? "font-semibold text-brand"
+                        : "font-medium text-ink hover:text-brand"
                     }`}
                   >
                     <span>
@@ -560,14 +561,14 @@ export default function Header() {
                     {isShelfActive && (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-botanical"
+                        className="h-1.5 w-1.5 rounded-full bg-brand"
                       />
                     )}
                   </Link>
                 </li>
               </ul>
             </div>
-          </div>
+          </PageContainer>
         </nav>
       )}
     </header>

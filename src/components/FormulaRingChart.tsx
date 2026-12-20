@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { ScoreResult } from "@/lib/types";
+import { THEME_CHART_COLORS } from "@/lib/theme";
 import { buildAnalysisRingData, type RingSlice } from "./formulaRingUtils";
 
 interface FormulaRingChartProps {
@@ -92,10 +93,10 @@ export default function FormulaRingChart({
         onMouseLeave={() => setHoveredId(null)}
         onFocus={() => setHoveredId(slice.id)}
         onBlur={() => setHoveredId(null)}
-        className={`group flex min-h-[44px] min-w-0 flex-col justify-center rounded-xl border px-3 py-2.5 transition-[border-color,background-color,box-shadow,transform,opacity] duration-150 ${
+        className={`group flex min-h-[44px] min-w-0 flex-col justify-center rounded-xl px-3 py-2.5 transition-[background-color,transform,opacity] duration-150 ${
           isActive
-            ? "-translate-y-0.5 border-botanical bg-botanical-wash/45 shadow-[0_10px_22px_-12px_rgba(38,70,59,0.28)]"
-            : "border-hairline bg-surface shadow-[0_4px_14px_-10px_rgba(24,24,22,0.08)] hover:-translate-y-0.5 hover:border-botanical/45"
+            ? "-translate-y-0.5 bg-brand-wash/75"
+            : "bg-surface/90 hover:-translate-y-0.5 hover:bg-surface"
         } ${isDimmed ? "opacity-75" : "opacity-100"}`}
       >
         <div className="flex items-center justify-between gap-1.5">
@@ -105,7 +106,7 @@ export default function FormulaRingChart({
               className="h-2.5 w-2.5 shrink-0 rounded-full"
               style={{ backgroundColor: slice.color }}
             />
-            <span className="truncate text-xs font-semibold text-ink transition-colors group-hover:text-botanical">
+            <span className="truncate text-xs font-semibold text-ink transition-colors group-hover:text-brand">
               {slice.label}
             </span>
           </div>
@@ -118,7 +119,7 @@ export default function FormulaRingChart({
             )}
             <ArrowUpRight
               aria-hidden="true"
-              className="h-3 w-3 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical"
+              className="h-3 w-3 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
             />
           </div>
         </div>
@@ -140,12 +141,12 @@ export default function FormulaRingChart({
   const isOtherActive = hoveredId === "other";
 
   return (
-    <div className="mt-6 rounded-2xl border border-hairline/90 bg-gradient-to-br from-linen/45 via-canvas to-botanical-wash/30 p-4 sm:p-5">
+    <div className="mt-6 rounded-2xl bg-linen/75 p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-botanical"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
           />
           <span className="text-[11px] font-semibold uppercase tracking-[0.13em] text-ink">
             Dairesel Formül Halkası
@@ -173,11 +174,11 @@ export default function FormulaRingChart({
               cx="120"
               cy="120"
               r="104"
-              stroke="#E6E2D8"
+              stroke={THEME_CHART_COLORS.outerRing}
               strokeWidth="1"
               strokeDasharray="2 6"
             />
-            <g stroke="#D5D0C5" strokeWidth="1">
+            <g stroke={THEME_CHART_COLORS.outerTicks} strokeWidth="1">
               <line x1="120" y1="10" x2="120" y2="16" />
               <line x1="120" y1="224" x2="120" y2="230" />
               <line x1="10" y1="120" x2="16" y2="120" />
@@ -189,7 +190,7 @@ export default function FormulaRingChart({
               cx="120"
               cy="120"
               r={radius}
-              stroke="#EFECE4"
+              stroke={THEME_CHART_COLORS.track}
               strokeWidth="18"
             />
 
@@ -236,8 +237,8 @@ export default function FormulaRingChart({
               cx="120"
               cy="120"
               r="62"
-              fill="#FFFFFF"
-              stroke="#E6E2D8"
+              fill={THEME_CHART_COLORS.medallionFill}
+              stroke={THEME_CHART_COLORS.medallionStroke}
               strokeWidth="1"
             />
           </svg>
@@ -254,7 +255,7 @@ export default function FormulaRingChart({
                     ~%{hoveredSlice.pct}
                   </span>
                 )}
-                <span className="mt-0.5 max-w-full truncate text-[11px] font-medium text-botanical">
+                <span className="mt-0.5 max-w-full truncate text-[11px] font-medium text-brand">
                   {hoveredSlice.label}
                 </span>
               </>
@@ -298,10 +299,10 @@ export default function FormulaRingChart({
                 onMouseLeave={() => setHoveredId(null)}
                 onFocus={() => setHoveredId("other")}
                 onBlur={() => setHoveredId(null)}
-                className={`group inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors lg:min-h-0 lg:py-1.5 ${
+                className={`group inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors lg:min-h-0 lg:py-1.5 ${
                   isOtherActive
-                    ? "border-botanical bg-botanical-wash/60 text-botanical shadow-sm"
-                    : "border-hairline bg-surface text-ink shadow-sm hover:border-botanical/45 hover:text-botanical"
+                    ? "bg-brand-wash text-brand"
+                    : "bg-surface text-ink hover:bg-brand-wash hover:text-brand"
                 }`}
               >
                 <span
@@ -311,13 +312,13 @@ export default function FormulaRingChart({
                 />
                 <span>{otherSlice.label}</span>
                 {typeof otherSlice.pct === "number" && (
-                  <span className="rounded-full bg-linen px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-stone group-hover:bg-surface group-hover:text-botanical">
+                  <span className="rounded-full bg-linen px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-stone group-hover:bg-surface group-hover:text-brand">
                     ~%{otherSlice.pct}
                   </span>
                 )}
                 <ArrowDown
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-stone transition-transform duration-150 group-hover:translate-y-0.5 group-hover:text-botanical"
+                  className="h-3.5 w-3.5 text-stone transition-transform duration-150 group-hover:translate-y-0.5 group-hover:text-brand"
                 />
               </button>
             ) : (

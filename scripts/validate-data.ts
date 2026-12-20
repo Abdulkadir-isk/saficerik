@@ -5,6 +5,7 @@ import {
   getClashRules,
 } from "@/lib/data";
 import { IGNORED_BASE_SLUGS } from "@/lib/dupes";
+import { SILICONE_SLUGS, SULFATE_SLUGS } from "@/lib/formulaFlags";
 import { normalizeInciKey, parseInci } from "@/lib/parser";
 import {
   COMBO_SYNERGY_SLUGS,
@@ -154,6 +155,8 @@ const hardcodedSlugGroups: Array<[string, Iterable<string>]> = [
   ["scorer.ts SULFATE_BLACKLIST_SLUGS", SULFATE_BLACKLIST_SLUGS],
   ["scorer.ts FRAGRANCE_BLACKLIST_SLUG", [FRAGRANCE_BLACKLIST_SLUG]],
   ["dupes.ts IGNORED_BASE_SLUGS", IGNORED_BASE_SLUGS],
+  ["formulaFlags.ts SILICONE_SLUGS", SILICONE_SLUGS],
+  ["formulaFlags.ts SULFATE_SLUGS", SULFATE_SLUGS],
 ];
 
 for (const [groupName, slugs] of hardcodedSlugGroups) {

@@ -4,6 +4,8 @@ import { handleRovingKeyDown } from "@/lib/roving";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
+import Card, { cardClassName } from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import { normalizeInciKey } from "@/lib/parser";
 import type { Ingredient } from "@/lib/types";
 
@@ -444,10 +446,10 @@ export default function DictionaryBrowser({
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       {/* 1. Editöryal Başlık Şeridi */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Çift Dilli Aktif &amp; INCI Ansiklopedisi
         </span>
 
@@ -463,10 +465,11 @@ export default function DictionaryBrowser({
         </div>
       </header>
 
-      {/* 2. Keten Arama, Hızlı Etki Hapları & Anahtarlar Masası */}
-      <section
+      {/* 2. Arama, Hızlı Etki Hapları & Anahtarlar Kartı */}
+      <Card
+        as="section"
         aria-label="Sözlük arama ve hızlı filtreler"
-        className="mt-8 rounded-2xl bg-linen/80 p-5 sm:p-6"
+        className="mt-8 p-5 sm:p-6"
       >
         <div className="relative">
           <Search
@@ -480,7 +483,7 @@ export default function DictionaryBrowser({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Türkçe ad, INCI veya diğer adıyla ara (Örn: E Vitamini, Tocopherol, Seramid, BHA)..."
-            className="min-h-[44px] w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-stone"
+            className="min-h-[44px] w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:ring-brand"
           />
         </div>
 
@@ -502,8 +505,8 @@ export default function DictionaryBrowser({
                   onClick={() => setBenefitFilter(opt.key)}
                   className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                     active
-                      ? "bg-botanical font-semibold text-surface"
-                      : "bg-surface/85 font-medium text-ink hover:bg-surface"
+                      ? "bg-brand font-semibold text-surface"
+                      : "bg-linen font-medium text-ink hover:bg-brand-wash hover:text-brand"
                   }`}
                 >
                   <span>{opt.label}</span>
@@ -540,7 +543,7 @@ export default function DictionaryBrowser({
             <span
               aria-hidden="true"
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                pregnancySafeOnly ? "bg-botanical" : "bg-hairline"
+                pregnancySafeOnly ? "bg-brand" : "bg-hairline"
               }`}
             >
               <span
@@ -569,7 +572,7 @@ export default function DictionaryBrowser({
             <span
               aria-hidden="true"
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                nonComedogenicOnly ? "bg-botanical" : "bg-hairline"
+                nonComedogenicOnly ? "bg-brand" : "bg-hairline"
               }`}
             >
               <span
@@ -595,17 +598,17 @@ export default function DictionaryBrowser({
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-brand underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
             >
               Filtreleri sıfırla
             </button>
           )}
         </div>
-      </section>
+      </Card>
 
-      {/* 3. Çerçevesiz 3 Sütunlu Editöryal Madde Monograf Izgarası */}
+      {/* 3. 3 Sütunlu Madde Monograf Kartları Izgarası */}
       {filteredIngredients.length === 0 ? (
-        <div className="mt-8 border-l-2 border-hairline py-8 pl-6">
+        <Card className="mt-8 p-6 sm:p-8">
           <p className="font-serif text-xl font-medium text-ink">
             Aradığınız filtrelerle eşleşen madde bulunamadı
           </p>
@@ -616,13 +619,13 @@ export default function DictionaryBrowser({
           <button
             type="button"
             onClick={handleReset}
-            className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+            className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
           >
             Tüm İçerikleri Göster
           </button>
-        </div>
+        </Card>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
           {filteredIngredients.map((item) => {
             const goodFor = getGoodForTags(item);
             const watchOut = getWatchOutTags(item);
@@ -632,7 +635,11 @@ export default function DictionaryBrowser({
               <Link
                 key={item.slug}
                 href={`/icerik/${item.slug}`}
-                className="group flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
+                className={cardClassName({
+                  interactive: true,
+                  className:
+                    "group flex min-w-0 flex-col justify-between p-5 sm:p-6",
+                })}
               >
                 <div>
                   {/* Üst Satır: Kategori, Ürün Sayısı & İncele */}
@@ -646,7 +653,7 @@ export default function DictionaryBrowser({
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-botanical">
+                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand">
                       <span className="underline-offset-4 group-hover:underline">
                         İncele
                       </span>
@@ -658,7 +665,7 @@ export default function DictionaryBrowser({
                   </div>
 
                   {/* Üstte Kalın Türkçe Ad + Altta INCI: Kodu */}
-                  <h2 className="mt-3 font-sans text-[17px] font-semibold leading-snug tracking-normal text-ink transition-colors group-hover:text-botanical">
+                  <h2 className="mt-3 font-sans text-[17px] font-semibold leading-snug tracking-normal text-ink transition-colors group-hover:text-brand">
                     {item.trName}
                   </h2>
                   <p className="mt-0.5 break-words [overflow-wrap:anywhere] font-mono text-xs text-stone">
@@ -690,7 +697,7 @@ export default function DictionaryBrowser({
                               className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${
                                 goodFor.tone === "positive"
                                   ? "bg-safe"
-                                  : "bg-[#B8B2A6]"
+                                  : "bg-stone/45"
                               }`}
                             />
                             <span>{tag}</span>
@@ -718,7 +725,7 @@ export default function DictionaryBrowser({
                               className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${
                                 watchOut.hasCaution
                                   ? "bg-caution"
-                                  : "bg-[#B8B2A6]"
+                                  : "bg-stone/45"
                               }`}
                             />
                             <span>{tag}</span>
@@ -786,6 +793,6 @@ export default function DictionaryBrowser({
           })}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }

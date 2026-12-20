@@ -3,6 +3,8 @@
 import { handleRovingKeyDown } from "@/lib/roving";
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, Moon, Sun } from "lucide-react";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import { normalizeInciKey } from "@/lib/parser";
 import {
   ROUTINE_ACTIVES,
@@ -375,10 +377,10 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
   }, [productOne, productTwo, matchedRule]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       {/* 1. Editöryal Başlık Şeridi & 4 Sık Sorulan Kombinasyon */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Aktif Bileşen Etkileşim Rehberi
         </span>
 
@@ -411,8 +413,8 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                 onClick={() => handleSelectPreset(preset)}
                 className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                   isCurrent
-                    ? "bg-botanical font-semibold text-surface"
-                    : "bg-linen font-medium text-ink hover:bg-botanical-wash hover:text-botanical"
+                    ? "bg-brand font-semibold text-surface"
+                    : "bg-linen font-medium text-ink hover:bg-brand-wash hover:text-brand"
                 }`}
               >
                 {preset.label}
@@ -422,10 +424,11 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
         </div>
       </header>
 
-      {/* 2. Keten 2 Etken Madde Seçici Alanı (İç Çerçevesiz) */}
-      <section
+      {/* 2. 2 Etken Madde Seçici Kartı (İç Seçenekler bg-linen) */}
+      <Card
+        as="section"
         aria-label="Etken madde seçimi"
-        className="mt-8 rounded-2xl bg-linen/80 p-5 sm:p-7"
+        className="mt-8 p-5 sm:p-7"
       >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-11 lg:items-center">
           {/* 1. Etken Madde */}
@@ -434,7 +437,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
                 1. Etken Madde
               </span>
-              <span className="font-mono text-xs font-semibold text-botanical">
+              <span className="font-mono text-xs font-semibold text-brand">
                 {productOne}
               </span>
             </div>
@@ -457,8 +460,8 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     onClick={() => handleSelectFirst(active)}
                     className={`min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
-                        ? "bg-botanical text-surface"
-                        : "bg-surface/85 text-ink hover:bg-surface"
+                        ? "bg-brand text-surface"
+                        : "bg-linen text-ink hover:bg-brand-wash hover:text-brand"
                     }`}
                   >
                     <div className="text-xs font-semibold sm:text-sm">
@@ -484,7 +487,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
               onClick={handleSwap}
               aria-label="İki etken madde seçimini yer değiştir"
               title="Seçimleri yer değiştir"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash lg:h-10 lg:w-10"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-linen text-brand transition-colors hover:bg-brand-wash lg:h-10 lg:w-10"
             >
               <ArrowLeftRight
                 className="h-4 w-4 rotate-90 lg:rotate-0"
@@ -499,7 +502,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
                 2. Etken Madde
               </span>
-              <span className="font-mono text-xs font-semibold text-botanical">
+              <span className="font-mono text-xs font-semibold text-brand">
                 {productTwo}
               </span>
             </div>
@@ -522,8 +525,8 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     onClick={() => handleSelectSecond(active)}
                     className={`min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
-                        ? "bg-botanical text-surface"
-                        : "bg-surface/85 text-ink hover:bg-surface"
+                        ? "bg-brand text-surface"
+                        : "bg-linen text-ink hover:bg-brand-wash hover:text-brand"
                     }`}
                   >
                     <div className="text-xs font-semibold sm:text-sm">
@@ -542,22 +545,22 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
             </div>
           </div>
         </div>
-      </section>
+      </Card>
 
-      {/* 3. border-l-2 Anlamsal Sonuç Şeridi (#1E6B4B / #9A5B13 / #B42318) & Sabah-Akşam Planı */}
+      {/* 3. border-l-2 Anlamsal Sonuç Şeridi (safe / caution / risk) & Sabah-Akşam Planı */}
       {matchedRule && (
         <section
           aria-live="polite"
           aria-label="Çakışma analiz sonucu"
-          className="mt-10"
+          className="mt-8 space-y-6"
         >
           {(() => {
             const meta = getClashSemanticStyle(matchedRule.status);
 
             return (
-              <div>
-                <div
-                  className={`border-l-2 py-1 pl-5 sm:pl-7 ${meta.lineClass}`}
+              <>
+                <Card
+                  className={`border-l-4 p-5 sm:p-7 ${meta.lineClass}`}
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-xs font-medium uppercase tracking-wider text-stone">
@@ -583,7 +586,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                     {matchedRule.description}
                   </p>
 
-                  <div className="mt-5 max-w-3xl">
+                  <div className="mt-5 max-w-3xl rounded-xl bg-linen p-4">
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
                       Uygulama Notu
                     </span>
@@ -591,11 +594,11 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                       {matchedRule.tip}
                     </p>
                   </div>
-                </div>
+                </Card>
 
-                {/* Sabah / Akşam Çözüm Planı Kutusu (2 Sütunlu Uygulanabilir Plan) */}
+                {/* Sabah / Akşam Çözüm Planı Kartı */}
                 {schedule && (
-                  <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-surface">
+                  <Card className="overflow-hidden">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-linen/60 px-5 py-3 sm:px-6">
                       <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
                         Uygulanabilir Rutin Çözüm Planı
@@ -628,7 +631,7 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                       <div className="p-5 sm:p-6">
                         <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
                           <Moon
-                            className="h-4 w-4 text-botanical"
+                            className="h-4 w-4 text-brand"
                             aria-hidden="true"
                           />
                           <span>Akşam Rutini</span>
@@ -638,13 +641,13 @@ export default function RoutineChecker({ rules }: RoutineCheckerProps) {
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </Card>
                 )}
-              </div>
+              </>
             );
           })()}
         </section>
       )}
-    </div>
+    </PageContainer>
   );
 }

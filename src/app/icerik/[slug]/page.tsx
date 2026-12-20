@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import { getProductsByIngredient } from "@/lib/catalog";
 import { getAllIngredients, getIngredientBySlug } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
@@ -131,13 +133,13 @@ export default async function IngredientDetailPage({
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       <JsonLd data={jsonLd} />
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link
           href="/sozluk"
-          className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-botanical hover:underline lg:min-h-0"
+          className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
         >
           <ArrowLeft
             className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
@@ -193,8 +195,9 @@ export default async function IngredientDetailPage({
           )}
         </header>
 
-        {/* 2. Üç Sütunlu Klinik Monograf Göstergeleri (Kutu Yok — İnce Çizgili Sütunlar) */}
-        <div className="grid grid-cols-1 divide-y divide-hairline border-b border-hairline py-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {/* 2 & 3. Klinik Monograf Göstergeleri + Rol & Not Kartı */}
+        <Card className="mt-6 p-5 sm:p-7">
+          <div className="grid grid-cols-1 divide-y divide-hairline border-b border-hairline pb-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {/* Güvenlik & Risk */}
           <div className="pb-6 sm:pb-0 sm:pr-8">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
@@ -290,29 +293,32 @@ export default async function IngredientDetailPage({
           </div>
         </div>
 
-        {/* 3. Formüldeki Rolü & Detaylı Kullanım Notu */}
-        <div className="grid grid-cols-1 gap-8 border-b border-hairline py-9 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
-              Formüldeki Rolü
-            </span>
-            <p className="mt-2 font-serif text-2xl font-medium leading-snug text-botanical">
-              {ingredient.role}
-            </p>
-          </div>
+          {/* 3. Formüldeki Rolü & Detaylı Kullanım Notu */}
+          <div className="grid grid-cols-1 gap-8 pt-7 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                Formüldeki Rolü
+              </span>
+              <p className="mt-2 font-serif text-2xl font-medium leading-snug text-brand">
+                {ingredient.role}
+              </p>
+            </div>
 
-          <div className="lg:col-span-8">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
-              Cilde Etkisi &amp; Kullanım Notu
-            </span>
-            <p className="mt-2.5 border-l-2 border-botanical py-0.5 pl-5 text-sm leading-relaxed text-ink sm:text-base">
-              {ingredient.note}
-            </p>
-            <p className="mt-3 pl-5 text-xs text-stone">
-              Bu analiz tıbbi tavsiye yerine geçmez.
-            </p>
+            <div className="lg:col-span-8">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                Cilde Etkisi &amp; Kullanım Notu
+              </span>
+              <div className="mt-2.5 rounded-xl bg-linen p-4 sm:p-5">
+                <p className="text-sm leading-relaxed text-ink sm:text-base">
+                  {ingredient.note}
+                </p>
+                <p className="mt-3 text-xs text-stone">
+                  Bu analiz tıbbi tavsiye yerine geçmez.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
+        </Card>
       </article>
 
       {/* 4. Bu Maddeyi İçeren Katalog Ürünleri */}
@@ -337,7 +343,7 @@ export default async function IngredientDetailPage({
         </div>
 
         {relatedProducts.length === 0 ? (
-          <div className="border-l-2 border-hairline py-6 pl-5">
+          <Card className="p-6 sm:p-8">
             <p className="text-sm text-stone">
               Kayıtlı katalog ürünlerinde bu bileşen henüz yer almıyor;
               elinizdeki herhangi bir ürünün içindekiler metnini yapıştırarak
@@ -345,7 +351,7 @@ export default async function IngredientDetailPage({
             </p>
             <Link
               href="/"
-              className="group mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+              className="group mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
             >
               <span>Etiket Analizine Git</span>
               <ArrowRight
@@ -353,25 +359,27 @@ export default async function IngredientDetailPage({
                 aria-hidden="true"
               />
             </Link>
-          </div>
+          </Card>
         ) : (
-          <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
             {relatedProducts.map((product) => (
-              <article
+              <Card
+                as="article"
+                interactive
                 key={product.id}
-                className="flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
+                className="flex min-w-0 flex-col justify-between p-5 sm:p-6"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link
                       href={`/marka/${product.brandSlug}`}
-                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical underline-offset-4 hover:underline"
+                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand underline-offset-4 hover:underline"
                     >
                       {product.brand}
                     </Link>
                     <Link
                       href={`/kategori/${product.categorySlug}`}
-                      className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
+                      className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-brand-wash hover:text-brand"
                     >
                       {product.category}
                     </Link>
@@ -396,14 +404,14 @@ export default async function IngredientDetailPage({
                   <Link
                     href={`/kiyasla?a=${product.slug}`}
                     aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:min-h-0 lg:min-w-0"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
                   >
                     Kıyasla
                   </Link>
                   <Link
                     href={`/?product=${product.slug}`}
                     aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
                   >
                     <span>Etiketi Çözümle</span>
                     <ArrowRight
@@ -412,21 +420,21 @@ export default async function IngredientDetailPage({
                     />
                   </Link>
                 </div>
-              </article>
+              </Card>
             ))}
           </div>
         )}
       </section>
 
-      {/* 5. Keten Sözlük Dönüş Bandı */}
-      <div className="mt-16 flex flex-col justify-between gap-4 rounded-2xl bg-linen px-6 py-5 sm:flex-row sm:items-center">
+      {/* 5. Sözlük Dönüş Kartı */}
+      <Card className="mt-12 flex flex-col justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
         <span className="text-xs text-stone sm:text-sm">
           Diğer kozmetik etken maddelerinin Türkçe monografilerini de incelemek
           ister misiniz?
         </span>
         <Link
           href="/sozluk"
-          className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:underline sm:text-sm lg:min-h-0"
+          className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:underline sm:text-sm lg:min-h-0"
         >
           <span>Tüm İçerik Sözlüğü</span>
           <ArrowRight
@@ -434,7 +442,7 @@ export default async function IngredientDetailPage({
             aria-hidden="true"
           />
         </Link>
-      </div>
-    </div>
+      </Card>
+    </PageContainer>
   );
 }

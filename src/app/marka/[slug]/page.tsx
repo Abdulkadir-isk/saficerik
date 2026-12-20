@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import {
   getAllBrands,
   getBrandBySlug,
@@ -99,13 +101,13 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       <JsonLd data={breadcrumbJsonLd} />
       {/* Üst Dönüş Bağlantısı */}
       <div>
         <Link
           href="/katalog"
-          className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-botanical hover:underline lg:min-h-0"
+          className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
         >
           <ArrowLeft
             className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
@@ -117,7 +119,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
 
       {/* 1. Marka Editöryal Başlığı */}
       <header className="mt-5 border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Marka İçerik İncelemesi
         </span>
 
@@ -138,27 +140,29 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
         </p>
       </header>
 
-      {/* 2. Marka Ürünleri 3 Sütunlu Monograf Izgarası */}
+      {/* 2. Marka Ürünleri 3 Sütunlu Kart Izgarası */}
       <section
         aria-label={`${brand.name} ürünleri`}
-        className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10"
+        className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
       >
         {products.map((product) => {
           const { preview, remaining } = formatShortInci(product.inci, 6);
 
           return (
-            <article
+            <Card
+              as="article"
+              interactive
               key={product.id}
-              className="flex min-w-0 flex-col justify-between border-t border-hairline pt-6"
+              className="flex min-w-0 flex-col justify-between p-5 sm:p-6"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                     {product.brand}
                   </span>
                   <Link
                     href={`/kategori/${product.categorySlug}`}
-                    className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-botanical-wash hover:text-botanical"
+                    className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-brand-wash hover:text-brand"
                   >
                     {product.category}
                   </Link>
@@ -176,7 +180,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                   <span>{product.badge}</span>
                 </div>
 
-                <div className="mt-4 border-l-2 border-hairline py-0.5 pl-3">
+                <div className="mt-4 rounded-xl bg-linen px-3.5 py-2.5">
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                     INCI Önizlemesi
                   </span>
@@ -197,7 +201,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                 <Link
                   href={`/kiyasla?a=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical lg:min-h-0 lg:min-w-0"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
                 >
                   Kıyasla
                 </Link>
@@ -205,7 +209,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                 <Link
                   href={`/?product=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                  className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
                 >
                   <span>Etiketi Çözümle</span>
                   <ArrowRight
@@ -214,14 +218,14 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
                   />
                 </Link>
               </div>
-            </article>
+            </Card>
           );
         })}
       </section>
 
-      {/* 3. Diğer Markalar Keten Şeridi */}
+      {/* 3. Diğer Markalar Kartı */}
       {otherBrands.length > 0 && (
-        <section className="mt-16 rounded-2xl bg-linen p-6 sm:p-8">
+        <Card as="section" className="mt-12 p-6 sm:p-8">
           <h2 className="font-serif text-xl font-medium text-ink">
             Diğer Markaları Keşfedin
           </h2>
@@ -230,7 +234,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
               <Link
                 key={b.slug}
                 href={`/marka/${b.slug}`}
-                className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-botanical hover:text-surface lg:min-h-0 lg:min-w-0 lg:py-1.5"
+                className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-linen px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-brand hover:text-surface lg:min-h-0 lg:min-w-0 lg:py-1.5"
               >
                 <span>{b.name}</span>
                 <span className="font-mono text-[11px] text-stone transition-colors group-hover:text-surface/90">
@@ -239,8 +243,8 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
               </Link>
             ))}
           </div>
-        </section>
+        </Card>
       )}
-    </div>
+    </PageContainer>
   );
 }

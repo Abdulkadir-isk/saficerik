@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageContainer from "@/components/ui/PageContainer";
 import { getAllIngredients } from "@/lib/data";
 
 export default function Footer() {
@@ -7,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-14 border-t border-hairline bg-linen/60 sm:mt-20">
-      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16 xl:px-12">
+      <PageContainer className="py-12 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Sol: Marka Kimliği & Manifesto */}
           <div className="lg:col-span-5">
@@ -16,7 +17,7 @@ export default function Footer() {
               className="group inline-flex min-h-[44px] items-center font-display text-2xl font-semibold tracking-tight text-ink sm:min-h-0"
             >
               Saf
-              <span className="text-botanical transition-colors group-hover:text-terracotta-ink">
+              <span className="text-brand transition-colors group-hover:text-terracotta-ink">
                 İçerik
               </span>
             </Link>
@@ -44,7 +45,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Etiket Analizi
                   </Link>
@@ -52,7 +53,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/katalog"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Katalog &amp; Markalar
                   </Link>
@@ -60,7 +61,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/rafim"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Ürün Rafım (PAO)
                   </Link>
@@ -76,7 +77,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/kiyasla"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Ürün Kıyasla
                   </Link>
@@ -84,7 +85,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/muadil"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Muadil Bulucu
                   </Link>
@@ -92,7 +93,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/rutin"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Rutin Kontrolü
                   </Link>
@@ -108,7 +109,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/sozluk"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     İçerik Sözlüğü
                   </Link>
@@ -116,7 +117,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/semboller"
-                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-botanical hover:underline sm:min-h-0"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Ambalaj İşaretleri
                   </Link>
@@ -139,7 +140,7 @@ export default function Footer() {
             © {currentYear} Safİçerik
           </p>
         </div>
-      </div>
+      </PageContainer>
     </footer>
   );
 }

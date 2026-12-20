@@ -1,20 +1,21 @@
 "use client";
 
-import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeftRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import { parseInci } from "@/lib/parser";
 import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
 import {
+  DEFAULT_USER_PREFERENCES,
   getStoredBlacklist,
   getStoredPreferences,
   subscribeBlacklist,
   subscribePreferences,
-  updateStoredPreferences,
 } from "@/lib/storage";
 import {
   SKIN_PROFILE_LABELS,
@@ -51,13 +52,6 @@ const POPULAR_COMPARISONS: PopularComparison[] = [
     slugA: "la-roche-posay-anthelios-uvmune-400-invisible-fluid-spf50",
     slugB: "cerave-yuz-icin-gunes-koruyucu-krem-spf50",
   },
-];
-
-const PROFILE_ORDER: SkinProfile[] = [
-  "oily",
-  "dry_sensitive",
-  "combo",
-  "pregnant",
 ];
 
 function getItemKey(item: ScoredIngredientItem): string {
@@ -128,8 +122,12 @@ export default function CompareClient({
 
   const [slugA, setSlugA] = useState<string>(resolvedInitialPair.slugA);
   const [slugB, setSlugB] = useState<string>(resolvedInitialPair.slugB);
-  const [profile, setProfile] = useState<SkinProfile>("combo");
-  const [fragranceFree, setFragranceFree] = useState<boolean>(false);
+  const [profile, setProfile] = useState<SkinProfile>(
+    DEFAULT_USER_PREFERENCES.profile
+  );
+  const [fragranceFree, setFragranceFree] = useState<boolean>(
+    DEFAULT_USER_PREFERENCES.fragranceFree
+  );
   const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
 
   useEffect(() => {
@@ -151,19 +149,6 @@ export default function CompareClient({
       unsubPrefs();
     };
   }, []);
-
-  const handleProfileChange = (nextProfile: SkinProfile) => {
-    setProfile(nextProfile);
-    updateStoredPreferences({ profile: nextProfile });
-  };
-
-  const handleFragranceFreeToggle = () => {
-    setFragranceFree((prev) => {
-      const next = !prev;
-      updateStoredPreferences({ fragranceFree: next });
-      return next;
-    });
-  };
 
   useEffect(() => {
     setSlugA(resolvedInitialPair.slugA);
@@ -386,7 +371,7 @@ export default function CompareClient({
               ? "bg-safe"
               : item.group === "caution"
                 ? "bg-caution"
-                : "bg-[#B8B2A6]";
+                : "bg-stone/45";
 
           const statusTextClass =
             item.group === "beneficial"
@@ -412,14 +397,14 @@ export default function CompareClient({
                   {ing ? (
                     <Link
                       href={`/icerik/${ing.slug}`}
-                      className="group inline-flex items-baseline gap-1 text-sm font-semibold text-ink transition-colors hover:text-botanical"
+                      className="group inline-flex items-baseline gap-1 text-sm font-semibold text-ink transition-colors hover:text-brand"
                     >
                       <span className="break-words underline-offset-4 group-hover:underline">
                         {ing.trName}
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-3 w-3 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
+                        className="h-3 w-3 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-brand"
                       />
                     </Link>
                   ) : (
@@ -457,10 +442,10 @@ export default function CompareClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       {/* 1. Editöryal Başlık Şeridi */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Yan Yana Formül Karşılaştırma
         </span>
 
@@ -494,8 +479,8 @@ export default function CompareClient({
                   }}
                   className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
                     active
-                      ? "font-semibold text-botanical underline"
-                      : "font-medium text-ink hover:text-botanical"
+                      ? "font-semibold text-brand underline"
+                      : "font-medium text-ink hover:text-brand"
                   }`}
                 >
                   {preset.label}
@@ -506,71 +491,13 @@ export default function CompareClient({
         </div>
       </header>
 
-      {/* 2. Keten Seçim Masası: Cilt Profili + 2 Ürün Seçici */}
-      <section
+      {/* 2. Ürün Seçim Kartı */}
+      <Card
+        as="section"
         aria-label="Kıyaslama seçimleri"
-        className="mt-8 rounded-2xl bg-linen/80 p-5 sm:p-6"
+        className="mt-8 p-5 sm:p-6"
       >
-        <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
-          <div>
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-              Cilt Profili
-            </span>
-            <div
-              role="radiogroup"
-              onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
-              aria-label="Cilt profili seçimi"
-              className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-1.5"
-            >
-              {PROFILE_ORDER.map((key) => {
-                const selected = profile === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => handleProfileChange(key)}
-                    className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3.5 py-2 text-center text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
-                      selected
-                        ? "bg-botanical font-semibold text-surface"
-                        : "bg-surface/80 font-medium text-ink hover:bg-surface"
-                    }`}
-                  >
-                    {SKIN_PROFILE_LABELS[key]}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={fragranceFree}
-            onClick={handleFragranceFreeToggle}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2.5 self-start rounded-xl py-1.5 text-left lg:min-h-0 lg:min-w-0 lg:self-auto lg:py-0"
-          >
-            <span className="text-xs font-medium text-ink">
-              Parfümsüz Tercihi
-            </span>
-            <span
-              aria-hidden="true"
-              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                fragranceFree ? "bg-botanical" : "bg-hairline"
-              }`}
-            >
-              <span
-                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-surface shadow-sm transition-transform ${
-                  fragranceFree ? "translate-x-4" : "translate-x-1"
-                }`}
-              />
-            </span>
-          </button>
-        </div>
-
-        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-11 md:items-end md:gap-4">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-11 md:items-end md:gap-4">
           <div className="min-w-0 md:col-span-5">
             <label
               htmlFor="compare-select-a"
@@ -582,7 +509,7 @@ export default function CompareClient({
               id="compare-select-a"
               value={productA.slug}
               onChange={(e) => handleChangeA(e.target.value)}
-              className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink sm:text-sm lg:min-h-0"
+              className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand sm:text-sm lg:min-h-0"
             >
               {products.map((p) => (
                 <option key={`a-${p.id}`} value={p.slug}>
@@ -598,7 +525,7 @@ export default function CompareClient({
               onClick={handleSwap}
               aria-label="İki ürünün yerini değiştir"
               title="Ürünleri yer değiştir"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-botanical transition-colors hover:bg-botanical-wash lg:h-10 lg:w-10"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-linen text-brand transition-colors hover:bg-brand-wash lg:h-10 lg:w-10"
             >
               <ArrowLeftRight
                 className="h-4 w-4 rotate-90 md:rotate-0"
@@ -618,7 +545,7 @@ export default function CompareClient({
               id="compare-select-b"
               value={productB.slug}
               onChange={(e) => handleChangeB(e.target.value)}
-              className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink sm:text-sm lg:min-h-0"
+              className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand sm:text-sm lg:min-h-0"
             >
               {products.map((p) => (
                 <option key={`b-${p.id}`} value={p.slug}>
@@ -628,20 +555,21 @@ export default function CompareClient({
             </select>
           </div>
         </div>
-      </section>
+      </Card>
 
-      {/* 3. Seçili Profilin İçin Öne Çıkan Özet Bandı */}
-      <section
+      {/* 3. Seçili Profilin İçin Öne Çıkan Özet Kartı */}
+      <Card
+        as="section"
         aria-live="polite"
         aria-label="Seçili profilin için öne çıkan ürün özeti"
-        className="mt-8 rounded-2xl border border-hairline border-l-4 border-l-botanical bg-surface px-5 py-4 sm:px-6 sm:py-5"
+        className="mt-6 border-l-4 border-l-brand px-5 py-4 sm:px-6 sm:py-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
               Seçili Profilin İçin Öne Çıkan
             </span>
-            <span className="rounded-full bg-botanical-wash px-2.5 py-0.5 text-[11px] font-medium text-botanical">
+            <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-[11px] font-medium text-brand">
               {SKIN_PROFILE_LABELS[profile]}
             </span>
           </div>
@@ -659,12 +587,12 @@ export default function CompareClient({
         <p className="mt-1 max-w-3xl text-xs leading-relaxed text-stone sm:text-sm">
           {winnerSummary.detail}
         </p>
-      </section>
+      </Card>
 
-      {/* 4. Yan Yana Büyük JetBrains Mono Skor Kıyaslaması */}
+      {/* 4. Yan Yana Büyük JetBrains Mono Skor Kıyaslama Kartları */}
       <section
         aria-label="Yan yana ürün skor kıyaslaması"
-        className="mt-8 grid grid-cols-1 divide-y divide-hairline border-b border-t border-hairline py-8 md:grid-cols-2 md:divide-x md:divide-y-0"
+        className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2"
       >
         {[
           {
@@ -673,7 +601,6 @@ export default function CompareClient({
             product: productA,
             result: resultA,
             isWinner: winnerSummary.winner === "A",
-            spacingClass: "pb-8 md:pb-0 md:pr-8 lg:pr-10",
           },
           {
             slot: "B" as const,
@@ -681,9 +608,8 @@ export default function CompareClient({
             product: productB,
             result: resultB,
             isWinner: winnerSummary.winner === "B",
-            spacingClass: "pt-8 md:pt-0 md:pl-8 lg:pl-10",
           },
-        ].map(({ slot, label, product, result, isWinner, spacingClass }) => {
+        ].map(({ slot, label, product, result, isWinner }) => {
           const tone = getScoreTone(result.score);
           const safeTotal = Math.max(result.counts.total, 1);
           const benW = (result.counts.beneficial / safeTotal) * 100;
@@ -691,9 +617,10 @@ export default function CompareClient({
           const cautW = (result.counts.caution / safeTotal) * 100;
 
           return (
-            <article
+            <Card
+              as="article"
               key={slot}
-              className={`flex min-w-0 flex-col justify-between ${spacingClass}`}
+              className="flex min-w-0 flex-col justify-between p-5 sm:p-6"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -701,17 +628,17 @@ export default function CompareClient({
                     {label} · {product.category}
                   </span>
                   {isWinner && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-botanical-wash px-3 py-0.5 text-[11px] font-semibold text-botanical">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-wash px-3 py-0.5 text-[11px] font-semibold text-brand">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-botanical"
+                        className="h-1.5 w-1.5 rounded-full bg-brand"
                       />
                       <span>Profilinize Daha Uyumlu</span>
                     </span>
                   )}
                 </div>
 
-                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
+                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                   {product.brand}
                 </div>
                 <h2 className="mt-1 font-serif text-2xl font-medium leading-snug text-ink">
@@ -778,7 +705,7 @@ export default function CompareClient({
                     )}
                     {result.counts.base > 0 && (
                       <div
-                        className="h-full bg-[#BEB8AC] transition-[width] duration-300 ease-out"
+                        className="h-full bg-stone/45 transition-[width] duration-300 ease-out"
                         style={{ width: `${baseW}%` }}
                       />
                     )}
@@ -804,7 +731,7 @@ export default function CompareClient({
                     <span className="inline-flex items-center gap-1.5">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#BEB8AC]"
+                        className="h-1.5 w-1.5 rounded-full bg-stone/45"
                       />
                       Baz{" "}
                       <strong className="font-mono font-medium text-ink">
@@ -862,14 +789,14 @@ export default function CompareClient({
                 <Link
                   href={`/muadil?target=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} muadillerini gör`}
-                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-stone underline-offset-4 transition-colors hover:text-botanical hover:underline lg:min-h-0"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-stone underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
                 >
                   Muadillerini Gör
                 </Link>
                 <Link
                   href={`/?product=${product.slug}`}
                   aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline lg:min-h-0"
+                  className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
                 >
                   <span>Etiketi Çözümle</span>
                   <ArrowRight
@@ -878,13 +805,13 @@ export default function CompareClient({
                   />
                 </Link>
               </div>
-            </article>
+            </Card>
           );
         })}
       </section>
 
-      {/* 5. Ortak Maddeler Listesi */}
-      <section aria-label="Ortak bileşenler" className="mt-12">
+      {/* 5. Ortak Maddeler Kartı */}
+      <Card as="section" aria-label="Ortak bileşenler" className="mt-8 p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-ink">
@@ -917,14 +844,14 @@ export default function CompareClient({
                     {ing ? (
                       <Link
                         href={`/icerik/${ing.slug}`}
-                        className="group inline-flex items-baseline gap-1 text-sm font-semibold text-ink transition-colors hover:text-botanical"
+                        className="group inline-flex items-baseline gap-1 text-sm font-semibold text-ink transition-colors hover:text-brand"
                       >
                         <span className="break-words underline-offset-4 group-hover:underline">
                           {ing.trName}
                         </span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="h-3 w-3 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-botanical"
+                          className="h-3 w-3 shrink-0 translate-y-0.5 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0 group-hover:text-brand"
                         />
                       </Link>
                     ) : (
@@ -951,14 +878,14 @@ export default function CompareClient({
             })}
           </div>
         )}
-      </section>
+      </Card>
 
-      {/* 6. Ayrışan Maddeler Tablosu (Sadece 1. Ürün vs Sadece 2. Ürün) */}
+      {/* 6. Ayrışan Maddeler Kartları (Sadece 1. Ürün vs Sadece 2. Ürün) */}
       <section
         aria-label="Farklı bileşenler karşılaştırması"
-        className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 md:divide-x md:divide-hairline md:gap-0"
+        className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2"
       >
-        <div className="min-w-0 md:pr-8 lg:pr-10">
+        <Card className="min-w-0 p-5 sm:p-6">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
@@ -977,9 +904,9 @@ export default function CompareClient({
             diffBreakdown.onlyA,
             "1. ürüne özgü ayrışan bileşen bulunmuyor."
           )}
-        </div>
+        </Card>
 
-        <div className="min-w-0 md:pl-8 lg:pl-10">
+        <Card className="min-w-0 p-5 sm:p-6">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
@@ -998,8 +925,8 @@ export default function CompareClient({
             diffBreakdown.onlyB,
             "2. ürüne özgü ayrışan bileşen bulunmuyor."
           )}
-        </div>
+        </Card>
       </section>
-    </div>
+    </PageContainer>
   );
 }

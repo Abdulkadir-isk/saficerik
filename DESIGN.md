@@ -2,18 +2,19 @@
 name: Safİçerik
 description: Premium cosmetic aesthetic, modern SaaS layout, and botanical laboratory visual language for plain-Turkish INCI formulation analysis and skin-compatibility literacy.
 colors:
-  canvas: "#FAF9F6"
-  linen: "#F2EFE9"
+  canvas: "#F4F7F6"
+  linen: "#E6F0EE"
   surface: "#FFFFFF"
-  hairline: "#E6E2D8"
-  ink: "#181816"
-  stone: "#5C5952"
-  botanical: "#26463B"
-  botanical-deep: "#1C352C"
-  botanical-wash: "#E8F0EC"
-  terracotta: "#B55A3F"
-  terracotta-ink: "#9E4A31"
-  terracotta-wash: "#F7ECE8"
+  hairline: "#CFE0DD"
+  field: "#768C8E"
+  ink: "#0E2426"
+  stone: "#475F62"
+  brand: "#0F6B70"
+  brand-deep: "#0B5357"
+  brand-wash: "#DCF2F1"
+  terracotta: "#C85A32"
+  terracotta-ink: "#B04F2C"
+  terracotta-wash: "#FBECE6"
   safe: "#1E6B4B"
   safe-wash: "#E7F4EE"
   caution: "#9A5B13"
@@ -80,20 +81,20 @@ spacing:
   3xl: "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.botanical}"
+    backgroundColor: "{colors.brand}"
     textColor: "{colors.surface}"
     rounded: "{rounded.xl}"
     padding: "12px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.botanical-deep}"
+    backgroundColor: "{colors.brand-deep}"
   button-secondary:
     backgroundColor: "{colors.linen}"
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
     padding: "10px 16px"
   button-secondary-hover:
-    backgroundColor: "{colors.botanical-wash}"
-    textColor: "{colors.botanical}"
+    backgroundColor: "{colors.brand-wash}"
+    textColor: "{colors.brand}"
   card-elevated:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.hairline}"
@@ -107,7 +108,7 @@ components:
     rounded: "{rounded.full}"
     padding: "6px 14px"
   chip-filter-active:
-    backgroundColor: "{colors.botanical}"
+    backgroundColor: "{colors.brand}"
     textColor: "{colors.surface}"
   badge-ana:
     backgroundColor: "{colors.terracotta-wash}"
@@ -127,13 +128,13 @@ components:
     padding: "2px 10px"
   input-surface:
     backgroundColor: "{colors.canvas}"
-    borderColor: "{colors.hairline}"
+    borderColor: "{colors.field}"
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
     padding: "10px 14px"
   textarea-inci:
     backgroundColor: "{colors.canvas}"
-    borderColor: "{colors.hairline}"
+    borderColor: "{colors.field}"
     textColor: "{colors.ink}"
     typography: "{typography.mono-code}"
     rounded: "{rounded.xl}"
@@ -145,7 +146,7 @@ components:
     padding: "6px 16px"
     height: "40px"
   nav-shelf-pill-active:
-    backgroundColor: "{colors.botanical}"
+    backgroundColor: "{colors.brand}"
     textColor: "{colors.surface}"
 ---
 
@@ -167,35 +168,37 @@ The experience feels complete, dimensional, and alive from the very first viewpo
 
 ## Colors
 
-Warm botanical neutrals establish a calm, glare-free cosmetic ground while deep herbarium sage, mineral terracotta, and a decoupled clinical verdict triad reserve chromatic weight for interactive focus, concentration priority, and skin-compatibility outcomes.
+Single source of truth: `src/lib/theme.ts` (**Transformative Teal & Alabaster**). Cool alabaster neutrals establish a calm, glare-free clinical ground while Transformative Teal (`brand`), warm terracotta (`terracotta` / `terracotta-ink`), and an unchanged clinical verdict triad reserve chromatic weight for interactive focus, concentration priority, and skin-compatibility outcomes.
 
-### Primary
-- **Botanical Sage** (`#26463B`): Primary brand anchor for CTA buttons (`İçeriği Analiz Et`), active profile cards, active header underlines, icon badges, and uniform `2px` keyboard `:focus-visible` outlines.
-- **Deep Herbarium Green** (`#1C352C`): Hover and pressed states for solid Botanical Sage buttons and interactive links.
-- **Sage Wash** (`#E8F0EC`): Soft botanical tint for hero badge pills, icon tile fills, hover washes, active sample pills, and layered discovery section bands.
+### Primary (`brand`)
+- **Transformative Teal** (`brand`, `#0F6B70`): Primary brand anchor for CTA buttons (`İçeriği Analiz Et`), active profile cards, active header underlines, icon badges, and uniform `2px` keyboard `:focus-visible` outlines.
+- **Deep Teal** (`brand-deep`, `#0B5357`): Hover and pressed states for solid primary buttons and interactive links.
+- **Teal Wash** (`brand-wash`, `#DCF2F1`): Soft brand tint for hero badge pills, icon tile fills, hover washes, active sample pills, and layered discovery section bands. Never used for `safe` / `caution` / `risk` status chips.
 
-### Secondary
-- **Mineral Terracotta** (`#B55A3F`) & **Terracotta Ink** (`#9E4A31`, WCAG AA `>= 4.5:1` on light surfaces): Warm mineral clay accent used for top-five `ANA` concentration badges, editorial step/sequence markers, catalog highlight dots, and illustration highlights.
-- **Terracotta Clay Wash** (`#F7ECE8`): Soft mineral backdrop behind `ANA` and `ANA BİLEŞEN` tags and warm accent icon badges.
+### Secondary (`terracotta`)
+- **Mineral Terracotta** (`terracotta`, `#C85A32`): Fill, icon, accent dot, and large-text highlight. Never used with white text on small labels.
+- **Terracotta Ink** (`terracotta-ink`, `#B04F2C`, WCAG AA `>= 4.5:1` on both `#FFFFFF` and `#FBECE6`): Darkened terracotta for small text, top-five `ANA` concentration badges, warning labels, and sequence markers.
+- **Terracotta Wash** (`terracotta-wash`, `#FBECE6`): Soft mineral backdrop behind `ANA` and `ANA BİLEŞEN` tags and warm accent icon badges.
 
-### Tertiary (Clinical Verdict Triad)
-- **Barrier Safe** (`#1E6B4B`) & **Safe Mint Wash** (`#E7F4EE`): High compatibility (`75–100` scores), beneficial ingredients, pregnancy-safe markers, and clean confirmations.
-- **Amber Caution** (`#9A5B13`) & **Warm Amber Wash** (`#FEF3E2`): Moderate compatibility (`55–74` scores), controlled-use ingredients, `3/5` comedogenic notes, and fragrance/drying-alcohol warnings.
-- **Crimson Risk** (`#B42318`) & **Soft Crimson Wash** (`#FDECEB`): Low compatibility (`0–54` scores), high-attention ingredients, `4/5–5/5` comedogenic warnings, pregnancy-caution flags, OCR errors, and personal blacklist (`-20 PUAN · KARA LİSTE`) hits.
+### Tertiary (Clinical Verdict Triad — Unchanged)
+- **Barrier Safe** (`safe`, `#1E6B4B`) & **Safe Mint Wash** (`safe-wash`, `#E7F4EE`): High compatibility (`75–100` scores), beneficial ingredients, pregnancy-safe markers, and clean confirmations (always paired with icon/dot + text; never substitutes `brand-wash`).
+- **Amber Caution** (`caution`, `#9A5B13`) & **Warm Amber Wash** (`caution-wash`, `#FEF3E2`): Moderate compatibility (`55–74` scores), controlled-use ingredients, `3/5` comedogenic notes, and fragrance/drying-alcohol warnings.
+- **Crimson Risk** (`risk`, `#B42318`) & **Soft Crimson Wash** (`risk-wash`, `#FDECEB`): Low compatibility (`0–54` scores), high-attention ingredients, `4/5–5/5` comedogenic warnings, pregnancy-caution flags, OCR errors, and personal blacklist (`-20 PUAN · KARA LİSTE`) hits.
 
-### Neutral
-- **Warm Paper Canvas** (`#FAF9F6`): Primary page canvas, sticky header translucent ground (`95%` + blur), and recessed input fills inside white cards.
-- **Raw Unbleached Linen** (`#F2EFE9`): Full-width tonal section bands, secondary button fills, segmented filter tracks, and subtle category pills.
-- **Crisp Monograph White** (`#FFFFFF`): Elevated primary cards (3-step analyzer card, laboratory illustration panel, stat tiles, popular ingredient/product/tool cards, monograph report container, floating nav popovers).
-- **Pressed Flax Hairline** (`#E6E2D8`): Crisp `1px` card borders, input borders, and horizontal/vertical section dividers.
-- **Herbarium Ink** (`#181816`): Primary headings, Turkish ingredient names, and body copy.
-- **Warm Limestone** (`#5C5952`): Secondary copy, metadata, table headers, `INCI:` lines, and placeholders (used at full opacity for WCAG AA contrast).
+### Neutral (Alabaster)
+- **Alabaster Canvas** (`canvas`, `#F4F7F6`): Primary page canvas, sticky header translucent ground (`95%` + blur), and recessed input fills inside white cards.
+- **Alabaster Linen** (`linen`, `#E6F0EE`): Full-width tonal section bands, secondary button fills, segmented filter tracks, and subtle category pills.
+- **Crisp Monograph White** (`surface`, `#FFFFFF`): Elevated primary cards (3-step analyzer card, laboratory illustration panel, stat tiles, popular ingredient/product/tool cards, monograph report container, floating nav popovers).
+- **Decorative Hairline** (`hairline`, `#CFE0DD`): Decorative `1px` card borders and horizontal/vertical section dividers only.
+- **Form Field Boundary** (`field`, `#768C8E`, WCAG 1.4.11 `>= 3:1` on `surface`, `canvas`, and `linen`): Accessible `1px` border/ring for `input`, `select`, `textarea`, and search controls.
+- **Deep Teal Ink** (`ink`, `#0E2426`): Primary headings, Turkish ingredient names, and body copy.
+- **Slate Stone** (`stone`, `#475F62`): Secondary copy, metadata, table headers, `INCI:` lines, and placeholders (used at full opacity for WCAG AA contrast).
 
 ### Named Rules
 
-**The Brand-Verdict Separation Rule.** Botanical Sage (`#26463B`) owns navigation, primary actions, and laboratory brand identity, whereas Barrier Safe (`#1E6B4B`), Amber Caution (`#9A5B13`), and Crimson Risk (`#B42318`) belong strictly to calculated skin-compatibility scores and ingredient findings.
+**The Brand-Verdict Separation Rule.** Transformative Teal (`brand`, `#0F6B70` / `brand-wash`, `#DCF2F1`) owns navigation, primary actions, and laboratory brand identity, whereas Barrier Safe (`#1E6B4B` / `#E7F4EE`), Amber Caution (`#9A5B13` / `#FEF3E2`), and Crimson Risk (`#B42318` / `#FDECEB`) belong strictly to calculated skin-compatibility scores and ingredient findings. Status chips never use `brand-wash` and always pair visual markers with text.
 
-**The Top-Five Terracotta Rule.** Mineral Terracotta (`#B55A3F` / `#9E4A31` on `#F7ECE8`) highlights top-five high-concentration `ANA` ingredients, sequence accents, and secondary highlight dots; use `terracotta-ink` (`#9E4A31`) for all terracotta text on light grounds to maintain `>= 4.5:1` contrast.
+**The Top-Five Terracotta Rule.** Mineral Terracotta (`#C85A32` for fills/icons/dots; `terracotta-ink` `#B04F2C` on `#FBECE6` or `#FFFFFF`) highlights top-five high-concentration `ANA` ingredients, sequence accents, and secondary highlight dots; use `terracotta-ink` (`#B04F2C`) for all small terracotta text to maintain `>= 4.5:1` contrast.
 
 ## Typography
 

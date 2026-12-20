@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
+import Card from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import { getAllSymbols } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -20,10 +22,10 @@ export default function SembollerPage() {
   const symbols = getAllSymbols();
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
       {/* 1. Editöryal Başlık Şeridi */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-botanical">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Kutu &amp; Şişe Okuma Rehberi
         </span>
 
@@ -41,7 +43,7 @@ export default function SembollerPage() {
 
           <Link
             href="/rafim"
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-botanical underline-offset-4 transition-colors hover:underline lg:min-h-0"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:underline lg:min-h-0"
           >
             <span>PAO Raf Sayacını Aç</span>
             <ArrowRight
@@ -52,21 +54,22 @@ export default function SembollerPage() {
         </div>
       </header>
 
-      {/* 2. Dergi Rehberi Görünümü: 3 Sütunlu Çerçevesiz Sembol Monografileri */}
+      {/* 2. 3 Sütunlu Sembol Monografi Kartları */}
       <section
         aria-label="Kozmetik ambalaj sembolleri listesi"
-        className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10"
+        className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
       >
         {symbols.map((symbol) => (
-          <article
+          <Card
+            as="article"
             key={symbol.id}
             id={symbol.slug}
-            className="flex flex-col justify-between border-t border-hairline pt-7"
+            className="flex flex-col justify-between p-5 sm:p-6"
           >
             <div>
               {/* Üst Satır: Büyük SymbolIcon SVG + Kategori & Başlık */}
               <div className="flex items-start gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linen text-botanical">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linen text-brand">
                   <SymbolIcon id={symbol.id} className="h-9 w-9" />
                 </div>
 
@@ -97,23 +100,24 @@ export default function SembollerPage() {
               </div>
             </div>
 
-            {/* Ne yapmalısınız? (border-l-2 Şerit) */}
-            <div className="mt-5 border-l-2 border-botanical py-0.5 pl-4">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
+            {/* Ne yapmalısınız? (Kart içi kenarlıksız bg-linen dolgu) */}
+            <div className="mt-5 rounded-xl bg-linen p-3.5">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                 Ne yapmalısınız?
               </span>
               <p className="mt-1 text-xs leading-relaxed text-stone sm:text-sm">
                 {symbol.whatToDo}
               </p>
             </div>
-          </article>
+          </Card>
         ))}
       </section>
 
-      {/* 3. Keten Bilgilendirme Bandı */}
-      <aside
+      {/* 3. Bilgilendirme Kartı */}
+      <Card
+        as="aside"
         aria-label="Ambalaj işaretleri hakkında önemli not"
-        className="mt-16 rounded-2xl bg-linen p-6 sm:p-8"
+        className="mt-12 p-6 sm:p-8"
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
@@ -133,13 +137,13 @@ export default function SembollerPage() {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <Link
               href="/katalog"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-botanical-wash hover:text-botanical sm:text-sm lg:min-h-0 lg:min-w-0"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand sm:text-sm lg:min-h-0 lg:min-w-0"
             >
               Kataloğa Göz At
             </Link>
             <Link
               href="/"
-              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep sm:text-sm lg:min-h-0 lg:min-w-0"
+              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep sm:text-sm lg:min-h-0 lg:min-w-0"
             >
               <span>Etiket Analizine Git</span>
               <ArrowRight
@@ -149,7 +153,7 @@ export default function SembollerPage() {
             </Link>
           </div>
         </div>
-      </aside>
-    </div>
+      </Card>
+    </PageContainer>
   );
 }

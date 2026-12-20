@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FlaskConical } from "lucide-react";
 import { getAllIngredients } from "@/lib/data";
+import { THEME_COLORS } from "@/lib/theme";
 import type { ScoreResult } from "@/lib/types";
 import {
   buildAnalysisRingData,
@@ -26,8 +27,8 @@ const Packaging3DStage = dynamic(() => import("./Packaging3DStage"), {
       className="flex h-full w-full items-center justify-center rounded-xl"
     >
       <div className="flex flex-col items-center gap-2 text-stone">
-        <div className="flex h-14 w-14 animate-pulse items-center justify-center rounded-2xl border border-hairline/80 bg-surface/85 motion-reduce:animate-none">
-          <FlaskConical className="h-6 w-6 text-botanical/65" />
+        <div className="flex h-14 w-14 animate-pulse items-center justify-center rounded-2xl bg-linen motion-reduce:animate-none">
+          <FlaskConical className="h-6 w-6 text-brand/65" />
         </div>
         <span className="font-mono text-[10px] tracking-wide text-stone">
           3D sahne hazırlanıyor...
@@ -109,16 +110,19 @@ export default function LabHeroIllustration({
     <Link
       key={slice.id}
       href={`/icerik/${slice.slug}`}
-      className="group flex min-h-[44px] min-w-0 flex-col justify-center rounded-xl border border-hairline/90 bg-surface/95 px-3 py-2.5 shadow-[0_6px_18px_-12px_rgba(24,24,22,0.10)] backdrop-blur-sm transition-[border-color,background-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-botanical/45 hover:bg-surface hover:shadow-[0_12px_26px_-12px_rgba(24,24,22,0.16)]"
+      className="group flex min-h-[44px] min-w-0 flex-col justify-center rounded-xl bg-linen/90 px-3 py-2 backdrop-blur-sm transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-surface"
     >
       <div className="flex items-center justify-between gap-1.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="h-2.5 w-2.5 shrink-0 rounded-full"
-            style={{ backgroundColor: slice.color }}
-          />
-          <span className="truncate text-xs font-semibold text-ink transition-colors group-hover:text-botanical">
+          {/* Yalnızca analiz modunda renk noktası gerçek risk/grup eşlemesini temsil eder; vitrinde süs noktası kaldırıldı */}
+          {isAnalysis && (
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
+              style={{ backgroundColor: slice.color }}
+            />
+          )}
+          <span className="truncate text-xs font-semibold text-ink transition-colors group-hover:text-brand">
             {slice.label}
           </span>
         </div>
@@ -137,7 +141,7 @@ export default function LabHeroIllustration({
           )}
           <ArrowUpRight
             aria-hidden="true"
-            className="h-3 w-3 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical"
+            className="h-3 w-3 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
           />
         </div>
       </div>
@@ -166,10 +170,11 @@ export default function LabHeroIllustration({
   return (
     <div className="min-w-0">
       <div
-        className="relative overflow-hidden rounded-2xl border p-4 sm:p-5"
+        className={`relative overflow-hidden rounded-xl ${
+          isAnalysis ? "p-4 sm:p-5" : "p-3 sm:p-3.5"
+        }`}
         style={{
-          borderColor: `${theme.accent}2B`,
-          background: `linear-gradient(145deg, ${theme.wash} 0%, #FFFFFF 52%, ${theme.wash} 100%)`,
+          background: `linear-gradient(145deg, ${theme.wash} 0%, ${THEME_COLORS.surface} 52%, ${theme.wash} 100%)`,
         }}
       >
         {/* Yumuşak kategoriye özel ortam parıltısı (yalnızca bu 3D sahneye özel) */}
@@ -185,11 +190,12 @@ export default function LabHeroIllustration({
         />
 
         {/* Üst Kategori & Form Rozeti Satırı */}
-        <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span
-            className="inline-flex items-center gap-2 rounded-full border bg-surface/95 px-3 py-1 text-[11px] font-semibold text-ink shadow-sm backdrop-blur-sm"
-            style={{ borderColor: `${theme.accent}33` }}
-          >
+        <div
+          className={`relative z-10 flex flex-wrap items-center justify-between gap-2 ${
+            isAnalysis ? "mb-3" : "mb-2"
+          }`}
+        >
+          <span className="inline-flex items-center gap-2 rounded-full bg-surface/90 px-3 py-1 text-[11px] font-semibold text-ink backdrop-blur-sm">
             <span
               aria-hidden="true"
               className="h-2 w-2 shrink-0 rounded-full"
@@ -205,25 +211,28 @@ export default function LabHeroIllustration({
           <span className="font-mono text-[11px] text-stone">
             {isAnalysis && result
               ? `${result.counts.matched}/${result.counts.total} bileşen sözlükte`
-              : `${TOTAL_INCI_COUNT} INCI Monografı`}
+              : `${TOTAL_INCI_COUNT} Monograf`}
           </span>
         </div>
 
         {/* Etkileşimli 3D Sahne + Çevresindeki Tıklanabilir Etken Kartları */}
         <div
-          className={`relative z-10 grid grid-cols-1 items-center gap-4 ${gridBreakpointClass}`}
+          className={`relative z-10 grid grid-cols-1 items-center ${
+            isAnalysis ? "gap-4" : "gap-2.5"
+          } ${gridBreakpointClass}`}
         >
           {/* Sol Kanat (Masaüstü Analiz Modu) */}
           <div className={`${wingDesktopClass} min-w-0 flex-col gap-3`}>
             {leftCards.map(renderIngredientCard)}
           </div>
 
-          {/* Merkez: Gerçek WebGL 3D Hareketli Ambalaj Sahnesi */}
+          {/* Merkez: Sabit aspect-ratio kapsayıcı (CLS sıfır) içinde WebGL 3D Ambalaj Sahnesi */}
           <div
+            data-testid="packaging-3d-aspect-box"
             className={`relative mx-auto w-full ${
               isAnalysis
-                ? "h-[246px] max-w-[300px] sm:h-[264px]"
-                : "h-[228px] max-w-[320px] sm:h-[246px]"
+                ? "aspect-[6/5] max-w-[280px]"
+                : "aspect-[16/10] max-w-[288px]"
             }`}
           >
             <Packaging3DStage form={formId} />
@@ -241,7 +250,7 @@ export default function LabHeroIllustration({
                 ingredientSlices.length === 1
                   ? "grid-cols-1"
                   : "grid-cols-1 sm:grid-cols-2"
-              } gap-2.5`}
+              } gap-2`}
             >
               {ingredientSlices.map(renderIngredientCard)}
             </div>
@@ -254,7 +263,7 @@ export default function LabHeroIllustration({
             <button
               type="button"
               onClick={scrollToLedger}
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-surface/95 px-4 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-botanical/45 hover:text-botanical lg:min-h-0 lg:py-1.5"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-linen px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:py-1.5"
             >
               <span
                 aria-hidden="true"
@@ -263,13 +272,13 @@ export default function LabHeroIllustration({
               />
               <span>{otherSlice.label}</span>
               {showPercentages && typeof otherSlice.pct === "number" && (
-                <span className="rounded-full bg-linen px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-stone group-hover:bg-botanical-wash/50 group-hover:text-botanical">
+                <span className="rounded-full bg-linen px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-stone group-hover:bg-brand-wash/50 group-hover:text-brand">
                   ~%{otherSlice.pct}
                 </span>
               )}
               <ArrowDown
                 aria-hidden="true"
-                className="h-3.5 w-3.5 text-stone transition-transform duration-150 group-hover:translate-y-0.5 group-hover:text-botanical"
+                className="h-3.5 w-3.5 text-stone transition-transform duration-150 group-hover:translate-y-0.5 group-hover:text-brand"
               />
             </button>
           </div>

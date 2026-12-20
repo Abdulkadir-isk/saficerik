@@ -4,6 +4,7 @@ import {
   getCategoryBySlug,
   getProductBySlug,
 } from "./data";
+import { deriveFormulaFlags, type FormulaFlags } from "./formulaFlags";
 import { parseInci } from "./parser";
 import { scoreIngredients } from "./scorer";
 import { DEFAULT_USER_PREFERENCES } from "./storage";
@@ -14,6 +15,7 @@ import type {
 } from "./types";
 
 const parsedProductCache = new Map<string, ParsedIngredientItem[]>();
+const formulaFlagsCache = new Map<string, FormulaFlags>();
 let ingredientProductsIndexCache: Map<string, Product[]> | null = null;
 
 /**
@@ -29,6 +31,35 @@ export function getParsedProductInci(product: Product): ParsedIngredientItem[] {
   const parsed = parseInci(product.inci, getAllIngredients());
   parsedProductCache.set(product.slug, parsed);
   return parsed;
+}
+
+/**
+ * Katalog ürününün analizden türetilmiş formül bulgularını (parfüm, kurutucu alkol sırası,
+ * silikon, sülfat, komedojenik üst sınır) ürün slug'ına göre önbelleğe alır.
+ */
+export function getProductFormulaFlags(product: Product): FormulaFlags {
+  const cached = formulaFlagsCache.get(product.slug);
+  if (cached) {
+    return cached;
+  }
+
+  const flags = deriveFormulaFlags(getParsedProductInci(product));
+  formulaFlagsCache.set(product.slug, flags);
+  return flags;
+}
+
+/**
+ * SSG sırasında katalog ürünlerinin tamamı için bulguları bir kez hesaplayıp
+ * istemciye düz nesne olarak aktarır.
+ */
+export function getCatalogFormulaFlagsMap(
+  products: Product[]
+): Record<string, FormulaFlags> {
+  const map: Record<string, FormulaFlags> = {};
+  for (const product of products) {
+    map[product.id] = getProductFormulaFlags(product);
+  }
+  return map;
 }
 
 function getIngredientProductsIndex(): Map<string, Product[]> {

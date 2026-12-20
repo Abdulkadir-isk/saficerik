@@ -135,7 +135,7 @@ export default function BlacklistManager({
 
   const chipSurfaceClass =
     surface === "white"
-      ? "border border-hairline bg-canvas"
+      ? "bg-linen"
       : embedded
         ? "bg-surface/80"
         : "bg-surface";
@@ -161,7 +161,7 @@ export default function BlacklistManager({
             }`}
           />
           <div className="min-w-0">
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink group-hover:text-botanical">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink group-hover:text-brand">
               Kişisel Kara Listem
             </span>
             {!embedded && (
@@ -236,7 +236,7 @@ export default function BlacklistManager({
                     className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1 ${
                       selected
                         ? "bg-risk text-surface"
-                        : `${chipSurfaceClass} text-ink hover:bg-botanical-wash hover:text-botanical`
+                        : `${chipSurfaceClass} text-ink hover:bg-brand-wash hover:text-brand`
                     }`}
                   >
                     <span>{preset.label}</span>
@@ -260,7 +260,7 @@ export default function BlacklistManager({
                 }}
                 placeholder="Örn: Lanolin, Propilen Glikol..."
                 aria-label="Kara listeye özel madde ekle"
-                className={`min-h-[44px] w-full rounded-xl ${chipSurfaceClass} px-3 py-2 text-xs text-ink placeholder:text-stone focus:bg-surface lg:min-h-0`}
+                className={`min-h-[44px] w-full rounded-xl ${chipSurfaceClass} px-3 py-2 text-xs text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:bg-surface focus:ring-brand lg:min-h-0`}
               />
               <datalist id="blacklist-ingredient-suggestions">
                 {allIngredients.map((ing) => (
@@ -272,7 +272,7 @@ export default function BlacklistManager({
             <button
               type="submit"
               disabled={!customText.trim()}
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl bg-ink px-3.5 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical disabled:cursor-not-allowed disabled:opacity-40 lg:min-h-0 lg:min-w-0"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl bg-ink px-3.5 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40 lg:min-h-0 lg:min-w-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ekle</span>
@@ -292,7 +292,7 @@ export default function BlacklistManager({
             <div
               role="status"
               aria-live="polite"
-              className="flex flex-wrap items-center justify-between gap-2 border-l-2 border-botanical py-0.5 pl-3 text-xs text-stone"
+              className="flex flex-wrap items-center justify-between gap-2 border-l-2 border-brand py-0.5 pl-3 text-xs text-stone"
             >
               <span>
                 Kara listedeki {clearedBackup.length} madde temizlendi.
@@ -300,7 +300,7 @@ export default function BlacklistManager({
               <button
                 type="button"
                 onClick={handleUndoClearAll}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
               >
                 Geri Al
               </button>

@@ -15,6 +15,7 @@ import {
   FileText,
   FlaskConical,
   LayoutGrid,
+  Loader2,
   Package,
   PencilLine,
   RotateCcw,
@@ -24,13 +25,17 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Upload,
   X,
 } from "lucide-react";
 import BlacklistManager from "@/components/BlacklistManager";
 import CleanAlternatives from "@/components/CleanAlternatives";
 import LabHeroIllustration from "@/components/LabHeroIllustration";
 import OcrTabPanel from "@/components/OcrTabPanel";
+import ProfileBar from "@/components/ProfileBar";
 import ReportCard from "@/components/ReportCard";
+import Card, { cardClassName } from "@/components/ui/Card";
+import PageContainer from "@/components/ui/PageContainer";
 import { useOcr } from "@/hooks/useOcr";
 import { getIngredientProductCounts } from "@/lib/catalog";
 import {
@@ -47,14 +52,13 @@ import {
   parseInci,
   parseInciWithOptional,
 } from "@/lib/parser";
-import { handleRovingKeyDown } from "@/lib/roving";
 import { scoreIngredients } from "@/lib/scorer";
 import {
+  DEFAULT_USER_PREFERENCES,
   getStoredBlacklist,
   getStoredPreferences,
   subscribeBlacklist,
   subscribePreferences,
-  updateStoredPreferences,
 } from "@/lib/storage";
 import type {
   BlacklistEntry,
@@ -70,22 +74,6 @@ const PRODUCT_COUNT = ALL_PRODUCTS.length;
 const BRAND_COUNT = getAllBrands().length;
 const CLASH_COUNT = getClashRules().length;
 const SYMBOL_COUNT = getAllSymbols().length;
-
-type InputTab = "search" | "ocr" | "paste";
-
-const PROFILE_ORDER: SkinProfile[] = [
-  "oily",
-  "dry_sensitive",
-  "combo",
-  "pregnant",
-];
-
-const HOME_PROFILE_LABELS: Record<SkinProfile, string> = {
-  oily: "Yağlı / Akneye Eğilimli",
-  dry_sensitive: "Kuru / Hassas",
-  combo: "Karma",
-  pregnant: "Hamilelik / Emzirme",
-};
 
 const QUICK_SEARCH_PRODUCT_SPECS = [
   {
@@ -329,7 +317,7 @@ export default function AnalyzerClient() {
     [productParam]
   );
 
-  const [activeTab, setActiveTab] = useState<InputTab>("search");
+  const [pasteOpen, setPasteOpen] = useState<boolean>(false);
   const [productQuery, setProductQuery] = useState<string>("");
   const [inciInput, setInciInput] = useState<string>(initialProductState.inci);
   const [analyzedInci, setAnalyzedInci] = useState<string>(
@@ -341,16 +329,25 @@ export default function AnalyzerClient() {
   const [notFoundSlug, setNotFoundSlug] = useState<string | null>(
     initialProductState.notFoundSlug
   );
-  const [profile, setProfile] = useState<SkinProfile>("combo");
-  const [fragranceFree, setFragranceFree] = useState<boolean>(false);
+  const [profile, setProfile] = useState<SkinProfile>(
+    DEFAULT_USER_PREFERENCES.profile
+  );
+  const [fragranceFree, setFragranceFree] = useState<boolean>(
+    DEFAULT_USER_PREFERENCES.fragranceFree
+  );
   const [inciInfoOpen, setInciInfoOpen] = useState<boolean>(false);
   const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
   const [inputError, setInputError] = useState<string | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [pendingOcrFileName, setPendingOcrFileName] = useState<string | null>(
+    null
+  );
   const [mobileEditorOpen, setMobileEditorOpen] = useState<boolean>(false);
 
   const lastSyncedProductParamRef = useRef<string | null>(productParam);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const pasteSectionRef = useRef<HTMLDivElement | null>(null);
   const reportAnchorRef = useRef<HTMLDivElement | null>(null);
   const pageTopRef = useRef<HTMLDivElement | null>(null);
 
@@ -364,17 +361,32 @@ export default function AnalyzerClient() {
     galleryInputRef,
     handlePhotoSelect,
   } = useOcr({
-    onBeforeStart: () => setInputError(null),
+    onBeforeStart: () => {
+      setInputError(null);
+      setSearchError(null);
+    },
     onExtracted: (cleanedText, fileName) => {
+      // Fotoğraf sonrası metin onayı akışı: okunan INCI metnini düzenlenebilir alana yerleştir
       setInciInput(cleanedText);
-      setAnalyzedInci(cleanedText);
+      setPendingOcrFileName(fileName);
+      setPasteOpen(true);
+      setInputError(null);
+      setSearchError(null);
       setNotFoundSlug(null);
-      setMobileEditorOpen(false);
-      setActiveSource({
-        title: `Fotoğraftan Okunan Etiket (${fileName})`,
-        categoryLabel: "Etiket OCR",
+      setMobileEditorOpen(true);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+          pasteSectionRef.current?.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "nearest",
+          });
+          textareaRef.current?.focus();
+        });
       });
-      scrollToRef(pageTopRef, false);
     },
   });
 
@@ -430,6 +442,8 @@ export default function AnalyzerClient() {
     setActiveSource(resolved.source);
     setNotFoundSlug(resolved.notFoundSlug);
     setInputError(null);
+    setSearchError(null);
+    setPendingOcrFileName(null);
     clearOcrError();
     setMobileEditorOpen(false);
 
@@ -437,19 +451,6 @@ export default function AnalyzerClient() {
       scrollToRef(reportAnchorRef, true);
     }
   }, [productParam, scrollToRef, clearOcrError]);
-
-  const handleProfileChange = useCallback((nextProfile: SkinProfile) => {
-    setProfile(nextProfile);
-    updateStoredPreferences({ profile: nextProfile });
-  }, []);
-
-  const handleFragranceFreeToggle = useCallback(() => {
-    setFragranceFree((prev) => {
-      const next = !prev;
-      updateStoredPreferences({ fragranceFree: next });
-      return next;
-    });
-  }, []);
 
   const handleBlacklistChange = useCallback((entries: BlacklistEntry[]) => {
     setBlacklist(entries);
@@ -487,6 +488,55 @@ export default function AnalyzerClient() {
 
   const hasResult = analysisResult !== null;
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = productQuery.trim();
+    if (!trimmed) {
+      setSearchError(
+        "Analiz başlatmak için bir ürün adı, marka veya INCI bileşeni yazın."
+      );
+      searchInputRef.current?.focus();
+      return;
+    }
+
+    if (liveSearchMatches.length > 0) {
+      setSearchError(null);
+      handleLoadProduct(liveSearchMatches[0], true);
+      return;
+    }
+
+    // Katalogda doğrudan ürün eşleşmesi yoksa girilen metin geçerli bir INCI listesi mi kontrol et
+    const previewScore = scoreIngredients(trimmed, {
+      profile,
+      fragranceFree,
+      blacklist,
+    });
+    if (
+      previewScore.counts.total > 0 &&
+      (trimmed.includes(",") || previewScore.counts.matched > 0)
+    ) {
+      clearOcrError();
+      setInputError(null);
+      setSearchError(null);
+      setNotFoundSlug(null);
+      setPendingOcrFileName(null);
+      setProductQuery("");
+      setInciInput(trimmed);
+      setAnalyzedInci(trimmed);
+      setMobileEditorOpen(false);
+      setActiveSource({
+        title: "Özel Etiket Metni",
+        categoryLabel: "Özel Formül",
+      });
+      scrollToRef(pageTopRef, false);
+      return;
+    }
+
+    setSearchError(
+      `“${trimmed}” için katalogda ürün veya sözlükte INCI eşleşmesi bulunamadı. Etiketi okutabilir veya INCI Yapıştır alanını kullanabilirsiniz.`
+    );
+  };
+
   const handleAnalyzeSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const trimmed = inciInput.trim();
@@ -512,10 +562,17 @@ export default function AnalyzerClient() {
     }
 
     setInputError(null);
+    setSearchError(null);
     setNotFoundSlug(null);
     setAnalyzedInci(trimmed);
     setMobileEditorOpen(false);
-    if (!activeSource) {
+    if (pendingOcrFileName) {
+      setActiveSource({
+        title: `Fotoğraftan Okunan Etiket (${pendingOcrFileName})`,
+        categoryLabel: "Etiket OCR",
+      });
+      setPendingOcrFileName(null);
+    } else if (!activeSource) {
       setActiveSource({
         title: "Özel Etiket Metni",
         categoryLabel: "Özel Formül",
@@ -526,6 +583,7 @@ export default function AnalyzerClient() {
 
   const handleClearText = () => {
     setInciInput("");
+    setPendingOcrFileName(null);
     setInputError(null);
     clearOcrError();
     textareaRef.current?.focus();
@@ -538,9 +596,11 @@ export default function AnalyzerClient() {
     setActiveSource(null);
     setNotFoundSlug(null);
     setInputError(null);
+    setSearchError(null);
+    setPendingOcrFileName(null);
     clearOcrError();
     setMobileEditorOpen(false);
-    setActiveTab("search");
+    setPasteOpen(false);
 
     if (productParam) {
       lastSyncedProductParamRef.current = null;
@@ -559,12 +619,9 @@ export default function AnalyzerClient() {
     setMobileEditorOpen((prev) => {
       const next = !prev;
       if (next) {
+        setPasteOpen(true);
         requestAnimationFrame(() => {
-          if (activeTab === "paste") {
-            textareaRef.current?.focus();
-          } else if (activeTab === "search") {
-            searchInputRef.current?.focus();
-          }
+          textareaRef.current?.focus();
         });
       }
       return next;
@@ -572,7 +629,15 @@ export default function AnalyzerClient() {
   };
 
   const handleFocusDesktopEditor = () => {
-    setActiveTab("paste");
+    setPasteOpen(true);
+    requestAnimationFrame(() => {
+      textareaRef.current?.focus();
+    });
+  };
+
+  const handleOpenPastePanel = () => {
+    setPasteOpen(true);
+    setSearchError(null);
     requestAnimationFrame(() => {
       textareaRef.current?.focus();
     });
@@ -581,6 +646,8 @@ export default function AnalyzerClient() {
   const handleSelectPastePreset = (preset: PastePreset) => {
     clearOcrError();
     setInputError(null);
+    setSearchError(null);
+    setPendingOcrFileName(null);
     setNotFoundSlug(null);
     setInciInput(preset.inci);
     setAnalyzedInci(preset.inci);
@@ -597,6 +664,8 @@ export default function AnalyzerClient() {
   const handleLoadProduct = (product: Product, shouldScroll = true) => {
     clearOcrError();
     setInputError(null);
+    setSearchError(null);
+    setPendingOcrFileName(null);
     setNotFoundSlug(null);
     setProductQuery("");
     setInciInput(product.inci);
@@ -702,15 +771,15 @@ export default function AnalyzerClient() {
   const liveStats = [
     {
       value: INGREDIENT_COUNT,
-      label: "INCI Monografı",
+      label: "Monograf",
       icon: FlaskConical,
-      accentClass: "bg-botanical-wash text-botanical",
+      accentClass: "bg-brand-wash text-brand",
     },
     {
       value: PRODUCT_COUNT,
       label: "Katalog Ürünü",
       icon: Package,
-      accentClass: "bg-botanical-wash text-botanical",
+      accentClass: "bg-brand-wash text-brand",
     },
     {
       value: BRAND_COUNT,
@@ -726,166 +795,41 @@ export default function AnalyzerClient() {
     },
   ];
 
-  const inputTabs: { id: InputTab; label: string; icon: typeof Search }[] = [
-    { id: "search", label: "Ürün Ara", icon: Search },
-    { id: "ocr", label: "Fotoğraftan Oku", icon: Camera },
-    { id: "paste", label: "INCI Yapıştır", icon: FileText },
-  ];
-
   const renderAnalyzerCard = (compact: boolean) => (
-    <div
-      className={`rounded-2xl border border-hairline bg-surface shadow-[0_16px_40px_-18px_rgba(24,24,22,0.12)] ${
-        compact ? "p-5 sm:p-6" : "p-5 sm:p-7"
-      }`}
-    >
-      {/* ADIM 1: Cilt Profili + Parfümsüz Tercihi */}
-      <div>
-        <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-botanical font-mono text-[11px] font-semibold text-surface"
-          >
-            1
-          </span>
-          <span
-            id="skin-profile-step-label"
-            className="text-xs font-semibold uppercase tracking-[0.12em] text-ink"
-          >
-            Cilt profilini belirle
-          </span>
-        </div>
-
-        <div
-          role="radiogroup"
-          aria-labelledby="skin-profile-step-label"
-          onKeyDown={(e) => handleRovingKeyDown(e, '[role="radio"]')}
-          className={`mt-3 grid gap-2 ${
-            compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4"
-          }`}
-        >
-          {PROFILE_ORDER.map((key) => {
-            const selected = profile === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => handleProfileChange(key)}
-                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs leading-snug transition-colors ${
-                  compact ? "lg:min-h-0 lg:min-w-0 lg:py-2" : ""
-                } ${
-                  selected
-                    ? "border-botanical bg-botanical font-semibold text-surface shadow-sm"
-                    : "border-hairline bg-canvas font-medium text-ink hover:border-botanical/40 hover:bg-botanical-wash/50"
-                }`}
-              >
-                {HOME_PROFILE_LABELS[key]}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-linen/75 px-3.5 py-2">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={fragranceFree}
-            onClick={handleFragranceFreeToggle}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2.5 rounded-lg py-1 text-left lg:min-h-0 lg:min-w-0 lg:py-0.5"
-          >
-            <span
-              aria-hidden="true"
-              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                fragranceFree ? "bg-botanical" : "bg-hairline"
-              }`}
+    <Card className={compact ? "p-4 sm:p-5" : "p-4 sm:p-5 lg:p-6"}>
+      <div className="space-y-3.5">
+        {/* MOBİL (≤640px, analiz öncesi): Tam genişlik birincil "Etiketi Tara (Kamera)" düğmesi (min-h 48px) */}
+        {!compact && (
+          <div className="sm:hidden">
+            <button
+              type="button"
+              disabled={ocrRunning}
+              data-testid="mobile-camera-cta"
+              onClick={() => cameraInputRef.current?.click()}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-surface shadow-brand-cta transition-colors hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60"
             >
-              <span
-                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-surface shadow-sm transition-transform ${
-                  fragranceFree ? "translate-x-4" : "translate-x-1"
-                }`}
-              />
-            </span>
-            <span className="text-xs font-semibold text-ink">
-              Parfümsüz Tercihi
-            </span>
-          </button>
+              {ocrRunning ? (
+                <Loader2
+                  className="h-4 w-4 animate-spin motion-reduce:animate-none"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Camera className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>
+                {ocrRunning
+                  ? `Etiket Okunuyor... %${ocrProgress}`
+                  : "Etiketi Tara (Kamera)"}
+              </span>
+            </button>
+          </div>
+        )}
 
-          {!compact && (
-            <span className="text-xs text-stone">
-              Koku ve parfüm alerjenlerini öncelikli işaretle
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* ADIM 2: 3 Sekmeli Kullanıcı Dostu Giriş (Ürün Ara | Fotoğraftan Oku | INCI Yapıştır) */}
-      <div className="mt-5 border-t border-hairline pt-5">
-        <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-botanical font-mono text-[11px] font-semibold text-surface"
-          >
-            2
-          </span>
-          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
-            Ürünü seç veya etiketi ekle
-          </span>
-        </div>
-
-        {/* 3 Sekme Çubuğu (Roving Tablist, 375px taşmasız) */}
-        <div
-          role="tablist"
-          aria-label="Analiz giriş yöntemi"
-          onKeyDown={(e) =>
-            handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
-          }
-          className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-linen/85 p-1"
-        >
-          {inputTabs.map((tab) => {
-            const Icon = tab.icon;
-            const selected = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={`input-tab-${tab.id}`}
-                aria-selected={selected}
-                aria-controls={`input-panel-${tab.id}`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  setInputError(null);
-                }}
-                className={`inline-flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-center text-[11px] leading-tight transition-colors ${
-                  compact
-                    ? "lg:min-h-[44px] xl:flex-row xl:gap-1.5 xl:px-2.5 xl:text-xs"
-                    : "sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:min-h-[38px]"
-                } ${
-                  selected
-                    ? "bg-surface font-semibold text-botanical shadow-sm"
-                    : "font-medium text-stone hover:text-ink"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* SEKME 1: ÜRÜN ARA (Varsayılan) */}
-        {activeTab === "search" && (
-          <div
-            role="tabpanel"
-            id="input-panel-search"
-            aria-labelledby="input-tab-search"
-            className="mt-4"
-          >
+        {/* 1. ARAMA (Ürün, marka veya INCI) — Enter ile anında analiz */}
+        <div>
+          <form onSubmit={handleSearchSubmit} noValidate>
             <label htmlFor="product-search-input" className="sr-only">
-              Ürün veya marka ara
+              Ürün, marka veya INCI ara
             </label>
             <div className="relative">
               <Search
@@ -897,15 +841,24 @@ export default function AnalyzerClient() {
                 ref={searchInputRef}
                 type="search"
                 value={productQuery}
-                onChange={(e) => setProductQuery(e.target.value)}
-                placeholder="Ürün veya marka ara — örn. CeraVe, Cicaplast, Niacinamide..."
-                className="min-h-[48px] w-full rounded-xl border border-hairline bg-canvas py-3 pl-10 pr-10 text-sm text-ink placeholder:text-stone transition-colors focus:border-botanical focus:bg-surface"
+                disabled={ocrRunning}
+                onChange={(e) => {
+                  setProductQuery(e.target.value);
+                  if (searchError) setSearchError(null);
+                }}
+                aria-invalid={Boolean(searchError)}
+                aria-describedby={
+                  searchError ? "product-search-error" : undefined
+                }
+                placeholder="Ürün, marka veya INCI ara — örn. CeraVe, Cicaplast, Niacinamide..."
+                className="min-h-[48px] w-full rounded-xl border border-field bg-canvas py-3 pl-10 pr-10 text-sm text-ink placeholder:text-stone transition-colors focus:border-brand focus:bg-surface disabled:opacity-60"
               />
               {productQuery && (
                 <button
                   type="button"
                   onClick={() => {
                     setProductQuery("");
+                    setSearchError(null);
                     searchInputRef.current?.focus();
                   }}
                   aria-label="Aramayı temizle"
@@ -915,262 +868,368 @@ export default function AnalyzerClient() {
                 </button>
               )}
             </div>
+          </form>
 
-            {/* Canlı Arama Sonuç Listesi */}
-            {productQuery.trim().length > 0 && (
-              <div className="mt-3">
-                {liveSearchMatches.length > 0 ? (
-                  <div className="overflow-hidden rounded-xl border border-hairline bg-surface">
-                    <div
-                      role="status"
-                      aria-live="polite"
-                      className="flex items-center justify-between border-b border-hairline/80 bg-canvas/80 px-3.5 py-2 text-[11px] font-medium text-stone"
-                    >
-                      <span>{liveSearchMatches.length} ürün eşleşti</span>
-                      <span className="font-mono">Tek tıkla analiz et</span>
-                    </div>
-                    <ul className="max-h-72 divide-y divide-hairline/80 overflow-y-auto">
-                      {liveSearchMatches.slice(0, 8).map((product) => (
-                        <li key={product.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleLoadProduct(product, true)}
-                            className="group flex min-h-[44px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-botanical-wash/45"
-                          >
-                            <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-botanical">
-                                  {product.brand}
-                                </span>
-                                <span className="rounded-full bg-linen px-2 py-0.5 text-[10px] font-medium text-stone">
-                                  {product.category}
-                                </span>
-                              </div>
-                              <div className="mt-0.5 truncate text-xs font-semibold text-ink group-hover:text-botanical sm:text-sm">
-                                {product.name}
-                              </div>
-                            </div>
-                            <ArrowRight
-                              aria-hidden="true"
-                              className="h-4 w-4 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-botanical"
-                            />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                    {liveSearchMatches.length > 8 && (
-                      <div className="border-t border-hairline/80 bg-canvas/70 px-3.5 py-2 text-right">
-                        <Link
-                          href="/katalog"
-                          className="text-xs font-semibold text-botanical hover:underline"
-                        >
-                          Tüm katalogda görüntüle ({liveSearchMatches.length}) →
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="rounded-xl border border-hairline bg-canvas p-4 text-xs leading-relaxed text-stone">
-                    <p className="font-semibold text-ink">
-                      &ldquo;{productQuery.trim()}&rdquo; için katalogda eşleşme
-                      bulunamadı.
-                    </p>
-                    <p className="mt-1">
-                      Ürünün arka etiketini fotoğraf çekerek okutabilir veya
-                      INCI listesini doğrudan yapıştırabilirsiniz.
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("ocr")}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-botanical/25 bg-botanical-wash/70 px-3 py-1.5 text-xs font-semibold text-botanical transition-colors hover:bg-botanical-wash lg:min-h-0"
-                      >
-                        <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Fotoğraftan Oku</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("paste")}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-hairline bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-botanical/40 hover:text-botanical lg:min-h-0"
-                      >
-                        <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>INCI Yapıştır</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+          {searchError && (
+            <p
+              id="product-search-error"
+              role="alert"
+              className="mt-2 border-l-2 border-caution py-0.5 pl-3 text-xs font-medium leading-relaxed text-caution"
+            >
+              {searchError}
+            </p>
+          )}
 
-            {/* Tek Tıkla Popüler Ürün Çipleri */}
-            {quickSearchProducts.length > 0 && (
-              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-xs font-medium text-stone">
-                  Popüler ürünler:
-                </span>
-                {quickSearchProducts.map(({ product, label }) => {
-                  const isSelected =
-                    hasResult && activeSource?.productSlug === product.slug;
-                  return (
-                    <button
-                      key={product.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => handleLoadProduct(product, true)}
-                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3 py-1.5 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-2.5 lg:py-1 ${
-                        isSelected
-                          ? "border-botanical/30 bg-botanical-wash font-semibold text-botanical"
-                          : "border-hairline bg-canvas font-medium text-stone hover:border-botanical/40 hover:bg-botanical-wash/50 hover:text-botanical"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* SEKME 2: FOTOĞRAFTAN OKU (Tesseract OCR) */}
-        {activeTab === "ocr" && (
-          <OcrTabPanel
-            ocrRunning={ocrRunning}
-            ocrProgress={ocrProgress}
-            ocrStatusText={ocrStatusText}
-            ocrError={ocrError}
-            cameraInputRef={cameraInputRef}
-            galleryInputRef={galleryInputRef}
-            onFileChange={handlePhotoSelect}
-          />
-        )}
-
-        {/* SEKME 3: INCI YAPIŞTIR */}
-        {activeTab === "paste" && (
-          <div
-            role="tabpanel"
-            id="input-panel-paste"
-            aria-labelledby="input-tab-paste"
-            className="mt-4"
-          >
-            <form onSubmit={handleAnalyzeSubmit} noValidate>
-              <label htmlFor="inci-textarea" className="sr-only">
-                İçindekiler (INCI) metni
-              </label>
-
-              <textarea
-                id="inci-textarea"
-                ref={textareaRef}
-                rows={compact ? 5 : 5}
-                value={inciInput}
-                onChange={(e) => handleTextareaChange(e.target.value)}
-                aria-invalid={Boolean(inputError)}
-                aria-describedby={
-                  inputError ? "inci-textarea-error" : "inci-textarea-hint"
-                }
-                placeholder="Ürün arkasındaki İçindekiler (INCI) listesini buraya yapıştırın — örn: Aqua, Glycerin, Niacinamide, Panthenol, Phenoxyethanol..."
-                className="w-full resize-y rounded-xl border border-hairline bg-canvas p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone transition-colors focus:border-botanical focus:bg-surface sm:p-4 sm:text-[13px]"
-              />
-
-              {inputError ? (
-                <p
-                  id="inci-textarea-error"
-                  role="alert"
-                  className="mt-2.5 border-l-2 border-caution py-0.5 pl-3 text-xs font-medium leading-relaxed text-caution"
-                >
-                  {inputError}
-                </p>
-              ) : hasUnsavedEdit ? (
-                <p
-                  id="inci-textarea-hint"
-                  role="status"
-                  className="mt-2 text-xs font-medium leading-relaxed text-botanical"
-                >
-                  Etiket metni değişti — yeni skoru hesaplamak için{" "}
-                  <strong>İçeriği Analiz Et</strong> butonuna basın.
-                </p>
-              ) : (
-                <p
-                  id="inci-textarea-hint"
-                  className="mt-2 text-xs leading-relaxed text-stone"
-                >
-                  Virgül veya satır sonuyla ayrılmış INCI ya da Türkçe bileşen
-                  adlarını yapıştırabilirsiniz.
-                </p>
-              )}
-
-              {/* Hızlı Yapıştırma Örnekleri */}
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-xs font-medium text-stone">
-                  Hazır formül:
-                </span>
-                {PASTE_PRESETS.map((preset) => {
-                  const isSelected =
-                    hasResult && activeSource?.exampleId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => handleSelectPastePreset(preset)}
-                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3 py-1.5 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-2.5 lg:py-1 ${
-                        isSelected
-                          ? "border-botanical/30 bg-botanical-wash font-semibold text-botanical"
-                          : "border-hairline bg-canvas font-medium text-stone hover:border-botanical/40 hover:bg-botanical-wash/50 hover:text-botanical"
-                      }`}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Analizi Başlat CTA */}
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="submit"
-                  disabled={ocrRunning}
-                  className={`group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-botanical px-6 py-3 text-sm font-semibold text-surface shadow-[0_8px_20px_-8px_rgba(38,70,59,0.45)] transition-colors hover:bg-botanical-deep disabled:cursor-not-allowed disabled:opacity-45 ${
-                    compact
-                      ? "flex-1"
-                      : "flex-1 sm:flex-initial sm:min-w-[230px]"
-                  }`}
-                >
-                  <span>İçeriği Analiz Et</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {inciInput.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleClearText}
-                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-hairline bg-canvas px-4 py-2.5 text-xs font-semibold text-stone transition-colors hover:border-botanical/30 hover:bg-linen hover:text-ink"
+          {/* Canlı Arama Sonuç Listesi */}
+          {productQuery.trim().length > 0 && (
+            <div className="mt-2.5">
+              {liveSearchMatches.length > 0 ? (
+                <div className="overflow-hidden rounded-xl bg-linen/75">
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-center justify-between border-b border-hairline/80 px-3.5 py-2 text-[11px] font-medium text-stone"
                   >
-                    Metni Temizle
-                  </button>
-                )}
-              </div>
-            </form>
-          </div>
-        )}
-      </div>
+                    <span>{liveSearchMatches.length} ürün eşleşti</span>
+                    <span className="font-mono">
+                      Seç veya Enter ile analiz et
+                    </span>
+                  </div>
+                  <ul className="max-h-64 divide-y divide-hairline/80 overflow-y-auto">
+                    {liveSearchMatches.slice(0, 8).map((product) => (
+                      <li key={product.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleLoadProduct(product, true)}
+                          className="group flex min-h-[44px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-brand-wash/55"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-brand">
+                                {product.brand}
+                              </span>
+                              <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-medium text-stone">
+                                {product.category}
+                              </span>
+                            </div>
+                            <div className="mt-0.5 truncate text-xs font-semibold text-ink group-hover:text-brand sm:text-sm">
+                              {product.name}
+                            </div>
+                          </div>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand"
+                          />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {liveSearchMatches.length > 8 && (
+                    <div className="border-t border-hairline/80 px-3.5 py-2 text-right">
+                      <Link
+                        href="/katalog"
+                        className="text-xs font-semibold text-brand hover:underline"
+                      >
+                        Tüm katalogda görüntüle ({liveSearchMatches.length}) →
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="rounded-xl bg-linen p-3.5 text-xs leading-relaxed text-stone">
+                  <p className="font-semibold text-ink">
+                    &ldquo;{productQuery.trim()}&rdquo; için katalogda eşleşme
+                    bulunamadı.
+                  </p>
+                  <p className="mt-1">
+                    Ürünün arka etiketini fotoğraf çekerek okutabilir veya INCI
+                    listesini doğrudan yapıştırabilirsiniz.
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => cameraInputRef.current?.click()}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-wash lg:min-h-0"
+                    >
+                      <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Fotoğraf Çek</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => galleryInputRef.current?.click()}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0"
+                    >
+                      <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Galeriden Seç</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleOpenPastePanel}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0"
+                    >
+                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>INCI Yapıştır</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
-      {/* Katlanabilir Kişisel Kara Listem */}
-      <div className="mt-5">
+          {/* Tek Tıkla Popüler Ürün Çipleri */}
+          {quickSearchProducts.length > 0 && (
+            <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+              <span className="mr-0.5 shrink-0 text-xs font-medium text-stone">
+                Popüler:
+              </span>
+              {quickSearchProducts.map(({ product, label }) => {
+                const isSelected =
+                  hasResult && activeSource?.productSlug === product.slug;
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleLoadProduct(product, true)}
+                    className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-2.5 lg:py-1 ${
+                      isSelected
+                        ? "bg-brand-wash font-semibold text-brand"
+                        : "bg-linen font-medium text-ink hover:bg-brand-wash hover:text-brand"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* 2. PROFILEBAR (Tek Satır, Hydration-Güvenli) */}
+        <ProfileBar variant="inline" />
+
+        {/* 3. ETİKETİ TARA ŞERİDİ ("Fotoğraf Çek" + "Galeriden Seç") */}
+        <OcrTabPanel
+          ocrRunning={ocrRunning}
+          ocrProgress={ocrProgress}
+          ocrStatusText={ocrStatusText}
+          ocrError={ocrError}
+          cameraInputRef={cameraInputRef}
+          galleryInputRef={galleryInputRef}
+          compact={compact}
+        />
+
+        {/* 4. INCI YAPIŞTIR (İkincil Açılır Alan + Fotoğraf Sonrası Metin Onayı) */}
+        <div ref={pasteSectionRef}>
+          <button
+            type="button"
+            onClick={() => {
+              setPasteOpen((prev) => {
+                const next = !prev;
+                if (next) {
+                  requestAnimationFrame(() => {
+                    textareaRef.current?.focus();
+                  });
+                }
+                return next;
+              });
+            }}
+            aria-expanded={pasteOpen}
+            aria-controls="inci-paste-panel"
+            className="group flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl bg-linen/70 px-3.5 py-2.5 text-left transition-colors hover:bg-linen"
+          >
+            <div className="flex min-w-0 items-center gap-2.5">
+              <FileText
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-stone transition-colors group-hover:text-brand"
+              />
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-ink group-hover:text-brand sm:text-[13px]">
+                  {pendingOcrFileName
+                    ? "Okunan Etiket Metnini Onayla"
+                    : "INCI Yapıştır"}
+                </span>
+                <span className="ml-2 hidden text-[11px] text-stone sm:inline">
+                  {pendingOcrFileName
+                    ? pendingOcrFileName
+                    : "İçindekiler listesini kopyalayıp yapıştır"}
+                </span>
+              </div>
+            </div>
+
+            <ChevronDown
+              aria-hidden="true"
+              className={`h-4 w-4 shrink-0 text-stone transition-transform duration-150 ${
+                pasteOpen ? "rotate-180 text-ink" : ""
+              }`}
+            />
+          </button>
+
+          {pasteOpen && (
+            <div id="inci-paste-panel" className="mt-2.5">
+              <form onSubmit={handleAnalyzeSubmit} noValidate>
+                {pendingOcrFileName && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mb-2.5 rounded-xl bg-brand-wash px-3.5 py-2.5 text-xs leading-relaxed text-brand"
+                  >
+                    <strong className="font-semibold">
+                      Etiket fotoğrafı okundu ({pendingOcrFileName}).
+                    </strong>{" "}
+                    Metni kontrol edip gerekirse düzelttikten sonra{" "}
+                    <strong className="font-semibold">Analiz Et</strong>{" "}
+                    düğmesine basın.
+                  </div>
+                )}
+
+                <label htmlFor="inci-textarea" className="sr-only">
+                  İçindekiler (INCI) metni
+                </label>
+
+                <textarea
+                  id="inci-textarea"
+                  ref={textareaRef}
+                  rows={compact ? 4 : 4}
+                  value={inciInput}
+                  onChange={(e) => handleTextareaChange(e.target.value)}
+                  aria-invalid={Boolean(inputError)}
+                  aria-describedby={
+                    inputError ? "inci-textarea-error" : "inci-textarea-hint"
+                  }
+                  placeholder="Ürün arkasındaki İçindekiler (INCI) listesini buraya yapıştırın — örn: Aqua, Glycerin, Niacinamide, Panthenol, Phenoxyethanol..."
+                  className="w-full resize-y rounded-xl border border-field bg-canvas p-3.5 font-mono text-xs leading-relaxed text-ink placeholder:text-stone transition-colors focus:border-brand focus:bg-surface sm:text-[13px]"
+                />
+
+                {inputError ? (
+                  <p
+                    id="inci-textarea-error"
+                    role="alert"
+                    className="mt-2 border-l-2 border-caution py-0.5 pl-3 text-xs font-medium leading-relaxed text-caution"
+                  >
+                    {inputError}
+                  </p>
+                ) : hasUnsavedEdit ? (
+                  <p
+                    id="inci-textarea-hint"
+                    role="status"
+                    className="mt-2 text-xs font-medium leading-relaxed text-brand"
+                  >
+                    Etiket metni değişti — yeni skoru hesaplamak için{" "}
+                    <strong>Analiz Et</strong> düğmesine basın.
+                  </p>
+                ) : (
+                  <p
+                    id="inci-textarea-hint"
+                    className="mt-2 text-xs leading-relaxed text-stone"
+                  >
+                    Virgül veya satır sonuyla ayrılmış INCI ya da Türkçe bileşen
+                    adlarını yapıştırabilirsiniz.
+                  </p>
+                )}
+
+                {/* Hızlı Yapıştırma Örnekleri */}
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="mr-0.5 text-xs font-medium text-stone">
+                    Hazır formül:
+                  </span>
+                  {PASTE_PRESETS.map((preset) => {
+                    const isSelected =
+                      hasResult && activeSource?.exampleId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectPastePreset(preset)}
+                        className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-3 py-1.5 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:px-2.5 lg:py-1 ${
+                          isSelected
+                            ? "bg-brand-wash font-semibold text-brand"
+                            : "bg-linen font-medium text-ink hover:bg-brand-wash hover:text-brand"
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Birincil "Analiz Et →" CTA (yalnızca yapıştırma ve fotoğraf sonrası metin onayı akışında) */}
+                <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="submit"
+                    disabled={ocrRunning}
+                    className={`group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-surface shadow-brand-cta transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-45 ${
+                      compact
+                        ? "flex-1"
+                        : "flex-1 sm:flex-initial sm:min-w-[200px]"
+                    }`}
+                  >
+                    <span>Analiz Et</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {inciInput.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleClearText}
+                      className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-linen px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand"
+                    >
+                      Metni Temizle
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+          )}
+        </div>
+
+        {/* 5. KİŞİSEL KARA LİSTE */}
         <BlacklistManager
           embedded
           surface="white"
           onChange={handleBlacklistChange}
         />
+
+        {/* GÜVEN SATIRI (Tarayıcıda canlı OCR ağ doğrulaması sonrası) */}
+        <p
+          data-testid="hero-trust-line"
+          className="flex items-center gap-2 border-t border-hairline pt-3 text-xs font-medium text-stone"
+        >
+          <ShieldCheck
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 text-brand"
+          />
+          <span>Üyeliksiz · Reklamsız · Fotoğrafın cihazından çıkmaz</span>
+        </p>
       </div>
-    </div>
+    </Card>
   );
 
   return (
     <div ref={pageTopRef} className="scroll-mt-20">
+      {/* Tekil gizli OCR dosya girişleri (Kamera capture + Galeri) */}
+      <input
+        ref={cameraInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={handlePhotoSelect}
+        className="hidden"
+        aria-label="Kameradan etiket fotoğrafı çek"
+      />
+      <input
+        ref={galleryInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handlePhotoSelect}
+        className="hidden"
+        aria-label="Galeriden etiket fotoğrafı seç"
+      />
+
       {!hasResult ? (
         <>
           {/* ============================================================== */}
@@ -1180,11 +1239,11 @@ export default function AnalyzerClient() {
             aria-label="Safİçerik etiket analizi laboratuvarı"
             className="bg-gradient-to-b from-linen/65 via-canvas to-canvas"
           >
-            <div className="mx-auto max-w-[1440px] px-4 pb-14 pt-7 sm:px-6 sm:pb-16 sm:pt-10 lg:px-10 xl:px-12">
+            <PageContainer className="pb-12 pt-4 sm:pb-14 sm:pt-6">
               {notFoundSlug && (
                 <div
                   role="status"
-                  className="mb-6 rounded-xl border border-caution/25 bg-caution-wash/60 px-4 py-3 text-xs leading-relaxed text-ink"
+                  className="mb-5 rounded-xl border border-caution/25 bg-caution-wash/60 px-4 py-3 text-xs leading-relaxed text-ink"
                 >
                   Aradığınız ürün bağlantısı (
                   <code className="font-mono font-semibold text-ink">
@@ -1195,10 +1254,10 @@ export default function AnalyzerClient() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-12">
-                {/* SOL KOLON (7/12): Rozet + Büyük Başlık + Açıklama + 3 Sekmeli Analiz Kartı */}
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8 xl:gap-10">
+                {/* SOL KOLON (7/12): Başlık + Eylem Odaklı Araç Kartı */}
                 <div className="min-w-0 lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-botanical/15 bg-botanical-wash px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+                  <div className="hidden items-center gap-2 rounded-full border border-brand/15 bg-brand-wash px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand sm:inline-flex">
                     <FlaskConical
                       className="h-3.5 w-3.5 shrink-0"
                       aria-hidden="true"
@@ -1206,13 +1265,13 @@ export default function AnalyzerClient() {
                     <span>TÜRKÇE INCI LABORATUVARI</span>
                   </div>
 
-                  <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[46px] lg:leading-[1.08] xl:text-[50px]">
+                  <h1 className="font-display text-2xl font-semibold leading-[1.15] tracking-tight text-ink sm:mt-3 sm:text-4xl lg:text-[40px] lg:leading-[1.08] xl:text-[44px]">
                     Cildinizin{" "}
-                    <span className="text-botanical">dilinden anlayan</span>{" "}
+                    <span className="text-brand">dilinden anlayan</span>{" "}
                     içerik analizi.
                   </h1>
 
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone sm:text-[15px]">
+                  <p className="mt-2 max-w-2xl text-xs leading-relaxed text-stone sm:mt-2.5 sm:text-sm">
                     Kozmetik ürünlerin arkasındaki teknik INCI listelerini kendi
                     cilt profilinize göre sade Türkçeyle çözümleyin; gözenek
                     tıkama, parfüm ve hamilelik hassasiyetlerini şeffafça görün.{" "}
@@ -1221,7 +1280,7 @@ export default function AnalyzerClient() {
                       onClick={() => setInciInfoOpen((prev) => !prev)}
                       aria-expanded={inciInfoOpen}
                       aria-controls="inci-nedir-panel"
-                      className="-my-2.5 inline-flex min-h-[44px] min-w-[44px] items-center gap-1 py-2.5 font-semibold text-botanical underline-offset-4 transition-colors hover:text-botanical-deep hover:underline lg:my-0 lg:min-h-0 lg:min-w-0 lg:py-0"
+                      className="-my-2.5 inline-flex min-h-[44px] min-w-[44px] items-center gap-1 py-2.5 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:my-0 lg:min-h-0 lg:min-w-0 lg:py-0"
                     >
                       <span>(INCI nedir?)</span>
                       <ChevronDown
@@ -1234,9 +1293,9 @@ export default function AnalyzerClient() {
                   </p>
 
                   {inciInfoOpen && (
-                    <div
+                    <Card
                       id="inci-nedir-panel"
-                      className="mt-4 rounded-2xl border border-hairline bg-surface p-4 text-xs leading-relaxed text-stone shadow-[0_8px_24px_-14px_rgba(24,24,22,0.08)] sm:text-sm"
+                      className="mt-3 p-4 text-xs leading-relaxed text-stone sm:text-sm"
                     >
                       <p className="text-ink">
                         <strong className="font-semibold">INCI</strong>{" "}
@@ -1248,19 +1307,19 @@ export default function AnalyzerClient() {
                       <div className="mt-2.5 flex flex-wrap gap-2 font-mono text-xs">
                         <span className="rounded-full bg-linen px-3 py-1 text-ink">
                           Aqua ={" "}
-                          <strong className="font-sans text-botanical">
+                          <strong className="font-sans text-brand">
                             Su
                           </strong>
                         </span>
                         <span className="rounded-full bg-linen px-3 py-1 text-ink">
                           Tocopherol ={" "}
-                          <strong className="font-sans text-botanical">
+                          <strong className="font-sans text-brand">
                             E Vitamini
                           </strong>
                         </span>
                         <span className="rounded-full bg-linen px-3 py-1 text-ink">
                           Butyrospermum Parkii Butter ={" "}
-                          <strong className="font-sans text-botanical">
+                          <strong className="font-sans text-brand">
                             Shea Yağı
                           </strong>
                         </span>
@@ -1276,44 +1335,50 @@ export default function AnalyzerClient() {
                         </strong>{" "}
                         maddeler formülün gerçek karakterini belirler.
                       </p>
-                    </div>
+                    </Card>
                   )}
 
-                  {/* 3 Sekmeli Analiz Kartı */}
-                  <div className="mt-6">{renderAnalyzerCard(false)}</div>
+                  {/* Eylem Odaklı Araç Kartı */}
+                  <div className="mt-3.5 sm:mt-4">{renderAnalyzerCard(false)}</div>
                 </div>
 
-                {/* SAĞ KOLON (5/12): Etkileşimli Formül Halkası + 4 Adımlı "Nasıl Çalışır?" + Canlı İstatistikler */}
-                <div className="min-w-0 space-y-5 lg:col-span-5">
+                {/* SAĞ KOLON (5/12): 3D Ambalaj Vitrini + "Nasıl Çalışır?" + Canlı İstatistikler */}
+                <div className="min-w-0 space-y-4 lg:col-span-5">
                   {/* 1. Etkileşimli 3D Ambalaj Sahnesi (Vitrin Modu) */}
-                  <div className="rounded-2xl border border-hairline bg-surface p-3.5 shadow-[0_14px_38px_-16px_rgba(24,24,22,0.09)] sm:p-4">
+                  <Card className="p-3 sm:p-3.5">
                     <LabHeroIllustration mode="showcase" />
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-hairline/80 px-1 pt-2.5 text-[11px] text-stone">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-hairline/80 px-1 pt-2 text-[11px] text-stone">
                       <span className="font-semibold text-ink">
                         Etkileşimli 3D Ambalaj Vitrini
                       </span>
                       <span className="font-mono">
-                        Monografi için etken kartına tıkla
+                        Monograf için etken kartına tıkla
                       </span>
                     </div>
-                  </div>
+                  </Card>
 
                   {/* 2. Numaralı 4 Adımlı "Nasıl Çalışır?" Görsel Yol Haritası */}
-                  <div className="rounded-2xl border border-hairline bg-surface p-5 shadow-[0_10px_30px_-14px_rgba(24,24,22,0.08)] sm:p-6">
+                  <Card className="p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-display text-xl font-semibold text-ink">
+                      <h2
+                        data-testid="how-it-works-heading"
+                        className="font-display text-lg font-semibold text-ink sm:text-xl"
+                      >
                         Nasıl Çalışır?
                       </h2>
-                      <span className="rounded-full bg-linen px-2.5 py-0.5 font-mono text-[11px] font-medium text-stone">
+                      <span
+                        data-testid="how-it-works-badge"
+                        className="rounded-full bg-linen px-2.5 py-0.5 font-mono text-[11px] font-medium text-stone"
+                      >
                         Üyeliksiz · Reklamsız
                       </span>
                     </div>
 
-                    <ol className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <ol className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {HOW_IT_WORKS_STEPS.map((step) => (
                         <li
                           key={step.num}
-                          className="rounded-xl border border-hairline/80 bg-canvas/85 p-3.5"
+                          className="rounded-xl bg-linen p-3"
                         >
                           <div className="flex items-center gap-2">
                             <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-terracotta-wash font-mono text-[11px] font-semibold text-terracotta-ink">
@@ -1323,47 +1388,47 @@ export default function AnalyzerClient() {
                               {step.title}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-stone">
+                          <p className="mt-1 text-xs leading-relaxed text-stone">
                             {step.description}
                           </p>
                         </li>
                       ))}
                     </ol>
-                  </div>
+                  </Card>
 
                   {/* 3. Gerçek Verilerden Beslenen Canlı İstatistik Kartları */}
                   <div
                     aria-label="Safİçerik veritabanı istatistikleri"
-                    className="grid grid-cols-2 gap-3.5"
+                    className="grid grid-cols-2 gap-3"
                   >
                     {liveStats.map((stat) => {
                       const Icon = stat.icon;
                       return (
-                        <div
+                        <Card
                           key={stat.label}
-                          className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-3.5 shadow-[0_8px_22px_-14px_rgba(24,24,22,0.08)]"
+                          className="flex items-center gap-3 px-3.5 py-3"
                         >
                           <span
                             aria-hidden="true"
-                            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${stat.accentClass}`}
+                            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${stat.accentClass}`}
                           >
                             <Icon className="h-4 w-4" />
                           </span>
                           <div className="min-w-0">
-                            <div className="font-mono text-2xl font-semibold leading-none tabular-nums text-ink">
+                            <div className="font-mono text-xl font-semibold leading-none tabular-nums text-ink sm:text-2xl">
                               {stat.value}
                             </div>
                             <div className="mt-1 truncate text-xs font-medium text-stone">
                               {stat.label}
                             </div>
                           </div>
-                        </div>
+                        </Card>
                       );
                     })}
                   </div>
                 </div>
               </div>
-            </div>
+            </PageContainer>
           </section>
 
           {/* ============================================================== */}
@@ -1373,10 +1438,10 @@ export default function AnalyzerClient() {
             aria-label="Popüler kozmetik bileşenleri"
             className="border-y border-hairline bg-linen/70 py-14 sm:py-16"
           >
-            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
+            <PageContainer>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
                     <BookOpen className="h-3 w-3" aria-hidden="true" />
                     <span>İçerik Sözlüğünden Seçkiler</span>
                   </span>
@@ -1392,7 +1457,7 @@ export default function AnalyzerClient() {
 
                 <Link
                   href="/sozluk"
-                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-botanical/40 hover:text-botanical lg:min-h-0"
+                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-brand/40 hover:text-brand lg:min-h-0"
                 >
                   <span>{INGREDIENT_COUNT} Bileşenin Tamamını Gör</span>
                   <ArrowRight
@@ -1409,7 +1474,11 @@ export default function AnalyzerClient() {
                     <Link
                       key={ingredient.slug}
                       href={`/icerik/${ingredient.slug}`}
-                      className="group flex min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(24,24,22,0.08)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-botanical/40 hover:shadow-[0_16px_36px_-14px_rgba(24,24,22,0.14)]"
+                      className={cardClassName({
+                        interactive: true,
+                        className:
+                          "group flex min-w-0 flex-col justify-between p-5",
+                      })}
                     >
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1427,7 +1496,7 @@ export default function AnalyzerClient() {
                           </span>
                         </div>
 
-                        <h3 className="mt-3 font-sans text-[15px] font-semibold leading-snug text-ink transition-colors group-hover:text-botanical">
+                        <h3 className="mt-3 font-sans text-[15px] font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
                           {ingredient.trName}
                         </h3>
                         <p className="mt-0.5 truncate font-mono text-xs text-stone">
@@ -1441,7 +1510,7 @@ export default function AnalyzerClient() {
 
                       <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline/80 pt-3 font-mono text-[11px] text-stone">
                         <span>Komedo: {ingredient.comedogenic}/5</span>
-                        <span className="inline-flex items-center gap-1 font-sans font-semibold text-botanical">
+                        <span className="inline-flex items-center gap-1 font-sans font-semibold text-brand">
                           <span className="font-mono font-normal text-stone">
                             {productCount} üründe
                           </span>
@@ -1455,7 +1524,7 @@ export default function AnalyzerClient() {
                   );
                 })}
               </div>
-            </div>
+            </PageContainer>
           </section>
 
           {/* ============================================================== */}
@@ -1465,10 +1534,10 @@ export default function AnalyzerClient() {
             aria-label="Popüler ürünleri tek tıkla incele"
             className="bg-canvas py-14 sm:py-16"
           >
-            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
+            <PageContainer>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
                     <FlaskConical className="h-3 w-3" aria-hidden="true" />
                     <span>Katalogdan Anında Çözümle</span>
                   </span>
@@ -1483,7 +1552,7 @@ export default function AnalyzerClient() {
 
                 <Link
                   href="/katalog"
-                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-botanical/40 hover:text-botanical lg:min-h-0"
+                  className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-brand/40 hover:text-brand lg:min-h-0"
                 >
                   <span>{PRODUCT_COUNT} Ürünlük Kataloğu Aç</span>
                   <ArrowRight
@@ -1504,11 +1573,15 @@ export default function AnalyzerClient() {
                       key={product.id}
                       type="button"
                       onClick={() => handleLoadProduct(product, true)}
-                      className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 text-left shadow-[0_8px_24px_-14px_rgba(24,24,22,0.08)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-botanical/45 hover:shadow-[0_16px_36px_-14px_rgba(24,24,22,0.14)] sm:p-6"
+                      className={cardClassName({
+                        interactive: true,
+                        className:
+                          "group flex min-h-[44px] min-w-0 flex-col justify-between p-5 text-left sm:p-6",
+                      })}
                     >
                       <div className="w-full">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-botanical">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                             {product.brand}
                           </span>
                           <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink">
@@ -1516,7 +1589,7 @@ export default function AnalyzerClient() {
                           </span>
                         </div>
 
-                        <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-botanical sm:text-xl">
+                        <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand sm:text-xl">
                           {product.name}
                         </h3>
 
@@ -1528,7 +1601,7 @@ export default function AnalyzerClient() {
                           <span>{product.badge}</span>
                         </div>
 
-                        <div className="mt-4 rounded-xl border border-hairline/75 bg-canvas px-3.5 py-2.5">
+                        <div className="mt-4 rounded-xl bg-linen px-3.5 py-2.5">
                           <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
                             INCI Önizlemesi
                           </span>
@@ -1543,7 +1616,7 @@ export default function AnalyzerClient() {
                         </div>
                       </div>
 
-                      <div className="mt-5 flex w-full items-center justify-between border-t border-hairline/80 pt-3.5 text-xs font-semibold text-botanical">
+                      <div className="mt-5 flex w-full items-center justify-between border-t border-hairline/80 pt-3.5 text-xs font-semibold text-brand">
                         <span className="underline-offset-4 group-hover:underline">
                           Etiketi Anında Analiz Et
                         </span>
@@ -1556,7 +1629,7 @@ export default function AnalyzerClient() {
                   );
                 })}
               </div>
-            </div>
+            </PageContainer>
           </section>
 
           {/* ============================================================== */}
@@ -1564,11 +1637,11 @@ export default function AnalyzerClient() {
           {/* ============================================================== */}
           <section
             aria-label="Safİçerik araçları ve rehberleri"
-            className="border-y border-hairline bg-botanical-wash/45 py-14 sm:py-16"
+            className="border-y border-hairline bg-brand-wash/45 py-14 sm:py-16"
           >
-            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
+            <PageContainer>
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                   <span>Tüm Platform Araçları</span>
                 </span>
@@ -1589,13 +1662,16 @@ export default function AnalyzerClient() {
                     <Link
                       key={tool.href}
                       href={tool.href}
-                      className={`group flex min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(24,24,22,0.08)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-botanical/45 hover:shadow-[0_16px_36px_-14px_rgba(24,24,22,0.14)] sm:p-6 ${tool.spanClass}`}
+                      className={cardClassName({
+                        interactive: true,
+                        className: `group flex min-w-0 flex-col justify-between p-5 sm:p-6 ${tool.spanClass}`,
+                      })}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span
                             aria-hidden="true"
-                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-botanical-wash text-botanical transition-colors group-hover:bg-botanical group-hover:text-surface"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-wash text-brand transition-colors group-hover:bg-brand group-hover:text-surface"
                           >
                             <Icon className="h-5 w-5" />
                           </span>
@@ -1604,7 +1680,7 @@ export default function AnalyzerClient() {
                           </span>
                         </div>
 
-                        <h3 className="mt-4 font-display text-xl font-semibold text-ink transition-colors group-hover:text-botanical">
+                        <h3 className="mt-4 font-display text-xl font-semibold text-ink transition-colors group-hover:text-brand">
                           {tool.title}
                         </h3>
                         <p className="mt-1.5 text-xs leading-relaxed text-stone sm:text-sm">
@@ -1612,7 +1688,7 @@ export default function AnalyzerClient() {
                         </p>
                       </div>
 
-                      <div className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-botanical">
+                      <div className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                         <span className="underline-offset-4 group-hover:underline">
                           Aracı Aç
                         </span>
@@ -1625,28 +1701,29 @@ export default function AnalyzerClient() {
                   );
                 })}
               </div>
-            </div>
+            </PageContainer>
           </section>
         </>
       ) : (
         /* ============================================================== */
-        /* 3. ANALİZ SONRASI EKRAN DURUMU (GENİŞ 1440px MONOGRAF STÜDYO) */
+        /* 3. ANALİZ SONRASI EKRAN DURUMU (MONOGRAF STÜDYO)               */
         /* ============================================================== */
-        <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-10 xl:px-12">
+        <PageContainer className="pb-10 pt-6 sm:pt-8">
           {/* Üst Analiz Durum Çubuğu: Formülü Düzenle & Yeni Analiz */}
-          <section
+          <Card
+            as="section"
             aria-label="Aktif analiz özeti ve hızlı kontroller"
-            className="flex flex-col justify-between gap-4 rounded-2xl border border-hairline bg-surface px-5 py-4 shadow-[0_8px_24px_-14px_rgba(24,24,22,0.08)] sm:flex-row sm:items-center sm:px-6"
+            className="flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row sm:items-center sm:px-6"
           >
             <div className="flex min-w-0 items-center gap-3">
               <span
                 aria-hidden="true"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-botanical-wash text-botanical"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-wash text-brand"
               >
                 <FlaskConical className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
                   Canlı Formül Analizi
                 </span>
                 <h1 className="truncate font-display text-xl font-semibold text-ink sm:text-2xl">
@@ -1661,10 +1738,10 @@ export default function AnalyzerClient() {
                 onClick={handleToggleMobileEditor}
                 aria-expanded={mobileEditorOpen}
                 aria-controls="formula-editor-desk"
-                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors lg:hidden ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors lg:hidden ${
                   mobileEditorOpen
-                    ? "border-botanical bg-botanical text-surface"
-                    : "border-hairline bg-canvas text-botanical hover:border-botanical/40 hover:bg-botanical-wash/60"
+                    ? "bg-brand text-surface"
+                    : "bg-linen text-brand hover:bg-brand-wash"
                 }`}
               >
                 {mobileEditorOpen ? (
@@ -1686,7 +1763,7 @@ export default function AnalyzerClient() {
               <button
                 type="button"
                 onClick={handleFocusDesktopEditor}
-                className="hidden items-center justify-center gap-1.5 rounded-xl border border-hairline bg-canvas px-3.5 py-2 text-xs font-semibold text-botanical transition-colors hover:border-botanical/40 hover:bg-botanical-wash/60 lg:inline-flex"
+                className="hidden items-center justify-center gap-1.5 rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand-wash lg:inline-flex"
               >
                 <PencilLine
                   className="h-3.5 w-3.5 shrink-0"
@@ -1698,7 +1775,7 @@ export default function AnalyzerClient() {
               <button
                 type="button"
                 onClick={handleNewAnalysis}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-botanical px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-botanical-deep lg:min-h-0 lg:min-w-0"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
               >
                 <RotateCcw
                   className="h-3.5 w-3.5 shrink-0"
@@ -1707,14 +1784,21 @@ export default function AnalyzerClient() {
                 <span>Yeni Analiz</span>
               </button>
             </div>
-          </section>
+          </Card>
+
+          {/* Mobil analiz sonrası canlı profil seçici (düzenleyici kapalıyken 1 dokunuşla erişim) */}
+          {!mobileEditorOpen && (
+            <div className="mt-4 lg:hidden">
+              <ProfileBar variant="inline" />
+            </div>
+          )}
 
           {/* 12 Sütunlu Analiz Sonrası Çalışma Alanı (Sol 4 Düzenleme Kartı / Sağ 8 Monograf Rapor) */}
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8 xl:gap-10">
             <section
               id="formula-editor-desk"
               aria-label="Formül düzenleme masası"
-              className={`min-w-0 lg:col-span-4 lg:sticky lg:top-24 ${
+              className={`min-w-0 lg:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] ${
                 mobileEditorOpen ? "block" : "hidden lg:block"
               }`}
             >
@@ -1727,7 +1811,7 @@ export default function AnalyzerClient() {
               className="min-w-0 scroll-mt-20 lg:col-span-8"
             >
               {/* Canlı WebGL 3D Ambalaj Sahnesi (15 Form & Kategori Renk Tonlaması) */}
-              <div className="mb-6 rounded-2xl border border-hairline bg-surface p-4 shadow-[0_12px_32px_-16px_rgba(24,24,22,0.09)] sm:p-5">
+              <Card className="mb-6 p-4 sm:p-5">
                 <LabHeroIllustration
                   mode="analysis"
                   result={analysisResult}
@@ -1735,9 +1819,9 @@ export default function AnalyzerClient() {
                   categoryLabel={activeSource?.categoryLabel}
                   productName={activeSource?.title}
                 />
-              </div>
+              </Card>
 
-              <div className="lg:rounded-2xl lg:border lg:border-hairline lg:bg-surface lg:p-7 lg:shadow-[0_14px_38px_-16px_rgba(24,24,22,0.09)] xl:p-8">
+              <Card className="p-5 sm:p-7 xl:p-8">
                 <ReportCard
                   key={
                     activeSource?.productSlug ??
@@ -1748,7 +1832,7 @@ export default function AnalyzerClient() {
                   sourceTitle={activeSource?.title ?? null}
                   optionalIngredients={parsedAnalysis?.optionalIngredients}
                 />
-              </div>
+              </Card>
 
               <CleanAlternatives
                 currentScore={analysisResult.score}
@@ -1774,7 +1858,7 @@ export default function AnalyzerClient() {
               <button
                 type="button"
                 onClick={handleNewAnalysis}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-botanical underline-offset-4 hover:underline lg:min-h-0"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"
               >
                 <span>Ana Keşif Ekranına Dön</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1788,17 +1872,21 @@ export default function AnalyzerClient() {
                   <Link
                     key={`post-${tool.href}`}
                     href={tool.href}
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-hairline bg-surface px-4 py-3.5 shadow-[0_6px_18px_-12px_rgba(24,24,22,0.08)] transition-colors hover:border-botanical/40"
+                    className={cardClassName({
+                      interactive: true,
+                      className:
+                        "group flex items-center justify-between gap-3 px-4 py-3.5",
+                    })}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         aria-hidden="true"
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-botanical-wash text-botanical"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-wash text-brand"
                       >
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-ink group-hover:text-botanical">
+                        <div className="truncate text-sm font-semibold text-ink group-hover:text-brand">
                           {tool.title}
                         </div>
                         <div className="truncate font-mono text-[11px] text-stone">
@@ -1807,7 +1895,7 @@ export default function AnalyzerClient() {
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-botanical"
+                      className="h-4 w-4 shrink-0 text-stone transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
                       aria-hidden="true"
                     />
                   </Link>
@@ -1815,7 +1903,7 @@ export default function AnalyzerClient() {
               })}
             </div>
           </section>
-        </div>
+        </PageContainer>
       )}
     </div>
   );
