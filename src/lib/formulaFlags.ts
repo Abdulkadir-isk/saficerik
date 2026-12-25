@@ -10,6 +10,13 @@ export const SILICONE_SLUGS: ReadonlySet<string> = new Set([
   "dimethicone",
   "cyclopentasiloxane",
   "dimethicone-crosspolymer",
+  "cyclohexasiloxane",
+  "amodimethicone",
+  "phenyl-trimethicone",
+  "caprylyl-methicone",
+  "trimethylsiloxysilicate",
+  "cetyl-peg-ppg-10-1-dimethicone",
+  "polymethylsilsesquioxane",
 ]);
 
 /**

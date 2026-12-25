@@ -51,6 +51,12 @@ const GUIDE_ITEMS: SubNavItem[] = [
     description: "PAO açık kavanoz, UVA halkası ve sertifika sembolleri",
     matchPrefixes: ["/semboller"],
   },
+  {
+    label: "Metodoloji & Hakkında",
+    href: "/hakkinda",
+    description: "0–100 skorlama kuralları, bilimsel kaynaklar ve gizlilik",
+    matchPrefixes: ["/hakkinda", "/gizlilik", "/kaynaklar"],
+  },
 ];
 
 type DropdownKey = "tools" | "guide" | null;

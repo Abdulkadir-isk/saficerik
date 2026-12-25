@@ -3,6 +3,7 @@ import {
   getSubcategoryBySlug,
 } from "@/lib/categories";
 import {
+  getAllBrands,
   getAllIngredients,
   getAllProducts,
   getAllSymbols,
@@ -429,6 +430,12 @@ if (SITE_STATS.ingredientCount !== ingredients.length) {
 if (SITE_STATS.productCount !== products.length) {
   addError(
     `siteStats.ts: productCount (${SITE_STATS.productCount}) products.json sayısıyla (${products.length}) eşleşmiyor.`
+  );
+}
+const brandCount = getAllBrands().length;
+if (SITE_STATS.brandCount !== brandCount) {
+  addError(
+    `siteStats.ts: brandCount (${SITE_STATS.brandCount}) benzersiz marka sayısıyla (${brandCount}) eşleşmiyor.`
   );
 }
 

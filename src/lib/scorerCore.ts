@@ -84,6 +84,9 @@ export const SULFATE_BLACKLIST_SLUGS = new Set([
   "sodium-lauryl-sulfate",
   "sodium-laureth-sulfate",
   "ammonium-laureth-sulfate",
+  "sodium-coco-sulfate",
+  "ammonium-lauryl-sulfate",
+  "sodium-myreth-sulfate",
 ]);
 
 /**

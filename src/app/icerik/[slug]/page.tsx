@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import Card from "@/components/ui/Card";
@@ -322,6 +322,116 @@ export default async function IngredientDetailPage({
             </div>
           </div>
         </Card>
+
+        {/* 3b. Bilimsel Kaynaklar ve Doğrulama */}
+        {ingredient.sources && ingredient.sources.length > 0 ? (
+          <Card
+            as="section"
+            aria-labelledby="bilimsel-kaynaklar-baslik"
+            className="mt-6 p-5 sm:p-7"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-4">
+              <div className="flex items-start gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-wash text-brand">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
+                    Doğrulanmış Referanslar
+                  </span>
+                  <h2
+                    id="bilimsel-kaynaklar-baslik"
+                    className="mt-0.5 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                  >
+                    Bilimsel Kaynaklar ve Doğrulama
+                  </h2>
+                </div>
+              </div>
+
+              {ingredient.lastReviewed && (
+                <span className="inline-flex items-center rounded-full bg-linen px-3 py-1 font-mono text-xs tabular-nums text-stone">
+                  Son inceleme:{" "}
+                  <time
+                    dateTime={ingredient.lastReviewed}
+                    className="ml-1 font-medium text-ink"
+                  >
+                    {ingredient.lastReviewed}
+                  </time>
+                </span>
+              )}
+            </div>
+
+            <ul className="mt-4 space-y-2.5">
+              {ingredient.sources.map((source, index) => (
+                <li
+                  key={`${source.url ?? source.title}-${index}`}
+                  className="flex flex-col justify-between gap-2 rounded-xl bg-linen px-4 py-3 sm:flex-row sm:items-center sm:gap-4"
+                >
+                  {source.url ? (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-[44px] items-center gap-2 break-words text-sm font-semibold text-ink underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
+                    >
+                      <span>{source.title}</span>
+                      <ExternalLink
+                        className="h-3.5 w-3.5 shrink-0 text-brand transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    <span className="break-words text-sm font-semibold text-ink">
+                      {source.title}
+                    </span>
+                  )}
+
+                  {source.accessedAt && (
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-stone">
+                      Erişim:{" "}
+                      <time dateTime={source.accessedAt}>
+                        {source.accessedAt}
+                      </time>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline/70 pt-3.5">
+              <p className="text-xs text-stone">
+                Kimyasal kimlik ve sınıflandırma kayıtları uluslararası açık
+                veritabanlarıyla doğrulanır.
+              </p>
+              <Link
+                href="/kaynaklar"
+                className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span>Tüm referans otoritelerini incele</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </Card>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs leading-relaxed text-stone">
+            <span>
+              Bu bileşen için bireysel kaynakça doğrulaması devam ediyor —
+            </span>
+            <Link
+              href="/kaynaklar"
+              className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+            >
+              <span>Referans çerçevesini inceleyin</span>
+              <ArrowRight
+                className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        )}
       </article>
 
       {/* 4. Bu Maddeyi İçeren Katalog Ürünleri */}

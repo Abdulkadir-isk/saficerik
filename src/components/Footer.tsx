@@ -11,7 +11,7 @@ export default function Footer() {
       <PageContainer className="py-12 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Sol: Marka Kimliği & Manifesto */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link
               href="/"
               className="group inline-flex min-h-[44px] items-center font-display text-2xl font-semibold tracking-tight text-ink sm:min-h-0"
@@ -32,10 +32,10 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Sağ: 8 Temel Sayfanın Tamamı Doğrudan Açık SEO Bağlantısı Olarak Korunur */}
+          {/* Sağ: Tüm Temel Sayfalar Doğrudan Açık SEO Bağlantısı Olarak Korunur */}
           <nav
             aria-label="Alt bilgi bağlantıları"
-            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-8 lg:col-span-7"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-8 lg:col-span-8 lg:grid-cols-4"
           >
             <div>
               <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
@@ -120,6 +120,38 @@ export default function Footer() {
                     className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
                   >
                     Ambalaj İşaretleri
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+                Şeffaflık
+              </h2>
+              <ul className="mt-2.5 space-y-0.5 text-sm sm:mt-3.5 sm:space-y-2.5">
+                <li>
+                  <Link
+                    href="/hakkinda"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
+                  >
+                    Hakkında &amp; Metodoloji
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/kaynaklar"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
+                  >
+                    Bilimsel Kaynaklar
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/gizlilik"
+                    className="inline-flex min-h-[44px] items-center text-ink underline-offset-4 transition-colors hover:text-brand hover:underline sm:min-h-0"
+                  >
+                    Gizlilik Politikası
                   </Link>
                 </li>
               </ul>

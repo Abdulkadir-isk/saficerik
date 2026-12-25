@@ -17,6 +17,13 @@ const PROFILE_ORDER: SkinProfile[] = [
   "pregnant",
 ];
 
+const HIDDEN_BAR_ROUTES = new Set([
+  "/",
+  "/hakkinda",
+  "/gizlilik",
+  "/kaynaklar",
+]);
+
 export interface ProfileBarProps {
   variant?: "bar" | "inline";
 }
@@ -90,8 +97,8 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
     );
   };
 
-  // Ana sayfada ProfileBar araç kartının içinde (`variant="inline"`) yer alır; üst şeridi yineleme
-  if (variant === "bar" && pathname === "/") {
+  // Ana sayfa (satır içi ProfileBar) ve bilgi/şeffaflık sayfalarında üst profil şeridini gizle
+  if (variant === "bar" && HIDDEN_BAR_ROUTES.has(pathname)) {
     return null;
   }
 
