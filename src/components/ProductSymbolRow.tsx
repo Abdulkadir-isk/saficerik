@@ -4,8 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
-import { getSymbolById } from "@/lib/data";
 import { handleRovingKeyDown } from "@/lib/roving";
+import { getSymbolById } from "@/lib/symbols";
 import type { PackagingSymbol, PackagingSymbolId } from "@/lib/types";
 
 interface ProductSymbolRowProps {

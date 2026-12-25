@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    // Test dosyaları eklenene kadar verify hattının yeşil kalması için; ilk test eklendiğinde kaldırılabilir.
-    passWithNoTests: true,
+    passWithNoTests: false,
+    include: ["src/**/*.test.ts"],
   },
 });

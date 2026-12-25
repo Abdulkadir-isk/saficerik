@@ -1,10 +1,10 @@
 import Link from "next/link";
 import PageContainer from "@/components/ui/PageContainer";
-import { getAllIngredients } from "@/lib/data";
+import { SITE_STATS } from "@/lib/siteStats";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const ingredientCount = getAllIngredients().length;
+  const ingredientCount = SITE_STATS.ingredientCount;
 
   return (
     <footer className="mt-14 border-t border-hairline bg-linen/60 sm:mt-20">

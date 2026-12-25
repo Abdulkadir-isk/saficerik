@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { getProductBySlug } from "@/lib/data";
-import { findProductDupes } from "@/lib/dupes";
+import {
+  findProductDupes,
+  SIMILARITY_STRONG,
+  SIMILARITY_WEAK,
+} from "@/lib/dupes";
 
 describe("findProductDupes", () => {
   it("finds target product case-insensitively with getProductBySlug semantics", () => {
@@ -31,7 +35,7 @@ describe("findProductDupes", () => {
 
     expect(dupes.length).toBeGreaterThan(0);
     for (const match of dupes) {
-      expect(match.similarity).toBeGreaterThanOrEqual(12);
+      expect(match.similarity).toBeGreaterThan(0);
       expect(match.similarity).toBeLessThanOrEqual(98);
       expect(match.categoryBonusApplied).toBe(
         match.product.categorySlug === target.categorySlug
@@ -55,5 +59,58 @@ describe("findProductDupes", () => {
         d.includes("yüksek komedojenik bileşen yer alıyor")
       )
     ).toBe(true);
+  });
+
+  it("removes the artificial 12% similarity floor and exports weak/strong thresholds", () => {
+    expect(SIMILARITY_STRONG).toBe(40);
+    expect(SIMILARITY_WEAK).toBe(20);
+
+    // 1 ortak yüksek ağırlıklı aktif + çok sayıda benzersiz aktif => saf Jaccard %12 altında olmalı
+    const dilutedInci = [
+      "Niacinamide",
+      "Retinal",
+      "Bakuchiol",
+      "Benzoyl Peroxide",
+      "Azelaic Acid",
+      "Copper Tripeptide-1",
+      "Acetyl Hexapeptide-8",
+      "Alpha-Arbutin",
+      "Glutathione",
+      "Glycolic Acid",
+      "Lactic Acid",
+      "Urea",
+      "Zinc Oxide",
+      "Titanium Dioxide",
+      "Hydroxypinacolone Retinoate",
+      "Ascorbyl Glucoside",
+      "Sodium Ascorbyl Phosphate",
+      "Tranexamic-X1",
+      "CustomPeptide-X2",
+      "CustomActive-X3",
+    ].join(", ");
+
+    const dupes = findProductDupes({
+      customInci: dilutedInci,
+      limit: 4,
+    });
+
+    expect(dupes.length).toBeGreaterThan(0);
+    expect(dupes.some((match) => match.similarity < 12)).toBe(true);
+  });
+
+  it("prioritizes same-category candidates exclusively when >= 3 same-category matches exist", () => {
+    const target = getProductBySlug(
+      "la-roche-posay-anthelios-uvmune-400-invisible-fluid-spf50"
+    )!;
+    const dupes = findProductDupes({
+      targetProductSlug: target.slug,
+      limit: 4,
+    });
+
+    expect(dupes.length).toBeGreaterThanOrEqual(3);
+    for (const match of dupes) {
+      expect(match.product.categorySlug).toBe(target.categorySlug);
+      expect(match.categoryBonusApplied).toBe(true);
+    }
   });
 });

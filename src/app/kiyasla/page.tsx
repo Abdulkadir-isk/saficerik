@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import CompareClient from "@/components/CompareClient";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
-import { getAllIngredients, getAllProducts } from "@/lib/data";
+import { getParsedProductInci } from "@/lib/catalog";
+import { getAllProducts } from "@/lib/data";
+import { buildComparePayload } from "@/lib/projections";
 
 export const metadata: Metadata = {
   title: "İki Kozmetik Ürünü Yan Yana Kıyasla (INCI & Skor)",
@@ -42,12 +44,11 @@ function CompareFallback() {
 }
 
 export default function KiyaslaPage() {
-  const products = getAllProducts();
-  const ingredients = getAllIngredients();
+  const payload = buildComparePayload(getAllProducts(), getParsedProductInci);
 
   return (
     <Suspense fallback={<CompareFallback />}>
-      <CompareClient products={products} ingredients={ingredients} />
+      <CompareClient payload={payload} />
     </Suspense>
   );
 }

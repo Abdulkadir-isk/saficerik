@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import DictionaryBrowser from "@/components/DictionaryBrowser";
 import { getIngredientProductCounts } from "@/lib/catalog";
 import { getAllIngredients } from "@/lib/data";
+import { buildDictionaryPayload } from "@/lib/projections";
 
 const ingredientCount = getAllIngredients().length;
 
@@ -14,12 +15,12 @@ export const metadata: Metadata = {
 };
 
 export default function SozlukPage() {
-  const ingredients = getAllIngredients();
+  const payload = buildDictionaryPayload(getAllIngredients());
   const productCounts = getIngredientProductCounts();
 
   return (
     <DictionaryBrowser
-      ingredients={ingredients}
+      payload={payload}
       productCounts={productCounts}
     />
   );

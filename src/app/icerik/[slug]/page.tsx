@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import ProductSymbolRow from "@/components/ProductSymbolRow";
+import ProductCard from "@/components/ProductCard";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
 import { getProductsByIngredient } from "@/lib/catalog";
@@ -240,9 +240,8 @@ export default async function IngredientDetailPage({
               >
                 {[1, 2, 3, 4, 5].map((step) => {
                   const filled = step <= ingredient.comedogenic;
-                  const fillClass = !filled
-                    ? "bg-linen"
-                    : ingredient.comedogenic >= 4
+                  const toneClass =
+                    ingredient.comedogenic >= 4
                       ? "bg-risk"
                       : ingredient.comedogenic === 3
                         ? "bg-caution"
@@ -251,7 +250,11 @@ export default async function IngredientDetailPage({
                   return (
                     <span
                       key={step}
-                      className={`h-1.5 w-4 rounded-full ${fillClass}`}
+                      className={
+                        filled
+                          ? `h-2 w-4 rounded-full ${toneClass}`
+                          : "h-2 w-2 rounded-full border border-field bg-transparent"
+                      }
                       aria-hidden="true"
                     />
                   );
@@ -363,64 +366,12 @@ export default async function IngredientDetailPage({
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
             {relatedProducts.map((product) => (
-              <Card
-                as="article"
-                interactive
+              <ProductCard
                 key={product.id}
-                className="flex min-w-0 flex-col justify-between p-5 sm:p-6"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Link
-                      href={`/marka/${product.brandSlug}`}
-                      className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand underline-offset-4 hover:underline"
-                    >
-                      {product.brand}
-                    </Link>
-                    <Link
-                      href={`/kategori/${product.categorySlug}`}
-                      className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-brand-wash hover:text-brand"
-                    >
-                      {product.category}
-                    </Link>
-                  </div>
-
-                  <h3 className="mt-2 font-serif text-xl font-medium leading-snug text-ink">
-                    {product.name}
-                  </h3>
-
-                  <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-stone">
-                    <span
-                      aria-hidden="true"
-                      className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
-                    />
-                    <span>{product.badge}</span>
-                  </p>
-
-                  <ProductSymbolRow symbols={product.symbols} />
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-2">
-                  <Link
-                    href={`/kiyasla?a=${product.slug}`}
-                    aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
-                  >
-                    Kıyasla
-                  </Link>
-                  <Link
-                    href={`/?product=${product.slug}`}
-                    aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
-                  >
-                    <span>Etiketi Çözümle</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </Card>
+                product={product}
+                showInciPreview={false}
+                headingAs="h3"
+              />
             ))}
           </div>
         )}

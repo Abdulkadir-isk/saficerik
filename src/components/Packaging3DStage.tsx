@@ -15,6 +15,8 @@ import { PACKAGING_THEMES, type PackagingFormId } from "./packaging3d/packagingC
 export interface Packaging3DStageProps {
   form: PackagingFormId;
   className?: string;
+  onReady?: () => void;
+  onError?: () => void;
 }
 
 function isWebGL2Available(): boolean {
@@ -31,10 +33,16 @@ function isWebGL2Available(): boolean {
 export default function Packaging3DStage({
   form,
   className = "",
+  onReady,
+  onError,
 }: Packaging3DStageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [webglFailed, setWebglFailed] = useState<boolean>(false);
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const onReadyRef = useRef(onReady);
+  const onErrorRef = useRef(onError);
+  onReadyRef.current = onReady;
+  onErrorRef.current = onError;
 
   // Three.js sahne referansları — form değişince renderer yeniden kurulmaz, yalnızca model & ışık güncellenir
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -58,6 +66,7 @@ export default function Packaging3DStage({
 
     if (!isWebGL2Available()) {
       setWebglFailed(true);
+      onErrorRef.current?.();
       return;
     }
 
@@ -70,6 +79,7 @@ export default function Packaging3DStage({
       });
     } catch {
       setWebglFailed(true);
+      onErrorRef.current?.();
       return;
     }
 
@@ -365,6 +375,7 @@ export default function Packaging3DStage({
       e.preventDefault();
       stopLoop();
       setWebglFailed(true);
+      onErrorRef.current?.();
     };
 
     container.addEventListener("pointerdown", onPointerDown);
@@ -419,6 +430,7 @@ export default function Packaging3DStage({
 
     // İlk kareyi çiz ve animasyonu başlat
     startLoop();
+    onReadyRef.current?.();
 
     return () => {
       disposed = true;

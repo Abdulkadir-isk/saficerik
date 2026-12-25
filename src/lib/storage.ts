@@ -16,6 +16,65 @@ const BLACKLIST_UPDATED_EVENT = "saficerik:blacklist-updated";
 const SHELF_UPDATED_EVENT = "saficerik:shelf-updated";
 const PREFERENCES_UPDATED_EVENT = "saficerik:preferences-updated";
 
+/**
+ * Web `localStorage` ve mobil (ör. MMKV / açılışta hydrate-once önbellek)
+ * ortamları için senkron anahtar-değer depolama arayüzü.
+ */
+export interface StorageAdapter {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+const webLocalStorageAdapter: StorageAdapter = {
+  getItem(key: string): string | null {
+    if (
+      typeof window === "undefined" ||
+      typeof window.localStorage === "undefined"
+    ) {
+      return null;
+    }
+    return window.localStorage.getItem(key);
+  },
+
+  setItem(key: string, value: string): void {
+    if (
+      typeof window === "undefined" ||
+      typeof window.localStorage === "undefined"
+    ) {
+      return;
+    }
+    window.localStorage.setItem(key, value);
+  },
+
+  removeItem(key: string): void {
+    if (
+      typeof window === "undefined" ||
+      typeof window.localStorage === "undefined"
+    ) {
+      return;
+    }
+    window.localStorage.removeItem(key);
+  },
+};
+
+let activeStorageAdapter: StorageAdapter = webLocalStorageAdapter;
+
+/**
+ * Aktif senkron depolama adaptörünü değiştirir.
+ * `null` geçildiğinde varsayılan web `localStorage` adaptörüne döner.
+ */
+export function setStorageAdapter(adapter: StorageAdapter | null): void {
+  activeStorageAdapter = adapter ?? webLocalStorageAdapter;
+}
+
+/**
+ * Geçerli aktif senkron depolama adaptörünü döndürür.
+ */
+export function getStorageAdapter(): StorageAdapter {
+  return activeStorageAdapter;
+}
+
 export const DEFAULT_USER_PREFERENCES: UserPreferences = {
   profile: "combo",
   fragranceFree: false,
@@ -49,8 +108,12 @@ function isValidSkinProfile(value: unknown): value is SkinProfile {
   );
 }
 
-function isBrowser(): boolean {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+function hasWindowEvents(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.addEventListener === "function" &&
+    typeof window.removeEventListener === "function"
+  );
 }
 
 interface StoreConfig<T> {
@@ -61,12 +124,12 @@ interface StoreConfig<T> {
 }
 
 function createStore<T>({ key, event, parse, defaults }: StoreConfig<T>) {
+  const memoryListeners = new Set<() => void>();
+
   return {
     get(): T {
-      if (!isBrowser()) return defaults();
-
       try {
-        const raw = window.localStorage.getItem(key);
+        const raw = activeStorageAdapter.getItem(key);
         if (!raw) return defaults();
 
         const parsed: unknown = JSON.parse(raw);
@@ -77,18 +140,39 @@ function createStore<T>({ key, event, parse, defaults }: StoreConfig<T>) {
     },
 
     save(value: T): void {
-      if (!isBrowser()) return;
-
       try {
-        window.localStorage.setItem(key, JSON.stringify(value));
-        window.dispatchEvent(new CustomEvent(event));
+        activeStorageAdapter.setItem(key, JSON.stringify(value));
       } catch {
         // Gizli sekme veya kota sınırında sessizce devam et
+        return;
+      }
+
+      if (
+        typeof window !== "undefined" &&
+        typeof window.dispatchEvent === "function" &&
+        typeof CustomEvent === "function"
+      ) {
+        try {
+          window.dispatchEvent(new CustomEvent(event));
+        } catch {
+          // Ortam CustomEvent desteklemiyorsa bellek dinleyicileri bildirilir
+        }
+      }
+
+      for (const listener of memoryListeners) {
+        listener();
       }
     },
 
     subscribe(onChange: () => void): () => void {
-      if (!isBrowser()) return () => {};
+      const canUseWindow = hasWindowEvents();
+
+      if (!canUseWindow) {
+        memoryListeners.add(onChange);
+        return () => {
+          memoryListeners.delete(onChange);
+        };
+      }
 
       const handleStorage = (storageEvent: StorageEvent) => {
         if (storageEvent.key === key || storageEvent.key === null) {
@@ -137,7 +221,9 @@ function parseBlacklistEntries(parsed: unknown): BlacklistEntry[] {
           id: entry.id,
           label: entry.label,
           slug: typeof entry.slug === "string" ? entry.slug : undefined,
-          terms: entry.terms.filter((t: unknown): t is string => typeof t === "string"),
+          terms: entry.terms.filter(
+            (t: unknown): t is string => typeof t === "string"
+          ),
           ...(matcher ? { matcher } : {}),
         };
       }
@@ -250,14 +336,14 @@ const shelfStore = createStore<ShelfProductEntry[]>({
 });
 
 /**
- * localStorage üzerinden kişisel kara listeyi güvenli (try/catch korumalı) okur.
+ * Aktif depolama adaptörü üzerinden kişisel kara listeyi güvenli okur.
  */
 export function getStoredBlacklist(): BlacklistEntry[] {
   return blacklistStore.get();
 }
 
 /**
- * Kişisel kara listeyi localStorage içine kaydeder ve dinleyen bileşenleri bilgilendirir.
+ * Kişisel kara listeyi aktif depolama adaptörüne kaydeder ve dinleyicileri bilgilendirir.
  */
 export function saveStoredBlacklist(entries: BlacklistEntry[]): void {
   blacklistStore.save(entries);
@@ -271,14 +357,14 @@ export function subscribeBlacklist(onChange: () => void): () => void {
 }
 
 /**
- * localStorage üzerinden kullanıcının cilt profili ve parfümsüz tercihlerini güvenli okur.
+ * Aktif depolama adaptörü üzerinden kullanıcının cilt profili ve parfümsüz tercihlerini okur.
  */
 export function getStoredPreferences(): UserPreferences {
   return preferencesStore.get();
 }
 
 /**
- * Kullanıcının cilt profili ve parfümsüz tercihlerini localStorage içine kaydeder.
+ * Kullanıcının cilt profili ve parfümsüz tercihlerini aktif depolama adaptörüne kaydeder.
  */
 export function saveStoredPreferences(prefs: UserPreferences): void {
   const safePrefs: UserPreferences = {
@@ -291,7 +377,7 @@ export function saveStoredPreferences(prefs: UserPreferences): void {
 }
 
 /**
- * Mevcut tercihlerle kısmi güncellemeyi birleştirip localStorage içine yazar.
+ * Mevcut tercihlerle kısmi güncellemeyi birleştirip kaydeder.
  */
 export function updateStoredPreferences(
   patch: Partial<UserPreferences>
@@ -312,21 +398,21 @@ export function updateStoredPreferences(
 }
 
 /**
- * Cilt profili ve parfümsüz tercihi güncellemelerine (aynı sekme ve diğer sekmeler) abone olur.
+ * Cilt profili ve parfümsüz tercihi güncellemelerine abone olur.
  */
 export function subscribePreferences(onChange: () => void): () => void {
   return preferencesStore.subscribe(onChange);
 }
 
 /**
- * localStorage üzerinden kullanıcının ürün rafı (PAO sayacı) kayıtlarını okur.
+ * Aktif depolama adaptörü üzerinden kullanıcının ürün rafı (PAO sayacı) kayıtlarını okur.
  */
 export function getStoredShelf(): ShelfProductEntry[] {
   return shelfStore.get();
 }
 
 /**
- * Ürün rafı (PAO sayacı) kayıtlarını localStorage içine kaydeder.
+ * Ürün rafı (PAO sayacı) kayıtlarını aktif depolama adaptörüne kaydeder.
  */
 export function saveStoredShelf(items: ShelfProductEntry[]): void {
   shelfStore.save(items);

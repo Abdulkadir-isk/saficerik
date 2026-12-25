@@ -133,4 +133,25 @@ describe("2-level category hierarchy and faceted catalog counts", () => {
     expect(emptyFacets.groups.every((g) => g.count === 0)).toBe(true);
     expect(emptyFacets.brands.every((b) => b.count === 0)).toBe(true);
   });
+
+  it("filters products and facet counts accurately by packaging symbolId", () => {
+    const uvaFacets = computeCatalogFacets(products, {
+      symbolId: "UVA-CIRCLE",
+    });
+
+    expect(uvaFacets.filteredProducts.length).toBeGreaterThan(0);
+    expect(
+      uvaFacets.filteredProducts.every((p) => p.symbols?.includes("uva-circle"))
+    ).toBe(true);
+    expect(uvaFacets.categoryPoolCount).toBe(uvaFacets.filteredProducts.length);
+  });
+
+  it("falls back to the full catalog when an unknown symbolId is provided", () => {
+    const unknownSymbolFacets = computeCatalogFacets(products, {
+      symbolId: "bilinmeyen-sembol",
+    });
+
+    expect(unknownSymbolFacets.filteredProducts).toHaveLength(products.length);
+    expect(unknownSymbolFacets.categoryPoolCount).toBe(products.length);
+  });
 });

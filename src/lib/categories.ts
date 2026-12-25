@@ -1,6 +1,8 @@
 import { getParsedProductInci, getProductFormulaFlags } from "./catalog";
 import type { FormulaFlags } from "./formulaFlags";
-import { normalizeInciKey } from "./parser";
+import { normalizeInciKey } from "./normalize";
+import { createHaystackIndex } from "./searchIndex";
+import { getSymbolById } from "./symbols";
 import type { ParsedIngredientItem, Product } from "./types";
 
 export interface SubcategoryDefinition {
@@ -112,6 +114,7 @@ export interface CatalogFilterState {
   groupSlug?: string;
   subcategorySlug?: string;
   brandSlug?: string;
+  symbolId?: string;
 }
 
 export interface CatalogFacetsResult {
@@ -136,33 +139,28 @@ export function buildCatalogSearchIndex(
     flagsByProductId?: Record<string, FormulaFlags>;
   }
 ): Map<string, string> {
-  const index = new Map<string, string>();
+  return createHaystackIndex(
+    products,
+    (product) => product.id,
+    (product) => {
+      const parsed =
+        options?.parsedByProductId?.get(product.id) ??
+        getParsedProductInci(product);
+      const trTerms = parsed
+        .map((p) =>
+          p.ingredient
+            ? `${p.ingredient.trName} ${p.ingredient.aliases.join(" ")}`
+            : ""
+        )
+        .join(" ");
+      const flags =
+        options?.flagsByProductId?.[product.id] ??
+        getProductFormulaFlags(product);
+      const flagTerms = flags.badges.map((b) => b.label).join(" ");
 
-  for (const product of products) {
-    const parsed =
-      options?.parsedByProductId?.get(product.id) ??
-      getParsedProductInci(product);
-    const trTerms = parsed
-      .map((p) =>
-        p.ingredient
-          ? `${p.ingredient.trName} ${p.ingredient.aliases.join(" ")}`
-          : ""
-      )
-      .join(" ");
-    const flags =
-      options?.flagsByProductId?.[product.id] ??
-      getProductFormulaFlags(product);
-    const flagTerms = flags.badges.map((b) => b.label).join(" ");
-
-    index.set(
-      product.id,
-      normalizeInciKey(
-        `${product.brand} ${product.name} ${product.category} ${product.inci} ${trTerms} ${flagTerms}`
-      )
-    );
-  }
-
-  return index;
+      return `${product.brand} ${product.name} ${product.category} ${product.inci} ${trTerms} ${flagTerms}`;
+    }
+  );
 }
 
 /**
@@ -192,6 +190,10 @@ export function computeCatalogFacets(
   const rawBrand = filters.brandSlug?.trim().toLowerCase() ?? "all";
   const effectiveBrandSlug = rawBrand || "all";
 
+  const rawSymbol = filters.symbolId?.trim().toLowerCase() ?? "";
+  const validSymbol = rawSymbol ? getSymbolById(rawSymbol) : undefined;
+  const effectiveSymbolId = validSymbol ? validSymbol.id.toLowerCase() : "";
+
   const resolvedSearchIndex =
     normalizedQuery && !searchIndex
       ? buildCatalogSearchIndex(products)
@@ -201,6 +203,15 @@ export function computeCatalogFacets(
     if (!normalizedQuery) return true;
     const haystack = resolvedSearchIndex?.get(product.id) ?? "";
     return haystack.includes(normalizedQuery);
+  };
+
+  const matchesSymbol = (product: Product): boolean => {
+    if (!effectiveSymbolId) return true;
+    return Boolean(
+      product.symbols?.some(
+        (sym) => sym.toLowerCase() === effectiveSymbolId
+      )
+    );
   };
 
   const matchesCategory = (product: Product): boolean => {
@@ -217,7 +228,7 @@ export function computeCatalogFacets(
   let categoryPoolCount = 0;
 
   for (const product of products) {
-    if (!matchesSearch(product)) continue;
+    if (!matchesSearch(product) || !matchesSymbol(product)) continue;
     if (
       effectiveBrandSlug !== "all" &&
       product.brandSlug.toLowerCase() !== effectiveBrandSlug
@@ -262,7 +273,13 @@ export function computeCatalogFacets(
   const filteredProducts: Product[] = [];
 
   for (const product of products) {
-    if (!matchesSearch(product) || !matchesCategory(product)) continue;
+    if (
+      !matchesSearch(product) ||
+      !matchesSymbol(product) ||
+      !matchesCategory(product)
+    ) {
+      continue;
+    }
 
     const brandEntry = brandMap.get(product.brandSlug.toLowerCase());
     if (brandEntry) {

@@ -1,21 +1,18 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useState } from "react";
 import { ChevronDown, Plus, Trash2, X } from "lucide-react";
-import { getAllIngredients } from "@/lib/data";
-import { normalizeInciKey } from "@/lib/parser";
-import {
-  getStoredBlacklist,
-  QUICK_BLACKLIST_PRESETS,
-  saveStoredBlacklist,
-  subscribeBlacklist,
-} from "@/lib/storage";
+import { useBlacklist } from "@/hooks/useStoredCollection";
+import { normalizeInciKey } from "@/lib/normalize";
+import type { BlacklistIngredientOption } from "@/lib/projections";
+import { QUICK_BLACKLIST_PRESETS, saveStoredBlacklist } from "@/lib/storage";
 import type { BlacklistEntry } from "@/lib/types";
 
 interface BlacklistManagerProps {
   defaultOpen?: boolean;
   embedded?: boolean;
   surface?: "linen" | "white";
+  ingredientOptions?: BlacklistIngredientOption[];
   onChange?: (entries: BlacklistEntry[]) => void;
 }
 
@@ -23,10 +20,11 @@ export default function BlacklistManager({
   defaultOpen = false,
   embedded = false,
   surface = "linen",
+  ingredientOptions = [],
   onChange,
 }: BlacklistManagerProps) {
   const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
-  const [entries, setEntries] = useState<BlacklistEntry[]>([]);
+  const { blacklist: entries } = useBlacklist(onChange);
   const [customText, setCustomText] = useState<string>("");
   const [duplicateNotice, setDuplicateNotice] = useState<string | null>(null);
   const [clearedBackup, setClearedBackup] = useState<BlacklistEntry[] | null>(
@@ -34,21 +32,7 @@ export default function BlacklistManager({
   );
   const panelId = useId();
 
-  const allIngredients = useMemo(() => getAllIngredients(), []);
-
-  useEffect(() => {
-    const sync = () => {
-      const latest = getStoredBlacklist();
-      setEntries(latest);
-      onChange?.(latest);
-    };
-
-    sync();
-    return subscribeBlacklist(sync);
-  }, [onChange]);
-
   const updateBlacklist = (next: BlacklistEntry[]) => {
-    setEntries(next);
     saveStoredBlacklist(next);
     onChange?.(next);
   };
@@ -72,12 +56,11 @@ export default function BlacklistManager({
     const norm = normalizeInciKey(raw);
     if (!norm) return;
 
-    const matchedIng = allIngredients.find(
+    const matchedIng = ingredientOptions.find(
       (ing) =>
         normalizeInciKey(ing.trName) === norm ||
         normalizeInciKey(ing.trName.split("(")[0].trim()) === norm ||
-        normalizeInciKey(ing.inci) === norm ||
-        ing.aliases.some((a) => normalizeInciKey(a) === norm)
+        normalizeInciKey(ing.inci) === norm
     );
 
     const newId = matchedIng ? `ing-${matchedIng.slug}` : `custom-${norm}`;
@@ -98,7 +81,7 @@ export default function BlacklistManager({
           id: newId,
           label: matchedIng.trName.split("(")[0].trim(),
           slug: matchedIng.slug,
-          terms: [matchedIng.inci, matchedIng.trName, ...matchedIng.aliases],
+          terms: [matchedIng.inci, matchedIng.trName],
         }
       : {
           id: newId,
@@ -263,7 +246,7 @@ export default function BlacklistManager({
                 className={`min-h-[44px] w-full rounded-xl ${chipSurfaceClass} px-3 py-2 text-xs text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:bg-surface focus:ring-brand lg:min-h-0`}
               />
               <datalist id="blacklist-ingredient-suggestions">
-                {allIngredients.map((ing) => (
+                {ingredientOptions.map((ing) => (
                   <option key={ing.slug} value={ing.trName} label={ing.inci} />
                 ))}
               </datalist>

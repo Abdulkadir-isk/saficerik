@@ -8,9 +8,16 @@ import {
   getAllSymbols,
   getClashRules,
 } from "@/lib/data";
+import {
+  ACNE_PORE_SLUGS,
+  ANTI_AGING_SLUGS,
+  BRIGHTENING_SLUGS,
+  HYDRATION_BARRIER_SLUGS,
+} from "@/lib/dictionaryBenefits";
 import { IGNORED_BASE_SLUGS } from "@/lib/dupes";
 import { SILICONE_SLUGS, SULFATE_SLUGS } from "@/lib/formulaFlags";
 import { normalizeInciKey, parseInci } from "@/lib/parser";
+import { PAIR_DAY_NIGHT_PLANS } from "@/lib/routinePlans";
 import {
   COMBO_SYNERGY_SLUGS,
   DRY_SENSITIVE_SYNERGY_SLUGS,
@@ -19,9 +26,11 @@ import {
   STRONG_ACTIVES_FOR_SENSITIVE,
   SULFATE_BLACKLIST_SLUGS,
 } from "@/lib/scorer";
+import { SITE_STATS } from "@/lib/siteStats";
 import { ROUTINE_ACTIVES } from "@/lib/types";
 
 const VALID_RISK_LEVELS = new Set(["low", "med", "high"]);
+const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 const errors: string[] = [];
 
@@ -31,6 +40,27 @@ function addError(message: string): void {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+function isValidIsoDate(value: unknown): boolean {
+  if (typeof value !== "string" || !ISO_DATE_REGEX.test(value)) {
+    return false;
+  }
+  const timestamp = Date.parse(`${value}T00:00:00Z`);
+  if (!Number.isFinite(timestamp)) {
+    return false;
+  }
+  return new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+function isValidHttpUrl(value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
 }
 
 const ingredients = getAllIngredients();
@@ -123,6 +153,45 @@ for (const ing of ingredients) {
     );
   }
 
+  if (ing.lastReviewed !== undefined && !isValidIsoDate(ing.lastReviewed)) {
+    addError(
+      `inci-db [${label}]: geçersiz lastReviewed tarihi "${String(ing.lastReviewed)}" (beklenen: YYYY-MM-DD).`
+    );
+  }
+
+  if (ing.sources !== undefined) {
+    if (!Array.isArray(ing.sources)) {
+      addError(`inci-db [${label}]: "sources" dizi olmalı.`);
+    } else {
+      ing.sources.forEach((source, sourceIdx) => {
+        if (!source || typeof source !== "object") {
+          addError(
+            `inci-db [${label}]: sources[${sourceIdx}] nesne olmalı.`
+          );
+          return;
+        }
+        if (!isNonEmptyString(source.title)) {
+          addError(
+            `inci-db [${label}]: sources[${sourceIdx}].title boş olamaz.`
+          );
+        }
+        if (source.url !== undefined && !isValidHttpUrl(source.url)) {
+          addError(
+            `inci-db [${label}]: sources[${sourceIdx}].url geçerli http/https adresi olmalı ("${String(source.url)}").`
+          );
+        }
+        if (
+          source.accessedAt !== undefined &&
+          !isValidIsoDate(source.accessedAt)
+        ) {
+          addError(
+            `inci-db [${label}]: sources[${sourceIdx}].accessedAt geçerli YYYY-MM-DD tarihi olmalı ("${String(source.accessedAt)}").`
+          );
+        }
+      });
+    }
+  }
+
   if (isNonEmptyString(ing.slug)) {
     if (isNonEmptyString(ing.inci)) {
       registerKey(ing.inci, ing.slug, "inci");
@@ -161,6 +230,10 @@ const hardcodedSlugGroups: Array<[string, Iterable<string>]> = [
   ["dupes.ts IGNORED_BASE_SLUGS", IGNORED_BASE_SLUGS],
   ["formulaFlags.ts SILICONE_SLUGS", SILICONE_SLUGS],
   ["formulaFlags.ts SULFATE_SLUGS", SULFATE_SLUGS],
+  ["dictionary-benefit-slugs.json acnePore", ACNE_PORE_SLUGS],
+  ["dictionary-benefit-slugs.json hydrationBarrier", HYDRATION_BARRIER_SLUGS],
+  ["dictionary-benefit-slugs.json brightening", BRIGHTENING_SLUGS],
+  ["dictionary-benefit-slugs.json antiAging", ANTI_AGING_SLUGS],
 ];
 
 for (const [groupName, slugs] of hardcodedSlugGroups) {
@@ -323,7 +396,43 @@ if (seenPairs.size !== expectedPairCount) {
   }
 }
 
-// 6. Bilgi: hiçbir üründe geçmeyen madde sayısı
+// 5b. routine-plans.json kontrolleri
+for (const [planKey, plan] of Object.entries(PAIR_DAY_NIGHT_PLANS)) {
+  if (
+    !isNonEmptyString(plan.strategy) ||
+    !isNonEmptyString(plan.morning) ||
+    !isNonEmptyString(plan.evening)
+  ) {
+    addError(`routine-plans.json [${planKey}]: strategy, morning ve evening boş olamaz.`);
+  }
+}
+for (let i = 0; i < ROUTINE_ACTIVES.length; i += 1) {
+  for (let j = i + 1; j < ROUTINE_ACTIVES.length; j += 1) {
+    const canonical = [
+      normalizeInciKey(ROUTINE_ACTIVES[i]),
+      normalizeInciKey(ROUTINE_ACTIVES[j]),
+    ]
+      .sort()
+      .join("::");
+    if (!PAIR_DAY_NIGHT_PLANS[canonical]) {
+      addError(`routine-plans.json: "${canonical}" çifti için sabah/akşam planı eksik.`);
+    }
+  }
+}
+
+// 6. SITE_STATS senkronizasyon kontrolü
+if (SITE_STATS.ingredientCount !== ingredients.length) {
+  addError(
+    `siteStats.ts: ingredientCount (${SITE_STATS.ingredientCount}) inci-db.json sayısıyla (${ingredients.length}) eşleşmiyor.`
+  );
+}
+if (SITE_STATS.productCount !== products.length) {
+  addError(
+    `siteStats.ts: productCount (${SITE_STATS.productCount}) products.json sayısıyla (${products.length}) eşleşmiyor.`
+  );
+}
+
+// 7. Bilgi: hiçbir üründe geçmeyen madde sayısı
 const unusedIngredients = ingredients.filter(
   (ing) => !usedIngredientSlugs.has(ing.slug)
 );

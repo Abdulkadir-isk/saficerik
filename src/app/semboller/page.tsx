@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
-import { getAllSymbols } from "@/lib/data";
+import { getAllProducts, getAllSymbols } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: {
@@ -20,6 +20,14 @@ export const metadata: Metadata = {
 
 export default function SembollerPage() {
   const symbols = getAllSymbols();
+  const products = getAllProducts();
+  const productCountBySymbol = new Map<string, number>();
+
+  for (const product of products) {
+    for (const symId of product.symbols ?? []) {
+      productCountBySymbol.set(symId, (productCountBySymbol.get(symId) ?? 0) + 1);
+    }
+  }
 
   return (
     <PageContainer className="pb-8 pt-8 sm:pt-12">
@@ -59,7 +67,10 @@ export default function SembollerPage() {
         aria-label="Kozmetik ambalaj sembolleri listesi"
         className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
       >
-        {symbols.map((symbol) => (
+        {symbols.map((symbol) => {
+          const matchingProductCount = productCountBySymbol.get(symbol.id) ?? 0;
+
+          return (
           <Card
             as="article"
             key={symbol.id}
@@ -100,17 +111,42 @@ export default function SembollerPage() {
               </div>
             </div>
 
-            {/* Ne yapmalısınız? (Kart içi kenarlıksız bg-linen dolgu) */}
-            <div className="mt-5 rounded-xl bg-linen p-3.5">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
-                Ne yapmalısınız?
-              </span>
-              <p className="mt-1 text-xs leading-relaxed text-stone sm:text-sm">
-                {symbol.whatToDo}
-              </p>
+            <div className="mt-5 space-y-3">
+              {/* Ne yapmalısınız? (Kart içi kenarlıksız bg-linen dolgu) */}
+              <div className="rounded-xl bg-linen p-3.5">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
+                  Ne yapmalısınız?
+                </span>
+                <p className="mt-1 text-xs leading-relaxed text-stone sm:text-sm">
+                  {symbol.whatToDo}
+                </p>
+              </div>
+
+              {/* Katalogda bu sembole sahip görünür ürünlere filtreli bağlantı */}
+              <div className="flex items-center justify-between border-t border-hairline/70 pt-3">
+                {matchingProductCount > 0 ? (
+                  <Link
+                    href={`/katalog?sembol=${symbol.id}`}
+                    className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+                  >
+                    <span>
+                      Katalogda {matchingProductCount} üründe gör
+                    </span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ) : (
+                  <span className="font-mono text-[11px] text-stone">
+                    Katalogda bu işareti taşıyan ürün henüz yok
+                  </span>
+                )}
+              </div>
             </div>
           </Card>
-        ))}
+          );
+        })}
       </section>
 
       {/* 3. Bilgilendirme Kartı */}

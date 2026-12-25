@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
   JetBrains_Mono,
@@ -33,6 +33,13 @@ const jetbrainsMono = JetBrains_Mono({
 const DEFAULT_TITLE = "Safİçerik — Türkçe Kozmetik Etiket ve INCI Analizi";
 const DEFAULT_DESCRIPTION =
   "Kozmetik ürünlerin içindekiler (INCI) listesini cilt tipinize göre analiz edin, etken madde çakışmalarını kontrol edin ve sade Türkçe içerik sözlüğünü keşfedin.";
+
+export const viewport: Viewport = {
+  themeColor: "#F4F7F6",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

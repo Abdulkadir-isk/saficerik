@@ -30,6 +30,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -38,6 +39,27 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# tooling
+# tooling & local artifacts
 .agents/
 .impeccable/
+.claude/
+.cursor/
+.antigravity/
+gemini-context/
+*.saved.html
+*.saved.htm
+indir*.htm
+indir*.html
+* kaydedilmiş*.htm*
+*.bak
+*.orig
+*.zip
+*.7z
+*.rar
+*.tar.gz
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

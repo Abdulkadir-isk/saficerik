@@ -1,0 +1,142 @@
+{
+  "benzoil peroksit::retinol": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Benzoil Peroksit (durulanan temizleyici veya lokal uygulama) → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Nazik temizleyici → Tamamen kuru cilde yalnızca Retinol → Bariyer onarıcı nemlendirici."
+  },
+  "aha::retinol": {
+    "strategy": "Dönüşümlü Akşam Planı",
+    "morning": "Nazik temizleyici → Yatıştırıcı ve onarıcı nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "1. Gece AHA → 2. Gece Retinol → 3. ve 4. Gece yalnızca onarıcı nemlendirici (Skin Cycling)."
+  },
+  "bha::retinol": {
+    "strategy": "Sabah / Akşam veya Dönüşümlü",
+    "morning": "BHA tonik/serum (hassas ciltte atlayın) → Yağsız nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Retinol gecesinde yalnızca Retinol + Bariyer kremi; BHA'yı dilerseniz Retinol sürmediğiniz ayrı bir geceye alın."
+  },
+  "benzoil peroksit::saf c vitamini": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Temiz cilde Saf C Vitamini → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Nazik temizleyici → Benzoil Peroksit (tercihen lokal) → Bariyer destekleyici nemlendirici."
+  },
+  "aha::benzoil peroksit": {
+    "strategy": "Farklı Günlerde Kullanım",
+    "morning": "Nazik temizleyici → Bariyer onarıcı nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Aynı gün üst üste getirmeyin: bir gece AHA, en az bir dinlenme gecesi sonrası diğer gece lokal Benzoil Peroksit ve bol nemlendirici."
+  },
+  "aha::peptitler": {
+    "strategy": "Sabah / Akşam veya Ayrı Gece",
+    "morning": "Temiz cilde Peptit serumu → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "AHA kullanacaksanız o gece yalnızca AHA + Nemlendirici; Peptit serumunu ayrı bir gece veya sabah rutinine saklayın."
+  },
+  "aha::bha": {
+    "strategy": "Dönüşümlü Akşam Planı",
+    "morning": "Nazik temizleyici → Yatıştırıcı nemlendirici → Geniş Spektrumlu SPF 50+ (ertesi sabah güneş koruması şarttır).",
+    "evening": "İki ayrı asit ürününü aynı gece sürmeyin: haftada 1–2 kez farklı gecelerde dönüşümlü olarak tek asit uygulayın."
+  },
+  "retinol::saf c vitamini": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Saf C Vitamini → Hafif nemlendirici → Geniş Spektrumlu SPF 50+ (antioksidan koruma sağlar).",
+    "evening": "Yalnızca Retinol (kuru cilde) → Bariyer onarıcı ve yatıştırıcı krem."
+  },
+  "aha::saf c vitamini": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Saf C Vitamini → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz ve kuru cilde AHA → Yatıştırıcı nemlendirici (asit gecelerinde ekstra bariyer desteği ekleyin)."
+  },
+  "bha::saf c vitamini": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Saf C Vitamini → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilde BHA → Yağsız ve yatıştırıcı nemlendirici; hassas ciltlerde araya dinlenme gecesi koyun."
+  },
+  "benzoil peroksit::bha": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Durulanan formda BHA veya nazik temizleyici → Yağsız nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Sadece sivilceli bölgelere lokal Benzoil Peroksit → Bariyer destekleyici, gözenek tıkamayan nemlendirici."
+  },
+  "bha::peptitler": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Temiz cilde Peptit serumu → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "BHA → Nemlendirici (aynı gece ikisini kullanacaksanız BHA kuruduktan en az 20–30 dakika sonra Peptit sürün)."
+  },
+  "peptitler::saf c vitamini": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Saf C Vitamini → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilde Peptit serumu → Bariyer destekleyici ve besleyici gece kremi."
+  },
+  "benzoil peroksit::peptitler": {
+    "strategy": "Sabah / Akşam Ayrımı",
+    "morning": "Tüm yüze Peptit serumu → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Sivilceli bölgelere lokal Benzoil Peroksit → Yatıştırıcı ve onarıcı nemlendirici."
+  },
+  "niacinamide::retinol": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Niacinamide serum → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilt → Niacinamide serum (birkaç dk bekle) → Retinol → Bariyer onarıcı nemlendirici."
+  },
+  "hyaluronik asit::retinol": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Hafif nemli cilde Hyaluronik Asit → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Hafif nemli cilde Hyaluronik Asit → Tamamen kuruduktan sonra Retinol → Nemlendirici krem."
+  },
+  "peptitler::retinol": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Su bazlı Peptit serumu → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilt → Peptit serumu → Retinol → Besleyici ve bariyer destekleyici krem."
+  },
+  "aha::niacinamide": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Niacinamide serum → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "AHA tonik/serum → pH dengesi için 10–15 dk bekle → Niacinamide serum → Nemlendirici."
+  },
+  "aha::hyaluronik asit": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Hafif nemli cilde Hyaluronik Asit → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "AHA eksfoliasyonu → Birkaç dk emilim molası → Hyaluronik Asit → Yatıştırıcı nemlendirici."
+  },
+  "bha::niacinamide": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Niacinamide serum → Yağsız nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilde BHA → 5–10 dk bekle → Niacinamide serum → Hafif nemlendirici."
+  },
+  "bha::hyaluronik asit": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Hyaluronik Asit → Su bazlı jel nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilde BHA → Hyaluronik Asit → Su bazlı jel nemlendirici."
+  },
+  "niacinamide::saf c vitamini": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Saf C Vitamini → 2–3 dk bekle → Niacinamide serum → Nemlendirici → SPF 50+.",
+    "evening": "Niacinamide serum (tek başına yeterli) → Bariyer destekleyici nemlendirici."
+  },
+  "hyaluronik asit::saf c vitamini": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Temiz cilde Saf C Vitamini → Hyaluronik Asit → Nemlendirici → SPF 50+.",
+    "evening": "Hafif nemli cilde Hyaluronik Asit → Yatıştırıcı nemlendirici."
+  },
+  "hyaluronik asit::niacinamide": {
+    "strategy": "Sabah & Akşam Birlikte",
+    "morning": "Hafif nemli cilde Hyaluronik Asit → Niacinamide → Nemlendirici → SPF 50+.",
+    "evening": "İnceden kalına sırayla Hyaluronik Asit → Niacinamide → Nemlendirici krem."
+  },
+  "benzoil peroksit::niacinamide": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Niacinamide serum → Yağsız nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Temiz cilde Niacinamide serum → Kuruduktan sonra lokal Benzoil Peroksit → Bariyer kremi."
+  },
+  "niacinamide::peptitler": {
+    "strategy": "Sabah & Akşam Birlikte",
+    "morning": "Niacinamide ve Peptit serumu (inceden kalına) → Nemlendirici → SPF 50+.",
+    "evening": "Niacinamide ve Peptit serumu arka arkaya → Onarıcı gece nemlendiricisi."
+  },
+  "benzoil peroksit::hyaluronik asit": {
+    "strategy": "Birlikte Kullanım Sırası",
+    "morning": "Hafif nemli cilde Hyaluronik Asit → Nemlendirici → Geniş Spektrumlu SPF 50+.",
+    "evening": "Hyaluronik Asit ile cildi nemlendirip kurutun → Sivilceli bölgeye lokal Benzoil Peroksit → Nemlendirici."
+  },
+  "hyaluronik asit::peptitler": {
+    "strategy": "Sabah & Akşam Birlikte",
+    "morning": "Hafif nemli cilde Hyaluronik Asit → Peptit serumu → Nemlendirici → SPF 50+.",
+    "evening": "Hyaluronik Asit → Peptit serumu → Besleyici nemlendirici krem."
+  }
+}

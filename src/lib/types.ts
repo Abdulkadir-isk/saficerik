@@ -16,6 +16,12 @@ export type MatchedField = "inci" | "alias" | "trName" | null;
  */
 export type IngredientGroup = "beneficial" | "base" | "caution";
 
+export interface IngredientSource {
+  title: string;
+  url?: string;
+  accessedAt?: string;
+}
+
 export interface Ingredient {
   slug: string;
   inci: string;
@@ -29,6 +35,8 @@ export interface Ingredient {
   fragrance: boolean;
   dryingAlcohol: boolean;
   note: string;
+  sources?: IngredientSource[];
+  lastReviewed?: string;
 }
 
 export type PackagingSymbolId =

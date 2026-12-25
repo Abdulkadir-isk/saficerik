@@ -10,23 +10,15 @@ import { buildAnalysisRingData, type RingSlice } from "./formulaRingUtils";
 
 interface FormulaRingChartProps {
   result: ScoreResult;
-  onScrollToLedger?: () => void;
 }
 
-export default function FormulaRingChart({
-  result,
-  onScrollToLedger,
-}: FormulaRingChartProps) {
+export default function FormulaRingChart({ result }: FormulaRingChartProps) {
   const router = useRouter();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const ringData = useMemo(() => buildAnalysisRingData(result), [result]);
 
   const scrollToLedger = useCallback(() => {
-    if (onScrollToLedger) {
-      onScrollToLedger();
-      return;
-    }
     if (typeof document === "undefined") return;
     const target = document.getElementById("bilesen-cozumlemesi");
     if (!target) return;
@@ -37,7 +29,7 @@ export default function FormulaRingChart({
       behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "start",
     });
-  }, [onScrollToLedger]);
+  }, []);
 
   const { allSlices, ingredientSlices, otherSlice, showPercentages } = ringData;
 
@@ -166,7 +158,7 @@ export default function FormulaRingChart({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="INCI sıra ağırlığına göre etkileşimli dairesel formül dağılım halkası"
+            aria-label={`INCI sıra ağırlığına göre dairesel formül dağılım halkası: ${result.counts.total} toplam bileşen, ilk ${result.counts.core} ANA bileşen, ${result.counts.caution} dikkat gerektiren bileşen`}
             className="h-full w-full overflow-visible"
           >
             {/* Dış Hassas Laboratuvar Ölçüm Halkası */}

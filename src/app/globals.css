@@ -94,3 +94,43 @@
     }
   }
 }
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0e2426 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  nav,
+  button,
+  [role="tablist"],
+  [data-testid="packaging-3d-aspect-box"],
+  [data-testid="profile-bar-inline"],
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  section,
+  article {
+    box-shadow: none !important;
+  }
+
+  #bilesen-cozumlemesi > div > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

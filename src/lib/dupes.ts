@@ -34,9 +34,15 @@ const HIGH_VALUE_CATEGORIES = new Set([
 
 const MEDIUM_VALUE_CATEGORIES = new Set(["Yüzey Aktif", "Yumuşatıcı"]);
 
+/** Güçlü içerik örtüşmesi eşiği (%) */
+export const SIMILARITY_STRONG = 40;
+
+/** Zayıf eşleşme ayrım eşiği (%) — bu değerin altındakiler ayrı soluk bölümde gösterilir */
+export const SIMILARITY_WEAK = 20;
+
 export interface DupeMatch {
   product: Product;
-  /** 12–98 arası saf ağırlıklı Jaccard içerik benzerlik yüzdesi (kategori bonusu hariç) */
+  /** 0–98 arası saf ağırlıklı Jaccard içerik benzerlik yüzdesi (kategori bonusu hariç) */
   similarity: number;
   /** Aynı kategori sıralama bonusunun uygulanıp uygulanmadığı */
   categoryBonusApplied: boolean;
@@ -57,6 +63,8 @@ export interface DupeMatch {
 export interface FindDupesOptions {
   targetProductSlug?: string;
   customInci?: string;
+  /** Belirtilirse aday havuzunu yalnızca bu kategori slug'ı ile sınırlar */
+  categorySlug?: string;
   profile?: SkinProfile;
   fragranceFree?: boolean;
   blacklist?: BlacklistEntry[];
@@ -244,6 +252,7 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
   const {
     targetProductSlug,
     customInci,
+    categorySlug,
     profile = "combo",
     fragranceFree = false,
     blacklist = [],
@@ -270,9 +279,17 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
     return [];
   }
 
-  const candidates = allProducts.filter(
-    (p) => p.slug !== targetProduct?.slug
-  );
+  const normalizedCategoryFilter = categorySlug?.trim().toLowerCase();
+  const candidates = allProducts.filter((p) => {
+    if (p.slug === targetProduct?.slug) return false;
+    if (
+      normalizedCategoryFilter &&
+      p.categorySlug.toLowerCase() !== normalizedCategoryFilter
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   const preliminary: PreliminaryDupe[] = [];
 
@@ -315,9 +332,9 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
     }
 
     const rawRatio = intersectionWeight / unionWeight;
-    const similarity = Math.max(12, Math.min(98, Math.round(rawRatio * 100)));
+    const similarity = Math.min(98, Math.round(rawRatio * 100));
 
-    // Çok düşük alakasız eşleşmeleri (ör. bulaşık deterjanı ile yüz serumu) ele
+    // Çok düşük alakasız eşleşmeleri ele
     if (similarity < 18 && sharedActives.length === 0) {
       continue;
     }
@@ -341,8 +358,17 @@ export function findProductDupes(options: FindDupesOptions): DupeMatch[] {
     });
   }
 
+  // Aynı kategoride >= 3 aday varsa listeyi yalnızca aynı kategoriden kur
+  const sameCategoryCandidates = preliminary.filter(
+    (entry) => entry.categoryBonusApplied
+  );
+  const candidatePool =
+    targetProduct && sameCategoryCandidates.length >= 3
+      ? sameCategoryCandidates
+      : preliminary;
+
   // Skor hesabını yalnızca sıralamada önde gelen limit * 2 aday için çalıştır
-  const topCandidates = preliminary
+  const topCandidates = candidatePool
     .sort((a, b) => b.rankScore - a.rankScore)
     .slice(0, Math.max(0, limit * 2));
 

@@ -5,18 +5,10 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
+import { useUserPreferences } from "@/hooks/useStoredCollection";
 import { handleRovingKeyDown } from "@/lib/roving";
-import {
-  DEFAULT_USER_PREFERENCES,
-  getStoredPreferences,
-  subscribePreferences,
-  updateStoredPreferences,
-} from "@/lib/storage";
-import {
-  SKIN_PROFILE_LABELS,
-  type SkinProfile,
-  type UserPreferences,
-} from "@/lib/types";
+import { updateStoredPreferences } from "@/lib/storage";
+import { SKIN_PROFILE_LABELS, type SkinProfile } from "@/lib/types";
 
 const PROFILE_ORDER: SkinProfile[] = [
   "oily",
@@ -43,17 +35,9 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_USER_PREFERENCES);
+  const { prefs, ready: prefsReady } = useUserPreferences();
   const [isOpen, setIsOpen] = useState<boolean>(false);
-
-  // Hydration-güvenli tercih okuma ve çapraz bileşen / sekme senkronizasyonu
-  useEffect(() => {
-    const sync = () => {
-      setPrefs(getStoredPreferences());
-    };
-    sync();
-    return subscribePreferences(sync);
-  }, []);
+  const [statusAnnouncement, setStatusAnnouncement] = useState<string>("");
 
   // Rota değişince açık paneli kapat
   useEffect(() => {
@@ -89,15 +73,21 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
   }, [isOpen]);
 
   const handleProfileSelect = (nextProfile: SkinProfile) => {
-    const updated = updateStoredPreferences({ profile: nextProfile });
-    setPrefs(updated);
+    updateStoredPreferences({ profile: nextProfile });
+    setStatusAnnouncement(
+      `Cilt profili ${SKIN_PROFILE_LABELS[nextProfile]} olarak güncellendi.`
+    );
   };
 
   const handleFragranceToggle = () => {
     const updated = updateStoredPreferences({
       fragranceFree: !prefs.fragranceFree,
     });
-    setPrefs(updated);
+    setStatusAnnouncement(
+      updated.fragranceFree
+        ? "Parfümsüz tercihi açıldı."
+        : "Parfümsüz tercihi kapatıldı."
+    );
   };
 
   // Ana sayfada ProfileBar araç kartının içinde (`variant="inline"`) yer alır; üst şeridi yineleme
@@ -124,21 +114,33 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
           }`}
         >
           <span>Profil: </span>
-          <strong className="font-semibold text-ink">
-            {SKIN_PROFILE_LABELS[prefs.profile]}
-          </strong>
-          <span aria-hidden="true" className="mx-1 text-stone sm:mx-1.5">
-            ·
-          </span>
-          <span
-            className={
-              prefs.fragranceFree
-                ? "font-semibold text-brand"
-                : "font-medium text-stone"
-            }
-          >
-            {prefs.fragranceFree ? "Parfümsüz Açık" : "Parfümsüz Kapalı"}
-          </span>
+          {prefsReady ? (
+            <>
+              <strong className="font-semibold text-ink">
+                {SKIN_PROFILE_LABELS[prefs.profile]}
+              </strong>
+              <span aria-hidden="true" className="mx-1 text-stone sm:mx-1.5">
+                ·
+              </span>
+              <span
+                className={
+                  prefs.fragranceFree
+                    ? "font-semibold text-brand"
+                    : "font-medium text-stone"
+                }
+              >
+                {prefs.fragranceFree ? "Parfümsüz Açık" : "Parfümsüz Kapalı"}
+              </span>
+            </>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 align-middle">
+              <span
+                aria-hidden="true"
+                className="inline-block h-3.5 w-24 animate-pulse rounded-full bg-hairline/80 motion-reduce:animate-none"
+              />
+              <span className="sr-only">Cilt profili yükleniyor</span>
+            </span>
+          )}
         </p>
       </div>
 
@@ -257,6 +259,9 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
         className="rounded-xl bg-linen px-3 sm:px-3.5"
       >
         {summaryRow}
+        <p role="status" aria-live="polite" className="sr-only">
+          {statusAnnouncement}
+        </p>
         {isOpen && (
           <div
             id={panelId}
@@ -272,12 +277,16 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
   return (
     <section
       aria-label="Cilt profili ve parfümsüz tercihi"
-      className="w-full border-b border-hairline bg-linen/55"
+      data-print-hide="true"
+      className="w-full border-b border-hairline bg-linen/55 print:hidden"
     >
       <div ref={containerRef}>
         <PageContainer>
           {/* Kapalı: tek satır, sabit yükseklik (CLS yok) */}
           {summaryRow}
+          <p role="status" aria-live="polite" className="sr-only">
+            {statusAnnouncement}
+          </p>
 
           {/* Açık: kompakt tek seviye kart panel */}
           {isOpen && (

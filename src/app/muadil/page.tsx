@@ -4,6 +4,7 @@ import DupeFinderClient from "@/components/DupeFinderClient";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
 import { getAllProducts } from "@/lib/data";
+import { toDupeProductSummaries } from "@/lib/projections";
 
 export const metadata: Metadata = {
   title: "Kozmetik Muadil (Dupe) Bulucu — İçerik Benzerlik Analizi",
@@ -42,7 +43,7 @@ function DupeFallback() {
 }
 
 export default function MuadilPage() {
-  const products = getAllProducts();
+  const products = toDupeProductSummaries(getAllProducts());
 
   return (
     <Suspense fallback={<DupeFallback />}>

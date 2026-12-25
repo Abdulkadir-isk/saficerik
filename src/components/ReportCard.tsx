@@ -3,8 +3,9 @@
 import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Printer } from "lucide-react";
 import FormulaRingChart from "@/components/FormulaRingChart";
+import GroupBreakdownBar from "@/components/GroupBreakdownBar";
 import { getScoreTone } from "@/lib/scoreTone";
 import {
   SKIN_PROFILE_LABELS,
@@ -128,7 +129,21 @@ export default function ReportCard({
 
       const scoreRect = scoreEl.getBoundingClientRect();
       const sectionRect = sectionEl.getBoundingClientRect();
-      const shouldShow = scoreRect.bottom <= 72 && sectionRect.bottom > 130;
+      const headerEl = document.querySelector("header");
+      const cssHeaderHeight = Number.parseFloat(
+        window
+          .getComputedStyle(document.documentElement)
+          .getPropertyValue("--header-h")
+      );
+      const headerHeight =
+        headerEl?.getBoundingClientRect().height ||
+        (Number.isFinite(cssHeaderHeight) && cssHeaderHeight > 0
+          ? cssHeaderHeight
+          : 65);
+      const showThreshold = headerHeight + 7;
+      const hideThreshold = headerHeight * 2;
+      const shouldShow =
+        scoreRect.bottom <= showThreshold && sectionRect.bottom > hideThreshold;
 
       setShowStickyBar((prev) => (prev === shouldShow ? prev : shouldShow));
     };
@@ -149,7 +164,7 @@ export default function ReportCard({
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
     };
-  }, [counts.total, items.length, isReliable]);
+  }, [counts.total, items.length, isReliable, filterMode]);
 
   if (counts.total === 0 || items.length === 0) {
     return (
@@ -177,14 +192,6 @@ export default function ReportCard({
         ? `Formülün ana gövdesini oluşturan ilk 5 ANA bileşenden ${counts.coreUnmatched} tanesi sözlükte eşleşmedi (${counts.matched}/${counts.total} bileşen tanımlandı). Yüksek konsantrasyonlu bileşenler doğrulanamadığı için sayısal skor gizlendi.`
         : `Formüldeki bileşenlerin %50'sinden azı (${counts.matched}/${counts.total}, %${matchPct}) sözlükte eşleşti. Yetersiz eşleşme verisiyle yanıltıcı puan üretmemek için sayısal skor gizlendi.`;
 
-  const beneficialPct = Math.round((counts.beneficial / safeTotal) * 100);
-  const basePct = Math.round((counts.base / safeTotal) * 100);
-  const cautionPct = Math.round((counts.caution / safeTotal) * 100);
-
-  const beneficialWidth = (counts.beneficial / safeTotal) * 100;
-  const baseWidth = (counts.base / safeTotal) * 100;
-  const cautionWidth = (counts.caution / safeTotal) * 100;
-
   const filteredItems = items.filter((item) => {
     if (filterMode === "core") return item.isCore;
     if (filterMode === "caution") return item.group === "caution";
@@ -196,7 +203,10 @@ export default function ReportCard({
   return (
     <section ref={sectionRef} aria-label="İçerik Analiz Raporu">
       {/* İnce, Çerçevesiz, Sabit (Sticky) Mobil Özet Çubuğu — Sıfır CLS */}
-      <div className="sticky top-[var(--header-h)] z-30 -mx-5 h-0 overflow-visible sm:-mx-7 lg:hidden">
+      <div
+        data-print-hide="true"
+        className="sticky top-[var(--header-h)] z-30 -mx-5 h-0 overflow-visible sm:-mx-7 lg:hidden print:hidden"
+      >
         <div
           aria-hidden={!showStickyBar}
           className={`border-b border-hairline bg-canvas/95 px-4 py-2.5 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out sm:px-6 ${
@@ -239,21 +249,38 @@ export default function ReportCard({
       <div className="space-y-9">
       {/* 1. Üst Kaynak Satırı & Monograf Skor Başlığı */}
       <div>
-        {sourceTitle && (
-          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline pb-3.5">
-            <div className="min-w-0 text-xs text-stone">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3.5">
+          <div className="min-w-0 text-xs text-stone">
+            {sourceTitle ? (
+              <>
+                <span className="font-semibold uppercase tracking-[0.12em] text-stone">
+                  İncelenen Formül:
+                </span>{" "}
+                <strong className="break-words font-medium text-ink">
+                  {sourceTitle}
+                </strong>
+              </>
+            ) : (
               <span className="font-semibold uppercase tracking-[0.12em] text-stone">
-                İncelenen Formül:
-              </span>{" "}
-              <strong className="break-words font-medium text-ink">
-                {sourceTitle}
-              </strong>
-            </div>
+                İçerik Analiz Raporu
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-stone">
               {counts.matched}/{counts.total} bileşen sözlükte eşleşti
             </span>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              aria-label="İçerik analiz raporunu yazdır veya PDF olarak kaydet"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-linen px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 print:hidden"
+            >
+              <Printer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Raporu Yazdır</span>
+            </button>
           </div>
-        )}
+        </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
           {/* Sol: Büyük JetBrains Mono 0-100 Skor (veya Güvenilir Skor Üretilemedi Durumu) */}
@@ -326,69 +353,15 @@ export default function ReportCard({
               </span>
             </div>
 
-            <div
-              role="img"
-              aria-label={`Madde dağılımı: ${counts.beneficial} faydalı, ${counts.base} baz, ${counts.caution} dikkat`}
-              className="flex h-2.5 w-full overflow-hidden rounded-full bg-linen gap-0.5"
-            >
-              {counts.beneficial > 0 && (
-                <div
-                  className="h-full bg-safe transition-[width] duration-300 ease-out"
-                  style={{ width: `${beneficialWidth}%` }}
-                />
-              )}
-              {counts.base > 0 && (
-                <div
-                  className="h-full bg-stone/45 transition-[width] duration-300 ease-out"
-                  style={{ width: `${baseWidth}%` }}
-                />
-              )}
-              {counts.caution > 0 && (
-                <div
-                  className="h-full bg-caution transition-[width] duration-300 ease-out"
-                  style={{ width: `${cautionWidth}%` }}
-                />
-              )}
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-              <div className="inline-flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-safe"
-                />
-                <span className="text-stone">Faydalı</span>
-                <span className="font-mono font-medium tabular-nums text-ink">
-                  {counts.beneficial} (%{beneficialPct})
-                </span>
-              </div>
-
-              <div className="inline-flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-stone/45"
-                />
-                <span className="text-stone">Baz</span>
-                <span className="font-mono font-medium tabular-nums text-ink">
-                  {counts.base} (%{basePct})
-                </span>
-              </div>
-
-              <div className="inline-flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-caution"
-                />
-                <span className="text-stone">Dikkat</span>
-                <span
-                  className={`font-mono font-medium tabular-nums ${
-                    counts.caution > 0 ? "text-caution" : "text-ink"
-                  }`}
-                >
-                  {counts.caution} (%{cautionPct})
-                </span>
-              </div>
-            </div>
+            <GroupBreakdownBar
+              beneficial={counts.beneficial}
+              base={counts.base}
+              caution={counts.caution}
+              ariaLabel={`Madde dağılımı: ${counts.beneficial} faydalı, ${counts.base} baz, ${counts.caution} dikkat`}
+              showPercentages
+              barHeightClass="h-2.5"
+              legendClassName="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs"
+            />
           </div>
         </div>
 

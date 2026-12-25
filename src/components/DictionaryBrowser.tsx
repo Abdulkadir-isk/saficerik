@@ -6,8 +6,21 @@ import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import Card, { cardClassName } from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
-import { normalizeInciKey } from "@/lib/parser";
-import type { Ingredient } from "@/lib/types";
+import {
+  ACNE_PORE_SLUGS,
+  ANTI_AGING_SLUGS,
+  BRIGHTENING_SLUGS,
+  HYDRATION_BARRIER_SLUGS,
+} from "@/lib/dictionaryBenefits";
+import { normalizeInciKey } from "@/lib/normalize";
+import {
+  unpackDictionaryPayload,
+  type DictionaryIngredientSummary,
+  type DictionaryProjectionPayload,
+} from "@/lib/projections";
+import { createHaystackIndex } from "@/lib/searchIndex";
+
+const PAGE_SIZE = 24;
 
 type BenefitFilterKey =
   | "all"
@@ -33,158 +46,8 @@ const BENEFIT_FILTERS: BenefitFilterOption[] = [
   { key: "caution_allergen", label: "Dikkat / Alerjen" },
 ];
 
-const ACNE_PORE_SLUGS = new Set([
-  "niacinamide",
-  "salicylic-acid",
-  "capryloyl-salicylic-acid",
-  "betaine-salicylate",
-  "azelaic-acid",
-  "potassium-azeloyl-diglycinate",
-  "zinc-pca",
-  "zinc-gluconate",
-  "benzoyl-peroxide",
-  "retinol",
-  "retinal",
-  "hydroxypinacolone-retinoate",
-  "melaleuca-alternifolia-leaf-oil",
-  "glycolic-acid",
-  "lactic-acid",
-  "squalane",
-  "linoleic-acid",
-  "silybum-marianum-fruit-extract",
-  "silymarin",
-  "salix-alba-bark-water",
-  "salix-alba-bark-extract",
-  "centella-asiatica-extract",
-  "asiaticoside",
-  "aloe-barbadensis-leaf-juice",
-]);
-
-const HYDRATION_BARRIER_SLUGS = new Set([
-  "glycerin",
-  "sodium-hyaluronate",
-  "hyaluronic-acid",
-  "hydrolyzed-hyaluronic-acid",
-  "panthenol",
-  "ceramide-np",
-  "ceramide-ap",
-  "ceramide-eop",
-  "cholesterol",
-  "phytosphingosine",
-  "sphingosine",
-  "squalane",
-  "urea",
-  "hydroxyethyl-urea",
-  "beta-glucan",
-  "sodium-carboxymethyl-beta-glucan",
-  "pentylene-glycol",
-  "1-2-hexanediol",
-  "caprylyl-glycol",
-  "propanediol",
-  "butylene-glycol",
-  "butyrospermum-parkii-butter",
-  "petrolatum",
-  "paraffinum-liquidum",
-  "dimethicone",
-  "allantoin",
-  "bisabolol",
-  "chamomilla-recutita-flower-extract",
-  "aloe-barbadensis-leaf-juice",
-  "aloe-barbadensis-leaf-extract",
-  "aloe-barbadensis-leaf-water",
-  "centella-asiatica-extract",
-  "asiaticoside",
-  "madecassoside",
-  "snail-secretion-filtrate",
-  "bifida-ferment-lysate",
-  "saccharomyces-ferment",
-  "vitreoscilla-ferment",
-  "aquaphilus-dolomiae-ferment-filtrate",
-  "lactobacillus-ferment",
-  "cetearyl-alcohol",
-  "cetyl-alcohol",
-  "stearyl-alcohol",
-  "behenyl-alcohol",
-  "myristyl-alcohol",
-  "caprylic-capric-triglyceride",
-  "linoleic-acid",
-  "linolenic-acid",
-  "phospholipids",
-  "betaine",
-  "sodium-pca",
-  "pca",
-  "sodium-lactate",
-  "arginine",
-  "glycine",
-  "alanine",
-  "serine",
-  "proline",
-  "trehalose",
-  "saccharide-isomerate",
-  "biosaccharide-gum-1",
-  "tamarindus-indica-seed-gum",
-]);
-
-const BRIGHTENING_SLUGS = new Set([
-  "niacinamide",
-  "ascorbic-acid",
-  "3-o-ethyl-ascorbic-acid",
-  "sodium-ascorbyl-phosphate",
-  "ascorbyl-glucoside",
-  "alpha-arbutin",
-  "arbutin",
-  "azelaic-acid",
-  "potassium-azeloyl-diglycinate",
-  "glycyrrhiza-glabra-root-extract",
-  "glabridin",
-  "glutathione",
-  "oxidized-glutathione",
-  "glycolic-acid",
-  "lactic-acid",
-  "retinol",
-  "retinal",
-  "hydroxypinacolone-retinoate",
-]);
-
-const ANTI_AGING_SLUGS = new Set([
-  "retinol",
-  "retinal",
-  "retinyl-palmitate",
-  "hydroxypinacolone-retinoate",
-  "bakuchiol",
-  "adenosine",
-  "palmitoyl-tripeptide-1",
-  "palmitoyl-tetrapeptide-7",
-  "acetyl-hexapeptide-8",
-  "copper-tripeptide-1",
-  "acetyl-tetrapeptide-5",
-  "ascorbic-acid",
-  "3-o-ethyl-ascorbic-acid",
-  "sodium-ascorbyl-phosphate",
-  "ascorbyl-glucoside",
-  "niacinamide",
-  "glycolic-acid",
-  "lactic-acid",
-  "tocopherol",
-  "tocopheryl-acetate",
-  "tocopheryl-glucoside",
-  "caffeine",
-  "sodium-hyaluronate",
-  "hyaluronic-acid",
-  "hydrolyzed-hyaluronic-acid",
-  "ceramide-np",
-  "ceramide-ap",
-  "ceramide-eop",
-  "squalane",
-  "bis-ethylhexyloxyphenol-methoxyphenyl-triazine",
-  "ethylhexyl-triazone",
-  "diethylamino-hydroxybenzoyl-hexyl-benzoate",
-  "zinc-oxide",
-  "titanium-dioxide",
-]);
-
 function matchesBenefitFilter(
-  item: Ingredient,
+  item: DictionaryIngredientSummary,
   filter: BenefitFilterKey
 ): boolean {
   if (filter === "all") return true;
@@ -207,7 +70,7 @@ function matchesBenefitFilter(
   return true;
 }
 
-function getGoodForTags(item: Ingredient): {
+function getGoodForTags(item: DictionaryIngredientSummary): {
   tags: string[];
   tone: "positive" | "neutral";
 } {
@@ -294,7 +157,7 @@ function getGoodForTags(item: Ingredient): {
   return { tags: tags.slice(0, 3), tone: "positive" };
 }
 
-function getWatchOutTags(item: Ingredient): {
+function getWatchOutTags(item: DictionaryIngredientSummary): {
   tags: string[];
   hasCaution: boolean;
 } {
@@ -352,29 +215,34 @@ function getWatchOutTags(item: Ingredient): {
 }
 
 interface DictionaryBrowserProps {
-  ingredients: Ingredient[];
+  payload: DictionaryProjectionPayload;
   productCounts: Record<string, number>;
 }
 
 export default function DictionaryBrowser({
-  ingredients,
+  payload,
   productCounts,
 }: DictionaryBrowserProps) {
+  const ingredients = useMemo(
+    () => unpackDictionaryPayload(payload),
+    [payload]
+  );
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [benefitFilter, setBenefitFilter] = useState<BenefitFilterKey>("all");
   const [pregnancySafeOnly, setPregnancySafeOnly] = useState<boolean>(false);
   const [nonComedogenicOnly, setNonComedogenicOnly] = useState<boolean>(false);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
-  const searchIndex = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const item of ingredients) {
-      const combined = normalizeInciKey(
-        `${item.trName} ${item.inci} ${item.aliases.join(" ")} ${item.category}`
-      );
-      map.set(item.slug, combined);
-    }
-    return map;
-  }, [ingredients]);
+  const searchIndex = useMemo(
+    () =>
+      createHaystackIndex(
+        ingredients,
+        (item) => item.slug,
+        (item) =>
+          `${item.trName} ${item.inci} ${item.aliases.join(" ")} ${item.category}`
+      ),
+    [ingredients]
+  );
 
   const benefitCounts = useMemo(() => {
     const counts: Record<BenefitFilterKey, number> = {
@@ -432,6 +300,16 @@ export default function DictionaryBrowser({
     searchIndex,
   ]);
 
+  const visibleIngredients = useMemo(
+    () => filteredIngredients.slice(0, visibleCount),
+    [filteredIngredients, visibleCount]
+  );
+
+  const remainingCount = Math.max(
+    0,
+    filteredIngredients.length - visibleIngredients.length
+  );
+
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
     benefitFilter !== "all" ||
@@ -443,6 +321,7 @@ export default function DictionaryBrowser({
     setBenefitFilter("all");
     setPregnancySafeOnly(false);
     setNonComedogenicOnly(false);
+    setVisibleCount(PAGE_SIZE);
   };
 
   return (
@@ -481,7 +360,10 @@ export default function DictionaryBrowser({
             type="search"
             aria-label="Türkçe ad, INCI kodu veya diğer adıyla ara"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
             placeholder="Türkçe ad, INCI veya diğer adıyla ara (Örn: E Vitamini, Tocopherol, Seramid, BHA)..."
             className="min-h-[44px] w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:ring-brand"
           />
@@ -502,7 +384,10 @@ export default function DictionaryBrowser({
                   role="radio"
                   aria-checked={active}
                   tabIndex={active ? 0 : -1}
-                  onClick={() => setBenefitFilter(opt.key)}
+                  onClick={() => {
+                    setBenefitFilter(opt.key);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
                   className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs transition-colors lg:min-h-0 lg:min-w-0 lg:py-1.5 ${
                     active
                       ? "bg-brand font-semibold text-surface"
@@ -529,7 +414,10 @@ export default function DictionaryBrowser({
             type="button"
             role="switch"
             aria-checked={pregnancySafeOnly}
-            onClick={() => setPregnancySafeOnly((prev) => !prev)}
+            onClick={() => {
+              setPregnancySafeOnly((prev) => !prev);
+              setVisibleCount(PAGE_SIZE);
+            }}
             className="flex min-h-[44px] min-w-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl py-1 text-left"
           >
             <div>
@@ -558,7 +446,10 @@ export default function DictionaryBrowser({
             type="button"
             role="switch"
             aria-checked={nonComedogenicOnly}
-            onClick={() => setNonComedogenicOnly((prev) => !prev)}
+            onClick={() => {
+              setNonComedogenicOnly((prev) => !prev);
+              setVisibleCount(PAGE_SIZE);
+            }}
             className="flex min-h-[44px] min-w-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl py-1 text-left"
           >
             <div>
@@ -589,9 +480,15 @@ export default function DictionaryBrowser({
           <span aria-live="polite">
             Gösterilen madde:{" "}
             <strong className="font-mono font-semibold tabular-nums text-ink">
-              {filteredIngredients.length}
+              {visibleIngredients.length}
             </strong>{" "}
-            / {ingredients.length}
+            /{" "}
+            <strong className="font-mono font-semibold tabular-nums text-ink">
+              {filteredIngredients.length}
+            </strong>
+            {filteredIngredients.length !== ingredients.length && (
+              <span> (toplam {ingredients.length})</span>
+            )}
           </span>
 
           {hasActiveFilters && (
@@ -625,8 +522,9 @@ export default function DictionaryBrowser({
           </button>
         </Card>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
-          {filteredIngredients.map((item) => {
+        <>
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+            {visibleIngredients.map((item) => {
             const goodFor = getGoodForTags(item);
             const watchOut = getWatchOutTags(item);
             const prodCount = productCounts[item.slug] ?? 0;
@@ -673,7 +571,7 @@ export default function DictionaryBrowser({
                   </p>
 
                   <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-stone">
-                    {item.note}
+                    {item.role}
                   </p>
 
                   {/* İyi Geldiği & Dikkat Gerektiren Noktalı Etiketler */}
@@ -748,9 +646,8 @@ export default function DictionaryBrowser({
                     >
                       {[1, 2, 3, 4, 5].map((step) => {
                         const filled = step <= item.comedogenic;
-                        const fillClass = !filled
-                          ? "bg-linen"
-                          : item.comedogenic >= 4
+                        const toneClass =
+                          item.comedogenic >= 4
                             ? "bg-risk"
                             : item.comedogenic === 3
                               ? "bg-caution"
@@ -759,7 +656,11 @@ export default function DictionaryBrowser({
                         return (
                           <span
                             key={step}
-                            className={`h-1.5 w-3.5 rounded-full ${fillClass}`}
+                            className={
+                              filled
+                                ? `h-2 w-3.5 rounded-full ${toneClass}`
+                                : "h-2 w-2 rounded-full border border-field bg-transparent"
+                            }
                             aria-hidden="true"
                           />
                         );
@@ -791,7 +692,29 @@ export default function DictionaryBrowser({
               </Link>
             );
           })}
-        </div>
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="mt-8 flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink shadow-sm transition-colors hover:border-brand/40 hover:bg-brand-wash/40 hover:text-brand"
+              >
+                <span>
+                  Daha fazla göster (+{Math.min(PAGE_SIZE, remainingCount)})
+                </span>
+                <span className="font-mono text-xs font-normal text-stone">
+                  · {remainingCount} kaldı
+                </span>
+              </button>
+              <span className="font-mono text-xs text-stone">
+                {visibleIngredients.length} / {filteredIngredients.length} madde
+                gösteriliyor
+              </span>
+            </div>
+          )}
+        </>
       )}
     </PageContainer>
   );

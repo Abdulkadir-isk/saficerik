@@ -8,16 +8,18 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
-import { findProductDupes } from "@/lib/dupes";
-import { getScoreTone } from "@/lib/scoreTone";
 import {
-  DEFAULT_USER_PREFERENCES,
-  getStoredBlacklist,
-  getStoredPreferences,
-  subscribeBlacklist,
-  subscribePreferences,
-} from "@/lib/storage";
-import type { BlacklistEntry, Product, SkinProfile } from "@/lib/types";
+  useBlacklist,
+  useUserPreferences,
+} from "@/hooks/useStoredCollection";
+import {
+  findProductDupes,
+  SIMILARITY_WEAK,
+  type DupeMatch,
+} from "@/lib/dupes";
+import type { DupeProductSummary } from "@/lib/projections";
+import { getScoreTone } from "@/lib/scoreTone";
+import { SKIN_PROFILE_LABELS } from "@/lib/types";
 
 type InputMode = "catalog" | "custom";
 
@@ -41,7 +43,7 @@ const QUICK_TARGETS = [
 ];
 
 interface DupeFinderClientProps {
-  products: Product[];
+  products: DupeProductSummary[];
 }
 
 export default function DupeFinderClient({ products }: DupeFinderClientProps) {
@@ -66,33 +68,8 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
   const [submittedCustomInci, setSubmittedCustomInci] = useState<string>(
     "Aqua, Glycerin, Alcohol Denat., Niacinamide, Panthenol, Sodium Hyaluronate, Parfum, Linalool, Phenoxyethanol"
   );
-  const [profile, setProfile] = useState<SkinProfile>(
-    DEFAULT_USER_PREFERENCES.profile
-  );
-  const [fragranceFree, setFragranceFree] = useState<boolean>(
-    DEFAULT_USER_PREFERENCES.fragranceFree
-  );
-  const [blacklist, setBlacklist] = useState<BlacklistEntry[]>([]);
-
-  useEffect(() => {
-    const syncBlacklist = () => setBlacklist(getStoredBlacklist());
-    const syncPrefs = () => {
-      const prefs = getStoredPreferences();
-      setProfile(prefs.profile);
-      setFragranceFree(prefs.fragranceFree);
-    };
-
-    syncBlacklist();
-    syncPrefs();
-
-    const unsubBlacklist = subscribeBlacklist(syncBlacklist);
-    const unsubPrefs = subscribePreferences(syncPrefs);
-
-    return () => {
-      unsubBlacklist();
-      unsubPrefs();
-    };
-  }, []);
+  const { profile, fragranceFree, ready: prefsReady } = useUserPreferences();
+  const { blacklist } = useBlacklist();
 
   useEffect(() => {
     if (targetParam) {
@@ -142,6 +119,235 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
     if (customInciDraft.trim()) {
       setSubmittedCustomInci(customInciDraft.trim());
     }
+  };
+
+  const strongMatches = useMemo(
+    () => dupeMatches.filter((m) => m.similarity >= SIMILARITY_WEAK),
+    [dupeMatches]
+  );
+
+  const weakMatches = useMemo(
+    () => dupeMatches.filter((m) => m.similarity < SIMILARITY_WEAK),
+    [dupeMatches]
+  );
+
+  const renderMatchCard = (
+    match: DupeMatch,
+    rankIndex: number,
+    isWeak: boolean
+  ) => {
+    const {
+      product,
+      similarity,
+      categoryBonusApplied,
+      compatibilityScore,
+      isScoreReliable,
+      blacklistMatches,
+      sharedActives,
+      sharedBaseCount,
+      differences,
+    } = match;
+
+    const compatTone = getScoreTone(compatibilityScore);
+    const isDifferentCategory =
+      mode === "catalog" &&
+      !categoryBonusApplied &&
+      product.categorySlug !== selectedTargetProduct.categorySlug;
+    const compareHref =
+      mode === "catalog"
+        ? `/kiyasla?a=${selectedTargetProduct.slug}&b=${product.slug}`
+        : `/kiyasla?a=${product.slug}&auto=1`;
+    const compareLabel =
+      mode === "catalog"
+        ? "Yan Yana Kıyasla"
+        : "Bu muadili katalogdaki bir ürünle kıyasla";
+
+    return (
+      <Card
+        as="article"
+        key={product.id}
+        className={`p-5 sm:p-6 ${isWeak ? "opacity-80" : ""}`}
+      >
+        {/* Üst Satır: Ürün Başlığı & %XX Benzerlik Yatay Çubuğu */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-xs font-semibold text-terracotta-ink">
+                #0{rankIndex + 1} MUADİL
+              </span>
+              <span aria-hidden="true" className="text-stone">
+                ·
+              </span>
+              <Link
+                href={`/marka/${product.brandSlug}`}
+                className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand underline-offset-4 hover:underline"
+              >
+                {product.brand}
+              </Link>
+              <Link
+                href={`/kategori/${product.categorySlug}`}
+                className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-brand-wash hover:text-brand"
+              >
+                {product.category}
+              </Link>
+              {mode === "catalog" && categoryBonusApplied && (
+                <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+                  Aynı kategoriden
+                </span>
+              )}
+              {isDifferentCategory && (
+                <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-stone ring-1 ring-inset ring-hairline">
+                  Farklı kategori: {product.category}
+                </span>
+              )}
+            </div>
+
+            <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-ink">
+              {product.name}
+            </h3>
+            <p className="mt-1 text-xs text-stone">{product.badge}</p>
+          </div>
+
+          {/* Sağ: %XX Benzerlik Yatay Çubuğu + Cilt Uyum Skoru */}
+          <div className="lg:col-span-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div className="flex items-baseline gap-2">
+                <span className="font-mono text-3xl font-semibold tracking-tight tabular-nums text-brand">
+                  %{similarity}
+                </span>
+                <span className="text-xs font-medium text-stone">
+                  İçerik Benzerliği
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {prefsReady && blacklistMatches.length > 0 && (
+                  <span className="rounded-full bg-risk-wash px-2.5 py-0.5 text-[11px] font-semibold text-risk">
+                    Kara Liste: {blacklistMatches.join(", ")}
+                  </span>
+                )}
+
+                {!prefsReady ? (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-5 w-20 animate-pulse rounded-full bg-linen motion-reduce:animate-none"
+                  />
+                ) : isScoreReliable ? (
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold ${compatTone.text}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full ${compatTone.dot}`}
+                    />
+                    <span>Uyum: {compatibilityScore}/100</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-stone"
+                    />
+                    <span>Güvenilir skor üretilemedi</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div
+              role="progressbar"
+              aria-valuenow={similarity}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`Yüzde ${similarity} içerik benzerliği`}
+              className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-linen"
+            >
+              <div
+                className="h-full rounded-full bg-brand transition-[width] duration-300 ease-out"
+                style={{ width: `${Math.min(100, Math.max(4, similarity))}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Orta Satır: Ortak Aktifler & border-l-2 Fark Özetleri */}
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+              Ortak Aktif &amp; Fonksiyonel Maddeler
+            </span>
+
+            {sharedActives.length > 0 ? (
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 lg:gap-1.5">
+                {sharedActives.map((ing) => (
+                  <Link
+                    key={ing.slug}
+                    href={`/icerik/${ing.slug}`}
+                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full bg-safe-wash px-3.5 py-2 text-xs font-medium text-safe transition-colors hover:bg-safe hover:text-surface lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1"
+                  >
+                    <span>{ing.trName.split("(")[0].trim()}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-3 w-3 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </Link>
+                ))}
+                {sharedBaseCount > 0 && (
+                  <span className="ml-1 font-mono text-xs text-stone">
+                    +{sharedBaseCount} yardımcı madde ortak
+                  </span>
+                )}
+              </div>
+            ) : (
+              <p className="mt-2 text-xs text-stone">
+                {sharedBaseCount} fonksiyonel taşıyıcı ve temizleyici bileşen
+                ortak.
+              </p>
+            )}
+          </div>
+
+          <div className="md:col-span-6">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+              Öne Çıkan Farklar
+            </span>
+            <ul className="mt-2.5 space-y-2 border-l-2 border-terracotta/75 py-0.5 pl-4">
+              {differences.map((diff) => (
+                <li key={diff} className="text-xs leading-relaxed text-ink">
+                  {diff}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Alt Satır: Ambalaj Sembolleri + /kiyasla Kısayolu */}
+        <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <ProductSymbolRow symbols={product.symbols} className="mt-0" />
+
+          <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+            <Link
+              href={`/?product=${product.slug}`}
+              aria-label={`${product.brand} ${product.name} etiketini çözümle`}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
+            >
+              Etiketi Çözümle
+            </Link>
+
+            <Link
+              href={compareHref}
+              aria-label={`${product.brand} ${product.name} — ${compareLabel}`}
+              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
+            >
+              <span>{compareLabel}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+      </Card>
+    );
   };
 
   return (
@@ -336,10 +542,41 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
 
       {/* 3. En Yakın İçerik Muadilleri (Tek Seviye Kartlar) */}
       <section aria-label="Bulunan içerik muadilleri" className="mt-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
-          <h2 className="font-serif text-2xl font-medium text-ink">
-            En Yakın İçerik Muadilleri
-          </h2>
+        <div className="flex flex-col gap-2 pb-4 sm:flex-row sm:items-baseline sm:justify-between">
+          <div>
+            <h2 className="font-serif text-2xl font-medium text-ink">
+              En Yakın İçerik Muadilleri
+            </h2>
+            <p aria-live="polite" className="mt-1 text-xs text-stone">
+              Bulunan muadil:{" "}
+              <strong className="font-mono font-semibold tabular-nums text-ink">
+                {dupeMatches.length}
+              </strong>
+              {prefsReady && (
+                <>
+                  <span className="mx-2 text-hairline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>
+                    Profil:{" "}
+                    <strong className="font-semibold text-ink">
+                      {SKIN_PROFILE_LABELS[profile]}
+                    </strong>
+                  </span>
+                  <span className="mx-2 text-hairline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span
+                    className={
+                      fragranceFree ? "font-semibold text-brand" : "text-stone"
+                    }
+                  >
+                    {fragranceFree ? "Parfümsüz Açık" : "Parfümsüz Kapalı"}
+                  </span>
+                </>
+              )}
+            </p>
+          </div>
           <span className="font-mono text-xs text-stone">
             Baz çözücüler (Aqua, Glycerin, Citric Acid) ağırlık dışı tutuldu
           </span>
@@ -366,199 +603,33 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
             )}
           </Card>
         ) : (
-          <div className="space-y-5">
-            {dupeMatches.map((match, index) => {
-              const {
-                product,
-                similarity,
-                compatibilityScore,
-                isScoreReliable,
-                blacklistMatches,
-                sharedActives,
-                sharedBaseCount,
-                differences,
-              } = match;
+          <div className="space-y-6">
+            {strongMatches.length > 0 && (
+              <div className="space-y-5">
+                {strongMatches.map((match, index) =>
+                  renderMatchCard(match, index, false)
+                )}
+              </div>
+            )}
 
-              const compatTone = getScoreTone(compatibilityScore);
-              const compareHref =
-                mode === "catalog"
-                  ? `/kiyasla?a=${selectedTargetProduct.slug}&b=${product.slug}`
-                  : `/kiyasla?a=${product.slug}`;
-
-              return (
-                <Card as="article" key={product.id} className="p-5 sm:p-6">
-                  {/* Üst Satır: Ürün Başlığı & %XX Benzerlik Yatay Çubuğu */}
-                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-                    <div className="min-w-0 lg:col-span-7">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-mono text-xs font-semibold text-terracotta-ink">
-                          #0{index + 1} MUADİL
-                        </span>
-                        <span aria-hidden="true" className="text-stone">
-                          ·
-                        </span>
-                        <Link
-                          href={`/marka/${product.brandSlug}`}
-                          className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand underline-offset-4 hover:underline"
-                        >
-                          {product.brand}
-                        </Link>
-                        <Link
-                          href={`/kategori/${product.categorySlug}`}
-                          className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-brand-wash hover:text-brand"
-                        >
-                          {product.category}
-                        </Link>
-                      </div>
-
-                      <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-ink">
-                        {product.name}
-                      </h3>
-                      <p className="mt-1 text-xs text-stone">{product.badge}</p>
-                    </div>
-
-                    {/* Sağ: %XX Benzerlik Yatay Çubuğu + Cilt Uyum Skoru */}
-                    <div className="lg:col-span-5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-3">
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-mono text-3xl font-semibold tracking-tight tabular-nums text-brand">
-                            %{similarity}
-                          </span>
-                          <span className="text-xs font-medium text-stone">
-                            İçerik Benzerliği
-                          </span>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                          {blacklistMatches.length > 0 && (
-                            <span className="rounded-full bg-risk-wash px-2.5 py-0.5 text-[11px] font-semibold text-risk">
-                              Kara Liste: {blacklistMatches.join(", ")}
-                            </span>
-                          )}
-
-                          {isScoreReliable ? (
-                            <span
-                              className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold ${compatTone.text}`}
-                            >
-                              <span
-                                aria-hidden="true"
-                                className={`h-1.5 w-1.5 rounded-full ${compatTone.dot}`}
-                              />
-                              <span>Uyum: {compatibilityScore}/100</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone">
-                              <span
-                                aria-hidden="true"
-                                className="h-1.5 w-1.5 rounded-full bg-stone"
-                              />
-                              <span>Güvenilir skor üretilemedi</span>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div
-                        role="progressbar"
-                        aria-valuenow={similarity}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`Yüzde ${similarity} içerik benzerliği`}
-                        className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-linen"
-                      >
-                        <div
-                          className="h-full rounded-full bg-brand transition-[width] duration-300 ease-out"
-                          style={{ width: `${Math.min(100, Math.max(4, similarity))}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Orta Satır: Ortak Aktifler & border-l-2 Fark Özetleri */}
-                  <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
-                    <div className="md:col-span-6">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-                        Ortak Aktif &amp; Fonksiyonel Maddeler
-                      </span>
-
-                      {sharedActives.length > 0 ? (
-                        <div className="mt-2.5 flex flex-wrap items-center gap-2 lg:gap-1.5">
-                          {sharedActives.map((ing) => (
-                            <Link
-                              key={ing.slug}
-                              href={`/icerik/${ing.slug}`}
-                              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full bg-safe-wash px-3.5 py-2 text-xs font-medium text-safe transition-colors hover:bg-safe hover:text-surface lg:min-h-0 lg:min-w-0 lg:px-3 lg:py-1"
-                            >
-                              <span>{ing.trName.split("(")[0].trim()}</span>
-                              <ArrowUpRight
-                                aria-hidden="true"
-                                className="h-3 w-3 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              />
-                            </Link>
-                          ))}
-                          {sharedBaseCount > 0 && (
-                            <span className="ml-1 font-mono text-xs text-stone">
-                              +{sharedBaseCount} yardımcı madde ortak
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        <p className="mt-2 text-xs text-stone">
-                          {sharedBaseCount} fonksiyonel taşıyıcı ve temizleyici
-                          bileşen ortak.
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="md:col-span-6">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
-                        Öne Çıkan Farklar
-                      </span>
-                      <ul className="mt-2.5 space-y-2 border-l-2 border-terracotta/75 py-0.5 pl-4">
-                        {differences.map((diff, i) => (
-                          <li
-                            key={i}
-                            className="text-xs leading-relaxed text-ink"
-                          >
-                            {diff}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Alt Satır: Ambalaj Sembolleri + /kiyasla Kısayolu */}
-                  <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                    <ProductSymbolRow
-                      symbols={product.symbols}
-                      className="mt-0"
-                    />
-
-                    <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-                      <Link
-                        href={`/?product=${product.slug}`}
-                        aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
-                      >
-                        Etiketi Çözümle
-                      </Link>
-
-                      <Link
-                        href={compareHref}
-                        aria-label={`${product.brand} ${product.name} ürününü yan yana kıyasla`}
-                        className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
-                      >
-                        <span>Yan Yana Kıyasla</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                </Card>
-              );
-            })}
+            {weakMatches.length > 0 && (
+              <div className="space-y-4 border-t border-hairline pt-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-serif text-lg font-medium text-stone">
+                    Zayıf Eşleşmeler (%20 altı)
+                  </h3>
+                  <span className="text-xs text-stone">
+                    Ortak aktifler sınırlı; birebir muadil yerine referans
+                    olarak değerlendirin.
+                  </span>
+                </div>
+                <div className="space-y-4">
+                  {weakMatches.map((match, index) =>
+                    renderMatchCard(match, strongMatches.length + index, true)
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </section>

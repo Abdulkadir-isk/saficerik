@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Clock, Menu, X } from "lucide-react";
 import PageContainer from "@/components/ui/PageContainer";
-import { getAllIngredients } from "@/lib/data";
-import { getStoredShelf, subscribeShelf } from "@/lib/storage";
+import { useShelfItems } from "@/hooks/useStoredCollection";
+import { SITE_STATS } from "@/lib/siteStats";
 
-const INGREDIENT_COUNT = getAllIngredients().length;
+const INGREDIENT_COUNT = SITE_STATS.ingredientCount;
 
 interface SubNavItem {
   label: string;
@@ -63,20 +63,12 @@ export default function Header() {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [shelfCount, setShelfCount] = useState<number | null>(null);
+  const { shelfItems, ready: shelfReady } = useShelfItems();
+  const shelfCount = shelfReady ? shelfItems.length : null;
   const desktopNavRef = useRef<HTMLElement | null>(null);
   const toolsTriggerRef = useRef<HTMLButtonElement | null>(null);
   const guideTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
-
-  // SSR-safe localStorage PAO raf sayacı okuma
-  useEffect(() => {
-    const syncShelfCount = () => {
-      setShelfCount(getStoredShelf().length);
-    };
-    syncShelfCount();
-    return subscribeShelf(syncShelfCount);
-  }, []);
 
   // Sayfa değiştiğinde açık menüleri kapat
   useEffect(() => {

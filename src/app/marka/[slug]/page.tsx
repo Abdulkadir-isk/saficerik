@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import ProductSymbolRow from "@/components/ProductSymbolRow";
+import ProductCard from "@/components/ProductCard";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
 import {
@@ -43,25 +43,6 @@ export async function generateMetadata({
     alternates: {
       canonical: `/marka/${brand.slug}`,
     },
-  };
-}
-
-function formatShortInci(inci: string, maxItems = 6): {
-  preview: string;
-  remaining: number;
-} {
-  const parts = inci
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-
-  if (parts.length <= maxItems) {
-    return { preview: parts.join(", "), remaining: 0 };
-  }
-
-  return {
-    preview: parts.slice(0, maxItems).join(", "),
-    remaining: parts.length - maxItems,
   };
 }
 
@@ -145,82 +126,14 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
         aria-label={`${brand.name} ürünleri`}
         className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
       >
-        {products.map((product) => {
-          const { preview, remaining } = formatShortInci(product.inci, 6);
-
-          return (
-            <Card
-              as="article"
-              interactive
-              key={product.id}
-              className="flex min-w-0 flex-col justify-between p-5 sm:p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
-                    {product.brand}
-                  </span>
-                  <Link
-                    href={`/kategori/${product.categorySlug}`}
-                    className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-ink transition-colors hover:bg-brand-wash hover:text-brand"
-                  >
-                    {product.category}
-                  </Link>
-                </div>
-
-                <h2 className="mt-2 font-serif text-xl font-medium leading-snug text-ink">
-                  {product.name}
-                </h2>
-
-                <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-stone">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
-                  />
-                  <span>{product.badge}</span>
-                </div>
-
-                <div className="mt-4 rounded-xl bg-linen px-3.5 py-2.5">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stone">
-                    INCI Önizlemesi
-                  </span>
-                  <p className="mt-1 break-words font-mono text-xs leading-relaxed text-stone">
-                    {preview}
-                    {remaining > 0 && (
-                      <span className="ml-1.5 font-sans text-[11px] font-medium text-terracotta-ink">
-                        +{remaining} bileşen
-                      </span>
-                    )}
-                  </p>
-                </div>
-
-                <ProductSymbolRow symbols={product.symbols} />
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-2">
-                <Link
-                  href={`/kiyasla?a=${product.slug}`}
-                  aria-label={`${product.brand} ${product.name} ürününü kıyasla`}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
-                >
-                  Kıyasla
-                </Link>
-
-                <Link
-                  href={`/?product=${product.slug}`}
-                  aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-                  className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
-                >
-                  <span>Etiketi Çözümle</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </Card>
-          );
-        })}
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            brandAsLink={false}
+            categoryAsLink
+          />
+        ))}
       </section>
 
       {/* 3. Diğer Markalar Kartı */}

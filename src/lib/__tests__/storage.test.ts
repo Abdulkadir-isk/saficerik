@@ -5,10 +5,16 @@ import {
   QUICK_BLACKLIST_PRESETS,
   SHELF_STORAGE_KEY,
   getStoredBlacklist,
+  getStoredPreferences,
   getStoredShelf,
   parseShelfEntries,
+  saveStoredBlacklist,
+  saveStoredPreferences,
+  setStorageAdapter,
+  subscribePreferences,
   subscribeShelf,
   validateShelfEntry,
+  type StorageAdapter,
 } from "@/lib/storage";
 
 function createLocalStorageMock(initial: Record<string, string> = {}) {
@@ -29,6 +35,7 @@ function createLocalStorageMock(initial: Record<string, string> = {}) {
 
 describe("storage blacklist presets and legacy migration (A & D)", () => {
   afterEach(() => {
+    setStorageAdapter(null);
     vi.unstubAllGlobals();
   });
 
@@ -225,5 +232,36 @@ describe("storage blacklist presets and legacy migration (A & D)", () => {
         paoMonths: 12,
       })
     ).toBeNull();
+  });
+
+  it("supports a custom synchronous StorageAdapter without window (mobile/MMKV ready)", () => {
+    const map = new Map<string, string>();
+    const memoryAdapter: StorageAdapter = {
+      getItem: (key) => map.get(key) ?? null,
+      setItem: (key, value) => {
+        map.set(key, value);
+      },
+      removeItem: (key) => {
+        map.delete(key);
+      },
+    };
+
+    setStorageAdapter(memoryAdapter);
+
+    const listener = vi.fn();
+    const unsub = subscribePreferences(listener);
+
+    saveStoredPreferences({ profile: "oily", fragranceFree: true });
+    expect(getStoredPreferences()).toEqual({
+      profile: "oily",
+      fragranceFree: true,
+    });
+    expect(listener).toHaveBeenCalledTimes(1);
+
+    saveStoredBlacklist([QUICK_BLACKLIST_PRESETS[0]]);
+    expect(getStoredBlacklist()).toHaveLength(1);
+
+    unsub();
+    setStorageAdapter(null);
   });
 });

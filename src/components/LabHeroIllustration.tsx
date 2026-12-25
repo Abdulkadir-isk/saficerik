@@ -1,10 +1,17 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FlaskConical } from "lucide-react";
-import { getAllIngredients } from "@/lib/data";
+import { SITE_STATS } from "@/lib/siteStats";
 import { THEME_COLORS } from "@/lib/theme";
 import type { ScoreResult } from "@/lib/types";
 import {
@@ -15,9 +22,266 @@ import {
 import {
   PACKAGING_THEMES,
   resolvePackagingForm,
+  type PackagingFormId,
+  type PackagingTheme,
 } from "./packaging3d/packagingConfig";
 
-const TOTAL_INCI_COUNT = getAllIngredients().length;
+const TOTAL_INCI_COUNT = SITE_STATS.ingredientCount;
+const THREE_D_LOAD_TIMEOUT_MS = 2500;
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+function shouldSkip3DStage(): boolean {
+  if (typeof window === "undefined") return true;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReducedMotion) {
+    return true;
+  }
+
+  const nav = navigator as Navigator & {
+    connection?: NetworkInformationLike;
+    mozConnection?: NetworkInformationLike;
+    webkitConnection?: NetworkInformationLike;
+  };
+  const connection = nav.connection ?? nav.mozConnection ?? nav.webkitConnection;
+  if (
+    connection?.saveData ||
+    connection?.effectiveType === "2g" ||
+    connection?.effectiveType === "slow-2g"
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+class StageErrorBoundary extends Component<
+  { onError: () => void; children: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { onError: () => void; children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(): void {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
+
+function StaticPackagingSvg({
+  form,
+  theme,
+  notice,
+}: {
+  form: PackagingFormId;
+  theme: PackagingTheme;
+  notice?: string;
+}) {
+  return (
+    <div
+      role="img"
+      aria-label={`${theme.formLabel} — ${theme.themeName} statik ambalaj önizlemesi`}
+      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl px-3 py-2 text-center"
+      style={{
+        background: `radial-gradient(circle at 50% 44%, ${THEME_COLORS.surface} 0%, ${theme.wash} 76%)`,
+      }}
+    >
+      <svg
+        viewBox="0 0 180 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="h-[74%] w-auto max-w-[160px]"
+      >
+        <ellipse
+          cx="90"
+          cy="104"
+          rx="42"
+          ry="7"
+          fill={theme.accent}
+          fillOpacity="0.14"
+        />
+
+        {form === "jar" ? (
+          <>
+            <rect
+              x="52"
+              y="52"
+              width="76"
+              height="48"
+              rx="14"
+              fill={THEME_COLORS.surface}
+              stroke={theme.accent}
+              strokeWidth="2"
+            />
+            <rect
+              x="56"
+              y="38"
+              width="68"
+              height="16"
+              rx="6"
+              fill={theme.accent}
+            />
+            <rect
+              x="64"
+              y="66"
+              width="52"
+              height="20"
+              rx="6"
+              fill={theme.wash}
+            />
+          </>
+        ) : form === "tube" ? (
+          <>
+            <path
+              d="M62 22H118L110 86H70L62 22Z"
+              fill={THEME_COLORS.surface}
+              stroke={theme.accent}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <rect
+              x="76"
+              y="86"
+              width="28"
+              height="14"
+              rx="4"
+              fill={theme.accent}
+            />
+            <rect
+              x="72"
+              y="40"
+              width="36"
+              height="26"
+              rx="5"
+              fill={theme.wash}
+            />
+          </>
+        ) : form === "pump" ? (
+          <>
+            <path
+              d="M84 22H106V28H92V38H84V22Z"
+              fill={theme.accent}
+            />
+            <rect
+              x="76"
+              y="36"
+              width="28"
+              height="10"
+              rx="4"
+              fill={theme.accent}
+            />
+            <rect
+              x="64"
+              y="46"
+              width="52"
+              height="54"
+              rx="12"
+              fill={THEME_COLORS.surface}
+              stroke={theme.accent}
+              strokeWidth="2"
+            />
+            <rect
+              x="72"
+              y="60"
+              width="36"
+              height="24"
+              rx="6"
+              fill={theme.wash}
+            />
+          </>
+        ) : (
+          <>
+            {/* Varsayılan damlalıklı cam serum / şişe silueti */}
+            <rect
+              x="82"
+              y="14"
+              width="16"
+              height="18"
+              rx="7"
+              fill={theme.accent}
+            />
+            <rect
+              x="76"
+              y="30"
+              width="28"
+              height="10"
+              rx="4"
+              fill={theme.accent}
+              fillOpacity="0.85"
+            />
+            <rect
+              x="64"
+              y="40"
+              width="52"
+              height="60"
+              rx="14"
+              fill={THEME_COLORS.surface}
+              stroke={theme.accent}
+              strokeWidth="2"
+            />
+            <rect
+              x="72"
+              y="56"
+              width="36"
+              height="28"
+              rx="6"
+              fill={theme.wash}
+            />
+          </>
+        )}
+
+        <line
+          x1="78"
+          y1="72"
+          x2="102"
+          y2="72"
+          stroke={theme.accent}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <line
+          x1="82"
+          y1="79"
+          x2="98"
+          y2="79"
+          stroke={theme.accent}
+          strokeOpacity="0.45"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {notice ? (
+        <p className="mt-1 max-w-[230px] text-[10px] leading-snug text-stone">
+          {notice}
+        </p>
+      ) : (
+        <span className="mt-1 font-mono text-[10px] font-medium text-stone">
+          {theme.labelCode}
+        </span>
+      )}
+    </div>
+  );
+}
 
 const Packaging3DStage = dynamic(() => import("./Packaging3DStage"), {
   ssr: false,
@@ -47,6 +311,8 @@ export interface LabHeroIllustrationProps {
   onScrollToLedger?: () => void;
 }
 
+type StageMode = "pending" | "3d" | "static" | "fallback";
+
 export default function LabHeroIllustration({
   mode = "showcase",
   result = null,
@@ -56,6 +322,8 @@ export default function LabHeroIllustration({
   onScrollToLedger,
 }: LabHeroIllustrationProps) {
   const isAnalysis = mode === "analysis" && result !== null;
+  const [stageMode, setStageMode] = useState<StageMode>("pending");
+  const [is3DReady, setIs3DReady] = useState<boolean>(false);
 
   const analysisRing = useMemo(
     () => (isAnalysis && result ? buildAnalysisRingData(result) : null),
@@ -72,6 +340,36 @@ export default function LabHeroIllustration({
   }, [isAnalysis, categorySlug, categoryLabel, productName]);
 
   const theme = PACKAGING_THEMES[formId];
+
+  // prefers-reduced-motion veya düşük bant genişliğinde 348 KB Three.js chunk'ını hiç yükleme
+  useEffect(() => {
+    if (shouldSkip3DStage()) {
+      setStageMode("static");
+      return;
+    }
+    setStageMode("3d");
+  }, []);
+
+  // 3D sahne ~2500 ms içinde hazır olmazsa zarif statik SVG yedeğine geç
+  useEffect(() => {
+    if (stageMode !== "3d" || is3DReady) return;
+
+    const timer = window.setTimeout(() => {
+      setStageMode((prev) => (prev === "3d" ? "fallback" : prev));
+    }, THREE_D_LOAD_TIMEOUT_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [stageMode, is3DReady]);
+
+  const handle3DReady = useCallback(() => {
+    setIs3DReady(true);
+  }, []);
+
+  const handle3DError = useCallback(() => {
+    setStageMode("fallback");
+  }, []);
 
   const ingredientSlices =
     isAnalysis && analysisRing ? analysisRing.ingredientSlices : SHOWCASE_SLICES;
@@ -204,7 +502,7 @@ export default function LabHeroIllustration({
             <span>
               {isAnalysis
                 ? `${categoryLabel || "Özel Formül"} · ${theme.formLabel}`
-                : `3D Laboratuvar · ${theme.formLabel}`}
+                : `${stageMode === "static" || stageMode === "fallback" ? "Laboratuvar" : "3D Laboratuvar"} · ${theme.formLabel}`}
             </span>
           </span>
 
@@ -215,7 +513,7 @@ export default function LabHeroIllustration({
           </span>
         </div>
 
-        {/* Etkileşimli 3D Sahne + Çevresindeki Tıklanabilir Etken Kartları */}
+        {/* Etkileşimli 3D Sahne (veya CLS=0 Statik SVG Yedeği) + Çevresindeki Tıklanabilir Etken Kartları */}
         <div
           className={`relative z-10 grid grid-cols-1 items-center ${
             isAnalysis ? "gap-4" : "gap-2.5"
@@ -226,7 +524,7 @@ export default function LabHeroIllustration({
             {leftCards.map(renderIngredientCard)}
           </div>
 
-          {/* Merkez: Sabit aspect-ratio kapsayıcı (CLS sıfır) içinde WebGL 3D Ambalaj Sahnesi */}
+          {/* Merkez: Sabit aspect-ratio kapsayıcı (CLS sıfır) */}
           <div
             data-testid="packaging-3d-aspect-box"
             className={`relative mx-auto w-full ${
@@ -235,7 +533,23 @@ export default function LabHeroIllustration({
                 : "aspect-[16/10] max-w-[288px]"
             }`}
           >
-            <Packaging3DStage form={formId} />
+            {stageMode === "3d" ? (
+              <StageErrorBoundary onError={handle3DError}>
+                <Packaging3DStage
+                  form={formId}
+                  onReady={handle3DReady}
+                  onError={handle3DError}
+                />
+              </StageErrorBoundary>
+            ) : stageMode === "fallback" ? (
+              <StaticPackagingSvg
+                form={formId}
+                theme={theme}
+                notice="3D vitrin bu tarayıcıda çalışmadı — analizi etkilemez."
+              />
+            ) : (
+              <StaticPackagingSvg form={formId} theme={theme} />
+            )}
           </div>
 
           {/* Sağ Kanat (Masaüstü Analiz Modu) */}
@@ -288,7 +602,7 @@ export default function LabHeroIllustration({
       {/* Analiz Modu Alt Notu */}
       {isAnalysis && (
         <p className="mt-2.5 px-1 text-[11px] leading-relaxed text-stone">
-          3D ambalaj formu ve renk tonu incelenen ürün kategorisine göre otomatik
+          Ambalaj formu ve renk tonu incelenen ürün kategorisine göre otomatik
           eşleştirilir ({theme.themeName}). Etken detayları için kartlara, tüm
           bileşenler için Diğer butonuna tıklayabilirsiniz.
         </p>
