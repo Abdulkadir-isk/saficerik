@@ -707,7 +707,7 @@ export default function AnalyzerClient() {
       href: "/katalog",
       title: "Katalog & Markalar",
       description:
-        "Türkiye pazarındaki popüler dermokozmetik, kişisel hijyen ve temizlik ürünlerini marka, kategori veya etken maddeye göre filtreleyin.",
+        "Türkiye pazarındaki popüler kozmetik ve dermokozmetik ürünlerini marka, kategori veya etken maddeye göre filtreleyin.",
       badge: `${PRODUCT_COUNT} Ürün · ${BRAND_COUNT} Marka`,
       icon: LayoutGrid,
       spanClass: "sm:col-span-2 lg:col-span-2 xl:col-span-2",

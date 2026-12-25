@@ -259,13 +259,11 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 onChange={(e) => setSelectedSlug(e.target.value)}
                 className="min-h-[44px] w-full truncate rounded-xl bg-surface px-4 py-3 text-xs font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand sm:text-sm"
               >
-                {products
-                  .filter((p) => p.scope === "kozmetik")
-                  .map((p) => (
-                    <option key={p.id} value={p.slug}>
-                      {p.brand} — {p.name} ({p.category})
-                    </option>
-                  ))}
+                {products.map((p) => (
+                  <option key={p.id} value={p.slug}>
+                    {p.brand} — {p.name} ({p.category})
+                  </option>
+                ))}
               </select>
             </div>
 

@@ -245,16 +245,11 @@ export default function ShelfTrackerClient({
     };
   }, []);
 
-  const cosmeticCatalog = useMemo(
-    () => catalogProducts.filter((p) => p.scope !== "temizlik"),
-    [catalogProducts]
-  );
-
   const handleCatalogQuickSelect = (slug: string) => {
     setSelectedCatalogSlug(slug);
     if (!slug) return;
 
-    const found = cosmeticCatalog.find((p) => p.slug === slug);
+    const found = catalogProducts.find((p) => p.slug === slug);
     if (!found) return;
 
     setProductName(found.name);
@@ -456,7 +451,7 @@ export default function ShelfTrackerClient({
                   className="min-h-[44px] w-full truncate rounded-xl bg-surface px-3.5 py-2.5 text-xs font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand sm:text-sm lg:min-h-0"
                 >
                   <option value="">— Özel ürün adı yazacağım —</option>
-                  {cosmeticCatalog.map((p) => (
+                  {catalogProducts.map((p) => (
                     <option key={p.id} value={p.slug}>
                       {p.brand} — {p.name}
                     </option>

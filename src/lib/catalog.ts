@@ -1,8 +1,6 @@
 import {
   getAllIngredients,
   getAllProducts,
-  getCategoryBySlug,
-  getProductBySlug,
 } from "./data";
 import { deriveFormulaFlags, type FormulaFlags } from "./formulaFlags";
 import { parseInci } from "./parser";
@@ -119,7 +117,7 @@ export function getIngredientProductCounts(): Record<string, number> {
  * Skor < 75 çıkan ürünlerin altında önerilecek parfümsüz, kurutucu alkolsüz,
  * kişisel kara listeyle çakışmayan ve seçilen cilt profiline uyumlu temiz alternatifleri döndürür.
  *
- * Yalnızca aynı kapsam (scope) ve aynı kategori içinden öneri üretir; kategori
+ * Yalnızca aynı kategori içinden öneri üretir; kategori
  * bilinmiyorsa (ör. özel yapıştırılan INCI) ilgisiz öneri çıkmaması için [] döndürür.
  */
 export function getCleanAlternatives(
@@ -132,7 +130,6 @@ export function getCleanAlternatives(
 
   const {
     categorySlug,
-    scope,
     excludeSlug,
     profile = DEFAULT_USER_PREFERENCES.profile,
     blacklist = [],
@@ -145,16 +142,8 @@ export function getCleanAlternatives(
   }
 
   const excludedTarget = excludeSlug?.trim().toLowerCase();
-  const targetScope =
-    scope ??
-    (excludedTarget ? getProductBySlug(excludedTarget)?.scope : undefined) ??
-    getCategoryBySlug(targetCategory)?.scope;
 
-  if (!targetScope) {
-    return [];
-  }
-
-  const candidates = getAllProducts(targetScope).filter(
+  const candidates = getAllProducts().filter(
     (product) =>
       product.categorySlug.toLowerCase() === targetCategory &&
       product.slug.toLowerCase() !== excludedTarget

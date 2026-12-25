@@ -2,8 +2,6 @@ export type RiskLevel = "low" | "med" | "high";
 
 type ComedogenicRating = 0 | 1 | 2 | 3 | 4 | 5;
 
-export type ProductScope = "kozmetik" | "hijyen" | "temizlik";
-
 export type SkinProfile = "oily" | "dry_sensitive" | "combo" | "pregnant";
 
 export type ClashStatus = "danger" | "warn" | "safe";
@@ -57,7 +55,6 @@ export interface PackagingSymbol {
 export interface Product {
   id: string;
   slug: string;
-  scope: ProductScope;
   brand: string;
   brandSlug: string;
   category: string;
@@ -199,7 +196,6 @@ export interface ScoreResult {
 
 export interface CleanAlternativesOptions {
   categorySlug?: string;
-  scope?: ProductScope;
   excludeSlug?: string;
   profile?: SkinProfile;
   blacklist?: BlacklistEntry[];
@@ -215,7 +211,6 @@ export interface BrandSummary {
 export interface CategorySummary {
   name: string;
   slug: string;
-  scope: ProductScope;
   count: number;
 }
 

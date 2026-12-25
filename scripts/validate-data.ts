@@ -1,4 +1,8 @@
 import {
+  CATEGORY_GROUPS,
+  getSubcategoryBySlug,
+} from "@/lib/categories";
+import {
   getAllIngredients,
   getAllProducts,
   getAllSymbols,
@@ -167,11 +171,38 @@ for (const [groupName, slugs] of hardcodedSlugGroups) {
   }
 }
 
-// 4. products kontrolleri
+// 4. kategori hiyerarşisi ve products kontrolleri
+const seenGroupSlugs = new Set<string>();
+const seenSubcategorySlugs = new Set<string>();
+
+for (const group of CATEGORY_GROUPS) {
+  if (!isNonEmptyString(group.slug) || !isNonEmptyString(group.name)) {
+    addError(`categories.ts: boş ana grup slug veya adı bulundu.`);
+  } else if (seenGroupSlugs.has(group.slug)) {
+    addError(`categories.ts: tekrarlanan ana grup slug "${group.slug}".`);
+  } else {
+    seenGroupSlugs.add(group.slug);
+  }
+
+  for (const sub of group.subcategories) {
+    if (!isNonEmptyString(sub.slug) || !isNonEmptyString(sub.name)) {
+      addError(
+        `categories.ts [${group.slug}]: boş alt kategori slug veya adı bulundu.`
+      );
+    } else if (seenSubcategorySlugs.has(sub.slug)) {
+      addError(
+        `categories.ts: alt kategori slug "${sub.slug}" birden fazla ana grupta tanımlı.`
+      );
+    } else {
+      seenSubcategorySlugs.add(sub.slug);
+    }
+  }
+}
+
 const symbolIds = new Set<string>(symbols.map((s) => s.id));
 const productSlugs = new Set<string>();
 const brandBySlug = new Map<string, string>();
-const categoryBySlug = new Map<string, { category: string; scope: string }>();
+const categoryBySlug = new Map<string, string>();
 const usedIngredientSlugs = new Set<string>();
 
 let totalTokens = 0;
@@ -198,19 +229,23 @@ for (const product of products) {
   }
 
   const existingCategory = categoryBySlug.get(product.categorySlug);
-  if (
-    existingCategory !== undefined &&
-    (existingCategory.category !== product.category ||
-      existingCategory.scope !== product.scope)
-  ) {
+  if (existingCategory !== undefined && existingCategory !== product.category) {
     addError(
-      `products [${label}]: categorySlug "${product.categorySlug}" tutarsız kategori/scope değerine sahip ("${existingCategory.category}/${existingCategory.scope}" vs "${product.category}/${product.scope}").`
+      `products [${label}]: categorySlug "${product.categorySlug}" tutarsız kategori adına sahip ("${existingCategory}" vs "${product.category}").`
     );
   } else {
-    categoryBySlug.set(product.categorySlug, {
-      category: product.category,
-      scope: product.scope,
-    });
+    categoryBySlug.set(product.categorySlug, product.category);
+  }
+
+  const configuredSubcategory = getSubcategoryBySlug(product.categorySlug);
+  if (!configuredSubcategory) {
+    addError(
+      `products [${label}]: categorySlug "${product.categorySlug}" merkezi CATEGORY_GROUPS hiyerarşisinde tanımlı değil.`
+    );
+  } else if (configuredSubcategory.name !== product.category) {
+    addError(
+      `products [${label}]: kategori adı "${product.category}" merkezi tanım "${configuredSubcategory.name}" ile eşleşmiyor.`
+    );
   }
 
   if (product.symbols) {

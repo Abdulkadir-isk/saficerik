@@ -25,7 +25,7 @@ describe("getCleanAlternatives", () => {
     expect(getCleanAlternatives({ categorySlug: "   " })).toEqual([]);
   });
 
-  it("returns only alternatives from the same scope and category without cross-category fallback", () => {
+  it("returns only alternatives from the same category without cross-category fallback", () => {
     const target = getProductBySlug("garnier-c-vitamini-parlaklik-verici-serum")!;
     const alternatives = getCleanAlternatives({
       categorySlug: target.categorySlug,
@@ -33,18 +33,17 @@ describe("getCleanAlternatives", () => {
       limit: 10,
     });
 
+    expect(alternatives.length).toBeGreaterThan(0);
     for (const alt of alternatives) {
-      expect(alt.scope).toBe(target.scope);
       expect(alt.categorySlug).toBe(target.categorySlug);
       expect(alt.slug).not.toBe(target.slug);
     }
 
-    // hijyen/temizlik kategorilerinde başka kategoriden doldurma yapılmamalı
-    const detergentAlts = getCleanAlternatives({
-      categorySlug: "bulasik-deterjani",
-      excludeSlug: "fairy-platinum-plus-bulasik-deterjani",
+    // Kayıtsız bir kategoride başka kategoriden doldurma yapılmamalı
+    const unknownCategoryAlts = getCleanAlternatives({
+      categorySlug: "bilinmeyen-kategori",
       limit: 3,
     });
-    expect(detergentAlts).toEqual([]);
+    expect(unknownCategoryAlts).toEqual([]);
   });
 });

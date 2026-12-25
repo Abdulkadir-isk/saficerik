@@ -18,10 +18,11 @@ import {
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
 import { getParsedProductInci } from "@/lib/catalog";
-import { VISIBLE_CATALOG_SCOPES } from "@/lib/constants";
+import {
+  buildCatalogSearchIndex,
+  computeCatalogFacets,
+} from "@/lib/categories";
 import type { FormulaFlags } from "@/lib/formulaFlags";
-import { normalizeInciKey } from "@/lib/parser";
-import { handleRovingKeyDown } from "@/lib/roving";
 import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
 import {
@@ -36,18 +37,9 @@ import {
   type BlacklistEntry,
   type ParsedIngredientItem,
   type Product,
-  type ProductScope,
   type ScoreResult,
   type SkinProfile,
 } from "@/lib/types";
-
-type ScopeFilter = ProductScope | "all";
-
-const SCOPE_LABELS: Record<ProductScope, string> = {
-  kozmetik: "Kozmetik & Dermokozmetik",
-  hijyen: "Kişisel Hijyen",
-  temizlik: "Ev Temizlik",
-};
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -80,13 +72,9 @@ export default function CatalogBrowser({
   products,
   flagsByProductId,
 }: CatalogBrowserProps) {
-  const visibleScopes = VISIBLE_CATALOG_SCOPES;
-  const showScopeTabs = visibleScopes.length > 1;
-  const defaultScope: ScopeFilter = visibleScopes[0] ?? "kozmetik";
-
-  const [selectedScope, setSelectedScope] = useState<ScopeFilter>(defaultScope);
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedGroup, setSelectedGroup] = useState<string>("all");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [profile, setProfile] = useState<SkinProfile>(
@@ -99,7 +87,7 @@ export default function CatalogBrowser({
 
   const filterTriggerRef = useRef<HTMLButtonElement | null>(null);
   const sheetPanelRef = useRef<HTMLDivElement | null>(null);
-  const mobileCategoryRef = useRef<HTMLSelectElement | null>(null);
+  const mobileGroupRef = useRef<HTMLSelectElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -137,7 +125,7 @@ export default function CatalogBrowser({
     document.body.style.overflow = "hidden";
 
     requestAnimationFrame(() => {
-      mobileCategoryRef.current?.focus();
+      mobileGroupRef.current?.focus();
     });
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -221,152 +209,84 @@ export default function CatalogBrowser({
   }, [products, parsedByProductId, profile, fragranceFree, blacklist]);
 
   // Arama indeksi: marka, ad, kategori, INCI, Türkçe bileşen adları ve türetilmiş bulgular
-  const productSearchIndex = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const product of products) {
-      const parsed = parsedByProductId.get(product.id) ?? [];
-      const trTerms = parsed
-        .map((p) =>
-          p.ingredient
-            ? `${p.ingredient.trName} ${p.ingredient.aliases.join(" ")}`
-            : ""
-        )
-        .join(" ");
-      const flagTerms = (flagsByProductId[product.id]?.badges ?? [])
-        .map((b) => b.label)
-        .join(" ");
+  const productSearchIndex = useMemo(
+    () =>
+      buildCatalogSearchIndex(products, {
+        parsedByProductId,
+        flagsByProductId,
+      }),
+    [products, parsedByProductId, flagsByProductId]
+  );
 
-      const combined = normalizeInciKey(
-        `${product.brand} ${product.name} ${product.category} ${product.inci} ${trTerms} ${flagTerms}`
-      );
-      map.set(product.id, combined);
-    }
-    return map;
-  }, [products, parsedByProductId, flagsByProductId]);
+  // Çapraz filtreli dinamik sayaçlar (Marka sayıları: Arama + Ana/Alt Kategori; Ana/Alt Kategori sayıları: Arama + Marka)
+  const facets = useMemo(
+    () =>
+      computeCatalogFacets(
+        products,
+        {
+          searchQuery,
+          groupSlug: selectedGroup,
+          subcategorySlug: selectedSubcategory,
+          brandSlug: selectedBrand,
+        },
+        productSearchIndex
+      ),
+    [
+      products,
+      searchQuery,
+      selectedGroup,
+      selectedSubcategory,
+      selectedBrand,
+      productSearchIndex,
+    ]
+  );
 
-  const visibleProducts = useMemo(() => {
-    const allowed = new Set<ProductScope>(visibleScopes);
-    return products.filter((product) => allowed.has(product.scope));
-  }, [products, visibleScopes]);
+  const activeGroupFacet = useMemo(
+    () =>
+      selectedGroup !== "all"
+        ? facets.groups.find((group) => group.slug === selectedGroup)
+        : undefined,
+    [facets.groups, selectedGroup]
+  );
 
-  const scopedProducts = useMemo(() => {
-    if (!showScopeTabs || selectedScope === "all") return visibleProducts;
-    return visibleProducts.filter((product) => product.scope === selectedScope);
-  }, [visibleProducts, selectedScope, showScopeTabs]);
+  const activeSubcategoryFacet = useMemo(
+    () =>
+      activeGroupFacet && selectedSubcategory !== "all"
+        ? activeGroupFacet.subcategories.find(
+            (sub) => sub.slug === selectedSubcategory
+          )
+        : undefined,
+    [activeGroupFacet, selectedSubcategory]
+  );
 
-  const availableCategories = useMemo(() => {
-    const map = new Map<
-      string,
-      { slug: string; name: string; count: number }
-    >();
-    for (const product of scopedProducts) {
-      const current = map.get(product.categorySlug);
-      if (current) {
-        current.count += 1;
-      } else {
-        map.set(product.categorySlug, {
-          slug: product.categorySlug,
-          name: product.category,
-          count: 1,
-        });
-      }
-    }
-    return Array.from(map.values()).sort((a, b) =>
-      a.name.localeCompare(b.name, "tr")
-    );
-  }, [scopedProducts]);
+  const activeBrandFacet = useMemo(
+    () =>
+      selectedBrand !== "all"
+        ? facets.brands.find((brand) => brand.slug === selectedBrand)
+        : undefined,
+    [facets.brands, selectedBrand]
+  );
 
-  const availableBrands = useMemo(() => {
-    const map = new Map<
-      string,
-      { slug: string; name: string; count: number }
-    >();
-    for (const product of scopedProducts) {
-      const current = map.get(product.brandSlug);
-      if (current) {
-        current.count += 1;
-      } else {
-        map.set(product.brandSlug, {
-          slug: product.brandSlug,
-          name: product.brand,
-          count: 1,
-        });
-      }
-    }
-    return Array.from(map.values()).sort((a, b) =>
-      a.name.localeCompare(b.name, "tr")
-    );
-  }, [scopedProducts]);
-
-  const handleScopeChange = (nextScope: ScopeFilter) => {
-    setSelectedScope(nextScope);
-
-    const nextPool =
-      nextScope === "all"
-        ? visibleProducts
-        : visibleProducts.filter((p) => p.scope === nextScope);
-
-    if (
-      selectedCategory !== "all" &&
-      !nextPool.some((p) => p.categorySlug === selectedCategory)
-    ) {
-      setSelectedCategory("all");
-    }
-
-    if (
-      selectedBrand !== "all" &&
-      !nextPool.some((p) => p.brandSlug === selectedBrand)
-    ) {
-      setSelectedBrand("all");
-    }
+  const handleGroupChange = (nextGroup: string) => {
+    setSelectedGroup(nextGroup);
+    setSelectedSubcategory("all");
   };
 
   const handleResetFilters = () => {
-    setSelectedScope(defaultScope);
     setSearchQuery("");
-    setSelectedCategory("all");
+    setSelectedGroup("all");
+    setSelectedSubcategory("all");
     setSelectedBrand("all");
   };
 
   const activeSheetFilterCount =
-    (selectedCategory !== "all" ? 1 : 0) + (selectedBrand !== "all" ? 1 : 0);
+    (selectedGroup !== "all" ? 1 : 0) +
+    (selectedSubcategory !== "all" ? 1 : 0) +
+    (selectedBrand !== "all" ? 1 : 0);
 
-  const hasActiveFilters =
-    (showScopeTabs && selectedScope !== defaultScope) ||
-    searchQuery.trim() !== "" ||
-    activeSheetFilterCount > 0;
-
-  const filteredProducts = useMemo(() => {
-    const normalizedQuery = normalizeInciKey(searchQuery);
-
-    return scopedProducts.filter((product) => {
-      if (
-        selectedCategory !== "all" &&
-        product.categorySlug !== selectedCategory
-      ) {
-        return false;
-      }
-
-      if (selectedBrand !== "all" && product.brandSlug !== selectedBrand) {
-        return false;
-      }
-
-      if (normalizedQuery) {
-        const haystack = productSearchIndex.get(product.id) ?? "";
-        if (!haystack.includes(normalizedQuery)) {
-          return false;
-        }
-      }
-
-      return true;
-    });
-  }, [
-    scopedProducts,
-    selectedCategory,
-    selectedBrand,
-    searchQuery,
-    productSearchIndex,
-  ]);
+  const trimmedSearch = searchQuery.trim();
+  const hasActiveFilters = trimmedSearch !== "" || activeSheetFilterCount > 0;
+  const { filteredProducts } = facets;
 
   return (
     <PageContainer className="pb-10 pt-5 sm:pt-6">
@@ -386,69 +306,19 @@ export default function CatalogBrowser({
             karşılaştırın.
           </p>
         </div>
-
-        {/* Çoklu kapsam açıldığında (VISIBLE_CATALOG_SCOPES.length > 1) faz sekmeleri */}
-        {showScopeTabs && (
-          <div
-            role="tablist"
-            onKeyDown={(e) =>
-              handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
-            }
-            aria-label="Ürün kapsamı faz seçici"
-            className="mt-4 flex flex-wrap items-center gap-2"
-          >
-            {[...visibleScopes, "all" as const].map((scopeValue) => {
-              const active = selectedScope === scopeValue;
-              const label =
-                scopeValue === "all" ? "Tümü" : SCOPE_LABELS[scopeValue];
-              const count =
-                scopeValue === "all"
-                  ? visibleProducts.length
-                  : visibleProducts.filter((p) => p.scope === scopeValue)
-                      .length;
-
-              return (
-                <button
-                  key={scopeValue}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  id={`catalog-tab-${scopeValue}`}
-                  aria-controls="catalog-panel"
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => handleScopeChange(scopeValue)}
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-4 py-2 text-xs transition-colors sm:text-sm lg:min-h-0 ${
-                    active
-                      ? "bg-brand font-semibold text-surface"
-                      : "bg-linen font-medium text-ink hover:bg-brand-wash hover:text-brand"
-                  }`}
-                >
-                  <span>{label}</span>
-                  <span
-                    className={`font-mono text-xs ${
-                      active ? "text-surface/80" : "text-stone"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
       </header>
 
-      {/* 2. Kompakt Yapışkan Filtre Çubuğu (≥1024px tek satır ≤72px, <1024px arama + "Filtreler" düğmesi) */}
+      {/* 2. Kompakt Yapışkan Filtre Çubuğu (≥1024px tek satır 5 öğe, <1024px arama + "Filtreler" düğmesi) */}
       <section
         aria-label="Katalog filtreleri"
         data-testid="catalog-filter-bar"
-        className="sticky top-[var(--header-h)] z-30 mt-4 rounded-2xl border border-hairline bg-surface/95 px-3 py-2.5 shadow-card backdrop-blur-md lg:flex lg:h-[64px] lg:items-center lg:gap-2.5 lg:py-0"
+        className="sticky top-[var(--header-h)] z-30 mt-4 rounded-2xl border border-hairline bg-surface/95 px-3 py-2.5 shadow-card backdrop-blur-md lg:flex lg:min-h-[64px] lg:items-center lg:gap-2 xl:gap-2.5"
       >
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          {/* Arama Girişi */}
+          {/* 1) Arama Girişi */}
           <div className="relative min-w-0 flex-1">
             <label htmlFor="catalog-search" className="sr-only">
-              Ürün, marka veya etken madde ara
+              Ürün, marka veya etken ara
             </label>
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone"
@@ -460,8 +330,8 @@ export default function CatalogBrowser({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Ürün, marka veya etken ara — örn. CeraVe, niasinamid, parfümsüz..."
-              className="min-h-[44px] w-full rounded-xl border border-field bg-canvas py-2 pl-9 pr-9 text-sm text-ink placeholder:text-stone transition-colors focus:border-brand focus:bg-surface lg:h-10 lg:min-h-0"
+              placeholder="Ürün, marka veya etken ara..."
+              className="min-h-[44px] w-full rounded-xl border border-field bg-canvas py-2 pl-9 pr-9 text-sm text-ink placeholder:text-stone transition-colors focus:border-brand focus:bg-surface"
             />
             {searchQuery && (
               <button
@@ -506,30 +376,65 @@ export default function CatalogBrowser({
           </button>
         </div>
 
-        {/* Masaüstü (≥1024px): Kategori select + Marka select + Sıfırla (tek satır) */}
-        <div className="hidden lg:flex lg:shrink-0 lg:items-center lg:gap-2.5">
-          <div className="w-[215px] xl:w-[235px]">
-            <label htmlFor="catalog-category-desktop" className="sr-only">
-              Kategori seç
+        {/* Masaüstü (≥1024px): Ana Kategori + Alt Kategori + Marka + Sıfırla (tek satır) */}
+        <div className="hidden lg:flex lg:shrink-0 lg:items-center lg:gap-2 xl:gap-2.5">
+          {/* 2) Ana Kategori */}
+          <div className="w-[185px] xl:w-[215px]">
+            <label htmlFor="catalog-group-desktop" className="sr-only">
+              Ana kategori seç
             </label>
             <select
-              id="catalog-category-desktop"
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="h-10 w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
+              id="catalog-group-desktop"
+              value={selectedGroup}
+              onChange={(e) => handleGroupChange(e.target.value)}
+              className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
             >
-              <option value="all">
-                Tüm Kategoriler ({scopedProducts.length})
-              </option>
-              {availableCategories.map((cat) => (
-                <option key={cat.slug} value={cat.slug}>
-                  {cat.name} ({cat.count})
+              <option value="all">Tüm Ana Gruplar</option>
+              {facets.groups.map((group) => (
+                <option
+                  key={group.slug}
+                  value={group.slug}
+                  disabled={group.count === 0}
+                >
+                  {group.name}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="w-[205px] xl:w-[225px]">
+          {/* 3) Alt Kategori */}
+          <div className="w-[180px] xl:w-[205px]">
+            <label htmlFor="catalog-subcategory-desktop" className="sr-only">
+              Alt kategori seç
+            </label>
+            <select
+              id="catalog-subcategory-desktop"
+              value={selectedSubcategory}
+              disabled={!activeGroupFacet}
+              onChange={(e) => setSelectedSubcategory(e.target.value)}
+              className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface disabled:cursor-not-allowed disabled:bg-linen/70 disabled:text-stone"
+            >
+              {!activeGroupFacet ? (
+                <option value="all">Önce ana grup seç</option>
+              ) : (
+                <>
+                  <option value="all">Tüm {activeGroupFacet.name}</option>
+                  {activeGroupFacet.subcategories.map((sub) => (
+                    <option
+                      key={sub.slug}
+                      value={sub.slug}
+                      disabled={sub.count === 0}
+                    >
+                      {sub.name}
+                    </option>
+                  ))}
+                </>
+              )}
+            </select>
+          </div>
+
+          {/* 4) Marka */}
+          <div className="w-[175px] xl:w-[205px]">
             <label htmlFor="catalog-brand-desktop" className="sr-only">
               Marka seç
             </label>
@@ -537,30 +442,87 @@ export default function CatalogBrowser({
               id="catalog-brand-desktop"
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              className="h-10 w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
+              className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
             >
-              <option value="all">
-                Tüm Markalar ({availableBrands.length})
-              </option>
-              {availableBrands.map((brand) => (
-                <option key={brand.slug} value={brand.slug}>
-                  {brand.name} ({brand.count})
+              <option value="all">Tüm Markalar</option>
+              {facets.brands.map((brand) => (
+                <option
+                  key={brand.slug}
+                  value={brand.slug}
+                  disabled={brand.count === 0}
+                >
+                  {brand.name}
                 </option>
               ))}
             </select>
           </div>
 
+          {/* 5) Sıfırla */}
           <button
             type="button"
             disabled={!hasActiveFilters}
             onClick={handleResetFilters}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-linen px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-linen px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand disabled:cursor-not-allowed disabled:opacity-45"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Sıfırla</span>
           </button>
         </div>
       </section>
+
+      {/* Aktif Yol Rozet Satırı (herhangi bir filtre aktifken filtre çubuğunun hemen altında) */}
+      {hasActiveFilters && (
+        <div
+          data-testid="catalog-active-path"
+          aria-label="Aktif filtre yolu"
+          className="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-hairline bg-linen/55 px-3 py-2 text-xs text-stone"
+        >
+          <span className="font-semibold text-ink">Aktif yol:</span>
+
+          {activeGroupFacet && (
+            <span className="inline-flex items-center rounded-full bg-brand-wash px-2.5 py-0.5 font-medium text-brand">
+              Ana Grup: {activeGroupFacet.name}
+            </span>
+          )}
+
+          {activeGroupFacet && activeSubcategoryFacet && (
+            <>
+              <span aria-hidden="true" className="px-0.5 text-stone">
+                →
+              </span>
+              <span className="inline-flex items-center rounded-full bg-brand-wash px-2.5 py-0.5 font-medium text-brand">
+                Alt Kategori: {activeSubcategoryFacet.name}
+              </span>
+            </>
+          )}
+
+          {activeBrandFacet && (
+            <>
+              {activeGroupFacet && (
+                <span aria-hidden="true" className="px-0.5 text-stone">
+                  ·
+                </span>
+              )}
+              <span className="inline-flex items-center rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink ring-1 ring-inset ring-hairline">
+                Marka: {activeBrandFacet.name}
+              </span>
+            </>
+          )}
+
+          {trimmedSearch !== "" && (
+            <>
+              {(activeGroupFacet || activeBrandFacet) && (
+                <span aria-hidden="true" className="px-0.5 text-stone">
+                  ·
+                </span>
+              )}
+              <span className="inline-flex items-center rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink ring-1 ring-inset ring-hairline">
+                Arama: &ldquo;{trimmedSearch}&rdquo;
+              </span>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Mobil & Tablet (<1024px) Alt Panel (Bottom Sheet, odak tuzağı ve Escape ile kapanma) */}
       {mobileFiltersOpen && (
@@ -588,7 +550,7 @@ export default function CatalogBrowser({
                   Katalog Filtreleri
                 </h2>
                 <p className="text-xs text-stone">
-                  Kategori ve marka seçerek sonuçları daraltın.
+                  Ana grup, alt kategori ve marka seçerek sonuçları daraltın.
                 </p>
               </div>
               <button
@@ -604,26 +566,61 @@ export default function CatalogBrowser({
             <div className="mt-4 space-y-4">
               <div>
                 <label
-                  htmlFor="catalog-category-mobile"
+                  htmlFor="catalog-group-mobile"
                   className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
                 >
-                  Kategori
+                  Ana Kategori
                 </label>
                 <select
-                  ref={mobileCategoryRef}
-                  id="catalog-category-mobile"
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  ref={mobileGroupRef}
+                  id="catalog-group-mobile"
+                  value={selectedGroup}
+                  onChange={(e) => handleGroupChange(e.target.value)}
                   className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
                 >
-                  <option value="all">
-                    Tüm Kategoriler ({scopedProducts.length})
-                  </option>
-                  {availableCategories.map((cat) => (
-                    <option key={cat.slug} value={cat.slug}>
-                      {cat.name} ({cat.count})
+                  <option value="all">Tüm Ana Gruplar</option>
+                  {facets.groups.map((group) => (
+                    <option
+                      key={group.slug}
+                      value={group.slug}
+                      disabled={group.count === 0}
+                    >
+                      {group.name}
                     </option>
                   ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="catalog-subcategory-mobile"
+                  className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
+                >
+                  Alt Kategori
+                </label>
+                <select
+                  id="catalog-subcategory-mobile"
+                  value={selectedSubcategory}
+                  disabled={!activeGroupFacet}
+                  onChange={(e) => setSelectedSubcategory(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface disabled:cursor-not-allowed disabled:bg-linen/70 disabled:text-stone"
+                >
+                  {!activeGroupFacet ? (
+                    <option value="all">Önce ana grup seç</option>
+                  ) : (
+                    <>
+                      <option value="all">Tüm {activeGroupFacet.name}</option>
+                      {activeGroupFacet.subcategories.map((sub) => (
+                        <option
+                          key={sub.slug}
+                          value={sub.slug}
+                          disabled={sub.count === 0}
+                        >
+                          {sub.name}
+                        </option>
+                      ))}
+                    </>
+                  )}
                 </select>
               </div>
 
@@ -640,12 +637,14 @@ export default function CatalogBrowser({
                   onChange={(e) => setSelectedBrand(e.target.value)}
                   className="min-h-[44px] w-full rounded-xl border border-field bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:border-brand focus:bg-surface"
                 >
-                  <option value="all">
-                    Tüm Markalar ({availableBrands.length})
-                  </option>
-                  {availableBrands.map((brand) => (
-                    <option key={brand.slug} value={brand.slug}>
-                      {brand.name} ({brand.count})
+                  <option value="all">Tüm Markalar</option>
+                  {facets.brands.map((brand) => (
+                    <option
+                      key={brand.slug}
+                      value={brand.slug}
+                      disabled={brand.count === 0}
+                    >
+                      {brand.name}
                     </option>
                   ))}
                 </select>
@@ -707,9 +706,9 @@ export default function CatalogBrowser({
             </Link>
           )}
 
-          {selectedCategory !== "all" && (
+          {selectedSubcategory !== "all" && (
             <Link
-              href={`/kategori/${selectedCategory}`}
+              href={`/kategori/${selectedSubcategory}`}
               className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"
             >
               <span>Kategori Sayfasına Git</span>
@@ -724,14 +723,7 @@ export default function CatalogBrowser({
 
       {/* 4. 3 Sütunlu Kenarlıklı Ürün Kartları Izgarası */}
       {filteredProducts.length === 0 ? (
-        <Card
-          id="catalog-panel"
-          role={showScopeTabs ? "tabpanel" : undefined}
-          aria-labelledby={
-            showScopeTabs ? `catalog-tab-${selectedScope}` : undefined
-          }
-          className="mt-4 p-6 sm:p-8"
-        >
+        <Card id="catalog-panel" className="mt-4 p-6 sm:p-8">
           <p className="font-serif text-xl font-medium text-ink">
             Eşleşen ürün bulunamadı
           </p>
@@ -750,10 +742,6 @@ export default function CatalogBrowser({
       ) : (
         <div
           id="catalog-panel"
-          role={showScopeTabs ? "tabpanel" : undefined}
-          aria-labelledby={
-            showScopeTabs ? `catalog-tab-${selectedScope}` : undefined
-          }
           className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
         >
           {filteredProducts.map((product) => {

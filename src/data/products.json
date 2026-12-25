@@ -2,7 +2,6 @@
   {
     "id": "prod-01",
     "slug": "la-roche-posay-cicaplast-baume-b5-plus",
-    "scope": "kozmetik",
     "brand": "La Roche-Posay",
     "brandSlug": "la-roche-posay",
     "category": "Nemlendirici",
@@ -15,7 +14,6 @@
   {
     "id": "prod-02",
     "slug": "la-roche-posay-effaclar-yuz-temizleme-jeli",
-    "scope": "kozmetik",
     "brand": "La Roche-Posay",
     "brandSlug": "la-roche-posay",
     "category": "Yüz Temizleme",
@@ -28,7 +26,6 @@
   {
     "id": "prod-03",
     "slug": "la-roche-posay-anthelios-uvmune-400-invisible-fluid-spf50",
-    "scope": "kozmetik",
     "brand": "La Roche-Posay",
     "brandSlug": "la-roche-posay",
     "category": "Güneş Kremi",
@@ -41,7 +38,6 @@
   {
     "id": "prod-04",
     "slug": "cerave-nemlendirici-krem",
-    "scope": "kozmetik",
     "brand": "CeraVe",
     "brandSlug": "cerave",
     "category": "Nemlendirici",
@@ -54,7 +50,6 @@
   {
     "id": "prod-05",
     "slug": "cerave-kopuren-temizleyici",
-    "scope": "kozmetik",
     "brand": "CeraVe",
     "brandSlug": "cerave",
     "category": "Yüz Temizleme",
@@ -67,7 +62,6 @@
   {
     "id": "prod-06",
     "slug": "cerave-yuz-icin-gunes-koruyucu-krem-spf50",
-    "scope": "kozmetik",
     "brand": "CeraVe",
     "brandSlug": "cerave",
     "category": "Güneş Kremi",
@@ -80,7 +74,6 @@
   {
     "id": "prod-07",
     "slug": "bioderma-sensibio-h2o-misel-su",
-    "scope": "kozmetik",
     "brand": "Bioderma",
     "brandSlug": "bioderma",
     "category": "Yüz Temizleme",
@@ -93,7 +86,6 @@
   {
     "id": "prod-08",
     "slug": "bioderma-sensibio-foaming-gel",
-    "scope": "kozmetik",
     "brand": "Bioderma",
     "brandSlug": "bioderma",
     "category": "Yüz Temizleme",
@@ -106,7 +98,6 @@
   {
     "id": "prod-09",
     "slug": "bioderma-atoderm-cream-ultra",
-    "scope": "kozmetik",
     "brand": "Bioderma",
     "brandSlug": "bioderma",
     "category": "Nemlendirici",
@@ -119,7 +110,6 @@
   {
     "id": "prod-10",
     "slug": "the-purest-solutions-niacinamide-5-zinc-pca-serum",
-    "scope": "kozmetik",
     "brand": "The Purest Solutions",
     "brandSlug": "the-purest-solutions",
     "category": "Serum",
@@ -132,7 +122,6 @@
   {
     "id": "prod-11",
     "slug": "the-purest-solutions-aha-10-bha-2-kirmizi-peeling-serum",
-    "scope": "kozmetik",
     "brand": "The Purest Solutions",
     "brandSlug": "the-purest-solutions",
     "category": "Serum",
@@ -145,7 +134,6 @@
   {
     "id": "prod-12",
     "slug": "the-purest-solutions-hyaluronik-asit-serum",
-    "scope": "kozmetik",
     "brand": "The Purest Solutions",
     "brandSlug": "the-purest-solutions",
     "category": "Serum",
@@ -158,7 +146,6 @@
   {
     "id": "prod-13",
     "slug": "garnier-c-vitamini-parlaklik-verici-serum",
-    "scope": "kozmetik",
     "brand": "Garnier",
     "brandSlug": "garnier",
     "category": "Serum",
@@ -171,7 +158,6 @@
   {
     "id": "prod-14",
     "slug": "garnier-saf-ve-temiz-salisilik-asitli-tonik",
-    "scope": "kozmetik",
     "brand": "Garnier",
     "brandSlug": "garnier",
     "category": "Tonik",
@@ -184,7 +170,6 @@
   {
     "id": "prod-15",
     "slug": "nivea-soft-nemlendirici-bakim-kremi",
-    "scope": "kozmetik",
     "brand": "Nivea",
     "brandSlug": "nivea",
     "category": "Nemlendirici",
@@ -197,7 +182,6 @@
   {
     "id": "prod-16",
     "slug": "nivea-sun-uv-yuz-hassas-gunes-kremi-spf50",
-    "scope": "kozmetik",
     "brand": "Nivea",
     "brandSlug": "nivea",
     "category": "Güneş Kremi",
@@ -210,7 +194,6 @@
   {
     "id": "prod-17",
     "slug": "isana-med-ultra-sensitiv-yuz-yikama-jeli",
-    "scope": "kozmetik",
     "brand": "Isana",
     "brandSlug": "isana",
     "category": "Yüz Temizleme",
@@ -223,7 +206,6 @@
   {
     "id": "prod-18",
     "slug": "isana-pure-24h-nemlendirici-krem",
-    "scope": "kozmetik",
     "brand": "Isana",
     "brandSlug": "isana",
     "category": "Nemlendirici",
@@ -236,7 +218,6 @@
   {
     "id": "prod-19",
     "slug": "sebamed-clear-face-bakim-jeli",
-    "scope": "kozmetik",
     "brand": "Sebamed",
     "brandSlug": "sebamed",
     "category": "Nemlendirici",
@@ -249,7 +230,6 @@
   {
     "id": "prod-20",
     "slug": "sebamed-clear-face-derinlemesine-temizleyici-tonik",
-    "scope": "kozmetik",
     "brand": "Sebamed",
     "brandSlug": "sebamed",
     "category": "Tonik",
@@ -260,48 +240,8 @@
     "symbols": ["pao-12m", "booklet", "e-mark", "recycle"]
   },
   {
-    "id": "prod-21",
-    "slug": "sebamed-gunluk-kullanim-sampuani",
-    "scope": "hijyen",
-    "brand": "Sebamed",
-    "brandSlug": "sebamed",
-    "category": "Şampuan",
-    "categorySlug": "sampuan",
-    "name": "Everyday Günlük Kullanım Şampuanı pH 5.5",
-    "badge": "Faz 2 Hijyen • Sabunsuz Günlük Şampuan",
-    "inci": "Aqua, Decyl Glucoside, Disodium Laureth Sulfosuccinate, Sodium Lauryl Sulfoacetate, Glycerin, Coco-Glucoside, Citric Acid, Parfum, Phenoxyethanol, Sodium Benzoate",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
-  },
-  {
-    "id": "prod-22",
-    "slug": "sensodyne-tam-koruma-ve-beyazlik-dis-macunu",
-    "scope": "hijyen",
-    "brand": "Sensodyne",
-    "brandSlug": "sensodyne",
-    "category": "Diş Macunu",
-    "categorySlug": "dis-macunu",
-    "name": "Tam Koruma ve Beyazlık Hassas Diş Macunu",
-    "badge": "Faz 2 Hijyen • SLS İçermez • Florürlü",
-    "inci": "Aqua, Sorbitol, Hydrated Silica, Glycerin, Cocamidopropyl Betaine, Aroma, Xanthan Gum, Sodium Fluoride, Sodium Hydroxide, Limonene",
-    "symbols": ["pao-12m", "hourglass", "booklet", "e-mark"]
-  },
-  {
-    "id": "prod-23",
-    "slug": "frosch-aloe-vera-hassas-bulasik-deterjani",
-    "scope": "temizlik",
-    "brand": "Frosch",
-    "brandSlug": "frosch",
-    "category": "Bulaşık Deterjanı",
-    "categorySlug": "bulasik-deterjani",
-    "name": "Aloe Vera Hassas Ciltler İçin Elde Bulaşık Deterjanı",
-    "badge": "Faz 3 Temizlik • Bitkisel Yüzey Aktif",
-    "inci": "Aqua, Sodium Laureth Sulfate, Coco-Glucoside, Cocamidopropyl Betaine, Glycerin, Aloe Barbadensis Leaf Extract, Lactic Acid, Sodium Benzoate, Parfum",
-    "symbols": ["hourglass", "vegan", "cruelty-free", "e-mark", "recycle"]
-  },
-  {
     "id": "prod-24",
     "slug": "the-ordinary-niacinamide-10-zinc-1-serum",
-    "scope": "kozmetik",
     "brand": "The Ordinary",
     "brandSlug": "the-ordinary",
     "category": "Serum",
@@ -314,7 +254,6 @@
   {
     "id": "prod-25",
     "slug": "the-ordinary-glycolic-acid-7-exfoliating-toner",
-    "scope": "kozmetik",
     "brand": "The Ordinary",
     "brandSlug": "the-ordinary",
     "category": "Tonik",
@@ -327,7 +266,6 @@
   {
     "id": "prod-26",
     "slug": "the-ordinary-caffeine-solution-5-egcg-goz-serumu",
-    "scope": "kozmetik",
     "brand": "The Ordinary",
     "brandSlug": "the-ordinary",
     "category": "Göz Kremi",
@@ -340,7 +278,6 @@
   {
     "id": "prod-27",
     "slug": "the-ordinary-natural-moisturizing-factors-ha-krem",
-    "scope": "kozmetik",
     "brand": "The Ordinary",
     "brandSlug": "the-ordinary",
     "category": "Nemlendirici",
@@ -353,7 +290,6 @@
   {
     "id": "prod-28",
     "slug": "cosrx-advanced-snail-96-mucin-power-essence",
-    "scope": "kozmetik",
     "brand": "COSRX",
     "brandSlug": "cosrx",
     "category": "Serum",
@@ -366,7 +302,6 @@
   {
     "id": "prod-29",
     "slug": "cosrx-low-ph-good-morning-gel-cleanser",
-    "scope": "kozmetik",
     "brand": "COSRX",
     "brandSlug": "cosrx",
     "category": "Yüz Temizleme",
@@ -379,7 +314,6 @@
   {
     "id": "prod-30",
     "slug": "cosrx-bha-blackhead-power-liquid",
-    "scope": "kozmetik",
     "brand": "COSRX",
     "brandSlug": "cosrx",
     "category": "Tonik",
@@ -392,7 +326,6 @@
   {
     "id": "prod-31",
     "slug": "cosrx-advanced-snail-92-all-in-one-cream",
-    "scope": "kozmetik",
     "brand": "COSRX",
     "brandSlug": "cosrx",
     "category": "Nemlendirici",
@@ -405,7 +338,6 @@
   {
     "id": "prod-32",
     "slug": "vichy-mineral-89-hyaluronik-asit-booster-serum",
-    "scope": "kozmetik",
     "brand": "Vichy",
     "brandSlug": "vichy",
     "category": "Serum",
@@ -418,7 +350,6 @@
   {
     "id": "prod-33",
     "slug": "vichy-capital-soleil-uv-age-daily-spf50",
-    "scope": "kozmetik",
     "brand": "Vichy",
     "brandSlug": "vichy",
     "category": "Güneş Kremi",
@@ -431,7 +362,6 @@
   {
     "id": "prod-34",
     "slug": "vichy-mineral-89-goz-cevresi-bakim-kremi",
-    "scope": "kozmetik",
     "brand": "Vichy",
     "brandSlug": "vichy",
     "category": "Göz Kremi",
@@ -444,7 +374,6 @@
   {
     "id": "prod-35",
     "slug": "avene-cicalfate-plus-onarici-bakim-kremi",
-    "scope": "kozmetik",
     "brand": "Avène",
     "brandSlug": "avene",
     "category": "Nemlendirici",
@@ -457,7 +386,6 @@
   {
     "id": "prod-36",
     "slug": "avene-cleanance-temizleme-jeli",
-    "scope": "kozmetik",
     "brand": "Avène",
     "brandSlug": "avene",
     "category": "Yüz Temizleme",
@@ -470,7 +398,6 @@
   {
     "id": "prod-37",
     "slug": "avene-ultra-fluid-invisible-spf50",
-    "scope": "kozmetik",
     "brand": "Avène",
     "brandSlug": "avene",
     "category": "Güneş Kremi",
@@ -483,7 +410,6 @@
   {
     "id": "prod-38",
     "slug": "simple-kind-to-skin-ferahlatici-yuz-yikama-jeli",
-    "scope": "kozmetik",
     "brand": "Simple",
     "brandSlug": "simple",
     "category": "Yüz Temizleme",
@@ -496,7 +422,6 @@
   {
     "id": "prod-39",
     "slug": "simple-kind-to-skin-yatistirici-yuz-tonigi",
-    "scope": "kozmetik",
     "brand": "Simple",
     "brandSlug": "simple",
     "category": "Tonik",
@@ -509,7 +434,6 @@
   {
     "id": "prod-40",
     "slug": "simple-water-boost-nemlendirici-goz-jeli",
-    "scope": "kozmetik",
     "brand": "Simple",
     "brandSlug": "simple",
     "category": "Göz Kremi",
@@ -522,7 +446,6 @@
   {
     "id": "prod-41",
     "slug": "neutrogena-sivilce-karsiti-gunluk-temizleme-jeli",
-    "scope": "kozmetik",
     "brand": "Neutrogena",
     "brandSlug": "neutrogena",
     "category": "Yüz Temizleme",
@@ -535,7 +458,6 @@
   {
     "id": "prod-42",
     "slug": "neutrogena-hydro-boost-goz-kremi",
-    "scope": "kozmetik",
     "brand": "Neutrogena",
     "brandSlug": "neutrogena",
     "category": "Göz Kremi",
@@ -548,7 +470,6 @@
   {
     "id": "prod-43",
     "slug": "neutrogena-hydro-boost-yuz-gunes-kremi-spf50",
-    "scope": "kozmetik",
     "brand": "Neutrogena",
     "brandSlug": "neutrogena",
     "category": "Güneş Kremi",
@@ -561,7 +482,6 @@
   {
     "id": "prod-44",
     "slug": "dermoskin-be-bright-arbutin-kompleks-serum",
-    "scope": "kozmetik",
     "brand": "Dermoskin",
     "brandSlug": "dermoskin",
     "category": "Serum",
@@ -574,7 +494,6 @@
   {
     "id": "prod-45",
     "slug": "dermoskin-ultra-face-protection-spf50",
-    "scope": "kozmetik",
     "brand": "Dermoskin",
     "brandSlug": "dermoskin",
     "category": "Güneş Kremi",
@@ -587,7 +506,6 @@
   {
     "id": "prod-46",
     "slug": "dermoskin-acgun-arindirici-tonik",
-    "scope": "kozmetik",
     "brand": "Dermoskin",
     "brandSlug": "dermoskin",
     "category": "Tonik",
@@ -600,7 +518,6 @@
   {
     "id": "prod-47",
     "slug": "maruderm-bifida-peptit-onarici-gece-serumu",
-    "scope": "kozmetik",
     "brand": "Maruderm",
     "brandSlug": "maruderm",
     "category": "Serum",
@@ -613,7 +530,6 @@
   {
     "id": "prod-48",
     "slug": "maruderm-ginseng-niacinamide-aydinlatici-tonik",
-    "scope": "kozmetik",
     "brand": "Maruderm",
     "brandSlug": "maruderm",
     "category": "Tonik",
@@ -626,7 +542,6 @@
   {
     "id": "prod-49",
     "slug": "maruderm-bakuchiol-1-squalane-serum",
-    "scope": "kozmetik",
     "brand": "Maruderm",
     "brandSlug": "maruderm",
     "category": "Serum",
@@ -639,7 +554,6 @@
   {
     "id": "prod-50",
     "slug": "bioderma-photoderm-aquafluide-spf50",
-    "scope": "kozmetik",
     "brand": "Bioderma",
     "brandSlug": "bioderma",
     "category": "Güneş Kremi",
@@ -652,7 +566,6 @@
   {
     "id": "prod-51",
     "slug": "cerave-goz-cevresi-onarici-krem",
-    "scope": "kozmetik",
     "brand": "CeraVe",
     "brandSlug": "cerave",
     "category": "Göz Kremi",
@@ -665,7 +578,6 @@
   {
     "id": "prod-52",
     "slug": "la-roche-posay-hyalu-b5-goz-kremi",
-    "scope": "kozmetik",
     "brand": "La Roche-Posay",
     "brandSlug": "la-roche-posay",
     "category": "Göz Kremi",
@@ -678,7 +590,6 @@
   {
     "id": "prod-53",
     "slug": "the-purest-solutions-caffeine-5-peptit-goz-serumu",
-    "scope": "kozmetik",
     "brand": "The Purest Solutions",
     "brandSlug": "the-purest-solutions",
     "category": "Göz Kremi",
@@ -687,31 +598,5 @@
     "badge": "Parfümsüz • %5 Kafein, Peptit & Yeşil Çay",
     "inci": "Aqua, Caffeine, Glycerin, Pentylene Glycol, Propanediol, Acetyl Tetrapeptide-5, Palmitoyl Tripeptide-1, Sodium Hyaluronate, Panthenol, Camellia Sinensis Leaf Extract, Allantoin, Hydroxyethylcellulose, Citric Acid, Phenoxyethanol, Ethylhexylglycerin",
     "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"]
-  },
-  {
-    "id": "prod-54",
-    "slug": "vichy-dercos-hassas-sac-derisi-sulfatsiz-sampuan",
-    "scope": "hijyen",
-    "brand": "Vichy",
-    "brandSlug": "vichy",
-    "category": "Şampuan",
-    "categorySlug": "sampuan",
-    "name": "Dercos Hassas Saç Derisi İçin Sülfatsız Yatıştırıcı Bakım Şampuanı",
-    "badge": "Sülfatsız • Pantenol, Bisabolol & Madekasosit",
-    "inci": "Aqua, Sodium Methyl Cocoyl Taurate, Laureth-5 Carboxylic Acid, Cocamidopropyl Betaine, Glycerin, Sodium Chloride, Panthenol, Bisabolol, Madecassoside, Piroctone Olamine, Salicylic Acid, Citric Acid, Sodium Hydroxide, Sodium Benzoate, Parfum",
-    "symbols": ["pao-12m", "booklet", "e-mark", "recycle"]
-  },
-  {
-    "id": "prod-55",
-    "slug": "frosch-bebek-hipoalerjenik-sivi-camasir-deterjani",
-    "scope": "temizlik",
-    "brand": "Frosch",
-    "brandSlug": "frosch",
-    "category": "Çamaşır Deterjanı",
-    "categorySlug": "camasir-deterjani",
-    "name": "Bebek ve Hassas Ciltler İçin Hipoalerjenik Sıvı Çamaşır Deterjanı",
-    "badge": "Hipoalerjenik • Papatya Özlü & Boyasız",
-    "inci": "Aqua, Laureth-7, Sodium Laureth Sulfate, Coco-Glucoside, Potassium Oleate, Glycerin, Propylene Glycol, Chamomilla Recutita Flower Extract, Sodium Citrate, Lactic Acid, Citric Acid",
-    "symbols": ["hourglass", "vegan", "cruelty-free", "e-mark", "recycle"]
   }
 ]

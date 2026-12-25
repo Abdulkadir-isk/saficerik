@@ -9,7 +9,6 @@ import type {
   Ingredient,
   PackagingSymbol,
   Product,
-  ProductScope,
 } from "./types";
 
 const ingredientsData = inciDbRaw as Ingredient[];
@@ -46,13 +45,10 @@ export function getIngredientBySlug(slug: string): Ingredient | undefined {
 }
 
 /**
- * Tüm ürünleri (veya isteğe bağlı olarak belirli bir faz kapsamındaki ürünleri) döndürür.
+ * Katalogdaki tüm kozmetik ve dermokozmetik ürünleri döndürür.
  */
-export function getAllProducts(scope?: ProductScope): Product[] {
-  if (!scope) {
-    return productsData;
-  }
-  return productsData.filter((product) => product.scope === scope);
+export function getAllProducts(): Product[] {
+  return productsData;
 }
 
 /**
@@ -66,12 +62,9 @@ export function getProductBySlug(slug: string): Product | undefined {
 /**
  * Belirli bir markaya ait ürünleri döndürür.
  */
-export function getProductsByBrand(
-  brandSlug: string,
-  scope?: ProductScope
-): Product[] {
+export function getProductsByBrand(brandSlug: string): Product[] {
   const target = brandSlug.trim().toLowerCase();
-  return getAllProducts(scope).filter(
+  return getAllProducts().filter(
     (product) => product.brandSlug.toLowerCase() === target
   );
 }
@@ -79,12 +72,9 @@ export function getProductsByBrand(
 /**
  * Belirli bir kategoriye ait ürünleri döndürür.
  */
-export function getProductsByCategory(
-  categorySlug: string,
-  scope?: ProductScope
-): Product[] {
+export function getProductsByCategory(categorySlug: string): Product[] {
   const target = categorySlug.trim().toLowerCase();
-  return getAllProducts(scope).filter(
+  return getAllProducts().filter(
     (product) => product.categorySlug.toLowerCase() === target
   );
 }
@@ -114,32 +104,28 @@ export function getClashRules(): ClashRule[] {
 /**
  * Tek bir markanın özet bilgisini slug değerine göre döndürür.
  */
-export function getBrandBySlug(
-  brandSlug: string,
-  scope?: ProductScope
-): BrandSummary | undefined {
+export function getBrandBySlug(brandSlug: string): BrandSummary | undefined {
   const target = brandSlug.trim().toLowerCase();
-  return getAllBrands(scope).find((b) => b.slug.toLowerCase() === target);
+  return getAllBrands().find((b) => b.slug.toLowerCase() === target);
 }
 
 /**
  * Tek bir kategorinin özet bilgisini slug değerine göre döndürür.
  */
 export function getCategoryBySlug(
-  categorySlug: string,
-  scope?: ProductScope
+  categorySlug: string
 ): CategorySummary | undefined {
   const target = categorySlug.trim().toLowerCase();
-  return getAllCategories(scope).find((c) => c.slug.toLowerCase() === target);
+  return getAllCategories().find((c) => c.slug.toLowerCase() === target);
 }
 
 /**
  * Katalog ve SEO sayfaları için benzersiz marka özetlerini döndürür.
  */
-export function getAllBrands(scope?: ProductScope): BrandSummary[] {
+export function getAllBrands(): BrandSummary[] {
   const map = new Map<string, BrandSummary>();
 
-  for (const product of getAllProducts(scope)) {
+  for (const product of getAllProducts()) {
     const existing = map.get(product.brandSlug);
     if (existing) {
       existing.count += 1;
@@ -160,10 +146,10 @@ export function getAllBrands(scope?: ProductScope): BrandSummary[] {
 /**
  * Katalog ve SEO sayfaları için benzersiz kategori özetlerini döndürür.
  */
-export function getAllCategories(scope?: ProductScope): CategorySummary[] {
+export function getAllCategories(): CategorySummary[] {
   const map = new Map<string, CategorySummary>();
 
-  for (const product of getAllProducts(scope)) {
+  for (const product of getAllProducts()) {
     const existing = map.get(product.categorySlug);
     if (existing) {
       existing.count += 1;
@@ -171,7 +157,6 @@ export function getAllCategories(scope?: ProductScope): CategorySummary[] {
       map.set(product.categorySlug, {
         name: product.category,
         slug: product.categorySlug,
-        scope: product.scope,
         count: 1,
       });
     }
