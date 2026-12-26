@@ -52,6 +52,7 @@ const NON_STANDARD_INCI_ALIASES_LOWER = new Set([
   "japanese snowbell extract",
   "jojoba oil",
   "lactobacillus ferment lysate",
+  "licochalcone a",
   "licorice root extract",
   "liquid paraffin",
   "low molecular weight hyaluronic acid",

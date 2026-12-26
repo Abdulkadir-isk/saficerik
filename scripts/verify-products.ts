@@ -7,6 +7,7 @@ const PRODUCTS_PATH = fileURLToPath(
 );
 
 const MIN_REQUEST_INTERVAL_MS = 250;
+const MIN_SAME_HOST_INTERVAL_MS = 1_500;
 const REQUEST_TIMEOUT_MS = 10_000;
 const STALE_THRESHOLD_DAYS = 180;
 const MS_PER_DAY = 86_400_000;
@@ -109,22 +110,74 @@ function getTodayUtcDateString(): { isoDate: string; utcMidnightMs: number } {
   return { isoDate, utcMidnightMs };
 }
 
+function getHostnameKey(url: string): string {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Aynı alan adına (özellikle Shopify/WAF tabanlı sitelere) ardışık istek
+ * yığılmasını önlemek için ürünleri host bazlı round-robin sıraya dizer.
+ */
+function interleaveProductsByHost(products: readonly Product[]): Product[] {
+  const queues = new Map<string, Product[]>();
+  for (const product of products) {
+    const host = getHostnameKey(product.sourceUrl ?? "");
+    const list = queues.get(host) ?? [];
+    list.push(product);
+    queues.set(host, list);
+  }
+
+  const ordered: Product[] = [];
+  let hasMore = true;
+  while (hasMore) {
+    hasMore = false;
+    for (const list of queues.values()) {
+      const next = list.shift();
+      if (next) {
+        ordered.push(next);
+        hasMore = true;
+      }
+    }
+  }
+  return ordered;
+}
+
 class RateLimitedLinkChecker {
   private lastRequestAt = 0;
+  private readonly lastRequestByHost = new Map<string, number>();
 
-  private async waitForSlot(): Promise<void> {
-    const elapsed = Date.now() - this.lastRequestAt;
-    if (this.lastRequestAt > 0 && elapsed < MIN_REQUEST_INTERVAL_MS) {
-      await sleep(MIN_REQUEST_INTERVAL_MS - elapsed);
+  private async waitForSlot(url: string): Promise<void> {
+    const host = getHostnameKey(url);
+    const now = Date.now();
+    const globalWait =
+      this.lastRequestAt > 0
+        ? Math.max(0, MIN_REQUEST_INTERVAL_MS - (now - this.lastRequestAt))
+        : 0;
+    const hostLast = host ? this.lastRequestByHost.get(host) ?? 0 : 0;
+    const hostWait =
+      hostLast > 0
+        ? Math.max(0, MIN_SAME_HOST_INTERVAL_MS - (now - hostLast))
+        : 0;
+    const waitMs = Math.max(globalWait, hostWait);
+    if (waitMs > 0) {
+      await sleep(waitMs);
     }
-    this.lastRequestAt = Date.now();
+    const stamp = Date.now();
+    this.lastRequestAt = stamp;
+    if (host) {
+      this.lastRequestByHost.set(host, stamp);
+    }
   }
 
   private async sendRequest(
     url: string,
     method: "HEAD" | "GET"
   ): Promise<Response> {
-    await this.waitForSlot();
+    await this.waitForSlot(url);
     return fetch(url, {
       method,
       redirect: "follow",
@@ -276,12 +329,13 @@ async function main(): Promise<void> {
   );
 
   const checker = new RateLimitedLinkChecker();
+  const orderedSourcedProducts = interleaveProductsByHost(sourcedProducts);
   const brokenLinks: BrokenLinkReport[] = [];
   const restrictedLinks: RestrictedLinkReport[] = [];
   let healthyCount = 0;
 
-  for (let i = 0; i < sourcedProducts.length; i += 1) {
-    const product = sourcedProducts[i];
+  for (let i = 0; i < orderedSourcedProducts.length; i += 1) {
+    const product = orderedSourcedProducts[i];
     const url = product.sourceUrl!.trim();
     const outcome = await checker.check(url);
 

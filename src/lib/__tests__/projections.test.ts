@@ -22,7 +22,7 @@ const parfumPreset = QUICK_BLACKLIST_PRESETS.find(
 )!;
 
 describe("RSC projections parity", () => {
-  it("reproduces exact shelf scores across all 50 catalog products and 4 profiles", () => {
+  it("reproduces exact shelf scores across all catalog products and 4 profiles", () => {
     const payload = buildShelfPayload(products, ingredients, getParsedProductInci);
     const { blacklistOptions, catalogProducts, parsedBySlug } =
       unpackShelfPayload(payload);
@@ -97,7 +97,7 @@ describe("RSC projections parity", () => {
     }
   });
 
-  it("round-trips all 257 dictionary summaries faithfully without full monograph notes", () => {
+  it("round-trips all dictionary summaries faithfully without full monograph notes", () => {
     const payload = buildDictionaryPayload(ingredients);
     const serialized = JSON.stringify(payload);
     const summaries = unpackDictionaryPayload(payload);

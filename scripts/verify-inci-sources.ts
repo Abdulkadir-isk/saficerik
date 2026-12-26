@@ -237,6 +237,7 @@ const EXCLUDED_ALIASES_LOWER = new Set([
   "granactive retinoid",
   "hydrogenated lecithin",
   "kathon cg",
+  "licochalcone a",
   "matrixyl",
   "paraben",
   "sea salt",
@@ -286,6 +287,52 @@ const REJECTED_PUBCHEM_CIDS_BY_SLUG: Record<string, ReadonlySet<number>> = {
   "c12-15-alkyl-benzoate": new Set([3086004]),
   // 134692469 tekil C6H14O3 yerine çift izomerli karışım (C12H28O6) kaydıdır
   "dipropylene-glycol": new Set([134692469]),
+  // 21630 çapraz bağlı hyaluronat polimeri yerine alakasız UV filtresi Octinoxate (C18H26O3) kaydıdır
+  "sodium-hyaluronate-crosspolymer": new Set([21630]),
+  // 5318998 tüm kök özü yerine tekil fitokimyasal Licochalcone A (C21H22O4) molekülüne dönüyor
+  "glycyrrhiza-inflata-root-extract": new Set([5318998]),
+  // 61634 kozmetik karamel renklendiricisi yerine tekil aroma ketonu (3,5-dimetil-1,2-siklopentandion) kaydıdır
+  caramel: new Set([61634]),
+  // 439709 oligosakkarit karışımı yerine tekil monomer beta-D-fruktoz (C6H12O6) kaydıdır
+  fructooligosaccharides: new Set([439709]),
+  // 14014 polimerik silikon Dimethiconol yerine monomer Dimetilsilandiol (C2H8O2Si) kaydıdır
+  dimethiconol: new Set([14014]),
+  // 145858 glikozile antosiyanin karışımı yerine tekil aglikon flavilyum katyonu (C15H11O+) kaydıdır
+  anthocyanins: new Set([145858]),
+  // 6325610 biyopolimer Melanin yerine varsayımsal küçük molekül (C18H10N2O4) temsilidir
+  melanin: new Set([6325610]),
+  // 16213884 doğal fosfolipit karışımı yerine tekil fosfatidilkolin türüdür (CosIng kaydı tercih edilir)
+  lecithin: new Set([16213884]),
+  // 3084116 kil minerali karışımı yerine dengesiz tekil iyon (AlMgO4Si+) temsilidir
+  "magnesium-aluminum-silicate": new Set([3084116]),
+  // 25058133 yüzey aktif yerine tamamen alakasız pirimidin bileşiği (C17H20N4O2) kaydıdır
+  "cocamidopropyl-dimethylamine": new Set([25058133]),
+  // 23672308 polimer poliglutamat yerine tekil monomer Sodyum Glutamat (C5H8NNaO4) kaydıdır
+  "sodium-polyglutamate": new Set([23672308]),
+  // 92041135 polirisinoleat polimeri yerine tekil monorisinoleat (C27H52O9) temsilidir
+  "polyglyceryl-3-polyricinoleate": new Set([92041135]),
+  // 439177 makromolekül glikojen yerine 4-glukoz tetrasakkarit (C24H42O21) temsilidir
+  glycogen: new Set([439177]),
+  // 86278147 illit kili yerine dengesiz +8 yüklü florlu ledykit iyonudur
+  illite: new Set([86278147]),
+  // 71586775 Bentonit kaydıdır; kozmetik Montmorillonit için EU CosIng esastır
+  montmorillonite: new Set([71586775]),
+  // 121596494 amorf volkanik mineral karışımı için EU CosIng kaydı tercih edilir
+  perlite: new Set([121596494]),
+  // 131634960 organokil minerali için dengesiz yüklü iyon yerine EU CosIng esastır
+  "disteardimonium-hectorite": new Set([131634960]),
+  // 5462310 kozmetik kömür tozu yerine tekil elementel karbon (C) kaydıdır
+  "charcoal-powder": new Set([5462310]),
+  // 320760 yalnızca alfa-siklodekstrin izomeridir; genel kozmetik INCI için EU CosIng esastır
+  cyclodextrin: new Set([320760]),
+  // 21488 2-hidroksidekanoik asit izomeridir; kozmetik INCI 10-hidroksidekanoik asit (CosIng) kaydıdır
+  "hydroxycapric-acid": new Set([21488]),
+  // 62726 monobehenat yerine Tribehenin (C69H134O6) kaydıdır
+  "glyceryl-behenate": new Set([62726]),
+  // 22477175 dibehenat (C47) yerine yalnızca C25H52O5 formüllü hatalı kayıttır
+  "glyceryl-dibehenate": new Set([22477175]),
+  // 6432052 tıbbi Ferumoxytol başlığı taşır; kozmetik CI 77499 için EU CosIng esastır
+  "ci-77499": new Set([6432052]),
 };
 
 interface PubChemCidsResponse {
