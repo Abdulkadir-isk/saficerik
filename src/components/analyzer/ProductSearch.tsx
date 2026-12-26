@@ -148,23 +148,29 @@ export default function ProductSearch({
               )}
             </div>
           ) : (
-            <div className="rounded-xl bg-linen p-3.5 text-xs leading-relaxed text-stone">
+            <div className="rounded-xl border border-hairline bg-linen p-3.5 text-xs leading-relaxed text-stone">
               <p className="font-semibold text-ink">
                 &ldquo;{productQuery.trim()}&rdquo; için katalogda eşleşme
                 bulunamadı.
               </p>
-              <p className="mt-1">
-                Ürünün arka etiketini fotoğraf çekerek okutabilir veya INCI
-                listesini doğrudan yapıştırabilirsiniz.
-              </p>
+              <button
+                type="button"
+                onClick={onOpenPastePanel}
+                className="group mt-1.5 inline-flex min-h-[44px] items-center gap-1 text-left text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span>
+                  Aradığınız ürün katalogda yok mu? Etiketini kamerayla okutun
+                  veya INCI listesini yapıştırın →
+                </span>
+              </button>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => cameraInputRef.current?.click()}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-wash lg:min-h-0"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-brand px-3 py-1.5 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0"
                 >
                   <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Fotoğraf Çek</span>
+                  <span>Kamerayla Okut</span>
                 </button>
                 <button
                   type="button"
@@ -177,7 +183,7 @@ export default function ProductSearch({
                 <button
                   type="button"
                   onClick={onOpenPastePanel}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-wash lg:min-h-0"
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>INCI Yapıştır</span>

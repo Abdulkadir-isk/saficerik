@@ -219,7 +219,7 @@ export default function CatalogFilters({
                   value={group.slug}
                   disabled={group.count === 0}
                 >
-                  {group.name}
+                  {group.name} ({group.count})
                 </option>
               ))}
             </select>
@@ -248,7 +248,7 @@ export default function CatalogFilters({
                       value={sub.slug}
                       disabled={sub.count === 0}
                     >
-                      {sub.name}
+                      {sub.name} ({sub.count})
                     </option>
                   ))}
                 </>
@@ -274,7 +274,7 @@ export default function CatalogFilters({
                   value={brand.slug}
                   disabled={brand.count === 0}
                 >
-                  {brand.name}
+                  {brand.name} ({brand.count})
                 </option>
               ))}
             </select>
@@ -434,7 +434,7 @@ export default function CatalogFilters({
                       value={group.slug}
                       disabled={group.count === 0}
                     >
-                      {group.name}
+                      {group.name} ({group.count})
                     </option>
                   ))}
                 </select>
@@ -465,7 +465,7 @@ export default function CatalogFilters({
                           value={sub.slug}
                           disabled={sub.count === 0}
                         >
-                          {sub.name}
+                          {sub.name} ({sub.count})
                         </option>
                       ))}
                     </>
@@ -493,7 +493,7 @@ export default function CatalogFilters({
                       value={brand.slug}
                       disabled={brand.count === 0}
                     >
-                      {brand.name}
+                      {brand.name} ({brand.count})
                     </option>
                   ))}
                 </select>

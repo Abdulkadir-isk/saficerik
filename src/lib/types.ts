@@ -71,6 +71,9 @@ export interface Product {
   badge: string;
   inci: string;
   symbols?: PackagingSymbolId[];
+  sourceUrl?: string;
+  sourceLabel?: string;
+  verifiedAt?: string;
 }
 
 export interface ClashRule {

@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate:data": "tsx scripts/validate-data.ts",
+    "verify:products": "tsx scripts/verify-products.ts",
     "verify:inci": "tsx scripts/verify-inci-sources.ts",
     "verify:cosing": "tsx scripts/verify-inci-cosing.ts",
     "verify": "npm run typecheck && npm run lint && npm test && npm run validate:data && npm run build"

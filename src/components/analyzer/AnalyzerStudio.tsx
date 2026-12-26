@@ -179,6 +179,9 @@ export default function AnalyzerStudio({
               }
               result={analysisResult}
               sourceTitle={activeSource?.title ?? null}
+              sourceUrl={activeSource?.sourceUrl}
+              sourceLabel={activeSource?.sourceLabel}
+              verifiedAt={activeSource?.verifiedAt}
               optionalIngredients={optionalIngredients}
             />
           </Card>

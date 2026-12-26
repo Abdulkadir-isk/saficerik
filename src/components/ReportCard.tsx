@@ -3,7 +3,7 @@
 import { handleRovingKeyDown } from "@/lib/roving";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Printer } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, ExternalLink, Printer } from "lucide-react";
 import FormulaRingChart from "@/components/FormulaRingChart";
 import GroupBreakdownBar from "@/components/GroupBreakdownBar";
 import { getScoreTone } from "@/lib/scoreTone";
@@ -16,7 +16,20 @@ import {
 interface ReportCardProps {
   result: ScoreResult;
   sourceTitle?: string | null;
+  sourceUrl?: string;
+  sourceLabel?: string;
+  verifiedAt?: string;
   optionalIngredients?: string[];
+}
+
+function isSafeHttpUrl(url?: string): url is string {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
 }
 
 type FilterMode = "all" | "core" | "caution";
@@ -88,6 +101,9 @@ function formatPosition(pos: number): string {
 export default function ReportCard({
   result,
   sourceTitle,
+  sourceUrl,
+  sourceLabel,
+  verifiedAt,
   optionalIngredients = [],
 }: ReportCardProps) {
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
@@ -199,6 +215,9 @@ export default function ReportCard({
   });
 
   const displayTitle = sourceTitle?.trim() || "İncelenen Formül";
+  const safeSourceUrl = isSafeHttpUrl(sourceUrl) ? sourceUrl : null;
+  const resolvedSourceLabel = sourceLabel?.trim() || "Resmi Ürün Kaynağı";
+  const resolvedVerifiedAt = verifiedAt?.trim() || null;
 
   return (
     <section ref={sectionRef} aria-label="İçerik Analiz Raporu">
@@ -281,6 +300,37 @@ export default function ReportCard({
             </button>
           </div>
         </div>
+
+        {safeSourceUrl && (
+          <div
+            data-testid="product-source-strip"
+            className="mb-6 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-hairline bg-linen/60 px-3.5 py-2.5 text-xs print:bg-surface"
+          >
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="font-semibold uppercase tracking-[0.12em] text-stone">
+                Ürün Etiket Kaynağı:
+              </span>
+              <a
+                href={safeSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span className="break-words">{resolvedSourceLabel}</span>
+                <ExternalLink
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+
+            {resolvedVerifiedAt && (
+              <span className="inline-flex shrink-0 items-center rounded-full bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink ring-1 ring-inset ring-hairline">
+                Doğrulama: {resolvedVerifiedAt}
+              </span>
+            )}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
           {/* Sol: Büyük JetBrains Mono 0-100 Skor (veya Güvenilir Skor Üretilemedi Durumu) */}
@@ -742,10 +792,77 @@ export default function ReportCard({
           </p>
         )}
 
-        <p className="mt-5 text-xs text-stone">
-          Bu analiz tıbbi tavsiye yerine geçmez.
-        </p>
       </div>
+
+      {/* 4. Kesinlikle Tıbbi Tavsiye Değildir — Sorumluluk Bilgilendirmesi (Yazdırmada Korunur) */}
+      <aside
+        aria-labelledby="medical-disclaimer-heading"
+        data-testid="medical-disclaimer-box"
+        className="break-inside-avoid rounded-2xl border border-hairline border-l-4 border-l-terracotta bg-canvas p-4 sm:p-5 print:break-inside-avoid print:bg-surface"
+      >
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terracotta-wash text-terracotta-ink"
+          >
+            <AlertTriangle className="h-4 w-4" />
+          </span>
+
+          <div className="min-w-0 flex-1 space-y-2">
+            <div>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-terracotta-ink">
+                Önemli Bilgilendirme
+              </span>
+              <h2
+                id="medical-disclaimer-heading"
+                className="mt-0.5 font-display text-base font-semibold text-ink sm:text-[17px]"
+              >
+                Kesinlikle Tıbbi Tavsiye Değildir
+              </h2>
+            </div>
+
+            <p className="text-xs leading-relaxed text-stone sm:text-[13px]">
+              Safİçerik analizleri yalnızca kozmetik içerik okuryazarlığı
+              amacıyla hazırlanmıştır;{" "}
+              <strong className="font-semibold text-ink">
+                kesinlikle tıbbi teşhis, tedavi veya dermatolog görüşü yerine
+                geçmez.
+              </strong>
+            </p>
+
+            <p className="text-xs leading-relaxed text-stone sm:text-[13px]">
+              Markalar ürün formüllerini haber vermeden güncelleyebilir; kesin
+              kontrol için her zaman elinizdeki ambalajın arkasındaki güncel
+              INCI listesini esas alın. Alerji, egzama, rozasea veya
+              hamilelik/emzirme durumlarında ürünü kullanmadan önce mutlaka bir
+              uzman hekime danışın.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-0.5 text-xs">
+              <Link
+                href="/hakkinda"
+                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span>Skorlama Metodolojisi</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                href="/kaynaklar"
+                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span>Bilimsel Kaynaklar</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </aside>
       </div>
     </section>
   );

@@ -22,26 +22,40 @@ export interface MainCategoryGroup {
  */
 export const CATEGORY_GROUPS: readonly MainCategoryGroup[] = [
   {
-    slug: "kremler",
-    name: "Kremler",
-    subcategories: [
-      { slug: "nemlendirici", name: "Nemlendirici" },
-      { slug: "gunes-kremi", name: "Güneş Kremi" },
-      { slug: "goz-kremi", name: "Göz Kremi" },
-    ],
-  },
-  {
     slug: "temizleme-tonik",
     name: "Temizleme & Tonik",
     subcategories: [
       { slug: "yuz-temizleme", name: "Yüz Temizleme" },
-      { slug: "tonik", name: "Tonik" },
+      { slug: "makyaj-temizleme", name: "Makyaj Temizleme & Misellar" },
+      { slug: "tonik", name: "Tonik & Yüz Spreyi" },
     ],
   },
   {
     slug: "aktif-bakim",
-    name: "Aktif Bakım",
-    subcategories: [{ slug: "serum", name: "Serum" }],
+    name: "Aktif Bakım & Maske",
+    subcategories: [
+      { slug: "serum", name: "Serum" },
+      { slug: "esans-ampul", name: "Esans & Ampul" },
+      { slug: "peeling-maske", name: "Peeling & Maske" },
+    ],
+  },
+  {
+    slug: "kremler",
+    name: "Kremler & Koruma",
+    subcategories: [
+      { slug: "nemlendirici", name: "Nemlendirici" },
+      { slug: "gunes-kremi", name: "Güneş Kremi" },
+      { slug: "goz-kremi", name: "Göz Kremi" },
+      { slug: "bariyer-kremi", name: "Bariyer & Onarıcı Krem" },
+    ],
+  },
+  {
+    slug: "dudak-vucut",
+    name: "Dudak & Vücut Bakımı",
+    subcategories: [
+      { slug: "dudak-bakimi", name: "Dudak Bakımı" },
+      { slug: "vucut-el-bakimi", name: "Vücut & El Bakımı" },
+    ],
   },
 ];
 

@@ -9,7 +9,10 @@
     "name": "Cicaplast Baume B5+ Onarıcı Bakım Kremi",
     "badge": "Parfümsüz • Bariyer Onarıcı",
     "inci": "Aqua, Glycerin, Butyrospermum Parkii Butter, Dimethicone, Panthenol, Propanediol, Butylene Glycol, Cetyl Alcohol, Madecassoside, Centella Asiatica Extract, Zinc Gluconate, Caprylyl Glycol, Citric Acid, Tocopherol, Xanthan Gum",
-    "symbols": ["pao-6m", "booklet", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.laroche-posay.com.tr/cicaplast-baume-b5-onarici-ve-yatistirici-bakim-kremi",
+    "sourceLabel": "La Roche-Posay Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-02",
@@ -21,7 +24,10 @@
     "name": "Effaclar Yağlı ve Akneli Ciltler İçin Yüz Temizleme Jeli",
     "badge": "Sebum Dengeleyici • Yağlı Ciltler",
     "inci": "Aqua, Sodium Laureth Sulfate, Coco-Betaine, Hexylene Glycol, Sodium Chloride, Zinc PCA, Citric Acid, Sodium Hydroxide, Caprylyl Glycol, Sodium Benzoate, Parfum",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.laroche-posay.com.tr/effaclar-temizleme-jeli",
+    "sourceLabel": "La Roche-Posay Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-03",
@@ -33,7 +39,10 @@
     "name": "Anthelios UVMune 400 Invisible Fluid SPF 50+ (Parfümsüz)",
     "badge": "Parfümsüz • Ultra UVA Koruma",
     "inci": "Aqua, Alcohol Denat., Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Glycerin, Propanediol, Caprylic/Capric Triglyceride, Tocopherol, Caprylyl Glycol",
-    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.laroche-posay.com.tr/anthelios-uvmune-400-fluid-yuz-gunes-kremi",
+    "sourceLabel": "La Roche-Posay Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-04",
@@ -45,7 +54,10 @@
     "name": "Kuru ve Çok Kuru Ciltler İçin Nemlendirici Krem",
     "badge": "3 Temel Seramid • Parfümsüz",
     "inci": "Aqua, Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Cetyl Alcohol, Ceteareth-20, Petrolatum, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Phytosphingosine, Sodium Hyaluronate, Dimethicone, Phenoxyethanol, Ethylhexylglycerin, Xanthan Gum, Tocopherol",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cerave.com.tr/cilt-bakimi/nemlendirici-krem",
+    "sourceLabel": "CeraVe Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-05",
@@ -57,7 +69,10 @@
     "name": "Normal ve Yağlı Ciltler İçin Köpüren Temizleyici",
     "badge": "Parfümsüz • Seramid & Niasinamid",
     "inci": "Aqua, Cocamidopropyl Betaine, Disodium Cocoamphodiacetate, Glycerin, Sodium Lauroyl Sarcosinate, Niacinamide, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Phytosphingosine, Sodium Hyaluronate, Citric Acid, Phenoxyethanol, Xanthan Gum",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cerave.com.tr/cilt-bakimi/kopuren-temizleyici",
+    "sourceLabel": "CeraVe Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-06",
@@ -69,7 +84,10 @@
     "name": "Yüz İçin Nemlendirici Güneş Koruyucu Bakım Kremi SPF 50",
     "badge": "Parfümsüz • Bariyer Destekli SPF",
     "inci": "Aqua, Glycerin, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone, Niacinamide, Dimethicone, Propanediol, Panthenol, Ceramide NP, Ceramide AP, Cholesterol, Phytosphingosine, Sodium Hyaluronate, Tocopherol, Caprylyl Glycol, Xanthan Gum, Phenoxyethanol",
-    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cerave.com.tr/cilt-bakimi/nemlendirici-yuz-kremi-spf-50",
+    "sourceLabel": "CeraVe Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-07",
@@ -81,7 +99,10 @@
     "name": "Sensibio H2O Hassas Ciltler İçin Misel Temizleme Suyu",
     "badge": "Parfümsüz • Durulanmayan Hassas Formül",
     "inci": "Aqua, Propylene Glycol, Poloxamer 184, Disodium EDTA, Caprylic/Capric Triglyceride, Pentylene Glycol, Allantoin",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.bioderma.com.tr/urunlerimiz/sensibio/h2o",
+    "sourceLabel": "Bioderma Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-08",
@@ -93,7 +114,10 @@
     "name": "Sensibio Foaming Gel Hassas Cilt Yüz Yıkama Jeli",
     "badge": "Sabunsuz • Sülfatsız • Parfümsüz",
     "inci": "Aqua, Coco-Glucoside, Propanediol, Disodium Cocoamphodiacetate, Glycerin, Pentylene Glycol, Citric Acid, Xanthan Gum, Tocopherol",
-    "symbols": ["pao-6m", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.bioderma.com.tr/urunlerimiz/sensibio/foaming-gel",
+    "sourceLabel": "Bioderma Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-09",
@@ -105,7 +129,10 @@
     "name": "Atoderm Cream Ultra Kuru ve Atopiye Eğilimli Cilt Kremi",
     "badge": "Parfümsüz • Niasinamid Destekli",
     "inci": "Aqua, Paraffinum Liquidum, Glycerin, Caprylic/Capric Triglyceride, Niacinamide, Cetearyl Alcohol, Glyceryl Stearate, Squalane, Pentylene Glycol, Tocopherol, Carbomer, Sodium Hydroxide",
-    "symbols": ["pao-6m", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.bioderma.com.tr/urunlerimiz/atoderm/cream-ultra",
+    "sourceLabel": "Bioderma Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-10",
@@ -117,7 +144,10 @@
     "name": "Gözenek Sıkılaştırıcı Niacinamide %5 + Zinc PCA %1 Serum",
     "badge": "Parfümsüz • Sebum & Gözenek Bakımı",
     "inci": "Aqua, Niacinamide, Pentylene Glycol, Glycerin, Zinc PCA, Butylene Glycol, Panthenol, Sodium Hyaluronate, Allantoin, Hydroxyethylcellulose, Phenoxyethanol, Ethylhexylglycerin, Citric Acid",
-    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark"]
+    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark"],
+    "sourceUrl": "https://thepurestsolutions.com/products/gozenek-sivilce-ve-siyah-nokta-karsiti-niacinamide-serum-30-ml",
+    "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-11",
@@ -129,7 +159,10 @@
     "name": "Canlandırıcı ve Ton Eşitleyici AHA %10 + BHA %2 Peeling Serum",
     "badge": "Gece Bakımı • Güçlü Asit Eksfoliasyonu",
     "inci": "Aqua, Glycolic Acid, Propylene Glycol, Lactic Acid, Salicylic Acid, Glycerin, Panthenol, Sodium Hyaluronate, Centella Asiatica Extract, Xanthan Gum, Sodium Hydroxide, Phenoxyethanol",
-    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark"]
+    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark"],
+    "sourceUrl": "https://thepurestsolutions.com/products/cilt-tonu-esitleyici-kirmizi-peeling-cilt-serumu-30ml",
+    "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-12",
@@ -141,7 +174,10 @@
     "name": "Yoğun Nemlendirici Hyaluronic Acid %2 + B5 Serum",
     "badge": "Parfümsüz • Tüm Cilt Tipleri",
     "inci": "Aqua, Pentylene Glycol, Sodium Hyaluronate, Panthenol, Glycerin, Propanediol, Beta-Glucan, Allantoin, Phenoxyethanol, Ethylhexylglycerin, Citric Acid",
-    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark"]
+    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark"],
+    "sourceUrl": "https://thepurestsolutions.com/products/hyaluronik-asit-yenileyici-cilt-bakim-serumu-30ml",
+    "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-13",
@@ -153,19 +189,25 @@
     "name": "C Vitamini Parlaklık Verici Süper Aydınlatıcı Serum",
     "badge": "Leke Karşıtı • Parfüm & Alkol İçerir",
     "inci": "Aqua, Glycerin, Alcohol Denat., Niacinamide, 3-O-Ethyl Ascorbic Acid, Salicylic Acid, Pentylene Glycol, Tocopheryl Acetate, Xanthan Gum, Phenoxyethanol, Linalool, Limonene, Geraniol, Parfum",
-    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://www.garnier.com.tr/c-vitamini-serum",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-14",
     "slug": "garnier-saf-ve-temiz-salisilik-asitli-tonik",
     "brand": "Garnier",
     "brandSlug": "garnier",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "Saf & Temiz Gözenek Sıkılaştırıcı Salisilik Asitli Tonik",
     "badge": "Yağlı Ciltler • Yüksek Alkol İçerir",
     "inci": "Aqua, Alcohol Denat., Glycerin, Salicylic Acid, Zinc Gluconate, Capryloyl Salicylic Acid, Benzyl Salicylate, Limonene, Linalool, Parfum",
-    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://www.garnier.com.tr/saf-ve-temiz-arindirici-sikilastirici-tonik",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-15",
@@ -177,7 +219,10 @@
     "name": "Soft Ferahlatıcı Nemlendirici Bakım Kremi",
     "badge": "Klasik Formül • Parfüm & Komedojenik Uyarı",
     "inci": "Aqua, Glycerin, Paraffinum Liquidum, Myristyl Alcohol, Butylene Glycol, Alcohol Denat., Stearic Acid, Isopropyl Palmitate, Glyceryl Stearate, Tocopheryl Acetate, Carbomer, Phenoxyethanol, Linalool, Citronellol, Limonene, Parfum",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.nivea.co.uk/products/nivea-soft-200ml-50259700225740045.html",
+    "sourceLabel": "Nivea Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-16",
@@ -189,7 +234,10 @@
     "name": "Sun UV Yüz Hassas Yatıştırıcı Güneş Kremi SPF 50",
     "badge": "Parfümsüz • Göz Çevresi Dostu",
     "inci": "Aqua, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone, Butylene Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Tocopherol, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Xanthan Gum, Phenoxyethanol",
-    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.nivea.co.uk/products/nivea-sun-breathable-uv-face-sensitive-sun-cream-spf50plus-40ml-40060002198060045.html",
+    "sourceLabel": "Nivea Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-17",
@@ -213,7 +261,10 @@
     "name": "Pure 24 Saat Nemlendirici Yüz Kremi (%0 Parfüm)",
     "badge": "Parfümsüz • Niasinamid, B5 & E Vitamini",
     "inci": "Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Panthenol, Niacinamide, Butyrospermum Parkii Butter, Squalane, Sodium Hyaluronate, Tocopheryl Acetate, Carbomer, Phenoxyethanol, Ethylhexylglycerin, Citric Acid",
-    "symbols": ["pao-12m", "vegan", "cruelty-free", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "vegan", "cruelty-free", "e-mark", "recycle"],
+    "sourceUrl": "https://www.rossmann.com.tr/isana-pure-nemlendirici-krem-24h-niacinamide-50-ml-p-sr21070113",
+    "sourceLabel": "Isana (Rossmann) Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-19",
@@ -225,19 +276,25 @@
     "name": "Clear Face Yağsız Sivilce Karşıtı Bakım Jeli pH 5.5",
     "badge": "Yağsız • Parfümsüz • Akne Dostu",
     "inci": "Aqua, Aloe Barbadensis Leaf Juice, Propylene Glycol, Glycerin, Sorbitol, Panthenol, Sodium Hyaluronate, Allantoin, Sodium Citrate, Carbomer, Sodium Hydroxide, Phenoxyethanol",
-    "symbols": ["pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.sebamed.com.tr/urunler/clear-face-bakim-jeli",
+    "sourceLabel": "Sebamed Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-20",
     "slug": "sebamed-clear-face-derinlemesine-temizleyici-tonik",
     "brand": "Sebamed",
     "brandSlug": "sebamed",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "Clear Face Derinlemesine Temizleyici Yüz Toniği pH 5.5",
     "badge": "pH 5.5 • Alkol ve Parfüm İçerir",
     "inci": "Aqua, Alcohol, Panthenol, Polysorbate 20, Glycerin, Propylene Glycol, Allantoin, Urea, Citric Acid, Sodium Hydroxide, Parfum, Phenoxyethanol",
-    "symbols": ["pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.sebamed.com.tr/urunler/clear-face-temizleyici-yuz-tonigi",
+    "sourceLabel": "Sebamed Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-24",
@@ -249,19 +306,25 @@
     "name": "Niacinamide 10% + Zinc 1% Gözenek ve Sebum Dengeleyici Serum",
     "badge": "Parfümsüz • %10 Niasinamid & %1 Çinko",
     "inci": "Aqua, Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin",
-    "symbols": ["pao-12m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html",
+    "sourceLabel": "The Ordinary Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-25",
     "slug": "the-ordinary-glycolic-acid-7-exfoliating-toner",
     "brand": "The Ordinary",
     "brandSlug": "the-ordinary",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "Glycolic Acid 7% Exfoliating Toner Aydınlatıcı Asit Toniği",
     "badge": "Gece Bakımı • %7 AHA Eksfoliasyon",
     "inci": "Aqua, Glycolic Acid, Rosa Damascena Flower Water, Aloe Barbadensis Leaf Water, Propanediol, Glycerin, Triethanolamine, Aminomethyl Propanol, Panax Ginseng Root Extract, Urea, Sucrose, Hexylene Glycol, Citric Acid, Polysorbate 20, Trisodium Ethylenediamine Disuccinate, Sodium Benzoate, Potassium Sorbate, 1,2-Hexanediol, Caprylyl Glycol",
-    "symbols": ["pao-12m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://theordinary.com/en-us/glycolic-acid-7-exfoliating-toner-100418.html",
+    "sourceLabel": "The Ordinary Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-26",
@@ -273,7 +336,10 @@
     "name": "Caffeine Solution 5% + EGCG Göz Çevresi Bakım Serumu",
     "badge": "Parfümsüz • Şişkinlik & Morluk Karşıtı",
     "inci": "Aqua, Caffeine, Maltodextrin, Glycerin, Propanediol, Epigallocatechin Gallatyl Glucoside, Gallyl Glucoside, Hyaluronic Acid, Oxidized Glutathione, Glycine Soja Seed Extract, Urea, Pentylene Glycol, Hydroxyethylcellulose, Xanthan Gum, Lactic Acid, Dehydroacetic Acid, Benzyl Alcohol, Phenoxyethanol, Caprylyl Glycol",
-    "symbols": ["pao-12m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://theordinary.com/en-us/caffeine-solution-5-egcg-eye-serum-100412.html",
+    "sourceLabel": "The Ordinary Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-27",
@@ -285,7 +351,10 @@
     "name": "Natural Moisturizing Factors + HA Günlük Nemlendirici Krem",
     "badge": "Parfümsüz • Amino Asit & Seramid Öncüsü",
     "inci": "Aqua, Caprylic/Capric Triglyceride, Cetyl Alcohol, Propanediol, Stearyl Alcohol, Glycerin, Sodium Hyaluronate, Arginine, Glycine, Alanine, Serine, Proline, Urea, Sodium PCA, Sodium Lactate, Panthenol, Allantoin, Linoleic Acid, Phospholipids, Tocopherol, Carbomer, Citric Acid, Phenoxyethanol, Chlorphenesin",
-    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://theordinary.com/en-us/natural-moisturizing-factors-ha-moisturizer-100435.html",
+    "sourceLabel": "The Ordinary Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-28",
@@ -297,7 +366,10 @@
     "name": "Advanced Snail 96 Mucin Power Essence Onarıcı Salyangoz Esansı",
     "badge": "Parfümsüz • %96 Salyangoz Özü",
     "inci": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine",
-    "symbols": ["pao-12m", "cruelty-free", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "cruelty-free", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence-new-original",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-29",
@@ -309,19 +381,25 @@
     "name": "Low pH Good Morning Gel Cleanser Çay Ağacı Özlü Yüz Yıkama Jeli",
     "badge": "Düşük pH • Sülfatsız • Çay Ağacı & BHA",
     "inci": "Aqua, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Polysorbate 20, Styrax Japonicus Branch/Fruit/Leaf Extract, Butylene Glycol, Saccharomyces Ferment, Allantoin, Betaine Salicylate, Citric Acid, Melaleuca Alternifolia Leaf Oil, Disodium EDTA, Sodium Benzoate, 1,2-Hexanediol",
-    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cosrx.com/products/low-ph-good-morning-gel-cleanser",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-30",
     "slug": "cosrx-bha-blackhead-power-liquid",
     "brand": "COSRX",
     "brandSlug": "cosrx",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "BHA Blackhead Power Liquid Siyah Nokta Karşıtı Esans Tonik",
     "badge": "Parfümsüz • Alkolsüz • %4 Betain Salisilat",
     "inci": "Salix Alba Bark Water, Butylene Glycol, Betaine, Niacinamide, 1,2-Hexanediol, Arginine, Panthenol, Betaine Salicylate, Xanthan Gum, Ethyl Hexanediol, Sodium Hyaluronate",
-    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cosrx.com/products/bha-blackhead-power-liquid",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-31",
@@ -333,7 +411,10 @@
     "name": "Advanced Snail 92 All in One Cream Onarıcı Nemlendirici Krem",
     "badge": "Parfümsüz • Bariyer & Elastikiyet Bakımı",
     "inci": "Snail Secretion Filtrate, Betaine, Caprylic/Capric Triglyceride, Cetearyl Olivate, Sorbitan Olivate, Sodium Hyaluronate, Cetearyl Alcohol, Stearic Acid, Arginine, Dimethicone, Carbomer, Panthenol, Allantoin, Sodium Polyacrylate, Xanthan Gum, Ethyl Hexanediol, Adenosine, Phenoxyethanol",
-    "symbols": ["pao-12m", "cruelty-free", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "cruelty-free", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cosrx.com/products/advanced-snail-92-all-in-one-cream",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-32",
@@ -345,7 +426,10 @@
     "name": "Minéral 89 Hyaluronik Asit Günlük Nemlendirici Booster Serum",
     "badge": "Parfümsüz • Alkolsüz • 11 Bileşenli Minimalist",
     "inci": "Aqua, Propanediol, Glycerin, PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin, Methyl Gluceth-20, Citric Acid, Hydroxyacetophenone, Sodium Hyaluronate, Biosaccharide Gum-1, Butylene Glycol, Caprylyl Glycol, Carbomer, Maltodextrin",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.vichy.com.tr/yuz-bakimi/nemlendirici-serum-50-ml-mineral-89/p45176.aspx",
+    "sourceLabel": "Vichy Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-33",
@@ -357,7 +441,10 @@
     "name": "Capital Soleil UV-Age Daily Yaşlanma Karşıtı Su Bazlı Güneş Kremi SPF 50+",
     "badge": "Niasinamid & Peptit • Ultra Hafif Doku",
     "inci": "Aqua, Alcohol Denat., Diisopropyl Sebacate, Silica, Isopropyl Myristate, Ethylhexyl Salicylate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, Niacinamide, Drometrizole Trisiloxane, Caprylic/Capric Triglyceride, Tocopherol, Hydrolyzed Rice Protein, Vitreoscilla Ferment, Pentylene Glycol, Caprylyl Glycol, Parfum",
-    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.vichy.com.tr/gunes/uv-age-daily-capital-soleil/p46448.aspx",
+    "sourceLabel": "Vichy Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-34",
@@ -369,7 +456,10 @@
     "name": "Minéral 89 Kafein ve Hyaluronik Asit İçeren Göz Çevresi Bakım Kremi",
     "badge": "Parfümsüz • Hassas Göz Çevresi Dostu",
     "inci": "Aqua, Propanediol, Butyrospermum Parkii Butter, Glycerin, Carbomer, Caffeine, Sodium Hyaluronate, Adenosine, Phenoxyethanol, Chlorella Vulgaris Extract, Citric Acid, Caprylyl Glycol, Biosaccharide Gum-1",
-    "symbols": ["pao-6m", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.vichy.com.tr/yuz-bakimi/mineral-89-goz-cevresi-bak%C4%B1m%C4%B1-mineral-89/p26642.aspx",
+    "sourceLabel": "Vichy Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-35",
@@ -381,7 +471,10 @@
     "name": "Cicalfate+ Hassas ve Tahriş Olmuş Ciltler İçin Onarıcı Bakım Kremi",
     "badge": "Parfümsüz • Bakır-Çinko & Postbiyotik",
     "inci": "Aqua, Caprylic/Capric Triglyceride, Paraffinum Liquidum, Glycerin, Hydrogenated Vegetable Oil, Zinc Oxide, Propylene Glycol, Polyglyceryl-2 Sesquiisostearate, Cera Alba, Copper Sulfate, Zinc Sulfate, Aquaphilus Dolomiae Ferment Filtrate, Arginine, Tromethamine",
-    "symbols": ["pao-6m", "booklet", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.eau-thermale-avene.com.tr/p/cicalfate-onarici-koruyucu-krem-3282770204667-89ed5d25",
+    "sourceLabel": "Avène Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-36",
@@ -393,7 +486,10 @@
     "name": "Cleanance Yağlı ve Akneye Eğilimli Ciltler İçin Temizleme Jeli",
     "badge": "Sabunsuz • Sebum Dengeleyici Devedikeni Özü",
     "inci": "Aqua, Zinc Coceth Sulfate, Lauryl Betaine, Decyl Glucoside, Ceteareth-60 Myristyl Glycol, Polysorbate 20, Sodium Chloride, Silybum Marianum Fruit Extract, Citric Acid, Zinc Gluconate, Sodium Benzoate, Parfum",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.eau-thermale-avene.com.tr/p/cleanance-cleansing-gel-3282770207774-89ed5d25",
+    "sourceLabel": "Avène Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-37",
@@ -405,7 +501,10 @@
     "name": "Ultra Fluid Görünmez Dokulu Yüz Güneş Kremi SPF 50+ (Parfümsüz)",
     "badge": "Parfümsüz • Alkolsüz • TriAsorB Filtre",
     "inci": "Aqua, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Dicaprylyl Carbonate, Propanediol, Glycerin, Phenylene Bis-Diphenyltriazine, Caprylic/Capric Triglyceride, Oryza Sativa Starch, Tocopherol, Tocopheryl Glucoside, Xanthan Gum, Sodium Benzoate",
-    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.eau-thermale-avene.com.tr/p/ultra-fluid-invisible-spf50-normal-ve-karma-ciltler-icin-cok-yueksek-korumali-guenes-kremi-3282770392654-89ed5d25",
+    "sourceLabel": "Avène Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-38",
@@ -424,7 +523,7 @@
     "slug": "simple-kind-to-skin-yatistirici-yuz-tonigi",
     "brand": "Simple",
     "brandSlug": "simple",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "Kind to Skin Yatıştırıcı Yüz Toniği (%0 Alkol & Parfüm)",
     "badge": "Parfümsüz • Alkolsüz • Papatya & Niasinamid",
@@ -489,7 +588,10 @@
     "name": "Be Bright Arbutin Kompleks Leke Karşıtı Aydınlatıcı Serum",
     "badge": "Parfümsüz • Alfa Arbutin & Meyan Kökü",
     "inci": "Aqua, Glycerin, Propylene Glycol, Alpha-Arbutin, Niacinamide, Sodium Ascorbyl Phosphate, Glycyrrhiza Glabra Root Extract, Panthenol, Sodium Hyaluronate, Allantoin, Tocopheryl Acetate, Citric Acid, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin",
-    "symbols": ["pao-6m", "booklet", "cruelty-free", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "booklet", "cruelty-free", "e-mark", "recycle"],
+    "sourceUrl": "https://dermoskin.com.tr/products/be-bright-arbutin-complex-serum-30-ml",
+    "sourceLabel": "Dermoskin Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-45",
@@ -501,19 +603,25 @@
     "name": "Ultra Face Protection Tüm Ciltler İçin Yüz Güneş Kremi SPF 50+",
     "badge": "Parfümsüz • Hibrit UV Koruması & B5",
     "inci": "Aqua, Ethylhexyl Methoxycinnamate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Titanium Dioxide, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Glyceryl Stearate, Panthenol, Tocopheryl Acetate, Allantoin, Dimethicone, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin",
-    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-12m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://dermoskin.com.tr/products/ultra-face-protection-gel-cream-spf-97-50-ml",
+    "sourceLabel": "Dermoskin Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-46",
     "slug": "dermoskin-acgun-arindirici-tonik",
     "brand": "Dermoskin",
     "brandSlug": "dermoskin",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "Acgun Sivilceye Eğilimli Ciltler İçin Gözenek Arındırıcı Tonik",
     "badge": "Parfümsüz • Alkolsüz • BHA & Niasinamid",
     "inci": "Aqua, Propylene Glycol, Glycerin, Niacinamide, Salicylic Acid, Panthenol, Hamamelis Virginiana Leaf Water, Allantoin, Zinc PCA, Polysorbate 20, Citric Acid, Phenoxyethanol, Ethylhexylglycerin",
-    "symbols": ["pao-12m", "e-mark", "recycle"]
+    "symbols": ["pao-12m", "e-mark", "recycle"],
+    "sourceUrl": "https://dermoskin.com.tr/products/revitalizing-tonic-200-ml",
+    "sourceLabel": "Dermoskin Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-47",
@@ -532,7 +640,7 @@
     "slug": "maruderm-ginseng-niacinamide-aydinlatici-tonik",
     "brand": "Maruderm",
     "brandSlug": "maruderm",
-    "category": "Tonik",
+    "category": "Tonik & Yüz Spreyi",
     "categorySlug": "tonik",
     "name": "Ginseng & Niacinamide %5 Gözenek Sıkılaştırıcı Aydınlatıcı Tonik",
     "badge": "Parfümsüz • Alkolsüz • Ginseng & Amino Asit",
@@ -561,7 +669,10 @@
     "name": "Photoderm Aquafluide Su Bazlı Mat Bitişli Yüz Güneş Kremi SPF 50+",
     "badge": "Parfümsüz • Su Kadar Hafif Mat Doku",
     "inci": "Aqua, Dicaprylyl Carbonate, Octocrylene, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Butyl Methoxydibenzoylmethane, Glycerin, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Decyl Glucoside, Propylene Glycol, Squalane, Mannitol, Xylitol, Rhamnose, Tocopherol, Xanthan Gum, Citric Acid, Caprylyl Glycol, Phenoxyethanol",
-    "symbols": ["uva-circle", "pao-6m", "booklet", "e-mark", "recycle"]
+    "symbols": ["uva-circle", "pao-6m", "booklet", "e-mark", "recycle"],
+    "sourceUrl": "https://www.bioderma.fr/p/photoderm-aquafluide-spf50",
+    "sourceLabel": "Bioderma Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-51",
@@ -573,7 +684,10 @@
     "name": "Göz Çevresi Onarıcı Bakım Kremi (3 Temel Seramid & Niasinamid)",
     "badge": "Parfümsüz • Oftalmolojik Testli Bariyer Bakımı",
     "inci": "Aqua, Niacinamide, Cetyl Alcohol, Caprylic/Capric Triglyceride, Glycerin, Propanediol, Cetearyl Alcohol, Petrolatum, Dimethicone, Phenoxyethanol, Behentrimonium Methosulfate, Aloe Barbadensis Leaf Juice, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Phytosphingosine, Sodium Hyaluronate, Simmondsia Chinensis Seed Oil, Tocopherol, Ethylhexylglycerin, Xanthan Gum, Citric Acid",
-    "symbols": ["pao-6m", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.cerave.com.tr/cilt-bakimi/onarici-goz-kremi",
+    "sourceLabel": "CeraVe Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-52",
@@ -585,7 +699,10 @@
     "name": "Hyalu B5 Göz Çevresi Dolgunlaştırıcı ve Onarıcı Bakım Kremi",
     "badge": "Parfümsüz • Çift Hyaluronik Asit & B5",
     "inci": "Aqua, Glycerin, Butyrospermum Parkii Butter, Dimethicone, Prunus Armeniaca Kernel Oil, Pentaerythrityl Tetraethylhexanoate, Panthenol, Silica, Isohexadecane, Stearic Acid, Palmitic Acid, Cera Alba, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Madecassoside, Adenosine, Caffeine, Tocopherol, Caprylyl Glycol, Citric Acid, Phenoxyethanol",
-    "symbols": ["pao-6m", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "e-mark", "recycle"],
+    "sourceUrl": "https://www.laroche-posay.com.tr/hyalu-b5-eyes-goz-cevresi-kremi",
+    "sourceLabel": "La Roche-Posay Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "prod-53",
@@ -597,6 +714,9 @@
     "name": "Göz Altı Morluk ve Torbalanma Karşıtı Kafein %5 + Peptit Göz Serumu",
     "badge": "Parfümsüz • %5 Kafein, Peptit & Yeşil Çay",
     "inci": "Aqua, Caffeine, Glycerin, Pentylene Glycol, Propanediol, Acetyl Tetrapeptide-5, Palmitoyl Tripeptide-1, Sodium Hyaluronate, Panthenol, Camellia Sinensis Leaf Extract, Allantoin, Hydroxyethylcellulose, Citric Acid, Phenoxyethanol, Ethylhexylglycerin",
-    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"]
+    "symbols": ["pao-6m", "booklet", "cruelty-free", "vegan", "e-mark", "recycle"],
+    "sourceUrl": "https://thepurestsolutions.com/products/radiance-eye-contour-serum-caffeine-solutions-5-vitamin-c",
+    "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-26"
   }
 ]

@@ -27,10 +27,49 @@ describe("2-level category hierarchy and faceted catalog counts", () => {
     const groupSum = initial.groups.reduce((acc, g) => acc + g.count, 0);
     expect(groupSum).toBe(50);
     expect(CATEGORY_GROUPS.map((g) => g.slug)).toEqual([
-      "kremler",
       "temizleme-tonik",
       "aktif-bakim",
+      "kremler",
+      "dudak-vucut",
     ]);
+    expect(
+      CATEGORY_GROUPS.flatMap((g) => g.subcategories.map((s) => s.slug))
+    ).toEqual([
+      "yuz-temizleme",
+      "makyaj-temizleme",
+      "tonik",
+      "serum",
+      "esans-ampul",
+      "peeling-maske",
+      "nemlendirici",
+      "gunes-kremi",
+      "goz-kremi",
+      "bariyer-kremi",
+      "dudak-bakimi",
+      "vucut-el-bakimi",
+    ]);
+
+    // Henüz 0 ürünü olan yeni ana grup ve alt kategoriler temiz 0 sayaç döndürmeli
+    const dudakVucut = initial.groups.find((g) => g.slug === "dudak-vucut")!;
+    expect(dudakVucut.count).toBe(0);
+    expect(dudakVucut.subcategories.every((s) => s.count === 0)).toBe(true);
+  });
+
+  it("handles selecting an empty (0-product) main group or subcategory cleanly", () => {
+    const emptyGroupFacets = computeCatalogFacets(products, {
+      groupSlug: "dudak-vucut",
+    });
+    expect(emptyGroupFacets.filteredProducts).toEqual([]);
+    expect(emptyGroupFacets.categoryPoolCount).toBe(50);
+    expect(emptyGroupFacets.brands.every((b) => b.count === 0)).toBe(true);
+
+    const emptySubFacets = computeCatalogFacets(products, {
+      groupSlug: "kremler",
+      subcategorySlug: "bariyer-kremi",
+    });
+    expect(emptySubFacets.filteredProducts).toEqual([]);
+    expect(emptySubFacets.categoryPoolCount).toBe(50);
+    expect(emptySubFacets.brands.every((b) => b.count === 0)).toBe(true);
   });
 
   it("computes dynamic brand counts from active Search + Main Category + Subcategory (Kremler -> Nemlendirici => Avène (1))", () => {

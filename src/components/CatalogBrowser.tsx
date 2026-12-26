@@ -272,7 +272,8 @@ export default function CatalogBrowser({
             </Link>
           )}
 
-          {selectedSubcategory !== "all" && (
+          {selectedSubcategory !== "all" &&
+            products.some((p) => p.categorySlug === selectedSubcategory) && (
             <Link
               href={`/kategori/${selectedSubcategory}`}
               className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"

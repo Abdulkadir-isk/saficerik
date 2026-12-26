@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Camera } from "lucide-react";
 import FormulaFlagBadges from "@/components/FormulaFlagBadges";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
 import {
@@ -48,13 +48,38 @@ export default function CatalogResultGrid({
           Arama terimini değiştirebilir veya filtreleri sıfırlayarak tüm
           kataloğa dönebilirsiniz.
         </p>
-        <button
-          type="button"
-          onClick={onResetFilters}
-          className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
+          >
+            Filtreleri Sıfırla
+          </button>
+        </div>
+
+        <Link
+          href="/"
+          className="group mt-5 flex min-h-[48px] items-center justify-between gap-3 rounded-xl border border-brand/20 bg-brand-wash/60 px-4 py-3.5 text-left transition-colors hover:border-brand/40 hover:bg-brand-wash"
         >
-          Filtreleri Sıfırla
-        </button>
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface text-brand shadow-sm"
+            >
+              <Camera className="h-4 w-4" />
+            </span>
+            <span className="text-xs font-semibold leading-snug text-ink group-hover:text-brand sm:text-sm">
+              Aradığınız ürün katalogda yok mu? Etiketini kamerayla okutun veya
+              INCI listesini yapıştırın
+            </span>
+          </div>
+          <ArrowRight
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 text-brand transition-transform duration-150 group-hover:translate-x-0.5"
+          />
+        </Link>
       </Card>
     );
   }

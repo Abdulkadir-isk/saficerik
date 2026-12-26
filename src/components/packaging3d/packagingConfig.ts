@@ -294,7 +294,8 @@ export function resolvePackagingForm(
       "lip tint",
     ]) ||
     slug === "ruj" ||
-    slug === "dudak-balmi"
+    slug === "dudak-balmi" ||
+    slug === "dudak-bakimi"
   ) {
     return "lipstick";
   }
@@ -324,11 +325,17 @@ export function resolvePackagingForm(
   // Not: "Aydınlatıcı Serum / Tonik / Krem" cilt bakımıdır, makyaj aydınlatıcısı (highlighter) değildir.
   const isSkincareFormat =
     slug === "serum" ||
+    slug === "esans-ampul" ||
+    slug === "peeling-maske" ||
     slug === "tonik" ||
     slug === "nemlendirici" ||
+    slug === "bariyer-kremi" ||
     slug === "gunes-kremi" ||
     slug === "yuz-temizleme" ||
+    slug === "makyaj-temizleme" ||
     slug === "goz-kremi" ||
+    slug === "dudak-bakimi" ||
+    slug === "vucut-el-bakimi" ||
     includesAny(combined, [
       "serum",
       "serumu",
@@ -398,8 +405,12 @@ export function resolvePackagingForm(
     !isFragranceFreeNotice &&
     !isSkincareFormat;
 
+  // Not: "Tonik & Yüz Spreyi" kategori etiketi tek başına sprey sayılmamalı;
+  // ürün adında sprey/mist/termal su geçiyorsa sprey şişe seçilir.
+  const spraySearchTarget = slug === "tonik" ? name : combined;
+
   if (
-    includesAny(combined, [
+    includesAny(spraySearchTarget, [
       "sprey",
       "spray",
       "aerosol",
@@ -411,7 +422,7 @@ export function resolvePackagingForm(
       "body mist",
     ]) ||
     isPerfumeProduct ||
-    includesWord(combined, "mist") ||
+    includesWord(spraySearchTarget, "mist") ||
     slug === "sprey" ||
     slug === "parfum"
   ) {
@@ -434,15 +445,17 @@ export function resolvePackagingForm(
       "tonik",
       "toner",
     ]) ||
-    slug === "tonik"
+    slug === "tonik" ||
+    slug === "makyaj-temizleme"
   ) {
     return "bottle";
   }
 
   // Göz serumu / peeling serumu / esans -> dropper (krem/peeling kavanozundan önce)
   if (
-    includesAny(combined, ["serum", "serumu", "ampul", "booster", "esans", "essence"]) &&
-    !includesAny(combined, ["tonik", "toner"])
+    slug === "esans-ampul" ||
+    (includesAny(combined, ["serum", "serumu", "ampul", "booster", "esans", "essence"]) &&
+      !includesAny(combined, ["tonik", "toner"]))
   ) {
     return "dropper";
   }
@@ -499,10 +512,12 @@ export function resolvePackagingForm(
     return "pump";
   }
 
-  // Geniş kapaklı krem kavanozu: nemlendirici, göz kremi, maske, peeling
+  // Geniş kapaklı krem kavanozu: nemlendirici, göz kremi, bariyer kremi, maske, peeling
   if (
     slug === "nemlendirici" ||
     slug === "goz-kremi" ||
+    slug === "bariyer-kremi" ||
+    slug === "peeling-maske" ||
     includesAny(combined, [
       "nemlendirici",
       "goz kremi",
@@ -518,6 +533,11 @@ export function resolvePackagingForm(
     ])
   ) {
     return "jar";
+  }
+
+  // Vücut & el bakımı (spesifik krem/sprey/duş jeli eşleşmesi yoksa pompalı losyon)
+  if (slug === "vucut-el-bakimi") {
+    return "pump";
   }
 
   // Damlalıklı serum (varsayılan)

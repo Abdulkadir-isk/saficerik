@@ -125,6 +125,9 @@ export interface ActiveSourceMeta {
   productSlug?: string;
   categorySlug?: string;
   categoryLabel?: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
+  verifiedAt?: string;
 }
 
 function resolveProductParamState(productParam: string | null) {
@@ -146,6 +149,9 @@ function resolveProductParamState(productParam: string | null) {
         productSlug: found.slug,
         categorySlug: found.categorySlug,
         categoryLabel: found.category,
+        sourceUrl: found.sourceUrl,
+        sourceLabel: found.sourceLabel,
+        verifiedAt: found.verifiedAt,
       } as ActiveSourceMeta,
       notFoundSlug: null as string | null,
     };
@@ -378,6 +384,9 @@ export function useAnalyzer() {
         productSlug: product.slug,
         categorySlug: product.categorySlug,
         categoryLabel: product.category,
+        sourceUrl: product.sourceUrl,
+        sourceLabel: product.sourceLabel,
+        verifiedAt: product.verifiedAt,
       });
 
       if (shouldScroll) {
@@ -529,7 +538,16 @@ export function useAnalyzer() {
     setPasteOpen(true);
     setSearchError(null);
     requestAnimationFrame(() => {
-      textareaRef.current?.focus();
+      requestAnimationFrame(() => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        pasteSectionRef.current?.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "nearest",
+        });
+        textareaRef.current?.focus();
+      });
     });
   };
 

@@ -332,6 +332,27 @@ for (const product of products) {
     }
   }
 
+  if (product.sourceUrl !== undefined && !isValidHttpUrl(product.sourceUrl)) {
+    addError(
+      `products [${label}]: sourceUrl geçerli http/https adresi olmalı ("${String(product.sourceUrl)}").`
+    );
+  }
+
+  if (
+    product.sourceLabel !== undefined &&
+    !isNonEmptyString(product.sourceLabel)
+  ) {
+    addError(
+      `products [${label}]: sourceLabel tanımlıysa boş olmayan metin olmalı.`
+    );
+  }
+
+  if (product.verifiedAt !== undefined && !isValidIsoDate(product.verifiedAt)) {
+    addError(
+      `products [${label}]: verifiedAt geçerli YYYY-MM-DD ISO tarihi olmalı ("${String(product.verifiedAt)}").`
+    );
+  }
+
   const parsed = parseInci(product.inci, ingredients);
   totalTokens += parsed.length;
   for (const item of parsed) {
