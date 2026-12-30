@@ -1,8 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import AnalyzerClient from "@/components/AnalyzerClient";
-import Card from "@/components/ui/Card";
-import PageContainer from "@/components/ui/PageContainer";
 
 export const metadata: Metadata = {
   title: {
@@ -16,45 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-function AnalyzerFallback() {
-  return (
-    <PageContainer
-      role="status"
-      aria-label="Etiket analizi yükleniyor"
-      className="animate-pulse pb-12 pt-4 motion-reduce:animate-none sm:pt-6"
-    >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 xl:gap-10">
-        <div className="space-y-4 lg:col-span-7">
-          <div className="hidden h-7 w-52 rounded-full bg-linen sm:block" />
-          <div className="h-12 w-full max-w-xl rounded-xl bg-linen" />
-          <div className="h-5 w-full max-w-lg rounded-lg bg-linen/80" />
-          <Card className="h-[390px]" aria-hidden="true">
-            <span className="sr-only">Yükleniyor</span>
-          </Card>
-        </div>
-        <div className="space-y-4 lg:col-span-5">
-          <Card className="h-[380px]" aria-hidden="true">
-            <span className="sr-only">Yükleniyor</span>
-          </Card>
-          <Card className="h-60" aria-hidden="true">
-            <span className="sr-only">Yükleniyor</span>
-          </Card>
-        </div>
-      </div>
-      <Card
-        className="mt-6 grid h-20 grid-cols-2 divide-hairline md:grid-cols-4 md:divide-x"
-        aria-hidden="true"
-      >
-        <span className="sr-only">Yükleniyor</span>
-      </Card>
-    </PageContainer>
-  );
-}
-
 export default function HomePage() {
-  return (
-    <Suspense fallback={<AnalyzerFallback />}>
-      <AnalyzerClient />
-    </Suspense>
-  );
+  return <AnalyzerClient />;
 }

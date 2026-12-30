@@ -266,10 +266,22 @@ export default function DiscoverySections({
             {popularProducts.map((product) => {
               const { preview, remaining } = formatInciPreview(product.inci, 4);
               return (
-                <button
+                <Link
                   key={product.id}
-                  type="button"
-                  onClick={() => onLoadProduct(product, true)}
+                  href={`/?product=${product.slug}`}
+                  onClick={(e) => {
+                    if (
+                      e.metaKey ||
+                      e.ctrlKey ||
+                      e.shiftKey ||
+                      e.altKey ||
+                      e.button !== 0
+                    ) {
+                      return;
+                    }
+                    e.preventDefault();
+                    onLoadProduct(product, true);
+                  }}
                   className={cardClassName({
                     interactive: true,
                     className:
@@ -330,7 +342,7 @@ export default function DiscoverySections({
                       aria-hidden="true"
                     />
                   </div>
-                </button>
+                </Link>
               );
             })}
             </div>

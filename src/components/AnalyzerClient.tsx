@@ -1,6 +1,8 @@
 "use client";
 
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Camera,
@@ -31,8 +33,43 @@ const HERO_INPUT_TABS: {
   { key: "paste", label: "INCI Yapıştır", icon: FileText },
 ];
 
+interface AnalyzerUrlState {
+  product: string | null;
+  tab: string | null;
+}
+
+function AnalyzerSearchParamsSync({
+  onSync,
+}: {
+  onSync: (params: AnalyzerUrlState) => void;
+}) {
+  const searchParams = useSearchParams();
+  const product = searchParams.get("product");
+  const tab = searchParams.get("tab");
+
+  useEffect(() => {
+    onSync({ product, tab });
+  }, [product, tab, onSync]);
+
+  return null;
+}
+
 export default function AnalyzerClient() {
-  const state = useAnalyzer();
+  const [urlParams, setUrlParams] = useState<AnalyzerUrlState>({
+    product: null,
+    tab: null,
+  });
+
+  const handleSyncUrlParams = useCallback((next: AnalyzerUrlState) => {
+    setUrlParams((prev) =>
+      prev.product === next.product && prev.tab === next.tab ? prev : next
+    );
+  }, []);
+
+  const state = useAnalyzer({
+    productParam: urlParams.product,
+    tabParam: urlParams.tab,
+  });
 
   const handleSelectInputTab = (tab: HeroInputTab) => {
     state.setActiveInputTab(tab);
@@ -220,6 +257,10 @@ export default function AnalyzerClient() {
 
   return (
     <div ref={state.pageTopRef} className="scroll-mt-20">
+      <Suspense fallback={null}>
+        <AnalyzerSearchParamsSync onSync={handleSyncUrlParams} />
+      </Suspense>
+
       {/* Tekil gizli OCR dosya girişleri (Kamera capture + Galeri) */}
       <input
         ref={state.cameraInputRef}

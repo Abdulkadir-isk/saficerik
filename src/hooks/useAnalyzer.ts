@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useOcr } from "@/hooks/useOcr";
 import {
   useBlacklist,
@@ -179,11 +179,15 @@ function resolveProductParamState(productParam: string | null) {
   };
 }
 
-export function useAnalyzer() {
+export interface AnalyzerUrlParams {
+  productParam?: string | null;
+  tabParam?: string | null;
+}
+
+export function useAnalyzer(urlParams?: AnalyzerUrlParams) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const productParam = searchParams.get("product");
-  const tabParam = searchParams.get("tab");
+  const productParam = urlParams?.productParam ?? null;
+  const tabParam = urlParams?.tabParam ?? null;
 
   const { profile, fragranceFree } = useUserPreferences();
   const { blacklist, ready: blacklistReady } = useBlacklist();

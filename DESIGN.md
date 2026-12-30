@@ -211,7 +211,7 @@ Single source of truth: `src/lib/theme.ts` (**Transformative Teal & Alabaster**)
 - **Card Title** (`Bricolage Grotesque`, weight `600`, `18px–22px`, line-height `1.32`): Popular product names, tool cards, and roadmap titles.
 - **Body & Card Copy** (`Manrope`, weight `400–500`, `14px–15px` lead copy and `12px–13px` compact card notes, line-height `1.6`).
 - **Badge & Overline** (`Manrope`, weight `600`, `11px`, uppercase tracking `0.12em–0.14em`): Laboratory pills (`TÜRKÇE INCI LABORATUVARI`), step headings, and section tags.
-- **Technical Mono** (`JetBrains Mono`, weight `400–600`, `11px–13px` and `24px` stat figures, `tabular-nums`): `INCI:` lines, live database counts (`257`, `50`, `16`, `28`), `#01` ranks, `0/5` comedogenic ratings, and raw formula textarea.
+- **Technical Mono** (`JetBrains Mono`, weight `400–600`, `11px–13px` and `24px` stat figures, `tabular-nums`): `INCI:` lines, live database counts (`713` doğrulanmış INCI, `100` doğrulanmış ürün, `12` alt kategori, `16` marka, `28` çakışma kuralı), `#01` ranks, `0/5` comedogenic ratings, and raw formula textarea.
 
 ### Named Rules
 
@@ -223,7 +223,7 @@ Pages center cleanly inside a balanced **`1280px` (`max-w-[1280px]`)** container
 
 - **Two-Column Pre-Analysis Hero (`12-column` at `1024px+`):**
   - Left `7` columns: Laboratory badge, display headline, concise lead copy with `(INCI nedir?)`, and the elevated 3-step interactive analysis card.
-  - Right `5` columns: Interactive 3D packaging showcase panel (with low-data / reduced-motion static SVG fallback), 4-step `"Nasıl Çalışır?"` visual roadmap card, and a `2×2` live database statistics grid (`257` INCI, `50` Ürün, `16` Marka, `28` Çakışma Kuralı). Never shows a fake analysis score before user action.
+  - Right `5` columns: Interactive 3D packaging showcase panel (with low-data / reduced-motion static SVG fallback), 4-step `"Nasıl Çalışır?"` visual roadmap card, and a `2×2` / 4-column live database statistics strip (`713` doğrulanmış INCI, `100` doğrulanmış ürün, `16` Marka, `28` Çakışma Kuralı; `12` alt kategori, `758` statik sayfa, `17` test dosyası / `128` test). Never shows a fake analysis score before user action.
 - **Layered Discovery Bands (Pre-Analysis):**
   - `Popüler Bileşenler` (`4-column` desktop grid of `/icerik/[slug]` cards over alabaster linen band).
   - `Popüler Ürünleri Tek Tıkla İncele` (`3-column` desktop grid of instant-analyze product cards over alabaster canvas).
@@ -265,6 +265,19 @@ Safİçerik uses **Tactile Layered Elevation** combining soft tonal bands, crisp
 - **Laboratory Packaging Showcase (`LabHeroIllustration` & `Packaging3DStage`):** Procedural Three.js 3D packaging stage paired with a circular formula donut (`FormulaRingChart`) and bi-directional hover highlighting across clickable `/icerik/[slug]` ingredient cards, with automatic static SVG fallback under `prefers-reduced-motion` or `Save-Data` / slow connections.
 - **Bilingual Monograph Report (`ReportCard`):** Preserves the exact 4-part flow (`1. Cilt Uyum Skoru & F1 güvenilirlik uyarısı` → `2. Formül Dağılımı` → `3. Profil & Kara Liste Bulguları` → `4. Tümü / İlk 5 ANA / Dikkat` roving-tab bilingual ledger) plus the zero-CLS sticky mobile summary bar and clean `@media print` report output.
 
+## Information Density (F14)
+
+Safİçerik keeps laboratory reports and tool screens scannable without hiding critical safety signals:
+
+- **One Primary Action per View:** Every page/viewport exposes at most **1** solid primary button (`variant="primary"`); secondary and utility actions use `secondary`, `chip`, or `ghost` variants.
+- **Card Interaction Budget (`≤ 3`):** Each interactive card (`ProductCard`, catalog/discovery/compare cards) contains at most **3** interactive targets (links, buttons, or controls) to prevent visual clutter and nested click noise.
+- **No `line-clamp` on Risk or Score Reasons:** `item.reasons` in `ReportCard` and score/warning rationales must **never** be truncated with `line-clamp-*` so safety, allergy, pregnancy, and blacklist explanations remain 100% readable at all breakpoints.
+- **Section Subtitles (`≤ 1` Sentence):** `SectionHeader` `subtitle` copy stays concise at **≤ 1 sentence**; extended methodology, reference tables, and secondary guides live inside progressive disclosure.
+- **Native `<details>` / `<summary>` Disclosure (`Disclosure`):** All secondary explanations and collapsible reference blocks use the zero-JS native `<details>` component (`src/components/ui/Disclosure.tsx`). Conversely, **"Kesinlikle Tıbbi Tavsiye Değildir"** disclaimers (`ReportCard`, `/kiyasla`, `/rutin`) must **never** be hidden inside a collapsed `<details>` element.
+- **Single-Source CTA Dictionary (`src/lib/cta.ts`):** All button and action labels flow exclusively through `src/lib/cta.ts`, guarded by `src/lib/__tests__/ctaLabels.test.ts` with a ratchet threshold of `21 + 2` (`≤ 23` unique button labels) and zero forbidden synonymous phrases.
+- **Zero Client Motion on Static Trust Pages:** `/hakkinda`, `/kaynaklar`, `/semboller`, and `/gizlilik` remain pure Server Components — never import client animation wrappers (`Reveal`, `CountUp`, etc.) into these routes.
+- **`next/dynamic` SSR Requirement (`ssr: true`):** Dynamic code-split content panels (such as `DupeFinderClient` inside `CompareClient`) must set `ssr: true` so server HTML and crawlers receive full content without blank placeholders; responsive skeleton fallbacks (`min-h-[360px] md:min-h-[520px]`) prevent mobile voids and layout shifts.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -272,7 +285,7 @@ Safİçerik uses **Tactile Layered Elevation** combining soft tonal bands, crisp
 - **Do** keep pages aligned on the shared `1280px` (`PageContainer`) rail with two-column hero compositions, clear numbered workflows, and real live-data cards.
 - **Do** pair icons, visual step indicators, and clear hover feedback with strong typographic hierarchy (`Bricolage Grotesque` + `Manrope` + `JetBrains Mono`).
 - **Do** maintain strict WCAG AA contrast (`text-stone`, `text-terracotta-ink` `#B04F2C`), `>= 44px` mobile touch targets, uniform `2px #0F6B70` `:focus-visible` outlines, and `0px` horizontal overflow at `375px`.
-- **Do** keep every displayed figure (`257` INCI, `50` Ürün, `16` Marka, `28` Çakışma Kuralı) dynamically sourced from `src/lib/data.ts` (or validated `SITE_STATS`) and never display a fake product analysis score before user action.
+- **Do** keep every displayed figure (`713` doğrulanmış INCI, `100` doğrulanmış ürün, `12` alt kategori, `16` Marka, `28` Çakışma Kuralı, `758` statik sayfa, `17` test dosyası / `128` test) dynamically sourced from `src/lib/data.ts` (or validated `SITE_STATS`) and never display a fake product analysis score before user action.
 
 ### Don't:
 - **Don't** leave wide hero columns empty or break the shared `1280px` alignment rail.

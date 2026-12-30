@@ -2,8 +2,15 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeftRight, Sparkles, X } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeftRight,
+  ArrowUpRight,
+  Sparkles,
+  X,
+} from "lucide-react";
 import CompareColumn from "@/components/compare/CompareColumn";
 import IngredientDiff from "@/components/compare/IngredientDiff";
 import WinnerSummary, {
@@ -34,16 +41,16 @@ const DupeFinderClient = dynamic(
       <div
         role="status"
         aria-label="Muadil bulucu yükleniyor"
-        className="mt-8 min-h-[640px] animate-pulse space-y-6 motion-reduce:animate-none"
+        className="mt-8 min-h-[360px] animate-pulse space-y-5 motion-reduce:animate-none md:min-h-[520px] md:space-y-6"
       >
-        <Card className="h-56" aria-hidden="true">
+        <Card className="h-44 sm:h-52" aria-hidden="true">
           <span className="sr-only">Yükleniyor</span>
         </Card>
-        <div className="space-y-5">
-          <Card className="h-48" aria-hidden="true">
+        <div className="space-y-4 md:space-y-5">
+          <Card className="h-40 sm:h-48" aria-hidden="true">
             <span className="sr-only">Yükleniyor</span>
           </Card>
-          <Card className="h-48" aria-hidden="true">
+          <Card className="hidden h-48 md:block" aria-hidden="true">
             <span className="sr-only">Yükleniyor</span>
           </Card>
         </div>
@@ -699,6 +706,76 @@ export default function CompareClient({
       />
         </div>
       )}
+
+      {/* Kesinlikle Tıbbi Tavsiye Değildir — ReportCard ve RoutineChecker ile Tutarlı Görünür Not */}
+      <aside
+        aria-labelledby="compare-medical-disclaimer-heading"
+        data-testid="medical-disclaimer-box"
+        className="mt-10 break-inside-avoid rounded-2xl border border-hairline border-l-4 border-l-terracotta bg-canvas p-4 sm:p-5 print:break-inside-avoid print:bg-surface"
+      >
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terracotta-wash text-terracotta-ink"
+          >
+            <AlertTriangle className="h-4 w-4" />
+          </span>
+
+          <div className="min-w-0 flex-1 space-y-2">
+            <div>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-terracotta-ink">
+                Önemli Bilgilendirme
+              </span>
+              <h2
+                id="compare-medical-disclaimer-heading"
+                className="mt-0.5 font-display text-base font-semibold text-ink sm:text-[17px]"
+              >
+                Kesinlikle Tıbbi Tavsiye Değildir
+              </h2>
+            </div>
+
+            <p className="text-xs leading-relaxed text-stone sm:text-[13px]">
+              Ürün kıyaslama ve muadil benzerlik skorları yalnızca kozmetik
+              içerik okuryazarlığı amacıyla hazırlanmıştır;{" "}
+              <strong className="font-semibold text-ink">
+                kesinlikle tıbbi teşhis, tedavi veya dermatolog görüşü yerine
+                geçmez.
+              </strong>
+            </p>
+
+            <p className="text-xs leading-relaxed text-stone sm:text-[13px]">
+              Markalar ürün formüllerini haber vermeden güncelleyebilir ve
+              etiketlerde tam yüzde oranları yer almaz; kesin kontrol için her
+              zaman elinizdeki ambalajın güncel INCI listesini esas alın ve
+              alerji, egzama, rozasea veya hamilelik/emzirme durumlarında uzman
+              hekime danışın.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-0.5 text-xs print:hidden">
+              <Link
+                href="/hakkinda"
+                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span>Skorlama Metodolojisi</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                href="/kaynaklar"
+                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              >
+                <span>Bilimsel Kaynaklar</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </aside>
     </PageContainer>
   );
 }
