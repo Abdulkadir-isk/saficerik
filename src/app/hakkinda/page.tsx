@@ -251,8 +251,10 @@ export default function HakkindaPage() {
             0–100 Cilt Uyumu Skoru Nasıl Hesaplanır?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-stone sm:text-[15px]">
-            Skorlama motoru deterministiktir: aynı INCI listesi, aynı cilt
-            profili ve tercihlerle her zaman birebir aynı sonucu üretir.
+            Skorlar resmi bir devlet onayı değil; resmi CosIng, PubChem ve SCCS
+            bileşen verilerine dayalı açık ve deterministik bir bileşen risk
+            indeksidir. Aynı INCI listesi, aynı cilt profili ve tercihlerle her
+            zaman birebir aynı sonucu üretir.
           </p>
         </div>
 
@@ -314,8 +316,11 @@ export default function HakkindaPage() {
           >
             <p className="text-sm leading-relaxed text-stone">
               Aşağıda 0–100 cilt uyumu skorunun tam olarak hangi kurallarla
-              hesaplandığını açıkça bulabilirsiniz. Puanlama kara kutu değil,
-              aşağıdaki açık adımların toplamıdır.
+              hesaplandığını açıkça bulabilirsiniz. Puanlama kara kutu değil; AB
+              Kozmetik Tüzüğü (EC 1223/2009 Ek II–VI), AB (EU) 2023/1545 (80+
+              koku alerjeni) ve AB (EU) 2024/996 (retinol yüz %0,3 / vücut %0,05
+              konsantrasyon sınırı) referanslarıyla kurulan açık adımların
+              toplamıdır.
             </p>
             <p className="mt-2.5 text-sm leading-relaxed text-stone">
               Her formül{" "}
@@ -325,6 +330,22 @@ export default function HakkindaPage() {
               <span className="font-mono text-ink">−5</span>), profil kuralları
               ve kişisel tercihler bu puan üzerinden düşülür; faydalı ve
               sinerjik bileşenler ise puanı yukarı taşır.
+            </p>
+            <p className="mt-2.5 text-sm leading-relaxed text-stone">
+              <strong className="font-semibold text-ink">
+                Çoklu koku alerjeni tavanı (AB 2023/1545 uyumu):
+              </strong>{" "}
+              Tek bir parfüm bileşiminden gelen birden fazla orta riskli koku
+              alerjeni formülde ayrı ayrı beyan edildiğinde ilk koku bileşeni{" "}
+              <span className="font-mono text-ink">−5</span>, sonraki her
+              benzersiz koku alerjeni{" "}
+              <span className="font-mono text-ink">−2</span> (ilk 5 ANA sırada{" "}
+              <span className="font-mono text-ink">1.35×</span>) uygulanır ve bu
+              gruptan gelen temel ceza en fazla{" "}
+              <span className="font-mono font-medium text-ink">−13</span> puanla
+              sınırlandırılır. Şeffaflık adına her koku alerjeni raporda yine{" "}
+              <strong className="font-semibold text-ink">Dikkat</strong>{" "}
+              grubunda açıklamasıyla listelenir.
             </p>
           </Disclosure>
 
@@ -455,8 +476,9 @@ export default function HakkindaPage() {
             }
           >
             <p className="text-sm leading-relaxed text-stone">
-              Parfümsüz filtresi açıkken formülde parfüm veya beyan zorunlu koku
-              alerjeni tespit edilirse skordan tek sefer{" "}
+              Parfümsüz filtresi açıkken formülde parfüm veya AB (EU) 2023/1545
+              kapsamındaki 80+ beyan zorunlu koku alerjeninden biri tespit
+              edilirse temel koku tavanına ek olarak skordan tek sefer{" "}
               <span className="font-mono font-medium text-ink">−20</span> puan
               düşülür. Kara listenizde zaten bir parfüm kuralı varsa çift ceza
               uygulanmaz.
@@ -604,8 +626,11 @@ export default function HakkindaPage() {
                 İçerik Okuryazarlığı Aracıdır; Tıbbi Tanı Yerine Geçmez
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-stone">
-                Safİçerik analizleri yalnızca kozmetik etiketlerini daha bilinçli
-                okumanıza yardımcı olmak amacıyla hazırlanmıştır.
+                Safİçerik skorları resmi bir devlet onayı değil, resmi
+                CosIng/PubChem/SCCS bileşen verilerine dayalı açık ve
+                deterministik bir bileşen risk indeksidir; yalnızca kozmetik
+                etiketlerini daha bilinçli okumanıza yardımcı olmak amacıyla
+                hazırlanmıştır.
               </p>
 
               {/* Disclosure 10 */}

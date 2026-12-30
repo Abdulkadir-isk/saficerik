@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getAllIngredients, getAllProducts } from "@/lib/data";
+import { getAllIngredients, getAllProducts, getProductBySlug } from "@/lib/data";
 import { parseInci } from "@/lib/parser";
-import { scoreIngredients } from "@/lib/scorer";
+import { FRAGRANCE_MED_PENALTY_CAP, scoreIngredients } from "@/lib/scorer";
 import { QUICK_BLACKLIST_PRESETS } from "@/lib/storage";
 import type {
   BlacklistEntry,
@@ -264,5 +264,106 @@ describe("scorer cap calibration (F)", () => {
     }
 
     expect(exact100 / total).toBeLessThanOrEqual(0.1);
+  });
+});
+
+describe("scorer regulatory calibration", () => {
+  it("prevents any high-risk-free catalog product from dropping below 30 due to fragrance allergen stacking", () => {
+    expect(products).toHaveLength(100);
+
+    for (const product of products) {
+      const parsed = parseInci(product.inci, ingredients);
+      const hasHighRisk = parsed.some(
+        (item) => item.ingredient?.risk === "high"
+      );
+      if (hasHighRisk) continue;
+
+      const combo = scoreIngredients(parsed, { profile: "combo" });
+      const drySensitive = scoreIngredients(parsed, {
+        profile: "dry_sensitive",
+      });
+
+      expect(
+        combo.score,
+        `${product.slug} [combo] should not collapse below 30`
+      ).toBeGreaterThanOrEqual(30);
+      expect(
+        drySensitive.score,
+        `${product.slug} [dry_sensitive] should not collapse below 30`
+      ).toBeGreaterThanOrEqual(30);
+    }
+
+    const niveaSoft = getProductBySlug("nivea-soft-nemlendirici-bakim-kremi");
+    expect(niveaSoft).toBeDefined();
+    const niveaCombo = scoreIngredients(niveaSoft!.inci, { profile: "combo" });
+    expect(niveaCombo.score).toBeGreaterThanOrEqual(30);
+    expect(niveaCombo.score).toBeLessThan(65);
+  });
+
+  it("scores simple fragrance-free barrier creams at >= 90 in combo profile", () => {
+    const barrierSlugs = [
+      "la-roche-posay-cicaplast-gel-b5",
+      "maruderm-panthenol-6-bariyer-onarici-ceramide-krem",
+    ];
+
+    for (const slug of barrierSlugs) {
+      const product = getProductBySlug(slug);
+      expect(product, `${slug} should exist in catalog`).toBeDefined();
+      const result = scoreIngredients(product!.inci, { profile: "combo" });
+      expect(result.score, `${slug} combo score`).toBeGreaterThanOrEqual(90);
+    }
+  });
+
+  it("caps base medium-risk fragrance allergen penalties at -13 while preserving -20 fragranceFree penalty and caution transparency", () => {
+    const baseInci =
+      "Aqua, Glycerin, Butylene Glycol, Caprylic/Capric Triglyceride, Propanediol";
+    const nineAllergensInci = `${baseInci}, Linalool, Limonene, Citronellol, Geraniol, Coumarin, Benzyl Salicylate, Alpha-Isomethyl Ionone, Linalyl Acetate, Parfum`;
+
+    const baseResult = scoreIngredients(baseInci, { profile: "combo" });
+    const nineResult = scoreIngredients(nineAllergensInci, {
+      profile: "combo",
+    });
+    const nineFragranceFreeResult = scoreIngredients(nineAllergensInci, {
+      profile: "combo",
+      fragranceFree: true,
+    });
+
+    expect(baseResult.score - nineResult.score).toBe(FRAGRANCE_MED_PENALTY_CAP);
+    expect(FRAGRANCE_MED_PENALTY_CAP).toBe(13);
+    expect(nineResult.score - nineFragranceFreeResult.score).toBe(20);
+
+    const fragranceItems = nineResult.items.filter(
+      (item) => item.ingredient?.fragrance
+    );
+    expect(fragranceItems).toHaveLength(9);
+    for (const item of fragranceItems) {
+      expect(item.group).toBe("caution");
+      expect(item.reasons.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("penalizes Retinol formulas by at least 25 points in pregnant profile compared to combo", () => {
+    const retinolInci =
+      "Aqua, Glycerin, Caprylic/Capric Triglyceride, Squalane, Panthenol, Retinol, Tocopherol";
+    const comboScore = scoreIngredients(retinolInci, {
+      profile: "combo",
+    }).score;
+    const pregnantScore = scoreIngredients(retinolInci, {
+      profile: "pregnant",
+    }).score;
+
+    expect(comboScore - pregnantScore).toBeGreaterThanOrEqual(25);
+
+    const retinalProduct = getProductBySlug(
+      "avene-retinalli-sikilastirici-goz-ve-dudak-kremi"
+    );
+    expect(retinalProduct).toBeDefined();
+    const retinalCombo = scoreIngredients(retinalProduct!.inci, {
+      profile: "combo",
+    }).score;
+    const retinalPregnant = scoreIngredients(retinalProduct!.inci, {
+      profile: "pregnant",
+    }).score;
+    expect(retinalCombo - retinalPregnant).toBeGreaterThanOrEqual(25);
   });
 });

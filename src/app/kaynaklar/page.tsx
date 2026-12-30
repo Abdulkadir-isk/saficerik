@@ -36,7 +36,7 @@ const AUTHORITIES = [
     url: "https://ec.europa.eu/growth/tools-databases/cosing/",
     domain: "ec.europa.eu",
     description:
-      "Avrupa Birliği kozmetik mevzuatı (EC 1223/2009) kapsamındaki resmi INCI adları, bileşen işlevleri, kısıtlama ekleri ve beyan zorunlu koku alerjenleri için ana terminoloji referansı.",
+      "Avrupa Birliği kozmetik mevzuatı (EC 1223/2009 Ek II–VI), AB (EU) 2023/1545 (80+ beyan zorunlu koku alerjeni) ve AB (EU) 2024/996 (retinol sınırları) kapsamındaki resmi INCI adları, işlevler ve kısıtlama ekleri için ana terminoloji referansı.",
   },
   {
     shortName: "SCCS",
@@ -83,10 +83,10 @@ const CLASSIFICATION_PRINCIPLES = [
     body: "Her bileşen literatürdeki gözenek tıkama eğilimine göre 0 (gözenek tıkamayan) ile 5 (yüksek tıkanıklık potansiyeli) arasında puanlanır. Yağlı ve akneye eğilimli profilde 3/5 orta dikkat, 4–5/5 ise yüksek dikkat uyarısı üretir; ilk 5 ANA bileşende ağırlık artar.",
   },
   {
-    title: "AB 26+ Beyan Zorunlu Koku Alerjenleri",
+    title: "AB (EU) 2023/1545 — 80+ Beyan Zorunlu Koku Alerjeni",
     icon: Wind,
     accentClass: "bg-caution-wash text-caution",
-    body: "Sentetik veya doğal kaynaklı parfümler (Parfum / Fragrance) ile Avrupa Birliği kozmetik mevzuatında etikette ayrıca beyan edilmesi gereken Linalool, Limonene, Citronellol, Geraniol ve benzeri uçucu koku alerjenleri koku bayrağıyla izlenir.",
+    body: "Sentetik veya doğal kaynaklı parfümler (Parfum / Fragrance) ile AB 1223/2009 Ek III ve (EU) 2023/1545 kapsamında durulanmayan ürünlerde %0,001, durulanan ürünlerde %0,01 üzerinde etikette beyan edilmesi gereken 80+ koku alerjeni ve uçucu yağ koku bayrağıyla izlenir. Çoklu alerjen beyanlarının skoru yapay sıfırlamaması için orta riskli koku grubunda −13 temel ceza tavanı uygulanırken tüm maddeler şeffaf biçimde listelenir.",
   },
   {
     title: "Kurutucu Alkol vs. Faydalı Yağ Alkolü Ayrımı",
@@ -95,10 +95,10 @@ const CLASSIFICATION_PRINCIPLES = [
     body: "Bariyerden nem çekebilen uçucu alkoller (Alcohol Denat., SD Alcohol, Isopropyl Alcohol) ile cildi yumuşatan ve emülsiyonu dengeleyen yağ alkolleri (Cetyl Alcohol, Cetearyl Alcohol, Stearyl Alcohol, Behenyl Alcohol) kesin biçimde ayrılır; faydalı yağ alkolleri kurutucu alkol uyarısı tetiklemez.",
   },
   {
-    title: "Hamilelik ve Emzirme İhtiyatlılık Yaklaşımı",
+    title: "Hamilelik, Emzirme ve AB (EU) 2024/996 Retinoid İhtiyatlılığı",
     icon: Baby,
     accentClass: "bg-terracotta-wash text-terracotta-ink",
-    body: "Hamilelik profilindeki işaretlemeler kesin tıbbi yasak değil, ihtiyatlılık temelli bir 'kullanmadan önce hekime danışın' uyarısıdır. Retinoidler, salisilik asit, benzoil peroksit, alfa arbutin, parabenler ve kimyasal UV filtreleri dikkatli grupta; mineral UV filtreleri (Zinc Oxide, Titanium Dioxide) ve Bakuchiol güvenli grupta sınıflandırılır.",
+    body: "Hamilelik profilindeki işaretlemeler kesin tıbbi yasak değil, ihtiyatlılık temelli bir 'kullanmadan önce hekime danışın' uyarısıdır. Retinol ve Retinal genel ciltte SCCS ve AB (EU) 2024/996 (yüz %0,3 / vücut %0,05 retinol eşdeğeri) çerçevesinde orta dikkat ve hassas cilt uyarısıyla; hamilelik profilinde ise yüksek dikkat (−26) ile ele alınır. Mineral UV filtreleri (Zinc Oxide, Titanium Dioxide) ve Bakuchiol güvenli gruptadır.",
   },
 ] as const;
 
@@ -320,7 +320,9 @@ export default function KaynaklarPage() {
                   {ingredientCount}
                 </span>{" "}
                 tekil bileşen kaydı otomatik bütünlük testlerinden geçirilerek
-                yayınlanır.
+                yayınlanır. Üretilen skorlar resmi bir devlet onayı değil, resmi
+                CosIng, PubChem ve SCCS bileşen verilerine dayalı açık ve
+                deterministik bir bileşen risk indeksidir.
               </p>
 
               <Disclosure

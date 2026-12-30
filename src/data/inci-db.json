@@ -551,12 +551,12 @@
     "trName": "Retinol (Saf A Vitamini)",
     "category": "Aktif Bileşen",
     "role": "Hücre yenileyici, ince çizgi ve akne karşıtı güçlü aktif",
-    "risk": "high",
+    "risk": "med",
     "comedogenic": 0,
     "pregnancySafe": false,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Yaşlanma ve akne karşıtı bakımda altın standarttır ancak gece kullanılmalı, kademeli başlanmalı ve hamilelik/emzirme döneminde kesinlikle kullanılmamalıdır.",
+    "note": "Yaşlanma ve akne karşıtı bakımda etkinliği kanıtlanmış saf A vitaminidir; gece kademeli başlanmalı ve hamilelik/emzirme döneminde kullanılmamalıdır. AB (EU) 2024/996 düzenlemesiyle kozmetiklerde yüz ürünlerinde en fazla %0,3, vücut losyonlarında en fazla %0,05 retinol eşdeğeri (RE) sınırıyla kısıtlanmıştır.",
     "sources": [
       {
         "title": "NIH PubChem — Compound Summary (CID 445354)",
@@ -2687,13 +2687,13 @@
     ],
     "trName": "Benzil Alkol (Koruyucu)",
     "category": "Koruyucu",
-    "role": "Doğal ve dermokozmetik formüllerde onaylı koruyucu bileşen",
+    "role": "Kozmetik koruyucu ve klasik AB Ek III beyan zorunlu koku alerjeni",
     "risk": "med",
     "comedogenic": 0,
     "pregnancySafe": true,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Uçucu etil alkol (Alcohol Denat.) gibi cildi kurutmaz; formülün sonlarında %1'in altında koruyucu olarak bulunur ancak çok reaktif ciltlerde hafif hassasiyet yapabilir.",
+    "note": "Hem AB Ek V kapsamında %1'e kadar onaylı bir koruyucu hem de AB 1223/2009 Ek III (#45) kapsamındaki klasik beyan zorunlu koku alerjenlerinden biridir. Uçucu etil alkol (Alcohol Denat.) gibi cildi kurutmaz; ancak çok reaktif veya koku alerjisi öyküsü olan ciltlerde hassasiyet tetikleyebilir.",
     "sources": [
       {
         "title": "NIH PubChem — Compound Summary (CID 244)",
@@ -3185,12 +3185,12 @@
     "trName": "Retinal (Retinaldehit)",
     "category": "Aktif Bileşen",
     "role": "Retinole göre tek dönüşüm adımıyla çalışan hızlı hücre yenileyici retinoid",
-    "risk": "high",
+    "risk": "med",
     "comedogenic": 0,
     "pregnancySafe": false,
     "fragrance": false,
     "dryingAlcohol": false,
-    "note": "Ciltte retinoik aside retinolden daha hızlı dönüşen güçlü A vitamini türevidir; yalnızca gece kademeli alıştırmayla ve gündüz SPF 50 ile kullanılmalı, hamilelikte kesinlikle kaçınılmalıdır.",
+    "note": "Ciltte retinoik aside retinolden daha hızlı dönüşen güçlü A vitamini türevidir; yalnızca gece kademeli alıştırmayla ve gündüz SPF 50 ile kullanılmalı, hamilelikte kaçınılmalıdır. Retinoid kullanımında SCCS güvenlilik değerlendirmeleri ve AB (EU) 2024/996 kapsamındaki A vitamini yüz/vücut maruziyet sınırları dikkate alınır.",
     "sources": [
       {
         "title": "NIH PubChem — Compound Summary (CID 638015)",
@@ -12190,7 +12190,9 @@
     "slug": "citrus-aurantium-peel-oil",
     "inci": "Citrus Aurantium Peel Oil",
     "aliases": [
-      "Turunç Kabuğu Uçucu Yağı"
+      "Turunç Kabuğu Uçucu Yağı",
+      "Citrus Aurantium Amara Peel Oil",
+      "Citrus Sinensis Peel Oil"
     ],
     "trName": "Turunç / Portakal Kabuğu Uçucu Yağı",
     "category": "Koku Verici",
@@ -13084,7 +13086,9 @@
     "slug": "lavandula-oil-extract",
     "inci": "Lavandula Oil/Extract",
     "aliases": [
-      "Lavanta Yağı/Özü"
+      "Lavanta Yağı/Özü",
+      "Lavandula Hybrida Oil",
+      "Lavandula Intermedia Oil"
     ],
     "trName": "Lavanta Yağı / Özü (Koku Alerjeni)",
     "category": "Koku Verici",
@@ -17600,5 +17604,888 @@
       }
     ],
     "lastReviewed": "2026-12-26"
+  },
+  {
+    "slug": "6-methylcoumarin",
+    "inci": "6-Methylcoumarin",
+    "aliases": [
+      "6-Metilkumarin"
+    ],
+    "trName": "6-Metilkumarin (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB Ek III kısıtlı ve beyan zorunlu fotoduyarlılaştırıcı koku alerjeni",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB 1223/2009 Ek III (#46) ve (EU) 2023/1545 kapsamında fotokontakt alerji riski nedeniyle sıkı biçimde kısıtlanmış (yalnızca ağız bakımında en fazla %0,003) ve beyan zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "NIH PubChem — Compound Summary (CID 7092)",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7092",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "pinus-mugo",
+    "inci": "Pinus Mugo",
+    "aliases": [
+      "Pinus Mugo Leaf Oil",
+      "Pinus Mugo Twig Leaf Extract",
+      "Pinus Mugo Twig Oil",
+      "Dağ Çamı Yağı/Özü"
+    ],
+    "trName": "Dağ Çamı Yağı / Özü (Pinus Mugo)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu çam uçucu yağı ve özü",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB (EU) 2023/1545 kapsamında beyan zorunlu koku alerjenidir; oksitlenmeye duyarlı terpenler içerdiğinden peroksit sınırına tabidir ve hassas ciltlerde tahriş tetikleyebilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100229)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100229",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "pinus-pumila",
+    "inci": "Pinus Pumila",
+    "aliases": [
+      "Pinus Pumila Needle Extract",
+      "Pinus Pumila Twig Leaf Extract",
+      "Pinus Pumila Twig Leaf Oil",
+      "Cüce Çam Yağı/Özü"
+    ],
+    "trName": "Cüce Çam Yağı / Özü (Pinus Pumila)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu çam iğnesi yağı ve özü",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB (EU) 2023/1545 ile beyan zorunlu koku alerjenleri arasına alınan çam türevli uçucu yağ/öz grubudur; hava ile oksitlendiğinde cilt duyarlılaştırma potansiyeli artar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100230)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100230",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "cedrus-atlantica-oil-extract",
+    "inci": "Cedrus Atlantica Oil/Extract",
+    "aliases": [
+      "Cedrus Atlantica Bark Oil",
+      "Cedrus Atlantica Wood Oil",
+      "Cedrus Atlantica Bark Extract",
+      "Atlas Sediri Yağı/Özü"
+    ],
+    "trName": "Atlas Sediri Yağı / Özü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu odunsu koku bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB (EU) 2023/1545 kapsamında etikette ayrıca beyan edilmesi gereken Atlas sediri uçucu yağı/ekstresi grubudur; reaktif ciltlerde alerjik kontakt dermatit tetikleyebilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100216)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100216",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "turpentine",
+    "inci": "Turpentine",
+    "aliases": [
+      "Turpentine Oil",
+      "Terebentin",
+      "Terebentin Yağı"
+    ],
+    "trName": "Terebentin (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB Ek III kısıtlı ve beyan zorunlu güçlü terpen koku alerjeni",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB 1223/2009 Ek III (#124) ve (EU) 2023/1545 kapsamında yüksek kontakt alerjen potansiyeli nedeniyle peroksit limiti (≤10 mmol/L) ve zorunlu etiket beyanı getirilen çam reçinesi türevidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 41521)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/41521",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "myroxylon-pereirae-oil-extract",
+    "inci": "Myroxylon Pereirae Oil/Extract",
+    "aliases": [
+      "Myroxylon Balsamum Pereirae Balsam Oil",
+      "Myroxylon Pereirae Oil",
+      "Balsam Peru",
+      "Peru Balsamı Yağı/Özü"
+    ],
+    "trName": "Peru Balsamı Yağı / Özü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB Ek III kısıtlı yüksek alerjen potansiyelli reçine yağı/özü",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Ham formu AB Ek II ile yasaklı olup distilat ve özleri Ek III (#154) kapsamında en fazla %0,4 sınırıyla ve (EU) 2023/1545 beyan zorunluluğuyla kısıtlanan en güçlü koku alerjenlerinden biridir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100227)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100227",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "rose-ketones",
+    "inci": "Rose Ketones",
+    "aliases": [
+      "Alpha-Damascone",
+      "Beta-Damascone",
+      "Delta-Damascone",
+      "Damascenone",
+      "Gül Ketonları"
+    ],
+    "trName": "Gül Ketonları (Damaskon Grubu)",
+    "category": "Koku Verici",
+    "role": "AB Ek III sıkı sınırlı sentetik çiçeksi koku alerjeni grubu",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Damaskon ve damasenon izomerlerini kapsayan yüksek duyarlılaştırıcı gül aroması grubudur; AB Ek III (#157) ile toplamda en fazla %0,02 ile sınırlandırılmıştır ve (EU) 2023/1545 kapsamında beyanı zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100233)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100233",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "3-propylidenephthalide",
+    "inci": "3-Propylidenephthalide",
+    "aliases": [
+      "Propylidenephthalide",
+      "3-Propilidenftalit"
+    ],
+    "trName": "3-Propilidenftalit (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB Ek III sıkı sınırlı ve beyan zorunlu koku alerjeni",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yüksek cilt duyarlılaştırma riski nedeniyle AB Ek III (#175) kapsamında bitmiş üründe en fazla %0,01 ile kısıtlanan ve (EU) 2023/1545 uyarınca etikette beyan edilmesi gereken koku bileşenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 41490)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/41490",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "lippia-citriodora-absolute",
+    "inci": "Lippia Citriodora Absolute",
+    "aliases": [
+      "Verbena Absolute",
+      "Lemon Verbena Absolute",
+      "Mine Çiçeği Absolütü"
+    ],
+    "trName": "Limon Otu / Mine Çiçeği Absolütü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB Ek III sıkı sınırlı fototoksik ve alerjenik bitkisel absolüt",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Uçucu yağı AB Ek II'de yasaklı olup absolütü yüksek duyarlılaştırma ve fototoksisite riski nedeniyle Ek III (#196) ile %0,2 üst sınırına ve (EU) 2023/1545 beyan zorunluluğuna tabidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 105176)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/105176",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "methyl-salicylate",
+    "inci": "Methyl Salicylate",
+    "aliases": [
+      "Methyl 2-Hydroxybenzoate",
+      "Metil Salisilat"
+    ],
+    "trName": "Metil Salisilat (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB Ek III kısıtlı ve beyan zorunlu salisilat koku bileşeni",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Nane-kış yeşili kokusu veren salisilat esteridir; AB Ek III (#324) kapsamında ürün tipine göre katı konsantrasyon limitlerine tabidir, 6 yaş altı ürünlerde (diş macunu hariç) yasaklıdır ve hamilelikte kaçınılmalıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35325)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35325",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "amyl-salicylate",
+    "inci": "Amyl Salicylate",
+    "aliases": [
+      "Pentyl Salicylate",
+      "Amil Salisilat"
+    ],
+    "trName": "Amil Salisilat (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu çiçeksi-otsu koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB (EU) 2023/1545 (#328) kapsamında durulanmayan ürünlerde %0,001, durulanan ürünlerde %0,01 üzerinde etikette beyan edilmesi zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 31924)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/31924",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "anethole",
+    "inci": "Anethole",
+    "aliases": [
+      "Trans-Anethole",
+      "Anetol"
+    ],
+    "trName": "Anetol (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu anason-rezene koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Anason ve rezene yağlarında doğal olarak bulunan, AB (EU) 2023/1545 (#329) uyarınca beyan zorunlu koku alerjenidir; hassas ciltlerde kontakt alerji yapabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74302)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74302",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "benzaldehyde",
+    "inci": "Benzaldehyde",
+    "aliases": [
+      "Benzaldehit"
+    ],
+    "trName": "Benzaldehit (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu acı badem koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Acı badem kokusu veren aromatik aldehittir; AB (EU) 2023/1545 (#330) kapsamında beyan zorunlu koku alerjenleri arasındadır ve reaktif ciltlerde hassasiyet oluşturabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74599)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74599",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "hexadecanolactone",
+    "inci": "Hexadecanolactone",
+    "aliases": [
+      "Oxacycloheptadecan-2-one",
+      "Hekzadekanolakton"
+    ],
+    "trName": "Hekzadekanolakton (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu misk benzeri koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Misk notası veren makrosiklik laktondur; AB (EU) 2023/1545 (#335) kapsamında beyan zorunlu koku alerjenleri listesine eklenmiştir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56367)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56367",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "trimethylcyclopentenyl-methylisopentenol",
+    "inci": "Trimethylcyclopentenyl Methylisopentenol",
+    "aliases": [
+      "Sandalore",
+      "Trimetilsiklopentenil Metilizopentenol"
+    ],
+    "trName": "Trimetilsiklopentenil Metilizopentenol (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu sandal ağacı notalı koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Sentetik sandal ağacı kokusu veren aromatik bileşendir; AB (EU) 2023/1545 (#339) kapsamında etikette beyan edilmesi zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100221)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100221",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "salicylaldehyde",
+    "inci": "Salicylaldehyde",
+    "aliases": [
+      "2-Hydroxybenzaldehyde",
+      "Salisilaldehit"
+    ],
+    "trName": "Salisilaldehit (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu aromatik aldehit koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Badem-baharat notası veren ve ciltte duyarlılık oluşturabilen aromatik aldehittir; AB (EU) 2023/1545 (#340) kapsamında beyan zorunluluğu bulunur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 40983)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/40983",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "santalol",
+    "inci": "Santalol",
+    "aliases": [
+      "Alpha-Santalol",
+      "Beta-Santalol",
+      "Santalol Koku"
+    ],
+    "trName": "Santalol (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu sandal ağacı kaynaklı koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Sandal ağacı uçucu yağının ana koku bileşenidir (alfa ve beta izomerleri); AB (EU) 2023/1545 (#341) uyarınca beyan zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 41088)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/41088",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "sclareol",
+    "inci": "Sclareol",
+    "aliases": [
+      "Sklareol"
+    ],
+    "trName": "Sklareol (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu adaçayı kaynaklı koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Misk adaçayından elde edilen odunsu-amber notalı koku bileşenidir; AB (EU) 2023/1545 (#342) kapsamında beyan zorunlu koku alerjenleri arasına alınmıştır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 41103)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/41103",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "trimethylbenzenepropanol",
+    "inci": "Trimethylbenzenepropanol",
+    "aliases": [
+      "Majantol",
+      "Trimetilbenzenpropanol"
+    ],
+    "trName": "Trimetilbenzenpropanol (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu çiçeksi koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "İnci çiçeği kokusu veren sentetik parfüm bileşenidir; AB (EU) 2023/1545 (#345) kapsamında etikette beyan edilmesi zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 87494)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/87494",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "cananga-odorata-oil-extract",
+    "inci": "Cananga Odorata Oil/Extract",
+    "aliases": [
+      "Cananga Odorata Flower Oil",
+      "Cananga Odorata Flower Extract",
+      "Ylang Ylang Oil",
+      "Ylang-Ylang Yağı/Özü"
+    ],
+    "trName": "Ylang-Ylang Yağı / Özü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu çiçeksi uçucu yağ ve öz",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yoğun çiçeksi kokusuyla bilinen ylang-ylang yağı/ekstresidir; AB (EU) 2023/1545 (#347) kapsamında beyan zorunlu koku alerjenidir ve hassas ciltlerde kontakt alerji yapabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100215)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100215",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "cinnamomum-cassia-leaf-oil",
+    "inci": "Cinnamomum Cassia Leaf Oil",
+    "aliases": [
+      "Cassia Oil",
+      "Çin Tarçını Yaprağı Yağı"
+    ],
+    "trName": "Çin Tarçını Yaprağı Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu yüksek duyarlılaştırıcı tarçın yağı",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yüksek oranda sinnamal içeren baharatlı uçucu yağdır; güçlü cilt tahriş ve kontakt alerji potansiyeli nedeniyle AB (EU) 2023/1545 (#348) kapsamında beyan zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 75368)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/75368",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "cinnamomum-zeylanicum-bark-oil",
+    "inci": "Cinnamomum Zeylanicum Bark Oil",
+    "aliases": [
+      "Cinnamon Bark Oil",
+      "Seylan Tarçını Kabuğu Yağı",
+      "Tarçın Kabuğu Yağı"
+    ],
+    "trName": "Seylan Tarçını Kabuğu Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu yüksek alerjen potansiyelli tarçın yağı",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yüksek sinnamal ve öjenol içeriğiyle kozmetiklerde en güçlü tahriş ve alerji tetikleyici uçucu yağlardandır; AB (EU) 2023/1545 (#349) uyarınca beyanı zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 75370)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/75370",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "citrus-aurantium-flower-oil",
+    "inci": "Citrus Aurantium Flower Oil",
+    "aliases": [
+      "Citrus Aurantium Amara Flower Oil",
+      "Citrus Aurantium Dulcis Flower Oil",
+      "Neroli Oil",
+      "Portakal Çiçeği Yağı",
+      "Neroli Yağı"
+    ],
+    "trName": "Portakal Çiçeği / Neroli Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu narenciye çiçeği uçucu yağı",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Doğal linalol, limonen ve geranyol bileşenleri içeren neroli uçucu yağıdır; AB (EU) 2023/1545 (#350) kapsamında etikette beyan edilmesi zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 41390)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/41390",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "lemongrass-oil",
+    "inci": "Lemongrass Oil",
+    "aliases": [
+      "Cymbopogon Citratus Leaf Oil",
+      "Cymbopogon Flexuosus Oil",
+      "Cymbopogon Schoenanthus Oil",
+      "Limon Otu Yağı"
+    ],
+    "trName": "Limon Otu Uçucu Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu yüksek sitral içerikli uçucu yağ",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Cymbopogon türlerinden elde edilen yüksek sitral içerikli uçucu yağ grubudur; AB (EU) 2023/1545 (#354) uyarınca beyan zorunludur ve hassas ciltlerde kızarıklık tetikleyebilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100226)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100226",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "eucalyptus-globulus-oil",
+    "inci": "Eucalyptus Globulus Oil",
+    "aliases": [
+      "Eucalyptus Globulus Leaf/Twig Oil",
+      "Okaliptüs Uçucu Yağı"
+    ],
+    "trName": "Okaliptüs Uçucu Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu okaliptüs yağı grup adı",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "AB (EU) 2023/1545 (#355) kapsamında okaliptüs yaprak ve dal uçucu yağlarının etikette beyan edilen standart grup adıdır; hassas ciltlerde tahriş yapabilir, hamilelikte hekime danışılmalıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100222)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100222",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "eugenia-caryophyllus-oil",
+    "inci": "Eugenia Caryophyllus Oil",
+    "aliases": [
+      "Eugenia Caryophyllus Bud Oil",
+      "Eugenia Caryophyllus Leaf Oil",
+      "Eugenia Caryophyllus Flower Oil",
+      "Clove Oil",
+      "Karanfil Yağı"
+    ],
+    "trName": "Karanfil Uçucu Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu yüksek öjenol içerikli uçucu yağ",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yüksek öjenol içeriği nedeniyle ciltte yanma ve kontakt alerji riski yüksek baharat uçucu yağıdır; AB (EU) 2023/1545 (#356) uyarınca beyanı zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100223)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100223",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "jasmine-oil-extract",
+    "inci": "Jasmine Oil/Extract",
+    "aliases": [
+      "Jasminum Oil/Extract",
+      "Jasminum Grandiflorum Flower Extract",
+      "Jasminum Officinale Oil",
+      "Jasminum Officinale Flower Extract",
+      "Yasemin Yağı/Özü"
+    ],
+    "trName": "Yasemin Yağı / Özü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu yasemin koku yağı ve özü",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Jasminum grandiflorum ve Jasminum officinale yağ ve özlerini kapsayan AB (EU) 2023/1545 (#357) beyan zorunlu koku alerjeni grubudur; hassas ciltlerde reaksiyon yapabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100224)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100224",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "laurus-nobilis-leaf-oil",
+    "inci": "Laurus Nobilis Leaf Oil",
+    "aliases": [
+      "Bay Laurel Leaf Oil",
+      "Defne Yaprağı Yağı"
+    ],
+    "trName": "Defne Yaprağı Uçucu Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu güçlü duyarlılaştırıcı uçucu yağ",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": false,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Seskiterpen laktonlar ve koku alerjenleri içerdiğinden güçlü kontakt duyarlılaştırıcı kabul edilir; AB (EU) 2023/1545 (#359) kapsamında etikette beyan edilmesi zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 85980)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/85980",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "mentha-viridis-leaf-oil",
+    "inci": "Mentha Viridis Leaf Oil",
+    "aliases": [
+      "Mentha Spicata Oil",
+      "Spearmint Oil",
+      "Yeşil Nane Yağı"
+    ],
+    "trName": "Yeşil Nane Yaprağı Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu karvon içerikli nane uçucu yağı",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yüksek karvon içeriğiyle serinletici koku veren yeşil nane uçucu yağıdır; AB (EU) 2023/1545 (#362) uyarınca beyan zorunludur ve hassas ciltlerde tahriş oluşturabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57942)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57942",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "narcissus-extract",
+    "inci": "Narcissus Extract",
+    "aliases": [
+      "Narcissus Poeticus Extract",
+      "Narcissus Pseudonarcissus Flower Extract",
+      "Narcissus Jonquilla Extract",
+      "Narcissus Tazetta Extract",
+      "Nergis Özü"
+    ],
+    "trName": "Nergis Özü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu çiçeksi koku özü grubu",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Narcissus türlerinden elde edilen parfüm özleri grubudur; AB (EU) 2023/1545 (#363) kapsamında etikette beyan edilmesi zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100228)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100228",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "rose-flower-oil-extract",
+    "inci": "Rose Flower Oil/Extract",
+    "aliases": [
+      "Rosa Flower Oil/Extract",
+      "Rosa Damascena Flower Oil",
+      "Rosa Damascena Flower Extract",
+      "Rosa Centifolia Flower Extract",
+      "Rosa Alba Flower Oil",
+      "Rosa Gallica Flower Oil",
+      "Gül Çiçeği Yağı/Özü"
+    ],
+    "trName": "Gül Çiçeği Yağı / Özü (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu gül çiçeği yağı ve özü grubu",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Rosa damascena, centifolia, alba ve gallica gül çiçeği yağ ve özlerini kapsayan AB (EU) 2023/1545 (#366) beyan zorunlu koku alerjeni grubudur; sitronellol ve geranyol içeriğiyle hassas ciltleri uyarabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100232)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100232",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "santalum-album-oil",
+    "inci": "Santalum Album Oil",
+    "aliases": [
+      "Sandalwood Oil",
+      "Sandal Ağacı Yağı"
+    ],
+    "trName": "Sandal Ağacı Uçucu Yağı (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu odunsu uçucu yağ",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yüksek santalol içeriğine sahip Hint sandal ağacı uçucu yağıdır; AB (EU) 2023/1545 (#367) kapsamında etikette ayrıca beyan edilmesi zorunlu koku alerjenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 80209)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/80209",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "eugenyl-acetate",
+    "inci": "Eugenyl Acetate",
+    "aliases": [
+      "Phenol, 2-Methoxy-4-(2-Propenyl)-, Acetate",
+      "Öjenil Asetat"
+    ],
+    "trName": "Öjenil Asetat (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu öjenol türevi koku alerjeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Karanfil benzeri sıcak baharat kokusu veren ve ciltte öjenole dönüşebilen prohapten koku bileşenidir; AB (EU) 2023/1545 (#368) uyarınca beyanı zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 76057)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/76057",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
+  },
+  {
+    "slug": "isoeugenyl-acetate",
+    "inci": "Isoeugenyl Acetate",
+    "aliases": [
+      "İzoöjenil Asetat"
+    ],
+    "trName": "İzoöjenil Asetat (Koku Alerjeni)",
+    "category": "Koku Verici",
+    "role": "AB (EU) 2023/1545 beyan zorunlu izoöjenol türevi güçlü koku alerjeni",
+    "risk": "high",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Ciltte yüksek duyarlılaştırıcı izoöjenole dönüşebilen prohapten koku bileşenidir; AB (EU) 2023/1545 (#370) kapsamında etikette beyan edilmesi zorunludur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 40364)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/40364",
+        "accessedAt": "2026-12-30"
+      }
+    ],
+    "lastReviewed": "2026-12-30"
   }
 ]

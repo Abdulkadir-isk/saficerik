@@ -5,7 +5,7 @@
  * Değerler `scripts/validate-data.ts` ve Vitest testleri ile doğrulanır.
  */
 export const SITE_STATS = {
-  ingredientCount: 713,
+  ingredientCount: 747,
   productCount: 100,
   brandCount: 16,
 } as const;

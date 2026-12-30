@@ -80,6 +80,12 @@ export const STRONG_ACTIVES_FOR_SENSITIVE = new Set([
 
 export const FRAGRANCE_BLACKLIST_SLUG = "parfum";
 
+/**
+ * AB (EU) 2023/1545 kapsamında tek bir parfüm bileşiminden gelen çoklu orta riskli
+ * koku alerjeni beyanlarının skoru orantısız sıfırlamasını önleyen temel ceza tavanı.
+ */
+export const FRAGRANCE_MED_PENALTY_CAP = 13;
+
 export const SULFATE_BLACKLIST_SLUGS = new Set([
   "sodium-lauryl-sulfate",
   "sodium-laureth-sulfate",
@@ -317,6 +323,8 @@ export function scoreParsedIngredients(
   let totalPositiveBonus = 0;
   let fragrancePenaltyApplied = false;
   let sensitiveFragrancePenaltyApplied = false;
+  let fragranceMedPenaltyCount = 0;
+  let fragranceMedPenaltyTotal = 0;
   const chargedPenaltySlugs = new Set<string>();
   const warnings: ScoreWarning[] = [];
   const seenWarningKeys = new Set<string>();
@@ -432,7 +440,20 @@ export function scoreParsedIngredients(
       });
     } else if (ing.risk === "med") {
       if (isFirstSlugOccurrence) {
-        rawScore -= 5 * coreWeight;
+        if (ing.fragrance) {
+          const basePenalty =
+            fragranceMedPenaltyCount === 0 ? 5 * coreWeight : 2 * coreWeight;
+          const remainingCap = Math.max(
+            0,
+            FRAGRANCE_MED_PENALTY_CAP - fragranceMedPenaltyTotal
+          );
+          const appliedPenalty = Math.min(basePenalty, remainingCap);
+          rawScore -= appliedPenalty;
+          fragranceMedPenaltyTotal += appliedPenalty;
+          fragranceMedPenaltyCount += 1;
+        } else {
+          rawScore -= 5 * coreWeight;
+        }
       }
       reasons.push("Orta düzey dikkat gerektiren bileşen");
     }
