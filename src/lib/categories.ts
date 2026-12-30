@@ -129,6 +129,7 @@ export interface CatalogFilterState {
   subcategorySlug?: string;
   brandSlug?: string;
   symbolId?: string;
+  ingredientSlug?: string;
 }
 
 export interface CatalogFacetsResult {
@@ -185,7 +186,8 @@ export function buildCatalogSearchIndex(
 export function computeCatalogFacets(
   products: readonly Product[],
   filters: CatalogFilterState = {},
-  searchIndex?: ReadonlyMap<string, string>
+  searchIndex?: ReadonlyMap<string, string>,
+  parsedByProductId?: ReadonlyMap<string, ParsedIngredientItem[]>
 ): CatalogFacetsResult {
   const normalizedQuery = normalizeInciKey(filters.searchQuery ?? "");
   const rawGroup = filters.groupSlug?.trim().toLowerCase() ?? "all";
@@ -208,6 +210,9 @@ export function computeCatalogFacets(
   const validSymbol = rawSymbol ? getSymbolById(rawSymbol) : undefined;
   const effectiveSymbolId = validSymbol ? validSymbol.id.toLowerCase() : "";
 
+  const effectiveIngredientSlug =
+    filters.ingredientSlug?.trim().toLowerCase() ?? "";
+
   const resolvedSearchIndex =
     normalizedQuery && !searchIndex
       ? buildCatalogSearchIndex(products)
@@ -228,6 +233,15 @@ export function computeCatalogFacets(
     );
   };
 
+  const matchesIngredient = (product: Product): boolean => {
+    if (!effectiveIngredientSlug) return true;
+    const parsed =
+      parsedByProductId?.get(product.id) ?? getParsedProductInci(product);
+    return parsed.some(
+      (item) => item.ingredient?.slug.toLowerCase() === effectiveIngredientSlug
+    );
+  };
+
   const matchesCategory = (product: Product): boolean => {
     if (effectiveGroupSlug === "all") return true;
     const productCatSlug = product.categorySlug.toLowerCase();
@@ -242,7 +256,13 @@ export function computeCatalogFacets(
   let categoryPoolCount = 0;
 
   for (const product of products) {
-    if (!matchesSearch(product) || !matchesSymbol(product)) continue;
+    if (
+      !matchesSearch(product) ||
+      !matchesSymbol(product) ||
+      !matchesIngredient(product)
+    ) {
+      continue;
+    }
     if (
       effectiveBrandSlug !== "all" &&
       product.brandSlug.toLowerCase() !== effectiveBrandSlug
@@ -290,6 +310,7 @@ export function computeCatalogFacets(
     if (
       !matchesSearch(product) ||
       !matchesSymbol(product) ||
+      !matchesIngredient(product) ||
       !matchesCategory(product)
     ) {
       continue;

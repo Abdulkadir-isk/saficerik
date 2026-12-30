@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, FlaskConical, LayoutGrid } from "lucide-react";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
+import { CTA } from "@/lib/cta";
 
 export default function NotFound() {
   return (
@@ -27,7 +28,7 @@ export default function NotFound() {
             className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-surface shadow-brand-cta transition-colors hover:bg-brand-deep"
           >
             <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Etiket Analizine Dön</span>
+            <span>{CTA.home}</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
               aria-hidden="true"

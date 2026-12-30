@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import GroupBreakdownBar from "@/components/GroupBreakdownBar";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import { CTA } from "@/lib/cta";
 import type { CompareProductSummary } from "@/lib/projections";
 import { getScoreTone } from "@/lib/scoreTone";
 import type { ScoreResult } from "@/lib/types";
@@ -151,24 +152,30 @@ export default function CompareColumn({
 
       {/* Satır 7: Alt Aksiyon Bağlantıları */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 self-end border-t border-hairline pt-4">
-        <Link
-          href={`/muadil?target=${product.slug}`}
-          aria-label={`${product.brand} ${product.name} muadillerini gör`}
-          className="inline-flex min-h-[44px] items-center text-xs font-medium text-stone underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
+        <Button
+          as="a"
+          href={`/kiyasla?mode=dupe&target=${product.slug}`}
+          variant="chip"
+          size="sm"
+          aria-label={`${product.brand} ${product.name} muadillerini bul`}
         >
-          Muadillerini Gör
-        </Link>
-        <Link
+          {CTA.dupes}
+        </Button>
+        <Button
+          as="a"
           href={`/?product=${product.slug}`}
-          aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-          className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+          variant="secondary"
+          size="sm"
+          aria-label={`${product.brand} ${product.name} etiketini analiz et`}
+          iconRight={
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          }
         >
-          <span>Etiketi Çözümle</span>
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </Link>
+          {CTA.analyze}
+        </Button>
       </div>
     </Card>
   );

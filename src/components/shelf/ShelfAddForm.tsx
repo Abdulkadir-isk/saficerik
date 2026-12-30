@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Camera, Plus } from "lucide-react";
 import BlacklistManager from "@/components/BlacklistManager";
 import SymbolIcon from "@/components/SymbolIcon";
 import Card from "@/components/ui/Card";
+import { CTA } from "@/lib/cta";
 import type {
   BlacklistIngredientOption,
   ShelfCatalogProduct,
@@ -103,6 +105,25 @@ export default function ShelfAddForm({
           Katalogdan tek tıkla doldurabilir veya elinizdeki herhangi bir ürünü
           manuel ekleyebilirsiniz.
         </p>
+
+        <Link
+          href="/?tab=ocr"
+          className="group mt-4 flex min-h-[44px] items-center justify-between gap-2.5 rounded-xl border border-brand/20 bg-brand-wash/60 px-3.5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-brand/40 hover:bg-brand-wash"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <Camera
+              className="h-4 w-4 shrink-0 text-brand"
+              aria-hidden="true"
+            />
+            <span className="truncate group-hover:text-brand">
+              {CTA.scan} · Etiketi kamerayla oku
+            </span>
+          </span>
+          <ArrowRight
+            className="h-3.5 w-3.5 shrink-0 text-brand transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </Link>
 
         <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
           <div>
@@ -272,7 +293,7 @@ export default function ShelfAddForm({
             className="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-45"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Rafa Kaydet</span>
+            <span>{CTA.addToShelf}</span>
           </button>
         </form>
 

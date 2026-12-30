@@ -11,7 +11,9 @@ import {
 import DiscoverySections from "@/components/analyzer/DiscoverySections";
 import LabHeroIllustration from "@/components/LabHeroIllustration";
 import Card from "@/components/ui/Card";
+import CountUp from "@/components/ui/CountUp";
 import PageContainer from "@/components/ui/PageContainer";
+import Reveal from "@/components/ui/Reveal";
 import {
   BRAND_COUNT,
   CLASH_COUNT,
@@ -249,39 +251,45 @@ export default function AnalyzerLanding({
                   ))}
                 </ol>
               </Card>
-
-              {/* 3. Gerçek Verilerden Beslenen Canlı İstatistik Kartları */}
-              <div
-                aria-label="Safİçerik veritabanı istatistikleri"
-                className="grid grid-cols-2 gap-3"
-              >
-                {LIVE_STATS.map((stat) => {
-                  const Icon = stat.icon;
-                  return (
-                    <Card
-                      key={stat.label}
-                      className="flex items-center gap-3 px-3.5 py-3"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${stat.accentClass}`}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-mono text-xl font-semibold leading-none tabular-nums text-ink sm:text-2xl">
-                          {stat.value}
-                        </div>
-                        <div className="mt-1 truncate text-xs font-medium text-stone">
-                          {stat.label}
-                        </div>
-                      </div>
-                    </Card>
-                  );
-                })}
-              </div>
             </div>
           </div>
+
+          {/* 3. Tek Satır Canlı İstatistik Şeridi (grid-cols-2 md:grid-cols-4 divide-x) */}
+          <Reveal className="mt-6">
+            <Card
+              aria-label="Safİçerik veritabanı istatistikleri"
+              className="grid grid-cols-2 divide-y divide-hairline md:grid-cols-4 md:divide-x md:divide-y-0"
+            >
+              {LIVE_STATS.map((stat, idx) => {
+                const Icon = stat.icon;
+                return (
+                  <div
+                    key={stat.label}
+                    className={`flex items-center gap-3 px-4 py-3.5 sm:px-5 sm:py-4 ${
+                      idx % 2 === 0
+                        ? "border-r border-hairline md:border-r-0"
+                        : ""
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${stat.accentClass}`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xl font-semibold leading-none text-ink sm:text-2xl">
+                        <CountUp value={stat.value} />
+                      </div>
+                      <div className="mt-1 truncate text-xs font-medium text-stone">
+                        {stat.label}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </Card>
+          </Reveal>
         </PageContainer>
       </section>
 

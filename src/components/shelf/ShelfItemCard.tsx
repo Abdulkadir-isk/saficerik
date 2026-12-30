@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Trash2 } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import { CTA } from "@/lib/cta";
 import { getScoreTone } from "@/lib/scoreTone";
 import {
   SKIN_PROFILE_LABELS,
@@ -43,7 +44,7 @@ export default function ShelfItemCard({
   });
 
   return (
-    <Card as="article" className="p-5 sm:p-6">
+    <Card as="article" className="flex h-full flex-col justify-between p-5 sm:p-6">
       {/* Üst Satır: SymbolIcon + Ürün Başlığı + Durum & Canlı Profil Skoru & Silme */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex min-w-0 items-start gap-3.5">
@@ -64,7 +65,10 @@ export default function ShelfItemCard({
               </span>
             </div>
 
-            <h3 className="mt-1 break-words font-serif text-xl font-medium leading-snug text-ink">
+            <h3
+              title={entry.name}
+              className="mt-1 line-clamp-2 break-words font-serif text-xl font-medium leading-snug text-ink"
+            >
               {entry.name}
             </h3>
           </div>
@@ -114,15 +118,16 @@ export default function ShelfItemCard({
             <span>{ui.badgeLabel}</span>
           </span>
 
-          <button
-            type="button"
+          <Button
+            size="icon"
+            variant="ghost"
             onClick={() => onDelete(entry.id)}
-            aria-label={`${entry.name} ürününü raftan kaldır`}
-            title="Raftan kaldır"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-stone transition-colors hover:bg-risk-wash hover:text-risk lg:h-9 lg:w-9"
+            aria-label={`${entry.name} — ${CTA.removeFromShelf}`}
+            title={CTA.removeFromShelf}
+            className="hover:!bg-risk-wash hover:!text-risk"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -162,17 +167,21 @@ export default function ShelfItemCard({
           </div>
 
           {entry.productSlug && (
-            <Link
+            <Button
+              as="a"
               href={`/?product=${entry.productSlug}`}
-              aria-label={`${entry.name} etiketini çözümle`}
-              className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+              variant="chip"
+              size="sm"
+              aria-label={`${entry.name} etiketini analiz et`}
+              iconRight={
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              }
             >
-              <span>Etiketi Çözümle</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+              {CTA.analyze}
+            </Button>
           )}
         </div>
       </div>

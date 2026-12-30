@@ -60,3 +60,22 @@ export function handleRovingKeyDown(
   next.focus();
   if (activate) next.click();
 }
+
+/**
+ * Sekme paneli (`role="tabpanel"`) içindeyken `Escape` tuşuna basıldığında
+ * odağı ilgili sekme tetikleyicisine (`role="tab"`) geri verir.
+ */
+export function handleTabPanelEscape(
+  event: KeyboardEvent<HTMLElement>,
+  triggerId: string
+): boolean {
+  if (event.key !== "Escape") return false;
+  if (event.altKey || event.ctrlKey || event.metaKey) return false;
+
+  const trigger = document.getElementById(triggerId);
+  if (!trigger) return false;
+
+  event.preventDefault();
+  trigger.focus();
+  return true;
+}

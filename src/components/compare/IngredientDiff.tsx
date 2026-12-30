@@ -59,9 +59,10 @@ function MonographRows({
                 {ing ? (
                   <Link
                     href={`/icerik/${ing.slug}`}
+                    title={ing.trName}
                     className="group inline-flex items-baseline gap-1 text-sm font-semibold text-ink transition-colors hover:text-brand"
                   >
-                    <span className="break-words underline-offset-4 group-hover:underline">
+                    <span className="line-clamp-2 break-words underline-offset-4 group-hover:underline">
                       {ing.trName}
                     </span>
                     <ArrowUpRight
@@ -70,7 +71,10 @@ function MonographRows({
                     />
                   </Link>
                 ) : (
-                  <span className="break-words text-sm font-semibold text-ink">
+                  <span
+                    title={item.raw}
+                    className="line-clamp-2 break-words text-sm font-semibold text-ink"
+                  >
                     {item.raw}
                   </span>
                 )}
@@ -82,7 +86,10 @@ function MonographRows({
                 )}
               </div>
 
-              <span className="mt-0.5 block break-words font-mono text-xs text-stone">
+              <span
+                title={ing ? ing.inci : item.raw}
+                className="mt-0.5 line-clamp-2 break-words font-mono text-xs text-stone"
+              >
                 INCI: {ing ? ing.inci : item.raw}
               </span>
             </div>
@@ -150,9 +157,10 @@ export default function IngredientDiff({
                     {ing ? (
                       <Link
                         href={`/icerik/${ing.slug}`}
+                        title={ing.trName}
                         className="group inline-flex items-baseline gap-1 text-sm font-semibold text-ink transition-colors hover:text-brand"
                       >
-                        <span className="break-words underline-offset-4 group-hover:underline">
+                        <span className="line-clamp-2 break-words underline-offset-4 group-hover:underline">
                           {ing.trName}
                         </span>
                         <ArrowUpRight
@@ -161,11 +169,17 @@ export default function IngredientDiff({
                         />
                       </Link>
                     ) : (
-                      <span className="block break-words text-sm font-semibold text-ink">
+                      <span
+                        title={item.raw}
+                        className="line-clamp-2 break-words text-sm font-semibold text-ink"
+                      >
                         {item.raw}
                       </span>
                     )}
-                    <span className="mt-0.5 block break-words font-mono text-xs text-stone">
+                    <span
+                      title={ing ? ing.inci : item.raw}
+                      className="mt-0.5 line-clamp-2 break-words font-mono text-xs text-stone"
+                    >
                       INCI: {ing ? ing.inci : item.raw}
                     </span>
                   </div>
@@ -191,7 +205,7 @@ export default function IngredientDiff({
         aria-label="Farklı bileşenler karşılaştırması"
         className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2"
       >
-        <Card className="min-w-0 p-5 sm:p-6">
+        <Card className="flex h-full min-w-0 flex-col p-5 sm:p-6">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">
@@ -212,7 +226,7 @@ export default function IngredientDiff({
           />
         </Card>
 
-        <Card className="min-w-0 p-5 sm:p-6">
+        <Card className="flex h-full min-w-0 flex-col p-5 sm:p-6">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta-ink">

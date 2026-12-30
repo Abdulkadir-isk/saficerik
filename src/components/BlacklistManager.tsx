@@ -1,12 +1,15 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { ChevronDown, Plus, Trash2, X } from "lucide-react";
 import { useBlacklist } from "@/hooks/useStoredCollection";
+import { CTA } from "@/lib/cta";
 import { normalizeInciKey } from "@/lib/normalize";
 import type { BlacklistIngredientOption } from "@/lib/projections";
 import { QUICK_BLACKLIST_PRESETS, saveStoredBlacklist } from "@/lib/storage";
 import type { BlacklistEntry } from "@/lib/types";
+
+const MAX_DATALIST_OPTIONS = 50;
 
 interface BlacklistManagerProps {
   defaultOpen?: boolean;
@@ -31,6 +34,36 @@ export default function BlacklistManager({
     null
   );
   const panelId = useId();
+  const datalistId = `${panelId}-suggestions`;
+
+  const visibleSuggestions = useMemo(() => {
+    if (!isOpen || ingredientOptions.length === 0) return [];
+    const normQuery = normalizeInciKey(customText);
+    if (!normQuery) {
+      return ingredientOptions.slice(0, MAX_DATALIST_OPTIONS);
+    }
+
+    const prefixMatches: BlacklistIngredientOption[] = [];
+    const substringMatches: BlacklistIngredientOption[] = [];
+
+    for (const ing of ingredientOptions) {
+      const normTr = normalizeInciKey(ing.trName);
+      const normInci = normalizeInciKey(ing.inci);
+      if (normTr.startsWith(normQuery) || normInci.startsWith(normQuery)) {
+        prefixMatches.push(ing);
+        if (prefixMatches.length >= MAX_DATALIST_OPTIONS) break;
+      } else if (normTr.includes(normQuery) || normInci.includes(normQuery)) {
+        if (substringMatches.length < MAX_DATALIST_OPTIONS) {
+          substringMatches.push(ing);
+        }
+      }
+    }
+
+    return [...prefixMatches, ...substringMatches].slice(
+      0,
+      MAX_DATALIST_OPTIONS
+    );
+  }, [isOpen, ingredientOptions, customText]);
 
   const updateBlacklist = (next: BlacklistEntry[]) => {
     saveStoredBlacklist(next);
@@ -235,7 +268,7 @@ export default function BlacklistManager({
             <div className="min-w-0 flex-1">
               <input
                 type="text"
-                list="blacklist-ingredient-suggestions"
+                list={datalistId}
                 value={customText}
                 onChange={(e) => {
                   setCustomText(e.target.value);
@@ -245,8 +278,8 @@ export default function BlacklistManager({
                 aria-label="Kara listeye özel madde ekle"
                 className={`min-h-[44px] w-full rounded-xl ${chipSurfaceClass} px-3 py-2 text-xs text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:bg-surface focus:ring-brand lg:min-h-0`}
               />
-              <datalist id="blacklist-ingredient-suggestions">
-                {ingredientOptions.map((ing) => (
+              <datalist id={datalistId}>
+                {visibleSuggestions.map((ing) => (
                   <option key={ing.slug} value={ing.trName} label={ing.inci} />
                 ))}
               </datalist>
@@ -258,7 +291,7 @@ export default function BlacklistManager({
               className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl bg-ink px-3.5 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40 lg:min-h-0 lg:min-w-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Ekle</span>
+              <span>{CTA.add}</span>
             </button>
           </form>
 
@@ -285,7 +318,7 @@ export default function BlacklistManager({
                 onClick={handleUndoClearAll}
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
               >
-                Geri Al
+                {CTA.undo}
               </button>
             </div>
           )}
@@ -311,10 +344,11 @@ export default function BlacklistManager({
               <button
                 type="button"
                 onClick={handleClearAll}
+                aria-label="Kişisel kara listeyi temizle"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 text-xs font-medium text-risk underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0"
               >
                 <Trash2 className="h-3.5 w-3.5 lg:h-3 lg:w-3" aria-hidden="true" />
-                <span>Kara listeyi temizle</span>
+                <span>{CTA.clear}</span>
               </button>
             </div>
           )}

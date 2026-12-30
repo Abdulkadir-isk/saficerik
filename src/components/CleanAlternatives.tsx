@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import Card from "@/components/ui/Card";
+import Disclosure from "@/components/ui/Disclosure";
 import { getCleanAlternatives, getParsedProductInci } from "@/lib/catalog";
+import { CTA } from "@/lib/cta";
 import { getScoreTone } from "@/lib/scoreTone";
 import { scoreIngredients } from "@/lib/scorer";
 import {
@@ -56,7 +58,8 @@ export default function CleanAlternatives({
     <Card
       as="section"
       aria-label="Parfümsüz ve Temiz Alternatif Önerileri"
-      className="mt-8 p-6 sm:p-8"
+      data-print-hide="true"
+      className="mt-8 p-6 sm:p-8 print:hidden"
     >
       <div className="max-w-2xl">
         <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-safe">
@@ -77,9 +80,22 @@ export default function CleanAlternatives({
           {blacklist && blacklist.length > 0
             ? ", kişisel kara listenizle çakışmayan"
             : ""}{" "}
-          {alternatives.length} alternatif. İncelemek istediğiniz formüle
-          tıklayın; içeriği anında analiz masasına yüklensin.
+          {alternatives.length} alternatif.
         </p>
+        <Disclosure
+          variant="subtle"
+          className="mt-3"
+          summary={
+            <span className="text-xs font-semibold text-ink">
+              Alternatifleri nasıl inceleyebilirsiniz?
+            </span>
+          }
+        >
+          <p className="text-xs leading-relaxed text-stone sm:text-sm">
+            İncelemek istediğiniz formüle tıklayın; içeriği anında analiz
+            masasına yüklensin.
+          </p>
+        </Disclosure>
       </div>
 
       {/* Kart içi alt öğeler: kenarlıksız bg-linen dolgu */}
@@ -97,7 +113,7 @@ export default function CleanAlternatives({
               key={product.id}
               type="button"
               onClick={() => onSelectProduct(product)}
-              className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl bg-linen p-4 text-left transition-colors hover:bg-brand-wash/60"
+              className="group flex h-full min-h-[44px] min-w-0 flex-col justify-between rounded-xl bg-linen p-4 text-left transition-colors hover:bg-brand-wash/60"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -118,18 +134,24 @@ export default function CleanAlternatives({
                 <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                   {product.brand}
                 </div>
-                <h3 className="mt-1 font-serif text-lg font-medium leading-snug text-ink transition-colors group-hover:text-brand">
+                <h3
+                  title={product.name}
+                  className="mt-1 line-clamp-2 font-serif text-lg font-medium leading-snug text-ink transition-colors group-hover:text-brand"
+                >
                   {product.name}
                 </h3>
 
-                <p className="mt-2 text-xs leading-relaxed text-stone">
+                <p
+                  title={product.badge}
+                  className="mt-2 line-clamp-2 text-xs leading-relaxed text-stone"
+                >
                   {product.badge}
                 </p>
               </div>
 
               <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                 <span className="underline-offset-4 group-hover:underline">
-                  Bu Formülü İncele
+                  {CTA.analyze}
                 </span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

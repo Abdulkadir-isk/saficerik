@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
+import { CTA } from "@/lib/cta";
 
 interface ErrorBoundaryProps {
   error: Error & { digest?: string };
@@ -45,14 +46,14 @@ export default function GlobalError({ error, reset }: ErrorBoundaryProps) {
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-surface shadow-brand-cta transition-colors hover:bg-brand-deep"
           >
             <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Tekrar Dene</span>
+            <span>{CTA.retry}</span>
           </button>
 
           <Link
             href="/"
             className="group inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-linen px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand"
           >
-            <span>Ana Sayfaya Dön</span>
+            <span>{CTA.home}</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
               aria-hidden="true"

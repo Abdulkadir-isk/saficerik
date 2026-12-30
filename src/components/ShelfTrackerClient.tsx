@@ -15,6 +15,7 @@ import {
   useShelfItems,
   useUserPreferences,
 } from "@/hooks/useStoredCollection";
+import { CTA } from "@/lib/cta";
 import { normalizeInciKey } from "@/lib/normalize";
 import {
   unpackShelfPayload,
@@ -228,7 +229,7 @@ export default function ShelfTrackerClient({
                 onClick={handleUndoDelete}
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0 lg:px-0"
               >
-                Geri Al
+                {CTA.undo}
               </button>
             </div>
           )}
@@ -242,15 +243,16 @@ export default function ShelfTrackerClient({
               <p className="mt-2 max-w-md text-sm leading-relaxed text-stone">
                 Ekleme formundan kapağını açtığınız bir krem, serum veya güneş
                 koruyucuyu kaydedebilir ya da sayacın nasıl çalıştığını görmek
-                için örnek ürünleri yükleyebilirsiniz.
+                için 3 örnek ürünü rafınıza ekleyebilirsiniz.
               </p>
               {hydrated && (
                 <button
                   type="button"
                   onClick={handleAddSampleProducts}
+                  aria-label="3 örnek ürünü rafıma yükle"
                   className="mt-5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep sm:text-sm"
                 >
-                  3 Örnek Ürün Yükle
+                  {CTA.loadSamples}
                 </button>
               )}
             </Card>

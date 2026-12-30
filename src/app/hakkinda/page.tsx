@@ -15,7 +15,9 @@ import {
   UserCheck,
 } from "lucide-react";
 import Card from "@/components/ui/Card";
+import Disclosure from "@/components/ui/Disclosure";
 import PageContainer from "@/components/ui/PageContainer";
+import { CTA } from "@/lib/cta";
 import { SITE_STATS } from "@/lib/siteStats";
 
 export const metadata: Metadata = {
@@ -110,7 +112,7 @@ export default function HakkindaPage() {
 
   return (
     <PageContainer className="pb-8 pt-8 sm:pt-12">
-      {/* 1. Sayfa Başlığı */}
+      {/* Kalıcı Blok 1: Sayfa Başlığı & Safİçerik Nedir? */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
         <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
           Şeffaflık &amp; Skorlama Metodolojisi
@@ -124,16 +126,16 @@ export default function HakkindaPage() {
             <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
               Safİçerik, kozmetik ürünlerin arkasındaki teknik INCI listelerini
               sade Türkçeye çeviren, reklamsız ve üyeliksiz bir içerik
-              okuryazarlığı platformudur. Aşağıda 0–100 cilt uyumu skorunun
-              tam olarak hangi kurallarla hesaplandığını açıkça bulabilirsiniz.
+              okuryazarlığı platformudur.
             </p>
           </div>
 
           <Link
             href="/"
+            aria-label="Etiket analizine git"
             className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
           >
-            <span>Etiket Analizine Git</span>
+            <span>{CTA.analyze}</span>
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -142,10 +144,9 @@ export default function HakkindaPage() {
         </div>
       </header>
 
-      {/* 2. Safİçerik Nedir? */}
       <section aria-labelledby="nedir-baslik" className="mt-8 sm:mt-10">
         <Card className="p-6 sm:p-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full bg-brand-wash px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
                 <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
@@ -160,18 +161,34 @@ export default function HakkindaPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-                Kozmetik etiketleri uluslararası <strong className="font-semibold text-ink">INCI</strong>{" "}
+                Kozmetik etiketleri uluslararası{" "}
+                <strong className="font-semibold text-ink">INCI</strong>{" "}
                 (International Nomenclature of Cosmetic Ingredients) adlarıyla
-                yazılır. Safİçerik, bu teknik listeyi her bileşenin sade Türkçe
-                karşılığı, formüldeki görevi, komedojenik potansiyeli ve cilt
-                profilinize göre olası hassasiyet notlarıyla anlaşılır kılar.
+                yazılır.
               </p>
 
-              <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-                Platformda hesap oluşturma zorunluluğu, sponsorlu skor müdahalesi,
-                reklam ağı veya üçüncü parti izleyici yoktur. Etiket analizleri
-                ve kamera taramaları (OCR) tamamen kendi tarayıcınızda çalışır.
-              </p>
+              {/* Disclosure 1 */}
+              <Disclosure
+                variant="subtle"
+                className="mt-4"
+                summary={
+                  <span className="text-sm font-semibold text-ink">
+                    Platform nasıl çalışır ve neden üyeliksizdir?
+                  </span>
+                }
+              >
+                <p className="text-sm leading-relaxed text-stone sm:text-[15px]">
+                  Safİçerik, bu teknik listeyi her bileşenin sade Türkçe
+                  karşılığı, formüldeki görevi, komedojenik potansiyeli ve cilt
+                  profilinize göre olası hassasiyet notlarıyla anlaşılır kılar.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
+                  Platformda hesap oluşturma zorunluluğu, sponsorlu skor
+                  müdahalesi, reklam ağı veya üçüncü parti izleyici yoktur.
+                  Etiket analizleri ve kamera taramaları (OCR) tamamen kendi
+                  tarayıcınızda çalışır.
+                </p>
+              </Disclosure>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
@@ -221,7 +238,7 @@ export default function HakkindaPage() {
         </Card>
       </section>
 
-      {/* 3. 0–100 Cilt Uyumu Skoru Nasıl Hesaplanır? */}
+      {/* Kalıcı Blok 2: Açık Algoritma Başlığı + Skor Bantları + Metodoloji Ayrıntıları (8 Disclosure) */}
       <section aria-labelledby="metodoloji-baslik" className="mt-10 sm:mt-12">
         <div className="max-w-3xl">
           <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
@@ -235,252 +252,11 @@ export default function HakkindaPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-stone sm:text-[15px]">
             Skorlama motoru deterministiktir: aynı INCI listesi, aynı cilt
-            profili ve tercihlerle her zaman birebir aynı sonucu üretir. Puanlama
-            kara kutu değil, aşağıdaki açık adımların toplamıdır.
+            profili ve tercihlerle her zaman birebir aynı sonucu üretir.
           </p>
         </div>
 
-        {/* Çekirdek 3 İlke */}
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <Card as="article" className="p-5 sm:p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-wash text-brand">
-              <Calculator className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div className="mt-4 flex items-baseline justify-between gap-2">
-              <h3 className="font-display text-lg font-semibold text-ink">
-                Taban Puan
-              </h3>
-              <span className="font-mono text-lg font-semibold text-brand">
-                82 / 100
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              Her formül <span className="font-mono font-medium text-ink">82</span>{" "}
-              taban puanla başlar. Genel risk katsayıları (yüksek dikkat{" "}
-              <span className="font-mono text-ink">−14</span>, orta dikkat{" "}
-              <span className="font-mono text-ink">−5</span>), profil kuralları ve
-              kişisel tercihler bu puan üzerinden düşülür; faydalı ve sinerjik
-              bileşenler ise puanı yukarı taşır.
-            </p>
-          </Card>
-
-          <Card as="article" className="p-5 sm:p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta-wash text-terracotta-ink">
-              <Layers className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div className="mt-4 flex items-baseline justify-between gap-2">
-              <h3 className="font-display text-lg font-semibold text-ink">
-                İlk 5 ANA Ağırlığı
-              </h3>
-              <span className="rounded-full bg-terracotta-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-terracotta-ink">
-                1.35×
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              INCI listeleri konsantrasyona göre azalan sırada yazılır. Bu
-              nedenle ilk 5 <span className="font-mono text-terracotta-ink">ANA</span>{" "}
-              bileşendeki genel risk ve hamilelik cezaları{" "}
-              <span className="font-mono font-medium text-ink">1.35×</span>{" "}
-              ağırlıkla, profil bazlı cezalar ise daha yüksek sabit katsayılarla
-              hesaplanır.
-            </p>
-          </Card>
-
-          <Card as="article" className="p-5 sm:p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linen text-ink">
-              <Scale className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div className="mt-4 flex items-baseline justify-between gap-2">
-              <h3 className="font-display text-lg font-semibold text-ink">
-                Tekil Uygulama
-              </h3>
-              <span className="font-mono text-xs font-semibold text-stone">
-                1× / bileşen
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              Aynı bileşen bir etikette birden fazla kez geçse bile (örneğin
-              farklı yazım veya kopya satırlar) risk cezası, profil cezası veya
-              fayda bonusu yalnızca <strong className="font-semibold text-ink">1 kez</strong>{" "}
-              uygulanır; çifte puan kırılmaz.
-            </p>
-          </Card>
-        </div>
-
-        {/* Cilt Profili Kuralları */}
-        <Card className="mt-6 p-6 sm:p-8">
-          <div className="flex items-center gap-2.5">
-            <UserCheck className="h-5 w-5 text-brand" aria-hidden="true" />
-            <h3 className="font-display text-xl font-semibold text-ink">
-              Cilt Profili ve Kişisel Tercih Kuralları
-            </h3>
-          </div>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-stone">
-            Aynı krem kuru ciltte yatıştırıcı olurken akneye yatkın ciltte
-            gözenek tıkayabilir. Bu yüzden skorlama, seçtiğiniz cilt profiline ve
-            kişisel filtrelerinize göre özelleşir.
-          </p>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {PROFILE_RULES.map((profile) => (
-              <div
-                key={profile.code}
-                className="flex flex-col justify-between rounded-xl bg-linen p-4 sm:p-5"
-              >
-                <div>
-                  <h4 className="font-display text-base font-semibold text-ink">
-                    {profile.name}
-                  </h4>
-                  <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink">
-                    {profile.penalties.map((penalty) => (
-                      <li key={penalty} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
-                        />
-                        <span>{penalty}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="mt-3 border-t border-hairline pt-2.5 text-xs leading-relaxed text-stone">
-                  {profile.synergy}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Parfümsüz & Kara Liste */}
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl bg-canvas p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="font-display text-base font-semibold text-ink">
-                  Parfümsüz Tercihi
-                </h4>
-                <span className="rounded-full bg-risk-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-risk">
-                  −20 puan (tek sefer)
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-stone">
-                Parfümsüz filtresi açıkken formülde parfüm veya beyan zorunlu
-                koku alerjeni tespit edilirse skordan tek sefer{" "}
-                <span className="font-mono font-medium text-ink">−20</span> puan
-                düşülür. Kara listenizde zaten bir parfüm kuralı varsa çift ceza
-                uygulanmaz.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-canvas p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="font-display text-base font-semibold text-ink">
-                  Kişisel Kara Liste
-                </h4>
-                <span className="rounded-full bg-risk-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-risk">
-                  −20 puan / kural
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-stone">
-                Kara listenizdeki bir kural formülde bir veya birden fazla
-                maddeyle eşleşse dahi (örneğin{" "}
-                <span className="font-mono text-ink">Parfüm</span> kuralının{" "}
-                <span className="font-mono text-ink">Parfum</span> ve{" "}
-                <span className="font-mono text-ink">Linalool</span> ile
-                eşleşmesi) kural başına yalnızca{" "}
-                <strong className="font-semibold text-ink">1 kez −20 puan</strong>{" "}
-                düşülür.
-              </p>
-            </div>
-          </div>
-        </Card>
-
-        {/* Faydalı Bonus & Güvenilirlik Eşiği */}
-        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <Card as="article" className="p-6">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-safe-wash text-safe">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-ink">
-                  Faydalı / Sinerji Bonusu
-                </h3>
-              </div>
-              <span className="rounded-full bg-safe-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-safe">
-                maks. +18
-              </span>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-stone">
-              Dikkat uyarısı taşımayan faydalı kategorilerdeki bileşenler
-              (Aktif Bileşen, Nemlendirici, Bariyer Onarıcı, Yatıştırıcı,
-              Antioksidan, Eksfoliyan, UV Filtresi) ilk 5 sırada{" "}
-              <span className="font-mono text-ink">+3.5</span>, diğer sıralarda{" "}
-              <span className="font-mono text-ink">+1.5</span> ham puan ekler;
-              profil sinerjileri buna ilave edilir.
-            </p>
-            <div className="mt-3 rounded-xl bg-linen px-4 py-3">
-              <p className="font-mono text-xs text-ink">
-                Bonus = 18 × (1 − e^(−B / 18)) → Toplam skor 0–100 aralığına
-                yuvarlanır.
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-stone">
-                Azalan getiri eğrisi sayesinde sırf çok uzun bileşen listesi
-                yazarak yapay 100 puan alınması önlenir.
-              </p>
-            </div>
-          </Card>
-
-          <Card as="article" className="p-6">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-caution-wash text-caution">
-                  <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-ink">
-                  Güvenilirlik Eşiği
-                </h3>
-              </div>
-              <span className="rounded-full bg-caution-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-caution">
-                ≥ %50 &amp; İlk 5 tam
-              </span>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-stone">
-              Eksik veriye dayanarak yanıltıcı puan üretmemek için iki katı
-              güvenilirlik koşulu uygulanır:
-            </p>
-            <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink">
-              <li className="flex items-start gap-2">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-caution"
-                />
-                <span>
-                  Toplam sözlük eşleşme oranı{" "}
-                  <span className="font-mono font-medium">%50</span> altındaysa,
-                  veya
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-caution"
-                />
-                <span>
-                  İlk 5 <span className="font-mono text-terracotta-ink">ANA</span>{" "}
-                  bileşenden en az biri sözlükte yer almıyorsa
-                </span>
-              </li>
-            </ul>
-            <p className="mt-2.5 text-sm leading-relaxed text-stone">
-              sayısal skor gizlenir; bunun yerine{" "}
-              <strong className="font-semibold text-ink">
-                &ldquo;Güvenilir skor üretilemedi&rdquo;
-              </strong>{" "}
-              uyarısı gösterilir ve eşleşmeyen maddeler adıyla listelenir.
-            </p>
-          </Card>
-        </div>
-
-        {/* Skor Bantları */}
+        {/* Skor Bantları (Kalıcı Görünür) */}
         <Card className="mt-6 p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="h-5 w-5 text-safe" aria-hidden="true" />
@@ -515,9 +291,301 @@ export default function HakkindaPage() {
             ))}
           </div>
         </Card>
+
+        {/* Metodoloji Ayrıntıları — Varsayılan Kapalı 8 Disclosure */}
+        <div className="mt-6 space-y-3">
+          {/* Disclosure 2: Taban Puan */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-wash text-brand">
+                    <Calculator className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    Taban Puan
+                  </h3>
+                </div>
+                <span className="font-mono text-sm font-semibold text-brand sm:text-base">
+                  82 / 100
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              Aşağıda 0–100 cilt uyumu skorunun tam olarak hangi kurallarla
+              hesaplandığını açıkça bulabilirsiniz. Puanlama kara kutu değil,
+              aşağıdaki açık adımların toplamıdır.
+            </p>
+            <p className="mt-2.5 text-sm leading-relaxed text-stone">
+              Her formül{" "}
+              <span className="font-mono font-medium text-ink">82</span> taban
+              puanla başlar. Genel risk katsayıları (yüksek dikkat{" "}
+              <span className="font-mono text-ink">−14</span>, orta dikkat{" "}
+              <span className="font-mono text-ink">−5</span>), profil kuralları
+              ve kişisel tercihler bu puan üzerinden düşülür; faydalı ve
+              sinerjik bileşenler ise puanı yukarı taşır.
+            </p>
+          </Disclosure>
+
+          {/* Disclosure 3: İlk 5 ANA Ağırlığı */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-terracotta-wash text-terracotta-ink">
+                    <Layers className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    İlk 5 ANA Ağırlığı
+                  </h3>
+                </div>
+                <span className="rounded-full bg-terracotta-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-terracotta-ink">
+                  1.35×
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              INCI listeleri konsantrasyona göre azalan sırada yazılır. Bu
+              nedenle ilk 5{" "}
+              <span className="font-mono text-terracotta-ink">ANA</span>{" "}
+              bileşendeki genel risk ve hamilelik cezaları{" "}
+              <span className="font-mono font-medium text-ink">1.35×</span>{" "}
+              ağırlıkla, profil bazlı cezalar ise daha yüksek sabit katsayılarla
+              hesaplanır.
+            </p>
+          </Disclosure>
+
+          {/* Disclosure 4: Tekil Uygulama */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-linen text-ink">
+                    <Scale className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    Tekil Uygulama
+                  </h3>
+                </div>
+                <span className="font-mono text-xs font-semibold text-stone">
+                  1× / bileşen
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              Aynı bileşen bir etikette birden fazla kez geçse bile (örneğin
+              farklı yazım veya kopya satırlar) risk cezası, profil cezası veya
+              fayda bonusu yalnızca{" "}
+              <strong className="font-semibold text-ink">1 kez</strong>{" "}
+              uygulanır; çifte puan kırılmaz.
+            </p>
+          </Disclosure>
+
+          {/* Disclosure 5: Cilt Profili ve Kişisel Tercih Kuralları */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-wash text-brand">
+                    <UserCheck className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    Cilt Profili ve Kişisel Tercih Kuralları
+                  </h3>
+                </div>
+                <span className="rounded-full bg-linen px-2.5 py-0.5 font-mono text-xs font-semibold text-stone">
+                  {PROFILE_RULES.length} profil
+                </span>
+              </div>
+            }
+          >
+            <p className="max-w-3xl text-sm leading-relaxed text-stone">
+              Aynı krem kuru ciltte yatıştırıcı olurken akneye yatkın ciltte
+              gözenek tıkayabilir.
+            </p>
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-stone">
+              Bu yüzden skorlama, seçtiğiniz cilt profiline ve kişisel
+              filtrelerinize göre özelleşir.
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {PROFILE_RULES.map((profile) => (
+                <div
+                  key={profile.code}
+                  className="flex flex-col justify-between rounded-xl bg-linen p-4 sm:p-5"
+                >
+                  <div>
+                    <h4 className="font-display text-base font-semibold text-ink">
+                      {profile.name}
+                    </h4>
+                    <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink">
+                      {profile.penalties.map((penalty) => (
+                        <li key={penalty} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"
+                          />
+                          <span>{penalty}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="mt-3 border-t border-hairline pt-2.5 text-xs leading-relaxed text-stone">
+                    {profile.synergy}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Disclosure>
+
+          {/* Disclosure 6: Parfümsüz Tercihi */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                  Parfümsüz Tercihi
+                </h3>
+                <span className="rounded-full bg-risk-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-risk">
+                  −20 puan (tek sefer)
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              Parfümsüz filtresi açıkken formülde parfüm veya beyan zorunlu koku
+              alerjeni tespit edilirse skordan tek sefer{" "}
+              <span className="font-mono font-medium text-ink">−20</span> puan
+              düşülür. Kara listenizde zaten bir parfüm kuralı varsa çift ceza
+              uygulanmaz.
+            </p>
+          </Disclosure>
+
+          {/* Disclosure 7: Kişisel Kara Liste */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                  Kişisel Kara Liste
+                </h3>
+                <span className="rounded-full bg-risk-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-risk">
+                  −20 puan / kural
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              Kara listenizdeki bir kural formülde bir veya birden fazla
+              maddeyle eşleşse dahi (örneğin{" "}
+              <span className="font-mono text-ink">Parfüm</span> kuralının{" "}
+              <span className="font-mono text-ink">Parfum</span> ve{" "}
+              <span className="font-mono text-ink">Linalool</span> ile
+              eşleşmesi) kural başına yalnızca{" "}
+              <strong className="font-semibold text-ink">
+                1 kez −20 puan
+              </strong>{" "}
+              düşülür.
+            </p>
+          </Disclosure>
+
+          {/* Disclosure 8: Faydalı / Sinerji Bonusu */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-safe-wash text-safe">
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    Faydalı / Sinerji Bonusu
+                  </h3>
+                </div>
+                <span className="rounded-full bg-safe-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-safe">
+                  maks. +18
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              Dikkat uyarısı taşımayan faydalı kategorilerdeki bileşenler (Aktif
+              Bileşen, Nemlendirici, Bariyer Onarıcı, Yatıştırıcı, Antioksidan,
+              Eksfoliyan, UV Filtresi) ilk 5 sırada{" "}
+              <span className="font-mono text-ink">+3.5</span>, diğer sıralarda{" "}
+              <span className="font-mono text-ink">+1.5</span> ham puan ekler;
+              profil sinerjileri buna ilave edilir.
+            </p>
+            <div className="mt-3 rounded-xl bg-linen px-4 py-3">
+              <p className="font-mono text-xs text-ink">
+                Bonus = 18 × (1 − e^(−B / 18)) → Toplam skor 0–100 aralığına
+                yuvarlanır.
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-stone">
+                Azalan getiri eğrisi sayesinde sırf çok uzun bileşen listesi
+                yazarak yapay 100 puan alınması önlenir.
+              </p>
+            </div>
+          </Disclosure>
+
+          {/* Disclosure 9: Güvenilirlik Eşiği */}
+          <Disclosure
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-caution-wash text-caution">
+                    <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    Güvenilirlik Eşiği
+                  </h3>
+                </div>
+                <span className="rounded-full bg-caution-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-caution">
+                  ≥ %50 &amp; İlk 5 tam
+                </span>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-stone">
+              Eksik veriye dayanarak yanıltıcı puan üretmemek için iki katı
+              güvenilirlik koşulu uygulanır:
+            </p>
+            <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink">
+              <li className="flex items-start gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-caution"
+                />
+                <span>
+                  Toplam sözlük eşleşme oranı{" "}
+                  <span className="font-mono font-medium">%50</span> altındaysa,
+                  veya
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-caution"
+                />
+                <span>
+                  İlk 5{" "}
+                  <span className="font-mono text-terracotta-ink">ANA</span>{" "}
+                  bileşenden en az biri sözlükte yer almıyorsa
+                </span>
+              </li>
+            </ul>
+            <p className="mt-2.5 text-sm leading-relaxed text-stone">
+              sayısal skor gizlenir; bunun yerine{" "}
+              <strong className="font-semibold text-ink">
+                &ldquo;Güvenilir skor üretilemedi&rdquo;
+              </strong>{" "}
+              uyarısı gösterilir ve eşleşmeyen maddeler adıyla listelenir.
+            </p>
+          </Disclosure>
+        </div>
       </section>
 
-      {/* 4. Kapsam ve Sorumluluk Reddi */}
+      {/* Kalıcı Blok 3: Kapsam ve Sorumluluk Reddi (+ Disclosure 10) */}
       <section aria-labelledby="sorumluluk-baslik" className="mt-10">
         <Card className="border-l-4 border-l-terracotta p-6 sm:p-7">
           <div className="flex items-start gap-3.5">
@@ -525,7 +593,7 @@ export default function HakkindaPage() {
               className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-ink"
               aria-hidden="true"
             />
-            <div>
+            <div className="min-w-0 flex-1">
               <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta-ink">
                 Kapsam ve Sorumluluk Reddi
               </span>
@@ -537,19 +605,34 @@ export default function HakkindaPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-stone">
                 Safİçerik analizleri yalnızca kozmetik etiketlerini daha bilinçli
-                okumanıza yardımcı olmak amacıyla hazırlanmıştır. Ürün
-                etiketlerinde tam yüzdeler ve pH değerleri yer almadığından,
-                skorlar dermatolojik muayene, alerji yama testi (patch test),
-                tıbbi tanı veya tedavi önerisi yerine geçmez. Egzama, rozasea,
-                şiddetli akne, alerji öyküsü veya hamilelik/emzirme dönemlerinde
-                mutlaka bir dermatoloji veya kadın hastalıkları uzmanına danışın.
+                okumanıza yardımcı olmak amacıyla hazırlanmıştır.
               </p>
+
+              {/* Disclosure 10 */}
+              <Disclosure
+                variant="subtle"
+                className="mt-4"
+                summary={
+                  <span className="text-xs font-semibold text-ink sm:text-sm">
+                    Tıbbi sınırlar ve uzman görüşü notu
+                  </span>
+                }
+              >
+                <p className="text-sm leading-relaxed text-stone">
+                  Ürün etiketlerinde tam yüzdeler ve pH değerleri yer
+                  almadığından, skorlar dermatolojik muayene, alerji yama testi
+                  (patch test), tıbbi tanı veya tedavi önerisi yerine geçmez.
+                  Egzama, rozasea, şiddetli akne, alerji öyküsü veya
+                  hamilelik/emzirme dönemlerinde mutlaka bir dermatoloji veya
+                  kadın hastalıkları uzmanına danışın.
+                </p>
+              </Disclosure>
             </div>
           </div>
         </Card>
       </section>
 
-      {/* 5. İlgili Sayfalara Geçiş */}
+      {/* Kalıcı Blok 4: İlgili Sayfalara Geçiş */}
       <nav
         aria-label="İlgili şeffaflık ve rehber sayfaları"
         className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3"
@@ -613,7 +696,8 @@ export default function HakkindaPage() {
             Türkçe İçerik Sözlüğü
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-stone sm:text-sm">
-            {ingredientCount} kozmetik bileşenin sade Türkçe monografını inceleyin.
+            {ingredientCount} kozmetik bileşenin sade Türkçe monografını
+            inceleyin.
           </p>
         </Link>
       </nav>

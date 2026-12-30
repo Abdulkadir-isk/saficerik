@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
 import { useUserPreferences } from "@/hooks/useStoredCollection";
+import { CTA } from "@/lib/cta";
 import { handleRovingKeyDown } from "@/lib/roving";
 import { updateStoredPreferences } from "@/lib/storage";
 import { SKIN_PROFILE_LABELS, type SkinProfile } from "@/lib/types";
@@ -161,7 +162,7 @@ export default function ProfileBar({ variant = "bar" }: ProfileBarProps) {
           isInline ? "px-1.5 sm:gap-1.5 sm:px-2.5" : "gap-1.5 px-2.5"
         }`}
       >
-        <span>Değiştir</span>
+        <span>{CTA.edit}</span>
         <ChevronDown
           aria-hidden="true"
           className={`h-3.5 w-3.5 transition-transform duration-150 ${

@@ -16,6 +16,35 @@ const parsedProductCache = new Map<string, ParsedIngredientItem[]>();
 const formulaFlagsCache = new Map<string, FormulaFlags>();
 let ingredientProductsIndexCache: Map<string, Product[]> | null = null;
 
+export const CATALOG_PAGE_SIZE = 24;
+
+/**
+ * Kademeli yükleme (Load More) için 1-tabanlı sayfa numarasına göre
+ * listenin baştan itibaren görünür dilimini döndürür.
+ */
+export function paginateList<T>(
+  list: readonly T[],
+  page: number,
+  pageSize: number = CATALOG_PAGE_SIZE
+): T[] {
+  const safePageSize =
+    Number.isFinite(pageSize) && pageSize > 0
+      ? Math.floor(pageSize)
+      : CATALOG_PAGE_SIZE;
+  const safePage =
+    Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1;
+  return list.slice(0, safePage * safePageSize);
+}
+
+/**
+ * Toplam listede henüz gösterilmeyen kalan öğe sayısını döndürür (>= 0).
+ */
+export function remainingCount<T>(list: readonly T[], shown: number): number {
+  const safeShown =
+    Number.isFinite(shown) && shown > 0 ? Math.floor(shown) : 0;
+  return Math.max(0, list.length - safeShown);
+}
+
 /**
  * Katalog ürününün ayrıştırılmış INCI listesini ürün slug'ına göre
  * modül seviyesinde tembel olarak önbelleğe alır ve döndürür.

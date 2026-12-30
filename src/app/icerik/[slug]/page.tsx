@@ -4,9 +4,15 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
-import { getProductsByIngredient } from "@/lib/catalog";
+import {
+  getProductsByIngredient,
+  paginateList,
+  remainingCount,
+} from "@/lib/catalog";
+import { CTA, ctaWithCount } from "@/lib/cta";
 import { getAllIngredients, getIngredientBySlug } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import type { RiskLevel } from "@/lib/types";
@@ -87,6 +93,11 @@ export default async function IngredientDetailPage({
   }
 
   const relatedProducts = getProductsByIngredient(ingredient.slug);
+  const visibleRelatedProducts = paginateList(relatedProducts, 1, 12);
+  const remainingRelatedCount = remainingCount(
+    relatedProducts,
+    visibleRelatedProducts.length
+  );
   const riskMeta = getRiskSemanticMeta(ingredient.risk);
   const pageUrl = `${SITE_URL}/icerik/${ingredient.slug}`;
 
@@ -139,13 +150,14 @@ export default async function IngredientDetailPage({
       <div>
         <Link
           href="/sozluk"
+          aria-label="İçerik sözlüğüne dön"
           className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
         >
           <ArrowLeft
             className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
-          <span>İçerik Sözlüğüne Dön</span>
+          <span>{CTA.back}</span>
         </Link>
       </div>
 
@@ -464,9 +476,10 @@ export default async function IngredientDetailPage({
             </p>
             <Link
               href="/"
+              aria-label="Etiket analizine git"
               className="group mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
             >
-              <span>Etiket Analizine Git</span>
+              <span>{CTA.analyze}</span>
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -474,16 +487,43 @@ export default async function IngredientDetailPage({
             </Link>
           </Card>
         ) : (
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
-            {relatedProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                showInciPreview={false}
-                headingAs="h3"
-              />
-            ))}
-          </div>
+          <>
+            <ul className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+              {visibleRelatedProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  as="li"
+                  product={product}
+                  showInciPreview={false}
+                  headingAs="h3"
+                />
+              ))}
+            </ul>
+
+            {remainingRelatedCount > 0 && (
+              <div className="mt-7 flex flex-col items-center gap-2">
+                <Button
+                  as="a"
+                  href={`/katalog?icerik=${ingredient.slug}`}
+                  variant="secondary"
+                  size="lg"
+                  aria-label={`${ingredient.trName} içeren tüm ${relatedProducts.length} ürünü katalogda göster`}
+                  iconRight={
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  }
+                >
+                  {ctaWithCount(CTA.showAll, relatedProducts.length)}
+                </Button>
+                <span className="font-mono text-xs text-stone">
+                  {visibleRelatedProducts.length} / {relatedProducts.length} ürün
+                  gösterildi
+                </span>
+              </div>
+            )}
+          </>
         )}
       </section>
 
@@ -495,9 +535,10 @@ export default async function IngredientDetailPage({
         </span>
         <Link
           href="/sozluk"
+          aria-label="Tüm içerik sözlüğünü gör"
           className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:underline sm:text-sm lg:min-h-0"
         >
-          <span>Tüm İçerik Sözlüğü</span>
+          <span>{CTA.showAll}</span>
           <ArrowRight
             className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
             aria-hidden="true"

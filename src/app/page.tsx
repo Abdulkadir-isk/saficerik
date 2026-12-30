@@ -39,22 +39,14 @@ function AnalyzerFallback() {
           <Card className="h-60" aria-hidden="true">
             <span className="sr-only">Yükleniyor</span>
           </Card>
-          <div className="grid grid-cols-2 gap-3">
-            <Card className="h-20" aria-hidden="true">
-              <span className="sr-only">Yükleniyor</span>
-            </Card>
-            <Card className="h-20" aria-hidden="true">
-              <span className="sr-only">Yükleniyor</span>
-            </Card>
-            <Card className="h-20" aria-hidden="true">
-              <span className="sr-only">Yükleniyor</span>
-            </Card>
-            <Card className="h-20" aria-hidden="true">
-              <span className="sr-only">Yükleniyor</span>
-            </Card>
-          </div>
         </div>
       </div>
+      <Card
+        className="mt-6 grid h-20 grid-cols-2 divide-hairline md:grid-cols-4 md:divide-x"
+        aria-hidden="true"
+      >
+        <span className="sr-only">Yükleniyor</span>
+      </Card>
     </PageContainer>
   );
 }

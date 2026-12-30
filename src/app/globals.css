@@ -74,6 +74,18 @@
     outline-offset: 2px;
   }
 
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::marker {
+    content: "";
+  }
+
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
@@ -108,8 +120,8 @@
     print-color-adjust: exact;
   }
 
-  header,
-  footer,
+  body > header,
+  body > footer,
   nav,
   button,
   [role="tablist"],
@@ -119,14 +131,47 @@
     display: none !important;
   }
 
+  :focus,
+  :focus-visible {
+    outline: none !important;
+  }
+
   main {
     width: 100% !important;
     max-width: 100% !important;
   }
 
   section,
-  article {
+  article,
+  details {
     box-shadow: none !important;
+  }
+
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  details:not([open]) > :not(summary),
+  [data-disclosure-content] {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  details > summary {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  details [data-disclosure-chevron] {
+    display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   #bilesen-cozumlemesi > div > div {

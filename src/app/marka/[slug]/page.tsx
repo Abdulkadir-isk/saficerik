@@ -5,7 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import Card from "@/components/ui/Card";
+import Disclosure from "@/components/ui/Disclosure";
 import PageContainer from "@/components/ui/PageContainer";
+import { CTA } from "@/lib/cta";
 import {
   getAllBrands,
   getBrandBySlug,
@@ -56,6 +58,8 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
 
   const products = getProductsByBrand(brand.slug);
   const otherBrands = getAllBrands().filter((b) => b.slug !== brand.slug);
+  const primaryBrands = otherBrands.slice(0, 12);
+  const overflowBrands = otherBrands.slice(12);
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -88,13 +92,14 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
       <div>
         <Link
           href="/katalog"
+          aria-label="Katalog ve markalara dön"
           className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-stone underline-offset-4 transition-colors hover:text-brand hover:underline lg:min-h-0"
         >
           <ArrowLeft
             className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
-          <span>Katalog &amp; Markalara Dön</span>
+          <span>{CTA.back}</span>
         </Link>
       </div>
 
@@ -122,18 +127,12 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
       </header>
 
       {/* 2. Marka Ürünleri 3 Sütunlu Kart Izgarası */}
-      <section
-        aria-label={`${brand.name} ürünleri`}
-        className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
-      >
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            brandAsLink={false}
-            categoryAsLink
-          />
-        ))}
+      <section aria-label={`${brand.name} ürünleri`} className="mt-8">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+          {products.map((product) => (
+            <ProductCard key={product.id} as="li" product={product} />
+          ))}
+        </ul>
       </section>
 
       {/* 3. Diğer Markalar Kartı */}
@@ -143,7 +142,7 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
             Diğer Markaları Keşfedin
           </h2>
           <div className="mt-4 flex flex-wrap gap-2">
-            {otherBrands.map((b) => (
+            {primaryBrands.map((b) => (
               <Link
                 key={b.slug}
                 href={`/marka/${b.slug}`}
@@ -156,6 +155,32 @@ export default async function BrandDetailPage({ params }: BrandPageProps) {
               </Link>
             ))}
           </div>
+          {overflowBrands.length > 0 && (
+            <Disclosure
+              variant="subtle"
+              className="mt-4"
+              summary={
+                <span className="text-xs font-semibold text-ink sm:text-sm">
+                  Diğer markalar (+{overflowBrands.length})
+                </span>
+              }
+            >
+              <div className="flex flex-wrap gap-2">
+                {overflowBrands.map((b) => (
+                  <Link
+                    key={b.slug}
+                    href={`/marka/${b.slug}`}
+                    className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-brand hover:text-surface lg:min-h-0 lg:min-w-0 lg:py-1.5"
+                  >
+                    <span>{b.name}</span>
+                    <span className="font-mono text-[11px] text-stone transition-colors group-hover:text-surface/90">
+                      {b.count}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Disclosure>
+          )}
         </Card>
       )}
     </PageContainer>

@@ -1,13 +1,16 @@
 "use client";
 
 import { handleRovingKeyDown } from "@/lib/roving";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductSymbolRow from "@/components/ProductSymbolRow";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { CTA } from "@/lib/cta";
 import {
   useBlacklist,
   useUserPreferences,
@@ -42,13 +45,43 @@ const QUICK_TARGETS = [
   },
 ];
 
-interface DupeFinderClientProps {
-  products: DupeProductSummary[];
+function DupeTargetParamSync({
+  onSync,
+}: {
+  onSync: (target: string | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  const target = searchParams.get("target");
+
+  useEffect(() => {
+    onSync(target);
+  }, [target, onSync]);
+
+  return null;
 }
 
-export default function DupeFinderClient({ products }: DupeFinderClientProps) {
-  const searchParams = useSearchParams();
-  const targetParam = searchParams.get("target");
+interface DupeFinderClientProps {
+  products: DupeProductSummary[];
+  /** `CompareClient` içindeki "Muadil bul" sekmesinde gömülü kullanıldığında dış başlık ve sayfa sarmalayıcısını gizler. */
+  embedded?: boolean;
+  /** Üst bileşenden iletilen `?target=` sorgu parametresi (SSG Suspense bailout olmadan). */
+  targetParam?: string | null;
+}
+
+export default function DupeFinderClient({
+  products,
+  embedded = false,
+  targetParam: externalTargetParam,
+}: DupeFinderClientProps) {
+  const [syncedTargetParam, setSyncedTargetParam] = useState<string | null>(
+    externalTargetParam ?? null
+  );
+  const handleSyncTarget = useCallback((next: string | null) => {
+    setSyncedTargetParam((prev) => (prev === next ? prev : next));
+  }, []);
+
+  const targetParam =
+    externalTargetParam !== undefined ? externalTargetParam : syncedTargetParam;
 
   const initialTargetSlug = useMemo(() => {
     if (targetParam) {
@@ -157,10 +190,10 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
       mode === "catalog"
         ? `/kiyasla?a=${selectedTargetProduct.slug}&b=${product.slug}`
         : `/kiyasla?a=${product.slug}&auto=1`;
-    const compareLabel =
+    const compareAriaLabel =
       mode === "catalog"
-        ? "Yan Yana Kıyasla"
-        : "Bu muadili katalogdaki bir ürünle kıyasla";
+        ? `${product.brand} ${product.name} ürününü yan yana kıyasla`
+        : `${product.brand} ${product.name} ürününü katalogdaki bir ürünle kıyasla`;
 
     return (
       <Card
@@ -324,79 +357,69 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
         <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <ProductSymbolRow symbols={product.symbols} className="mt-0" />
 
-          <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-            <Link
+          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+            <Button
+              as="a"
               href={`/?product=${product.slug}`}
-              aria-label={`${product.brand} ${product.name} etiketini çözümle`}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-linen px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 lg:min-w-0"
+              variant="chip"
+              size="sm"
+              aria-label={`${product.brand} ${product.name} etiketini analiz et`}
             >
-              Etiketi Çözümle
-            </Link>
+              {CTA.analyze}
+            </Button>
 
-            <Link
+            <Button
+              as="a"
               href={compareHref}
-              aria-label={`${product.brand} ${product.name} — ${compareLabel}`}
-              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
+              variant="secondary"
+              size="sm"
+              aria-label={compareAriaLabel}
+              iconRight={
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              }
             >
-              <span>{compareLabel}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+              {CTA.compare}
+            </Button>
           </div>
         </div>
       </Card>
     );
   };
 
-  return (
-    <PageContainer className="pb-8 pt-8 sm:pt-12">
-      {/* 1. Editöryal Başlık Şeridi */}
-      <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-          Ağırlıklı INCI Benzerlik Motoru
-        </span>
+  const quickTargetsBar = (
+    <div className="flex flex-wrap items-center gap-2 text-xs">
+      <span className="font-medium text-stone">Hızlı hedef:</span>
+      {QUICK_TARGETS.map((item) => {
+        const isSelected =
+          mode === "catalog" && selectedTargetProduct.slug === item.slug;
+        return (
+          <Button
+            key={item.slug}
+            variant="chip"
+            size="sm"
+            aria-pressed={isSelected}
+            onClick={() => {
+              setMode("catalog");
+              setSelectedSlug(item.slug);
+            }}
+          >
+            {item.label}
+          </Button>
+        );
+      })}
+    </div>
+  );
 
-        <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Muadil Bulucu
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-              Su ve gliserin gibi standart baz çözücüleri dışarıda bırakarak,
-              ana aktif ve fonksiyonel bileşen örtüşmesine göre en yakın formül
-              alternatiflerini yüzde benzerlik çubuğuyla keşfedin.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs lg:gap-x-3 lg:gap-y-1.5">
-            <span className="font-medium text-stone">Hızlı hedef:</span>
-            {QUICK_TARGETS.map((item) => {
-              const isSelected =
-                mode === "catalog" && selectedTargetProduct.slug === item.slug;
-              return (
-                <button
-                  key={item.slug}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    setMode("catalog");
-                    setSelectedSlug(item.slug);
-                  }}
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
-                    isSelected
-                      ? "font-semibold text-brand underline"
-                      : "font-medium text-ink hover:text-brand"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </header>
+  const mainBody = (
+    <>
+      {externalTargetParam === undefined && (
+        <Suspense fallback={null}>
+          <DupeTargetParamSync onSync={handleSyncTarget} />
+        </Suspense>
+      )}
 
       {/* 2. Giriş Kartı (İç Sekme Çubuğu bg-linen) */}
       <Card
@@ -404,8 +427,8 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
         aria-label="Hedef ürün veya içerik seçimi"
         className="mt-8 p-5 sm:p-7"
       >
-        {/* Mod Seçici Sekmeler */}
-        <div className="border-b border-hairline pb-5">
+        {/* Mod Seçici Sekmeler + Gömülü Modda Hızlı Hedefler */}
+        <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
           <div
             role="tablist"
             onKeyDown={(e) =>
@@ -448,6 +471,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               INCI Metni Yapıştır
             </button>
           </div>
+          {embedded && quickTargetsBar}
         </div>
 
         {mode === "catalog" ? (
@@ -519,7 +543,7 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                   className="text-xs font-medium text-brand"
                 >
                   İçerik metni değişti — sonuçları güncellemek için{" "}
-                  <strong>Muadillerini Hesapla</strong> butonuna basın.
+                  <strong>{CTA.dupes}</strong> butonuna basın.
                 </p>
               ) : (
                 <p id="custom-dupe-hint" className="text-xs text-stone">
@@ -528,13 +552,14 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
                 </p>
               )}
 
-              <button
+              <Button
                 type="submit"
+                variant="primary"
+                size="lg"
                 disabled={!customInciDraft.trim()}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm lg:min-h-0 lg:min-w-0"
               >
-                Muadillerini Hesapla
-              </button>
+                {CTA.dupes}
+              </Button>
             </div>
           </form>
         )}
@@ -593,13 +618,15 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
               da katalogdan kayıtlı bir hedef ürün seçin.
             </p>
             {mode === "custom" && (
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={() => setMode("catalog")}
-                className="mt-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-brand-deep lg:min-h-0 lg:min-w-0"
+                aria-label="Katalogdan ürün seçme sekmesine dön"
+                className="mt-4"
               >
-                Katalogdan Ürün Seç
-              </button>
+                {CTA.showAll}
+              </Button>
             )}
           </Card>
         ) : (
@@ -633,6 +660,27 @@ export default function DupeFinderClient({ products }: DupeFinderClientProps) {
           </div>
         )}
       </section>
+    </>
+  );
+
+  if (embedded) {
+    return mainBody;
+  }
+
+  return (
+    <PageContainer className="pb-8 pt-8 sm:pt-12">
+      {/* 1. Editöryal Başlık Şeridi */}
+      <header className="border-b border-hairline pb-7 sm:pb-9">
+        <SectionHeader
+          as="h1"
+          overline="Ağırlıklı INCI Benzerlik Motoru"
+          title="Muadil Bulucu"
+          subtitle="Su ve gliserin gibi standart baz çözücüleri dışarıda bırakarak, ana aktif ve fonksiyonel bileşen örtüşmesine göre en yakın formül alternatiflerini yüzde benzerlik çubuğuyla keşfedin."
+          action={quickTargetsBar}
+        />
+      </header>
+
+      {mainBody}
     </PageContainer>
   );
 }

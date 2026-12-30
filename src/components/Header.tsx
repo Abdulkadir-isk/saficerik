@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Clock, Menu, X } from "lucide-react";
 import PageContainer from "@/components/ui/PageContainer";
 import { useShelfItems } from "@/hooks/useStoredCollection";
+import { handleRovingKeyDown } from "@/lib/roving";
 import { SITE_STATS } from "@/lib/siteStats";
 
 const INGREDIENT_COUNT = SITE_STATS.ingredientCount;
@@ -19,16 +20,11 @@ interface SubNavItem {
 
 const TOOL_ITEMS: SubNavItem[] = [
   {
-    label: "Ürün Kıyasla",
+    label: "Kıyasla & Muadil Bul",
     href: "/kiyasla",
-    description: "İki formülün skor ve etken farklarını yan yana inceleyin",
-    matchPrefixes: ["/kiyasla"],
-  },
-  {
-    label: "Muadil Bulucu",
-    href: "/muadil",
-    description: "Ağırlıklı INCI örtüşmesiyle en yakın formül alternatifleri",
-    matchPrefixes: ["/muadil"],
+    description:
+      "İki formülü yan yana kıyaslayın veya ağırlıklı INCI örtüşmesiyle muadil bulun",
+    matchPrefixes: ["/kiyasla", "/muadil"],
   },
   {
     label: "Rutin Kontrolü",
@@ -36,9 +32,6 @@ const TOOL_ITEMS: SubNavItem[] = [
     description: "Sabah ve akşam aktif maddeleri arasındaki çakışma testi",
     matchPrefixes: ["/rutin"],
   },
-];
-
-const GUIDE_ITEMS: SubNavItem[] = [
   {
     label: "İçerik Sözlüğü",
     href: "/sozluk",
@@ -52,14 +45,12 @@ const GUIDE_ITEMS: SubNavItem[] = [
     matchPrefixes: ["/semboller"],
   },
   {
-    label: "Metodoloji & Hakkında",
+    label: "Metodoloji",
     href: "/hakkinda",
     description: "0–100 skorlama kuralları, bilimsel kaynaklar ve gizlilik",
     matchPrefixes: ["/hakkinda", "/gizlilik", "/kaynaklar"],
   },
 ];
-
-type DropdownKey = "tools" | "guide" | null;
 
 function matchesAnyPrefix(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((prefix) => pathname.startsWith(prefix));
@@ -67,42 +58,38 @@ function matchesAnyPrefix(pathname: string, prefixes: string[]): boolean {
 
 export default function Header() {
   const pathname = usePathname();
-  const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { shelfItems, ready: shelfReady } = useShelfItems();
   const shelfCount = shelfReady ? shelfItems.length : null;
   const desktopNavRef = useRef<HTMLElement | null>(null);
   const toolsTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const guideTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const toolsPopoverRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   // Sayfa değiştiğinde açık menüleri kapat
   useEffect(() => {
-    setOpenDropdown(null);
+    setToolsOpen(false);
     setMobileMenuOpen(false);
   }, [pathname]);
 
   // Dış tıklama ve Escape tuşu ile masaüstü açılır menüyü kapat
   useEffect(() => {
-    if (!openDropdown) return;
+    if (!toolsOpen) return;
 
     const handlePointerDown = (event: PointerEvent) => {
       if (
         desktopNavRef.current &&
         !desktopNavRef.current.contains(event.target as Node)
       ) {
-        setOpenDropdown(null);
+        setToolsOpen(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        const activeTrigger =
-          openDropdown === "tools"
-            ? toolsTriggerRef.current
-            : guideTriggerRef.current;
-        setOpenDropdown(null);
-        activeTrigger?.focus();
+        setToolsOpen(false);
+        toolsTriggerRef.current?.focus();
       }
     };
 
@@ -112,7 +99,7 @@ export default function Header() {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [openDropdown]);
+  }, [toolsOpen]);
 
   // Escape tuşu ile mobil çekmeceyi kapat ve odağı tetikleyici düğmeye döndür
   useEffect(() => {
@@ -140,10 +127,23 @@ export default function Header() {
   const isToolsActive = TOOL_ITEMS.some((item) =>
     matchesAnyPrefix(pathname, item.matchPrefixes)
   );
-  const isGuideActive = GUIDE_ITEMS.some((item) =>
-    matchesAnyPrefix(pathname, item.matchPrefixes)
-  );
   const isShelfActive = pathname.startsWith("/rafim");
+
+  const handleToolsTriggerKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>
+  ) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!toolsOpen) {
+        setToolsOpen(true);
+        requestAnimationFrame(() => {
+          toolsPopoverRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+        });
+      } else {
+        toolsPopoverRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+      }
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 h-[var(--header-h)] w-full border-b border-hairline bg-canvas/95 backdrop-blur-md">
@@ -162,7 +162,7 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Orta (1024px+): 4 Sakin Editöryal Bağlantı */}
+        {/* Orta (1024px+): 2 Düz Bağlantı + 1 Araçlar Açılır Menüsü (+ Sağda Rafım) */}
         <nav
           ref={desktopNavRef}
           aria-label="Ana menü"
@@ -202,18 +202,18 @@ export default function Header() {
             )}
           </Link>
 
-          {/* Araçlar Açılır Menü */}
+          {/* Tekil Araçlar Açılır Menüsü */}
           <div className="relative flex h-full items-center">
             <button
               ref={toolsTriggerRef}
+              id="desktop-nav-tools-trigger"
               type="button"
-              aria-expanded={openDropdown === "tools"}
+              aria-expanded={toolsOpen}
               aria-controls="nav-popover-tools"
-              onClick={() =>
-                setOpenDropdown((prev) => (prev === "tools" ? null : "tools"))
-              }
+              onClick={() => setToolsOpen((prev) => !prev)}
+              onKeyDown={handleToolsTriggerKeyDown}
               className={`relative inline-flex h-full items-center gap-1.5 text-sm transition-colors focus-visible:outline-offset-[-2px] ${
-                isToolsActive || openDropdown === "tools"
+                isToolsActive || toolsOpen
                   ? "font-semibold text-ink"
                   : "font-medium text-stone hover:text-ink"
               }`}
@@ -222,7 +222,7 @@ export default function Header() {
               <ChevronDown
                 aria-hidden="true"
                 className={`h-3.5 w-3.5 text-stone transition-transform duration-150 ${
-                  openDropdown === "tools" ? "rotate-180 text-ink" : ""
+                  toolsOpen ? "rotate-180 text-ink" : ""
                 }`}
               />
               {isToolsActive && (
@@ -233,9 +233,14 @@ export default function Header() {
               )}
             </button>
 
-            {openDropdown === "tools" && (
+            {toolsOpen && (
               <div
+                ref={toolsPopoverRef}
                 id="nav-popover-tools"
+                aria-labelledby="desktop-nav-tools-trigger"
+                onKeyDown={(e) =>
+                  handleRovingKeyDown(e, "a", false, "vertical")
+                }
                 className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-2"
               >
                 <div className="divide-y divide-hairline/70 rounded-2xl bg-surface p-2 shadow-popover">
@@ -248,90 +253,7 @@ export default function Header() {
                       <Link
                         key={item.href}
                         href={item.href}
-                        onClick={() => setOpenDropdown(null)}
-                        className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-linen focus-visible:bg-linen"
-                      >
-                        <div>
-                          <div className="flex items-center gap-2">
-                            {active && (
-                              <span
-                                aria-hidden="true"
-                                className="h-1.5 w-1.5 rounded-full bg-brand"
-                              />
-                            )}
-                            <span
-                              className={`text-sm ${
-                                active
-                                  ? "font-semibold text-brand"
-                                  : "font-medium text-ink group-hover:text-brand group-focus-visible:text-brand"
-                              }`}
-                            >
-                              {item.label}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-xs leading-relaxed text-stone">
-                            {item.description}
-                          </p>
-                        </div>
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-brand group-focus-visible:opacity-100"
-                        />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Rehber Açılır Menü */}
-          <div className="relative flex h-full items-center">
-            <button
-              ref={guideTriggerRef}
-              type="button"
-              aria-expanded={openDropdown === "guide"}
-              aria-controls="nav-popover-guide"
-              onClick={() =>
-                setOpenDropdown((prev) => (prev === "guide" ? null : "guide"))
-              }
-              className={`relative inline-flex h-full items-center gap-1.5 text-sm transition-colors focus-visible:outline-offset-[-2px] ${
-                isGuideActive || openDropdown === "guide"
-                  ? "font-semibold text-ink"
-                  : "font-medium text-stone hover:text-ink"
-              }`}
-            >
-              <span>Rehber</span>
-              <ChevronDown
-                aria-hidden="true"
-                className={`h-3.5 w-3.5 text-stone transition-transform duration-150 ${
-                  openDropdown === "guide" ? "rotate-180 text-ink" : ""
-                }`}
-              />
-              {isGuideActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand"
-                />
-              )}
-            </button>
-
-            {openDropdown === "guide" && (
-              <div
-                id="nav-popover-guide"
-                className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-2"
-              >
-                <div className="divide-y divide-hairline/70 rounded-2xl bg-surface p-2 shadow-popover">
-                  {GUIDE_ITEMS.map((item) => {
-                    const active = matchesAnyPrefix(
-                      pathname,
-                      item.matchPrefixes
-                    );
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpenDropdown(null)}
+                        onClick={() => setToolsOpen(false)}
                         className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-linen focus-visible:bg-linen"
                       >
                         <div>
@@ -369,7 +291,7 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Sağ (+1): Masaüstü Rafım Kişisel Aksiyonu & Mobil Kontroller */}
+        {/* Sağ: Rafım Düz Bağlantısı & Mobil Menü Düğmesi */}
         <div className="flex items-center gap-2.5">
           <Link
             href="/rafim"
@@ -400,6 +322,7 @@ export default function Header() {
           {/* Mobil & Tablet (< 1024px) Çerçevesiz Menü Butonu */}
           <button
             ref={mobileMenuTriggerRef}
+            id="mobile-nav-menu-trigger"
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
@@ -416,17 +339,17 @@ export default function Header() {
         </div>
       </PageContainer>
 
-      {/* Mobil & Tablet (< 1024px) Editöryal Çekmece — Çerçevesiz Yatay Çizgiler */}
+      {/* Mobil & Tablet (< 1024px) Çekmece — Masaüstü ile Birebir Aynı Hedef Seti, Ayrı ID Alanı */}
       {mobileMenuOpen && (
         <nav
           id="mobile-nav-drawer"
-          aria-label="Mobil ana menü"
+          aria-labelledby="mobile-nav-menu-trigger"
           className="border-t border-hairline bg-canvas pb-6 pt-4 lg:hidden"
         >
           <PageContainer className="space-y-5">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
-                Keşfet &amp; Analiz
+                Ana Sayfalar
               </span>
               <ul className="mt-1.5 divide-y divide-hairline">
                 <li>
@@ -458,8 +381,32 @@ export default function Header() {
                         : "font-medium text-ink hover:text-brand"
                     }`}
                   >
-                    <span>Ürün &amp; Marka Kataloğu</span>
+                    <span>Katalog</span>
                     {isCatalogActive && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-brand"
+                      />
+                    )}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/rafim"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
+                      isShelfActive
+                        ? "font-semibold text-brand"
+                        : "font-medium text-ink hover:text-brand"
+                    }`}
+                  >
+                    <span>
+                      Rafım
+                      {shelfCount !== null && shelfCount > 0
+                        ? ` (${shelfCount})`
+                        : ""}
+                    </span>
+                    {isShelfActive && (
                       <span
                         aria-hidden="true"
                         className="h-1.5 w-1.5 rounded-full bg-brand"
@@ -472,13 +419,13 @@ export default function Header() {
 
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
-                Formül Araçları
+                Araçlar &amp; Rehber
               </span>
               <ul className="mt-1.5 divide-y divide-hairline">
                 {TOOL_ITEMS.map((item) => {
                   const active = matchesAnyPrefix(pathname, item.matchPrefixes);
                   return (
-                    <li key={item.href}>
+                    <li key={`mobile-${item.href}`}>
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
@@ -508,62 +455,6 @@ export default function Header() {
                     </li>
                   );
                 })}
-              </ul>
-            </div>
-
-            <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
-                İçerik Rehberi &amp; Kişisel
-              </span>
-              <ul className="mt-1.5 divide-y divide-hairline">
-                {GUIDE_ITEMS.map((item) => {
-                  const active = matchesAnyPrefix(pathname, item.matchPrefixes);
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
-                          active
-                            ? "font-semibold text-brand"
-                            : "font-medium text-ink hover:text-brand"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        {active && (
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-brand"
-                          />
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
-                <li>
-                  <Link
-                    href="/rafim"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors ${
-                      isShelfActive
-                        ? "font-semibold text-brand"
-                        : "font-medium text-ink hover:text-brand"
-                    }`}
-                  >
-                    <span>
-                      Ürün Rafım (PAO Sayacı)
-                      {shelfCount !== null && shelfCount > 0
-                        ? ` · ${shelfCount}`
-                        : ""}
-                    </span>
-                    {isShelfActive && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-brand"
-                      />
-                    )}
-                  </Link>
-                </li>
               </ul>
             </div>
           </PageContainer>

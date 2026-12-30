@@ -6,6 +6,8 @@ import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, ExternalLink, Printer } from "lucide-react";
 import FormulaRingChart from "@/components/FormulaRingChart";
 import GroupBreakdownBar from "@/components/GroupBreakdownBar";
+import Button, { buttonClassName } from "@/components/ui/Button";
+import { CTA, ctaWithCount } from "@/lib/cta";
 import { getScoreTone } from "@/lib/scoreTone";
 import {
   SKIN_PROFILE_LABELS,
@@ -289,15 +291,18 @@ export default function ReportCard({
             <span className="font-mono text-xs text-stone">
               {counts.matched}/{counts.total} bileşen sözlükte eşleşti
             </span>
-            <button
-              type="button"
+            <Button
+              variant="chip"
+              size="sm"
               onClick={() => window.print()}
               aria-label="İçerik analiz raporunu yazdır veya PDF olarak kaydet"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-linen px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand lg:min-h-0 print:hidden"
+              iconLeft={
+                <Printer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              }
+              className="print:hidden"
             >
-              <Printer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Raporu Yazdır</span>
-            </button>
+              {CTA.print}
+            </Button>
           </div>
         </div>
 
@@ -310,18 +315,23 @@ export default function ReportCard({
               <span className="font-semibold uppercase tracking-[0.12em] text-stone">
                 Ürün Etiket Kaynağı:
               </span>
-              <a
+              <Button
+                as="a"
                 href={safeSourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+                variant="ghost"
+                size="sm"
+                className="!px-2 !text-brand hover:!bg-brand-wash/60 hover:!text-brand-deep"
+                iconRight={
+                  <ExternalLink
+                    className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                }
               >
                 <span className="break-words">{resolvedSourceLabel}</span>
-                <ExternalLink
-                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
+              </Button>
             </div>
 
             {resolvedVerifiedAt && (
@@ -620,13 +630,14 @@ export default function ReportCard({
                 ? "Bu formülde seçili cilt profiliniz için dikkat gerektiren bir bileşen bulunmuyor."
                 : "Seçili filtrede gösterilecek bileşen bulunmuyor."}
             </p>
-            <button
-              type="button"
+            <Button
+              variant="chip"
+              size="sm"
               onClick={() => setFilterMode("all")}
-              className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0 lg:min-w-0"
+              className="mt-3"
             >
-              Tüm bileşenleri göster ({counts.total})
-            </button>
+              {ctaWithCount(CTA.showAll, counts.total)}
+            </Button>
           </div>
         ) : (
           <div role="tabpanel" id="report-panel" aria-labelledby={`report-tab-${filterMode}`} className="divide-y divide-hairline border-b border-t border-hairline md:border-t-0">
@@ -719,7 +730,14 @@ export default function ReportCard({
                       )}
                     </div>
 
-                    <p className="text-xs leading-relaxed text-stone">
+                    <p
+                      title={
+                        ing
+                          ? ing.role
+                          : "Temel INCI sözlüğü dışındaki yardımcı formül bileşeni."
+                      }
+                      className="line-clamp-2 text-xs leading-relaxed text-stone print:line-clamp-none"
+                    >
                       {ing
                         ? ing.role
                         : "Temel INCI sözlüğü dışındaki yardımcı formül bileşeni."}
@@ -758,7 +776,7 @@ export default function ReportCard({
 
                     {item.reasons.length > 0 && (
                       <p
-                        className={`text-xs font-medium ${
+                        className={`text-xs font-medium leading-relaxed ${
                           item.blacklisted || item.effectiveRisk === "high"
                             ? "text-risk"
                             : "text-caution"
@@ -769,7 +787,10 @@ export default function ReportCard({
                     )}
 
                     {ing?.note && (
-                      <p className="text-xs leading-relaxed text-stone">
+                      <p
+                        title={ing.note}
+                        className="line-clamp-2 text-xs leading-relaxed text-stone print:line-clamp-none"
+                      >
                         {ing.note}
                       </p>
                     )}
@@ -838,10 +859,10 @@ export default function ReportCard({
               uzman hekime danışın.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-0.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs print:hidden">
               <Link
                 href="/hakkinda"
-                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+                className={buttonClassName({ variant: "chip", size: "sm" })}
               >
                 <span>Skorlama Metodolojisi</span>
                 <ArrowUpRight
@@ -851,7 +872,7 @@ export default function ReportCard({
               </Link>
               <Link
                 href="/kaynaklar"
-                className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+                className={buttonClassName({ variant: "chip", size: "sm" })}
               >
                 <span>Bilimsel Kaynaklar</span>
                 <ArrowUpRight

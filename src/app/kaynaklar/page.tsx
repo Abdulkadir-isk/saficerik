@@ -13,7 +13,10 @@ import {
   Wind,
 } from "lucide-react";
 import Card from "@/components/ui/Card";
+import Disclosure from "@/components/ui/Disclosure";
 import PageContainer from "@/components/ui/PageContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { CTA, ctaWithCount } from "@/lib/cta";
 import { DATA_LAST_UPDATED } from "@/lib/site";
 import { SITE_STATS } from "@/lib/siteStats";
 
@@ -69,6 +72,9 @@ const AUTHORITIES = [
   },
 ] as const;
 
+const PRIMARY_AUTHORITIES = AUTHORITIES.slice(0, 4);
+const EXTRA_AUTHORITIES = AUTHORITIES.slice(4);
+
 const CLASSIFICATION_PRINCIPLES = [
   {
     title: "Komedojenik 0–5 Ölçeği",
@@ -103,55 +109,31 @@ export default function KaynaklarPage() {
     <PageContainer className="pb-8 pt-8 sm:pt-12">
       {/* 1. Sayfa Başlığı */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-          Bilimsel Referans Çerçevesi
-        </span>
-
-        <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Bilimsel Kaynaklar ve Referans Çerçevesi
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-              Safİçerik Türkçe INCI sözlüğü, pazarlama söylemleri yerine
-              uluslararası kozmetik güvenlilik otoritelerinin açık kayıtları ve
-              şeffaf sınıflandırma ilkeleri temel alınarak derlenir.
-            </p>
-          </div>
-
-          <Link
-            href="/sozluk"
-            className="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
-          >
-            <span>{ingredientCount} Bileşeni İncele</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
+        <SectionHeader
+          as="h1"
+          overline="Bilimsel Referans Çerçevesi"
+          title="Bilimsel Kaynaklar ve Referans Çerçevesi"
+          subtitle="Safİçerik Türkçe INCI sözlüğü, pazarlama söylemleri yerine uluslararası kozmetik güvenlilik otoritelerinin açık kayıtları ve şeffaf sınıflandırma ilkeleri temel alınarak derlenir."
+          href="/sozluk"
+          hrefLabel={ctaWithCount(CTA.showAll, ingredientCount)}
+          hrefAriaLabel={`${ingredientCount} bileşeni sözlükte incele`}
+        />
       </header>
 
-      {/* 2. Uluslararası Otoriteler */}
+      {/* 2. Uluslararası Otoriteler (İlk 4 açık + kalan kaynaklar Disclosure) */}
       <section aria-labelledby="otoriteler-baslik" className="mt-8 sm:mt-10">
-        <div className="max-w-3xl">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
-            Birincil Referanslar
-          </span>
-          <h2
-            id="otoriteler-baslik"
-            className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
-          >
-            Referans Alınan Uluslararası Otoriteler
-          </h2>
-        </div>
+        <SectionHeader
+          overline="Birincil Referanslar"
+          title="Referans Alınan Uluslararası Otoriteler"
+          titleId="otoriteler-baslik"
+        />
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {AUTHORITIES.map((authority) => (
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {PRIMARY_AUTHORITIES.map((authority) => (
             <Card
               as="article"
               key={authority.shortName}
-              className="flex flex-col justify-between p-5 sm:p-6"
+              className="flex h-full flex-col justify-between p-5 sm:p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -189,59 +171,141 @@ export default function KaynaklarPage() {
             </Card>
           ))}
         </div>
+
+        {EXTRA_AUTHORITIES.length > 0 && (
+          <Disclosure
+            className="mt-5"
+            summary={
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+                <span className="font-display text-base font-semibold text-ink sm:text-lg">
+                  Diğer {EXTRA_AUTHORITIES.length} kaynak
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {EXTRA_AUTHORITIES.map((authority) => (
+                    <span
+                      key={authority.shortName}
+                      className="rounded-full bg-brand-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-brand"
+                    >
+                      {authority.shortName}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            }
+          >
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {EXTRA_AUTHORITIES.map((authority) => (
+                <article
+                  key={authority.shortName}
+                  className="flex h-full flex-col justify-between rounded-xl bg-linen p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-brand-wash px-2.5 py-0.5 font-mono text-xs font-semibold text-brand">
+                        {authority.shortName}
+                      </span>
+                      <span className="font-mono text-[11px] text-stone">
+                        {authority.domain}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
+                      {authority.name}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-stone">
+                      {authority.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-hairline/70 pt-3.5">
+                    <a
+                      href={authority.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+                    >
+                      <span>Resmi Kaynağı Ziyaret Et</span>
+                      <ExternalLink
+                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Disclosure>
+        )}
       </section>
 
-      {/* 3. Sınıflandırma İlkeleri */}
+      {/* 3. Sınıflandırma İlkeleri (Ayrı Disclosure) */}
       <section aria-labelledby="ilkeler-baslik" className="mt-10 sm:mt-12">
-        <div className="max-w-3xl">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
-            Editöryal Standartlar
-          </span>
-          <h2
-            id="ilkeler-baslik"
-            className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
-          >
-            Sınıflandırma İlkeleri
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-stone sm:text-[15px]">
+        <Disclosure
+          summary={
+            <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+              <div>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
+                  Editöryal Standartlar
+                </span>
+                <h2
+                  id="ilkeler-baslik"
+                  className="mt-1 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+                >
+                  Sınıflandırma İlkeleri
+                </h2>
+              </div>
+              <span className="rounded-full bg-linen px-3 py-1 font-mono text-xs font-semibold text-stone">
+                {CLASSIFICATION_PRINCIPLES.length} ilke
+              </span>
+            </div>
+          }
+        >
+          <p className="max-w-3xl text-sm leading-relaxed text-stone sm:text-[15px]">
             Bileşen monografları ve risk etiketleri oluşturulurken sık
             karıştırılan kimyasal gruplar aşağıdaki ölçütlerle ayrıştırılır.
           </p>
-        </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {CLASSIFICATION_PRINCIPLES.map((principle) => {
-            const Icon = principle.icon;
-            return (
-              <Card as="article" key={principle.title} className="p-6">
-                <div className="flex items-start gap-3.5">
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${principle.accentClass}`}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {CLASSIFICATION_PRINCIPLES.map((principle) => {
+              const Icon = principle.icon;
+              return (
+                <article
+                  key={principle.title}
+                  className="h-full rounded-xl bg-linen p-5"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${principle.accentClass}`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-ink">
+                        {principle.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-stone">
+                        {principle.body}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-ink">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone">
-                      {principle.body}
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        </Disclosure>
       </section>
 
       {/* 4. Veri Güncelliği */}
       <section aria-labelledby="guncellik-baslik" className="mt-10">
         <Card className="p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
-                <CalendarClock className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+                <CalendarClock
+                  className="h-3.5 w-3.5 text-brand"
+                  aria-hidden="true"
+                />
                 <span>Veri Güncelliği &amp; İzlenebilirlik</span>
               </div>
               <h2
@@ -256,10 +320,24 @@ export default function KaynaklarPage() {
                   {ingredientCount}
                 </span>{" "}
                 tekil bileşen kaydı otomatik bütünlük testlerinden geçirilerek
-                yayınlanır. Her bileşen monografı için bireysel bilimsel kaynak
-                bağlantıları ve son inceleme tarihleri kademeli olarak
-                eklenmektedir.
+                yayınlanır.
               </p>
+
+              <Disclosure
+                variant="subtle"
+                className="mt-4"
+                summary={
+                  <span className="text-xs font-semibold text-ink sm:text-sm">
+                    Kaynak bağlama süreci hakkında
+                  </span>
+                }
+              >
+                <p className="text-sm leading-relaxed text-stone">
+                  Her bileşen monografı için bireysel bilimsel kaynak
+                  bağlantıları ve son inceleme tarihleri kademeli olarak
+                  eklenmektedir.
+                </p>
+              </Disclosure>
             </div>
 
             <div className="shrink-0 rounded-xl bg-linen px-5 py-4">

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 import SymbolIcon from "@/components/SymbolIcon";
+import { CTA } from "@/lib/cta";
 import { handleRovingKeyDown } from "@/lib/roving";
 import { getSymbolById } from "@/lib/symbols";
 import type { PackagingSymbol, PackagingSymbolId } from "@/lib/types";
@@ -11,11 +12,22 @@ import type { PackagingSymbol, PackagingSymbolId } from "@/lib/types";
 interface ProductSymbolRowProps {
   symbols?: PackagingSymbolId[];
   className?: string;
+  /**
+   * `true` (varsayılan): Detay/kıyasla/muadil yüzeylerinde tam etkileşimli sembol düğmeleri,
+   * popover açıklaması ve `roving.ts` ok tuşu gezintisi sunar.
+   * `false`: Kart ızgaralarında etkileşim bütçesini (≤ 2 hedef) korumak için salt görsel
+   * rozetler + `+N` sayacı basar; etkileşimli popover ürün analiz detayında sunulur.
+   */
+  interactive?: boolean;
+  /** Gösterilecek en fazla sembol sayısı; aşanlar `+N` sayı rozetiyle özetlenir. */
+  maxVisible?: number;
 }
 
 export default function ProductSymbolRow({
   symbols,
   className = "mt-4",
+  interactive = true,
+  maxVisible,
 }: ProductSymbolRowProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -35,7 +47,7 @@ export default function ProductSymbolRow({
   };
 
   useEffect(() => {
-    if (!activeId) return;
+    if (!interactive || !activeId) return;
 
     const handlePointerDown = (event: PointerEvent) => {
       if (
@@ -64,10 +76,65 @@ export default function ProductSymbolRow({
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeId]);
+  }, [interactive, activeId]);
 
   if (resolvedSymbols.length === 0) {
     return null;
+  }
+
+  const limit =
+    typeof maxVisible === "number" && maxVisible > 0
+      ? maxVisible
+      : resolvedSymbols.length;
+  const visibleSymbols = resolvedSymbols.slice(0, limit);
+  const overflowSymbols = resolvedSymbols.slice(limit);
+  const overflowCount = overflowSymbols.length;
+
+  if (!interactive) {
+    const srSummary = `Ambalaj işaretleri: ${resolvedSymbols
+      .map((sym) => `${sym.shortLabel} (${sym.title})`)
+      .join(", ")}.`;
+
+    return (
+      <div className={className}>
+        <span className="sr-only">{srSummary}</span>
+        <div
+          aria-label="Ambalaj sembolleri"
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          <span
+            aria-hidden="true"
+            className="mr-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-stone"
+          >
+            Ambalaj:
+          </span>
+
+          {visibleSymbols.map((sym) => (
+            <span
+              key={sym.id}
+              title={sym.title}
+              aria-label={sym.title}
+              className="inline-flex items-center gap-1 rounded-full bg-linen px-2.5 py-1 text-[11px] font-medium text-ink"
+            >
+              <SymbolIcon id={sym.id} className="h-3.5 w-3.5 shrink-0" />
+              <span className="font-mono text-[10px] font-semibold">
+                {sym.shortLabel}
+              </span>
+            </span>
+          ))}
+
+          {overflowCount > 0 && (
+            <span
+              title={overflowSymbols.map((sym) => sym.title).join(", ")}
+              aria-label={`${overflowCount} ek ambalaj sembolü: ${overflowSymbols.map((sym) => sym.title).join(", ")}`}
+              className="inline-flex items-center rounded-full bg-linen px-2 py-1 font-mono text-[10px] font-semibold text-stone"
+            >
+              +{overflowCount}
+            </span>
+          )}
+        </div>
+      </div>
+    );
   }
 
   const activeSymbol = resolvedSymbols.find((s) => s.id === activeId) ?? null;
@@ -91,7 +158,7 @@ export default function ProductSymbolRow({
           Ambalaj:
         </span>
 
-        {resolvedSymbols.map((sym) => {
+        {visibleSymbols.map((sym) => {
           const isOpen = activeId === sym.id;
           return (
             <button
@@ -122,6 +189,15 @@ export default function ProductSymbolRow({
             </button>
           );
         })}
+
+        {overflowCount > 0 && (
+          <span
+            title={overflowSymbols.map((sym) => sym.title).join(", ")}
+            className="inline-flex items-center rounded-full bg-linen px-2 py-1 font-mono text-[10px] font-semibold text-stone"
+          >
+            +{overflowCount}
+          </span>
+        )}
       </div>
 
       {/* Çerçevesiz Yüzen Açıklama Paneli (modal olmayan diyalog; Escape ile kapanır) */}
@@ -168,9 +244,10 @@ export default function ProductSymbolRow({
           <div className="mt-3 flex items-center justify-end border-t border-hairline pt-2.5">
             <Link
               href="/semboller"
+              aria-label="Tüm ambalaj işaretlerini gör"
               className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
             >
-              <span>Tüm İşaretler</span>
+              <span>{CTA.showAll}</span>
               <ArrowRight
                 className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeftRight, X } from "lucide-react";
+import { ArrowLeftRight, Sparkles, X } from "lucide-react";
 import CompareColumn from "@/components/compare/CompareColumn";
 import IngredientDiff from "@/components/compare/IngredientDiff";
 import WinnerSummary, {
@@ -10,6 +11,7 @@ import WinnerSummary, {
 } from "@/components/compare/WinnerSummary";
 import Card from "@/components/ui/Card";
 import PageContainer from "@/components/ui/PageContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
 import {
   useBlacklist,
   useUserPreferences,
@@ -18,9 +20,66 @@ import {
   unpackComparePayload,
   type CompareProductSummary,
   type CompareProjectionPayload,
+  type DupeProductSummary,
 } from "@/lib/projections";
+import { handleRovingKeyDown, handleTabPanelEscape } from "@/lib/roving";
 import { scoreParsedIngredients } from "@/lib/scorerCore";
 import { SKIN_PROFILE_LABELS, type ScoredIngredientItem } from "@/lib/types";
+
+const DupeFinderClient = dynamic(
+  () => import("@/components/DupeFinderClient"),
+  {
+    ssr: true,
+    loading: () => (
+      <div
+        role="status"
+        aria-label="Muadil bulucu yükleniyor"
+        className="mt-8 min-h-[640px] animate-pulse space-y-6 motion-reduce:animate-none"
+      >
+        <Card className="h-56" aria-hidden="true">
+          <span className="sr-only">Yükleniyor</span>
+        </Card>
+        <div className="space-y-5">
+          <Card className="h-48" aria-hidden="true">
+            <span className="sr-only">Yükleniyor</span>
+          </Card>
+          <Card className="h-48" aria-hidden="true">
+            <span className="sr-only">Yükleniyor</span>
+          </Card>
+        </div>
+      </div>
+    ),
+  }
+);
+
+interface CompareUrlParams {
+  a: string | null;
+  b: string | null;
+  mode: string | null;
+  target: string | null;
+  auto: boolean;
+}
+
+function CompareSearchParamsSync({
+  onSync,
+}: {
+  onSync: (params: CompareUrlParams) => void;
+}) {
+  const searchParams = useSearchParams();
+  const a = searchParams.get("a");
+  const b = searchParams.get("b");
+  const mode = searchParams.get("mode");
+  const target = searchParams.get("target");
+  const auto = searchParams.get("auto") === "1";
+
+  useEffect(() => {
+    onSync({ a, b, mode, target, auto });
+  }, [a, b, mode, target, auto, onSync]);
+
+  return null;
+}
+
+export type CompareToolMode = "manual" | "dupe";
 
 interface PopularComparison {
   id: string;
@@ -72,17 +131,56 @@ function pickCounterpartProduct(
 
 interface CompareClientProps {
   payload: CompareProjectionPayload;
+  dupeProducts: DupeProductSummary[];
+  initialMode?: CompareToolMode;
 }
 
-export default function CompareClient({ payload }: CompareClientProps) {
+export default function CompareClient({
+  payload,
+  dupeProducts,
+  initialMode = "manual",
+}: CompareClientProps) {
   const { products, parsedBySlug } = useMemo(
     () => unpackComparePayload(payload),
     [payload]
   );
-  const searchParams = useSearchParams();
-  const paramA = searchParams.get("a");
-  const paramB = searchParams.get("b");
-  const autoParam = searchParams.get("auto") === "1";
+
+  const [urlParams, setUrlParams] = useState<CompareUrlParams>({
+    a: null,
+    b: null,
+    mode: null,
+    target: null,
+    auto: false,
+  });
+
+  const handleSyncUrlParams = useCallback((next: CompareUrlParams) => {
+    setUrlParams((prev) =>
+      prev.a === next.a &&
+      prev.b === next.b &&
+      prev.mode === next.mode &&
+      prev.target === next.target &&
+      prev.auto === next.auto
+        ? prev
+        : next
+    );
+  }, []);
+
+  const paramA = urlParams.a;
+  const paramB = urlParams.b;
+  const modeParam = urlParams.mode;
+  const targetParam = urlParams.target;
+  const autoParam = urlParams.auto;
+
+  const resolvedModeFromUrl: CompareToolMode = useMemo(() => {
+    if (modeParam === "dupe") return "dupe";
+    if (modeParam === "manual") return "manual";
+    if (paramA || paramB) return "manual";
+    if (targetParam) return "dupe";
+    return initialMode;
+  }, [modeParam, paramA, paramB, targetParam, initialMode]);
+
+  const [toolMode, setToolMode] =
+    useState<CompareToolMode>(resolvedModeFromUrl);
 
   const resolvedInitialPair = useMemo(() => {
     const defaultA =
@@ -124,6 +222,10 @@ export default function CompareClient({ payload }: CompareClientProps) {
 
   const { profile, fragranceFree, ready: prefsReady } = useUserPreferences();
   const { blacklist } = useBlacklist();
+
+  useEffect(() => {
+    setToolMode(resolvedModeFromUrl);
+  }, [resolvedModeFromUrl]);
 
   useEffect(() => {
     setSlugA(resolvedInitialPair.slugA);
@@ -349,54 +451,125 @@ export default function CompareClient({ payload }: CompareClientProps) {
 
   return (
     <PageContainer className="pb-8 pt-8 sm:pt-12">
-      {/* 1. Editöryal Başlık Şeridi */}
+      <Suspense fallback={null}>
+        <CompareSearchParamsSync onSync={handleSyncUrlParams} />
+      </Suspense>
+
+      {/* 1. Editöryal Başlık Şeridi & İki Modlu Segment Kontrol (Elle seç | Muadil bul) */}
       <header className="border-b border-hairline pb-7 sm:pb-9">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-          Yan Yana Formül Karşılaştırma
-        </span>
+        <SectionHeader
+          as="h1"
+          overline={
+            toolMode === "dupe"
+              ? "Ağırlıklı INCI Benzerlik Motoru"
+              : "Yan Yana Formül Karşılaştırma"
+          }
+          title={toolMode === "dupe" ? "Muadil Bulucu" : "İki Ürünü Kıyasla"}
+          subtitle={
+            toolMode === "dupe"
+              ? "Su ve gliserin gibi standart baz çözücüleri dışarıda bırakarak, ana aktif ve fonksiyonel bileşen örtüşmesine göre en yakın formül alternatiflerini yüzde benzerlik çubuğuyla keşfedin."
+              : "Kararsız kaldığınız iki formülün cilt profilinize göre uyum skorlarını, ortak etken maddelerini ve ayrışan bileşenlerini tek monografide karşılaştırın."
+          }
+          action={
+            toolMode === "manual" ? (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs lg:gap-x-3 lg:gap-y-1.5">
+                <span className="font-medium text-stone">Hızlı kıyasla:</span>
+                {POPULAR_COMPARISONS.map((preset) => {
+                  const active =
+                    (slugA === preset.slugA && slugB === preset.slugB) ||
+                    (slugA === preset.slugB && slugB === preset.slugA);
 
-        <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              İki Ürünü Kıyasla
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-[15px]">
-              Kararsız kaldığınız iki formülün cilt profilinize göre uyum
-              skorlarını, ortak etken maddelerini ve ayrışan bileşenlerini tek
-              monografide karşılaştırın.
-            </p>
-          </div>
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSlugA(preset.slugA);
+                        setSlugB(preset.slugB);
+                      }}
+                      className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
+                        active
+                          ? "font-semibold text-brand underline"
+                          : "font-medium text-ink hover:text-brand"
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : undefined
+          }
+        />
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs lg:gap-x-3 lg:gap-y-1.5">
-            <span className="font-medium text-stone">Hızlı kıyasla:</span>
-            {POPULAR_COMPARISONS.map((preset) => {
-              const active =
-                (slugA === preset.slugA && slugB === preset.slugB) ||
-                (slugA === preset.slugB && slugB === preset.slugA);
+        {/* İki Modlu Segment Kontrol: Elle seç | Muadil bul */}
+        <div
+          role="tablist"
+          aria-label="Karşılaştırma ve muadil modu"
+          onKeyDown={(e) =>
+            handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
+          }
+          className="mt-6 inline-flex w-full max-w-full rounded-2xl bg-linen p-1 sm:w-auto"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="compare-tab-manual"
+            aria-selected={toolMode === "manual"}
+            aria-controls="compare-panel-manual"
+            tabIndex={toolMode === "manual" ? 0 : -1}
+            onClick={() => setToolMode("manual")}
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs transition-colors sm:flex-initial sm:text-sm lg:min-h-0 ${
+              toolMode === "manual"
+                ? "bg-surface font-semibold text-ink shadow-sm"
+                : "font-medium text-stone hover:text-ink"
+            }`}
+          >
+            <ArrowLeftRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Elle seç</span>
+          </button>
 
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setSlugA(preset.slugA);
-                    setSlugB(preset.slugB);
-                  }}
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center px-1.5 underline-offset-4 transition-colors hover:underline lg:min-h-0 lg:min-w-0 lg:px-0 ${
-                    active
-                      ? "font-semibold text-brand underline"
-                      : "font-medium text-ink hover:text-brand"
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            type="button"
+            role="tab"
+            id="compare-tab-dupe"
+            aria-selected={toolMode === "dupe"}
+            aria-controls="compare-panel-dupe"
+            tabIndex={toolMode === "dupe" ? 0 : -1}
+            onClick={() => setToolMode("dupe")}
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs transition-colors sm:flex-initial sm:text-sm lg:min-h-0 ${
+              toolMode === "dupe"
+                ? "bg-surface font-semibold text-ink shadow-sm"
+                : "font-medium text-stone hover:text-ink"
+            }`}
+          >
+            <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Muadil bul</span>
+          </button>
         </div>
       </header>
 
+      {toolMode === "dupe" ? (
+        <div
+          id="compare-panel-dupe"
+          role="tabpanel"
+          aria-labelledby="compare-tab-dupe"
+          onKeyDown={(e) => handleTabPanelEscape(e, "compare-tab-dupe")}
+        >
+          <DupeFinderClient
+            embedded
+            products={dupeProducts}
+            targetParam={targetParam}
+          />
+        </div>
+      ) : (
+        <div
+          id="compare-panel-manual"
+          role="tabpanel"
+          aria-labelledby="compare-tab-manual"
+          onKeyDown={(e) => handleTabPanelEscape(e, "compare-tab-manual")}
+        >
       {/* 2. Ürün Seçim Kartı */}
       {showAutoSelectedNotice && (
         <div
@@ -524,6 +697,8 @@ export default function CompareClient({ payload }: CompareClientProps) {
         onlyA={diffBreakdown.onlyA}
         onlyB={diffBreakdown.onlyB}
       />
+        </div>
+      )}
     </PageContainer>
   );
 }

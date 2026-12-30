@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import CatalogFilters from "@/components/catalog/CatalogFilters";
 import CatalogResultGrid from "@/components/catalog/CatalogResultGrid";
 import PageContainer from "@/components/ui/PageContainer";
+import SectionHeader from "@/components/ui/SectionHeader";
 import {
   useBlacklist,
   useUserPreferences,
@@ -15,10 +16,14 @@ import {
   buildCatalogParsedMap,
   buildCatalogScoreMap,
 } from "@/lib/catalogPresentation";
+import { CATALOG_PAGE_SIZE, paginateList } from "@/lib/catalog";
 import {
   buildCatalogSearchIndex,
   computeCatalogFacets,
+  getMainCategoryBySlug,
+  getMainCategoryForSubcategory,
 } from "@/lib/categories";
+import { getIngredientBySlug } from "@/lib/data";
 import type { FormulaFlags } from "@/lib/formulaFlags";
 import { getSymbolById } from "@/lib/symbols";
 import { SKIN_PROFILE_LABELS, type Product } from "@/lib/types";
@@ -37,32 +42,66 @@ export default function CatalogBrowser({
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
   const [selectedSymbol, setSelectedSymbol] = useState<string>("");
+  const [selectedIngredient, setSelectedIngredient] = useState<string>("");
+  const [page, setPage] = useState<number>(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
 
   const { profile, fragranceFree, ready: prefsReady } = useUserPreferences();
   const { blacklist } = useBlacklist();
 
-  // ?sembol= URL parametresini SSG Suspense bailout yaratmadan istemcide oku
+  // ?sembol=, ?icerik=, ?kategori=, ?marka= URL parametrelerini SSG Suspense bailout yaratmadan istemcide oku
   useEffect(() => {
-    const syncSymbolFromUrl = () => {
-      const raw = new URLSearchParams(window.location.search)
-        .get("sembol")
-        ?.trim()
-        .toLowerCase();
-      if (!raw) {
+    const syncFiltersFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+
+      const rawSymbol = params.get("sembol")?.trim().toLowerCase();
+      if (!rawSymbol) {
         setSelectedSymbol("");
-        return;
+      } else {
+        const valid = getSymbolById(rawSymbol);
+        setSelectedSymbol(valid ? valid.id : "");
       }
-      const valid = getSymbolById(raw);
-      setSelectedSymbol(valid ? valid.id : "");
+
+      const rawIngredient = params.get("icerik")?.trim().toLowerCase();
+      if (!rawIngredient) {
+        setSelectedIngredient("");
+      } else {
+        const validIng = getIngredientBySlug(rawIngredient);
+        setSelectedIngredient(validIng ? validIng.slug : "");
+      }
+
+      const rawCategory = params.get("kategori")?.trim().toLowerCase();
+      if (rawCategory) {
+        const directGroup = getMainCategoryBySlug(rawCategory);
+        if (directGroup) {
+          setSelectedGroup(directGroup.slug);
+          setSelectedSubcategory("all");
+        } else {
+          const parentGroup = getMainCategoryForSubcategory(rawCategory);
+          if (parentGroup) {
+            setSelectedGroup(parentGroup.slug);
+            setSelectedSubcategory(rawCategory);
+          }
+        }
+      }
+
+      const rawBrand = params.get("marka")?.trim().toLowerCase();
+      if (
+        rawBrand &&
+        products.some((p) => p.brandSlug.toLowerCase() === rawBrand)
+      ) {
+        setSelectedBrand(rawBrand);
+      }
+
+      setPage(1);
     };
 
-    syncSymbolFromUrl();
-    window.addEventListener("popstate", syncSymbolFromUrl);
+    syncFiltersFromUrl();
+    window.addEventListener("popstate", syncFiltersFromUrl);
     return () => {
-      window.removeEventListener("popstate", syncSymbolFromUrl);
+      window.removeEventListener("popstate", syncFiltersFromUrl);
     };
-  }, []);
+  }, [products]);
 
   const parsedByProductId = useMemo(
     () => buildCatalogParsedMap(products),
@@ -105,8 +144,10 @@ export default function CatalogBrowser({
           subcategorySlug: selectedSubcategory,
           brandSlug: selectedBrand,
           symbolId: selectedSymbol || undefined,
+          ingredientSlug: selectedIngredient || undefined,
         },
-        productSearchIndex
+        productSearchIndex,
+        parsedByProductId
       ),
     [
       products,
@@ -115,13 +156,23 @@ export default function CatalogBrowser({
       selectedSubcategory,
       selectedBrand,
       selectedSymbol,
+      selectedIngredient,
       productSearchIndex,
+      parsedByProductId,
     ]
   );
 
   const activeSymbol = useMemo(
     () => (selectedSymbol ? getSymbolById(selectedSymbol) : undefined),
     [selectedSymbol]
+  );
+
+  const activeIngredient = useMemo(
+    () =>
+      selectedIngredient
+        ? getIngredientBySlug(selectedIngredient)
+        : undefined,
+    [selectedIngredient]
   );
 
   const activeGroupFacet = useMemo(
@@ -150,16 +201,38 @@ export default function CatalogBrowser({
     [facets.brands, selectedBrand]
   );
 
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setPage(1);
+  };
+
   const handleGroupChange = (nextGroup: string) => {
     setSelectedGroup(nextGroup);
     setSelectedSubcategory("all");
+    setPage(1);
   };
 
-  const clearSymbolQueryParam = () => {
+  const handleSubcategoryChange = (nextSubcategory: string) => {
+    setSelectedSubcategory(nextSubcategory);
+    setPage(1);
+  };
+
+  const handleBrandChange = (nextBrand: string) => {
+    setSelectedBrand(nextBrand);
+    setPage(1);
+  };
+
+  const clearQueryParams = (keys: readonly string[]) => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    if (!params.has("sembol")) return;
-    params.delete("sembol");
+    let changed = false;
+    for (const key of keys) {
+      if (params.has(key)) {
+        params.delete(key);
+        changed = true;
+      }
+    }
+    if (!changed) return;
     const nextSearch = params.toString();
     const nextUrl = nextSearch
       ? `${window.location.pathname}?${nextSearch}`
@@ -169,7 +242,14 @@ export default function CatalogBrowser({
 
   const handleClearSymbol = () => {
     setSelectedSymbol("");
-    clearSymbolQueryParam();
+    setPage(1);
+    clearQueryParams(["sembol"]);
+  };
+
+  const handleClearIngredient = () => {
+    setSelectedIngredient("");
+    setPage(1);
+    clearQueryParams(["icerik"]);
   };
 
   const handleResetFilters = () => {
@@ -178,7 +258,9 @@ export default function CatalogBrowser({
     setSelectedSubcategory("all");
     setSelectedBrand("all");
     setSelectedSymbol("");
-    clearSymbolQueryParam();
+    setSelectedIngredient("");
+    setPage(1);
+    clearQueryParams(["sembol", "icerik", "kategori", "marka"]);
   };
 
   const activeSheetFilterCount =
@@ -189,42 +271,43 @@ export default function CatalogBrowser({
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
     activeSheetFilterCount > 0 ||
-    selectedSymbol !== "";
+    selectedSymbol !== "" ||
+    selectedIngredient !== "";
   const { filteredProducts } = facets;
+  const shownCount = paginateList(
+    filteredProducts,
+    page,
+    CATALOG_PAGE_SIZE
+  ).length;
 
   return (
     <PageContainer className="pb-10 pt-5 sm:pt-6">
       {/* 1. Kompakt Editöryal Başlık */}
       <header className="border-b border-hairline pb-4 sm:pb-5">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-          Marka &amp; Kategori Kataloğu
-        </span>
-
-        <div className="mt-1.5 flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
-          <h1 className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl lg:text-[34px] lg:leading-[1.12]">
-            Katalog &amp; Markalar
-          </h1>
-          <p className="max-w-2xl text-xs leading-relaxed text-stone sm:text-sm">
-            Kozmetik ve dermokozmetik ürünleri marka, kategori veya etken
-            maddeye göre süzün; analizden türetilmiş formül bulgularıyla
-            karşılaştırın.
-          </p>
-        </div>
+        <SectionHeader
+          as="h1"
+          overline="Marka & Kategori Kataloğu"
+          title="Katalog & Markalar"
+          subtitle="Kozmetik ve dermokozmetik ürünleri marka, kategori veya etken maddeye göre süzün; analizden türetilmiş formül bulgularıyla karşılaştırın."
+        />
       </header>
 
       {/* 2. Kompakt Yapışkan Filtre Çubuğu, Aktif Yol ve Mobil Alt Panel */}
       <CatalogFilters
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         selectedGroup={selectedGroup}
         onGroupChange={handleGroupChange}
         selectedSubcategory={selectedSubcategory}
-        onSubcategoryChange={setSelectedSubcategory}
+        onSubcategoryChange={handleSubcategoryChange}
         selectedBrand={selectedBrand}
-        onBrandChange={setSelectedBrand}
+        onBrandChange={handleBrandChange}
         selectedSymbol={selectedSymbol}
         activeSymbol={activeSymbol}
         onClearSymbol={handleClearSymbol}
+        selectedIngredient={selectedIngredient}
+        activeIngredient={activeIngredient}
+        onClearIngredient={handleClearIngredient}
         facets={facets}
         activeGroupFacet={activeGroupFacet}
         activeSubcategoryFacet={activeSubcategoryFacet}
@@ -238,11 +321,11 @@ export default function CatalogBrowser({
 
       {/* 3. Sonuç Sayısı & Seçili Marka/Kategori Sayfası Kısayolları */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
-        <p aria-live="polite" className="text-xs text-stone">
-          Gösterilen ürün:{" "}
+        <p className="text-xs text-stone">
           <strong className="font-mono font-semibold tabular-nums text-ink">
-            {filteredProducts.length}
-          </strong>
+            {shownCount} / {filteredProducts.length}
+          </strong>{" "}
+          ürün gösterildi
           {prefsReady && (
             <>
               <span className="mx-2 text-hairline" aria-hidden="true">
@@ -259,12 +342,13 @@ export default function CatalogBrowser({
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
-          {selectedBrand !== "all" && (
+          {selectedBrand !== "all" && activeBrandFacet && (
             <Link
               href={`/marka/${selectedBrand}`}
+              aria-label={`${activeBrandFacet.name} marka sayfasını aç`}
               className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"
             >
-              <span>Marka Sayfasına Git</span>
+              <span>{activeBrandFacet.name}</span>
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -273,12 +357,14 @@ export default function CatalogBrowser({
           )}
 
           {selectedSubcategory !== "all" &&
+            activeSubcategoryFacet &&
             products.some((p) => p.categorySlug === selectedSubcategory) && (
             <Link
               href={`/kategori/${selectedSubcategory}`}
+              aria-label={`${activeSubcategoryFacet.name} kategori sayfasını aç`}
               className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand underline-offset-4 hover:underline lg:min-h-0"
             >
-              <span>Kategori Sayfasına Git</span>
+              <span>{activeSubcategoryFacet.name}</span>
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -291,6 +377,8 @@ export default function CatalogBrowser({
       {/* 4. 3 Sütunlu Kenarlıklı Ürün Kartları Izgarası */}
       <CatalogResultGrid
         products={filteredProducts}
+        page={page}
+        onLoadMore={() => setPage((prev) => prev + 1)}
         flagsByProductId={flagsByProductId}
         packagingByProductId={packagingByProductId}
         scoresByProductId={scoresByProductId}

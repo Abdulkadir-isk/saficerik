@@ -1,113 +1,209 @@
 "use client";
 
-import { Camera, Loader2, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Camera,
+  FileText,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
 import AnalyzerLanding from "@/components/analyzer/AnalyzerLanding";
 import AnalyzerStudio from "@/components/analyzer/AnalyzerStudio";
 import InciPastePanel from "@/components/analyzer/InciPastePanel";
 import ProductSearch from "@/components/analyzer/ProductSearch";
-import BlacklistManager from "@/components/BlacklistManager";
 import OcrTabPanel from "@/components/OcrTabPanel";
 import ProfileBar from "@/components/ProfileBar";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import {
-  BLACKLIST_INGREDIENT_OPTIONS,
-  useAnalyzer,
-} from "@/hooks/useAnalyzer";
+import { useAnalyzer, type HeroInputTab } from "@/hooks/useAnalyzer";
+import { CTA } from "@/lib/cta";
+import { handleRovingKeyDown, handleTabPanelEscape } from "@/lib/roving";
+
+const HERO_INPUT_TABS: {
+  key: HeroInputTab;
+  label: string;
+  icon: typeof Search;
+}[] = [
+  { key: "search", label: "Ürün Ara", icon: Search },
+  { key: "ocr", label: "Fotoğraftan Oku", icon: Camera },
+  { key: "paste", label: "INCI Yapıştır", icon: FileText },
+];
 
 export default function AnalyzerClient() {
   const state = useAnalyzer();
 
+  const handleSelectInputTab = (tab: HeroInputTab) => {
+    state.setActiveInputTab(tab);
+    if (tab === "paste" && !state.pasteOpen) {
+      state.handleTogglePasteOpen();
+    }
+  };
+
+  const activeTabId = `hero-tab-${state.activeInputTab}`;
+  const activePanelId = `hero-panel-${state.activeInputTab}`;
+
   const renderAnalyzerCard = (compact: boolean) => (
-    <Card className={compact ? "p-4 sm:p-5" : "p-4 sm:p-5 lg:p-6"}>
-      <div className="space-y-3.5">
-        {/* MOBİL (≤640px, analiz öncesi): Tam genişlik birincil "Etiketi Tara (Kamera)" düğmesi (min-h 48px) */}
-        {!compact && (
-          <div className="sm:hidden">
-            <button
-              type="button"
+    <Card id="hero-analyzer-card" className="scroll-mt-24 p-2">
+      <div className="space-y-3.5 p-2 sm:p-3">
+        {/* Tek Arama Kutusu: Üstte 3 Sekmeli WAI-ARIA Pill Tablist */}
+        <div
+          role="tablist"
+          aria-label="Analiz giriş yöntemi"
+          onKeyDown={(e) =>
+            handleRovingKeyDown(e, '[role="tab"]', true, "horizontal")
+          }
+          className="flex flex-wrap items-center gap-1 border-b border-hairline/80 pb-2.5"
+        >
+          {HERO_INPUT_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isSelected = state.activeInputTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                id={`hero-tab-${tab.key}`}
+                aria-selected={isSelected}
+                aria-controls={`hero-panel-${tab.key}`}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => handleSelectInputTab(tab.key)}
+                className={`relative inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors after:absolute after:-inset-y-[4px] after:inset-x-0 after:content-[''] ${
+                  isSelected
+                    ? "bg-brand-wash text-brand"
+                    : "text-stone hover:text-ink"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Mobil raf-başı tek dokunuş kamera kısayolu (OCR sekmesi dışındayken ikincil çip; primary=1 korunur) */}
+        {state.activeInputTab !== "ocr" && (
+          <div
+            data-testid="mobile-ocr-shortcut"
+            className="flex items-center justify-between gap-2 rounded-xl bg-linen/70 px-3 py-2 md:hidden"
+          >
+            <span className="text-xs font-medium text-stone">
+              Raf başında mısın?
+            </span>
+            <Button
+              variant="chip"
+              size="sm"
               disabled={state.ocrRunning}
-              data-testid="mobile-camera-cta"
-              onClick={() => state.cameraInputRef.current?.click()}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-surface shadow-brand-cta transition-colors hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60"
+              onClick={() => {
+                handleSelectInputTab("ocr");
+                state.cameraInputRef.current?.click();
+              }}
+              iconLeft={
+                <Camera className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              }
             >
-              {state.ocrRunning ? (
-                <Loader2
-                  className="h-4 w-4 animate-spin motion-reduce:animate-none"
-                  aria-hidden="true"
-                />
-              ) : (
-                <Camera className="h-4 w-4 shrink-0" aria-hidden="true" />
-              )}
-              <span>
-                {state.ocrRunning
-                  ? `Etiket Okunuyor... %${state.ocrProgress}`
-                  : "Etiketi Tara (Kamera)"}
-              </span>
-            </button>
+              {CTA.scan}
+            </Button>
           </div>
         )}
 
-        {/* 1. ARAMA (Ürün, marka veya INCI) — Enter ile anında analiz */}
-        <ProductSearch
-          productQuery={state.productQuery}
-          onProductQueryChange={state.setProductQuery}
-          searchError={state.searchError}
-          onClearSearchError={() => state.setSearchError(null)}
-          ocrRunning={state.ocrRunning}
-          liveSearchMatches={state.liveSearchMatches}
-          quickSearchProducts={state.quickSearchProducts}
-          hasResult={state.hasResult}
-          activeSource={state.activeSource}
-          searchInputRef={state.searchInputRef}
-          cameraInputRef={state.cameraInputRef}
-          galleryInputRef={state.galleryInputRef}
-          onSearchSubmit={state.handleSearchSubmit}
-          onLoadProduct={state.handleLoadProduct}
-          onOpenPastePanel={state.handleOpenPastePanel}
-        />
+        {/* Aktif Sekme Paneli (Escape -> odağı aktif sekme tetikleyicisine geri verir) */}
+        <div
+          id={activePanelId}
+          role="tabpanel"
+          aria-labelledby={activeTabId}
+          onKeyDown={(e) => handleTabPanelEscape(e, activeTabId)}
+        >
+          {state.activeInputTab === "search" && (
+            <ProductSearch
+              productQuery={state.productQuery}
+              onProductQueryChange={state.setProductQuery}
+              searchError={state.searchError}
+              onClearSearchError={() => state.setSearchError(null)}
+              ocrRunning={state.ocrRunning}
+              liveSearchMatches={state.liveSearchMatches}
+              quickSearchProducts={state.quickSearchProducts}
+              hasResult={state.hasResult}
+              activeSource={state.activeSource}
+              searchInputRef={state.searchInputRef}
+              cameraInputRef={state.cameraInputRef}
+              galleryInputRef={state.galleryInputRef}
+              onSearchSubmit={state.handleSearchSubmit}
+              onLoadProduct={state.handleLoadProduct}
+              onOpenPastePanel={state.handleOpenPastePanel}
+            />
+          )}
 
-        {/* 2. PROFILEBAR (Tek Satır, Hydration-Güvenli) */}
+          {state.activeInputTab === "ocr" && (
+            <OcrTabPanel
+              ocrRunning={state.ocrRunning}
+              ocrProgress={state.ocrProgress}
+              ocrStatusText={state.ocrStatusText}
+              ocrError={state.ocrError}
+              cameraInputRef={state.cameraInputRef}
+              galleryInputRef={state.galleryInputRef}
+              compact={compact}
+            />
+          )}
+
+          {state.activeInputTab === "paste" && (
+            <InciPastePanel
+              compact={compact}
+              pendingOcrFileName={state.pendingOcrFileName}
+              inciInput={state.inciInput}
+              onTextareaChange={state.handleTextareaChange}
+              inputError={state.inputError}
+              hasUnsavedEdit={state.hasUnsavedEdit}
+              hasResult={state.hasResult}
+              activeSource={state.activeSource}
+              ocrRunning={state.ocrRunning}
+              pasteSectionRef={state.pasteSectionRef}
+              textareaRef={state.textareaRef}
+              onAnalyzeSubmit={state.handleAnalyzeSubmit}
+              onClearText={state.handleClearText}
+              onSelectPastePreset={state.handleSelectPastePreset}
+            />
+          )}
+        </div>
+
+        {/* Cilt Profili & Parfümsüz Tercihi (Tek Satır, Hydration-Güvenli) */}
         <ProfileBar variant="inline" />
 
-        {/* 3. ETİKETİ TARA ŞERİDİ ("Fotoğraf Çek" + "Galeriden Seç") */}
-        <OcrTabPanel
-          ocrRunning={state.ocrRunning}
-          ocrProgress={state.ocrProgress}
-          ocrStatusText={state.ocrStatusText}
-          ocrError={state.ocrError}
-          cameraInputRef={state.cameraInputRef}
-          galleryInputRef={state.galleryInputRef}
-          compact={compact}
-        />
+        {/* Kara Liste Durum Çipi (Yönetim tekil olarak /rafim'de) */}
+        <div
+          data-testid="hero-blacklist-chip"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-linen/70 px-3.5 py-2 text-xs"
+        >
+          <div className="flex items-center gap-2 text-stone">
+            <ShieldAlert
+              aria-hidden="true"
+              className="h-3.5 w-3.5 shrink-0 text-terracotta-ink"
+            />
+            <span>
+              Kara liste:{" "}
+              <strong className="font-mono font-semibold tabular-nums text-ink">
+                {state.blacklistReady
+                  ? `${state.blacklist.length} madde`
+                  : "—"}
+              </strong>
+            </span>
+          </div>
 
-        {/* 4. INCI YAPIŞTIR (İkincil Açılır Alan + Fotoğraf Sonrası Metin Onayı) */}
-        <InciPastePanel
-          compact={compact}
-          pasteOpen={state.pasteOpen}
-          onTogglePasteOpen={state.handleTogglePasteOpen}
-          pendingOcrFileName={state.pendingOcrFileName}
-          inciInput={state.inciInput}
-          onTextareaChange={state.handleTextareaChange}
-          inputError={state.inputError}
-          hasUnsavedEdit={state.hasUnsavedEdit}
-          hasResult={state.hasResult}
-          activeSource={state.activeSource}
-          ocrRunning={state.ocrRunning}
-          pasteSectionRef={state.pasteSectionRef}
-          textareaRef={state.textareaRef}
-          onAnalyzeSubmit={state.handleAnalyzeSubmit}
-          onClearText={state.handleClearText}
-          onSelectPastePreset={state.handleSelectPastePreset}
-        />
+          <Link
+            href="/rafim"
+            aria-label="Kişisel kara listeyi Ürün Rafım sayfasında düzenle"
+            className="group inline-flex min-h-[44px] items-center gap-1 font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-deep hover:underline lg:min-h-0"
+          >
+            <span>{CTA.edit}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          </Link>
+        </div>
 
-        {/* 5. KİŞİSEL KARA LİSTE */}
-        <BlacklistManager
-          embedded
-          surface="white"
-          ingredientOptions={BLACKLIST_INGREDIENT_OPTIONS}
-        />
-
-        {/* GÜVEN SATIRI (Tarayıcıda canlı OCR ağ doğrulaması sonrası) */}
+        {/* Güven Satırı */}
         <p
           data-testid="hero-trust-line"
           className="flex items-center gap-2 border-t border-hairline pt-3 text-xs font-medium text-stone"

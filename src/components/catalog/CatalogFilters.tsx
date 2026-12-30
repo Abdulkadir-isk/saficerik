@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import Button from "@/components/ui/Button";
+import { CTA, ctaWithCount } from "@/lib/cta";
 import type {
   BrandFacet,
   CatalogFacetsResult,
   MainCategoryFacet,
   SubcategoryFacet,
 } from "@/lib/categories";
-import type { PackagingSymbol } from "@/lib/types";
+import type { Ingredient, PackagingSymbol } from "@/lib/types";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -25,6 +27,9 @@ interface CatalogFiltersProps {
   selectedSymbol: string;
   activeSymbol?: PackagingSymbol;
   onClearSymbol: () => void;
+  selectedIngredient?: string;
+  activeIngredient?: Ingredient;
+  onClearIngredient?: () => void;
   facets: CatalogFacetsResult;
   activeGroupFacet?: MainCategoryFacet;
   activeSubcategoryFacet?: SubcategoryFacet;
@@ -48,6 +53,9 @@ export default function CatalogFilters({
   selectedSymbol,
   activeSymbol,
   onClearSymbol,
+  selectedIngredient = "",
+  activeIngredient,
+  onClearIngredient,
   facets,
   activeGroupFacet,
   activeSubcategoryFacet,
@@ -154,40 +162,40 @@ export default function CatalogFilters({
               className="min-h-[44px] w-full rounded-xl border border-field bg-canvas py-2 pl-9 pr-9 text-sm text-ink placeholder:text-stone transition-colors focus:border-brand focus:bg-surface"
             />
             {searchQuery && (
-              <button
-                type="button"
+              <Button
+                size="icon"
+                variant="ghost"
                 onClick={() => {
                   onSearchChange("");
                   searchInputRef.current?.focus();
                 }}
                 aria-label="Aramayı temizle"
-                className="absolute right-1 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-stone transition-colors hover:bg-linen hover:text-ink"
+                className="absolute right-1 top-1/2 -translate-y-1/2"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </Button>
             )}
           </div>
 
           {/* Mobil & Tablet (<1024px): "Filtreler" düğmesi (seçili filtre sayısı rozetli) */}
-          <button
+          <Button
             ref={filterTriggerRef}
-            type="button"
+            variant={activeSheetFilterCount > 0 ? "primary" : "secondary"}
+            size="sm"
             aria-expanded={mobileFiltersOpen}
             aria-controls="catalog-mobile-filter-sheet"
             aria-haspopup="dialog"
             data-testid="catalog-mobile-filter-trigger"
             onClick={() => onMobileFiltersOpenChange(!mobileFiltersOpen)}
-            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors lg:hidden ${
-              activeSheetFilterCount > 0
-                ? "bg-brand text-surface hover:bg-brand-deep"
-                : "bg-linen text-ink hover:bg-brand-wash hover:text-brand"
-            }`}
+            iconLeft={
+              <SlidersHorizontal
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+            }
+            className="lg:hidden"
           >
-            <SlidersHorizontal
-              className="h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span>Filtreler</span>
+            <span>{CTA.filters}</span>
             {activeSheetFilterCount > 0 && (
               <span
                 data-testid="catalog-mobile-filter-count"
@@ -196,7 +204,7 @@ export default function CatalogFilters({
                 {activeSheetFilterCount}
               </span>
             )}
-          </button>
+          </Button>
         </div>
 
         {/* Masaüstü (≥1024px): Ana Kategori + Alt Kategori + Marka + Sıfırla (tek satır) */}
@@ -281,15 +289,17 @@ export default function CatalogFilters({
           </div>
 
           {/* 5) Sıfırla */}
-          <button
-            type="button"
+          <Button
+            variant="chip"
+            size="sm"
             disabled={!hasActiveFilters}
             onClick={onResetFilters}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-linen px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand disabled:cursor-not-allowed disabled:opacity-45"
+            iconLeft={
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            }
           >
-            <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Sıfırla</span>
-          </button>
+            {CTA.reset}
+          </Button>
         </div>
       </section>
 
@@ -370,6 +380,37 @@ export default function CatalogFilters({
               </span>
             </>
           )}
+
+          {selectedIngredient !== "" && (
+            <>
+              {(activeGroupFacet ||
+                activeBrandFacet ||
+                trimmedSearch !== "" ||
+                selectedSymbol !== "") && (
+                <span aria-hidden="true" className="px-0.5 text-stone">
+                  ·
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-wash px-2.5 py-0.5 font-medium text-brand">
+                <span>
+                  İçerik:{" "}
+                  {activeIngredient
+                    ? activeIngredient.trName
+                    : selectedIngredient}
+                </span>
+                {onClearIngredient && (
+                  <button
+                    type="button"
+                    onClick={onClearIngredient}
+                    aria-label="İçerik filtresini kaldır"
+                    className="inline-flex h-4 w-4 items-center justify-center rounded-full hover:bg-brand/15"
+                  >
+                    <X className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                )}
+              </span>
+            </>
+          )}
         </div>
       )}
 
@@ -402,14 +443,14 @@ export default function CatalogFilters({
                   Ana grup, alt kategori ve marka seçerek sonuçları daraltın.
                 </p>
               </div>
-              <button
-                type="button"
+              <Button
+                size="icon"
+                variant="secondary"
                 onClick={closeMobileFilters}
                 aria-label="Filtre panelini kapat"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linen text-ink transition-colors hover:bg-brand-wash hover:text-brand"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             <div className="mt-4 space-y-4">
@@ -501,23 +542,25 @@ export default function CatalogFilters({
             </div>
 
             <div className="mt-6 flex items-center gap-2.5">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="lg"
                 disabled={!hasActiveFilters}
                 onClick={onResetFilters}
-                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-linen px-4 text-xs font-semibold text-ink transition-colors hover:bg-brand-wash hover:text-brand disabled:cursor-not-allowed disabled:opacity-45"
+                iconLeft={<RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />}
+                className="px-4"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Sıfırla</span>
-              </button>
+                {CTA.reset}
+              </Button>
 
-              <button
-                type="button"
+              <Button
+                variant="primary"
+                size="lg"
                 onClick={closeMobileFilters}
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-surface transition-colors hover:bg-brand-deep"
+                className="flex-1"
               >
-                Sonuçları Gör ({facets.filteredProducts.length})
-              </button>
+                {ctaWithCount(CTA.showAll, facets.filteredProducts.length)}
+              </Button>
             </div>
           </div>
         </div>

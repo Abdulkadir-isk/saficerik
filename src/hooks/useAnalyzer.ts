@@ -24,7 +24,7 @@ import {
 } from "@/lib/parser";
 import type { BlacklistIngredientOption } from "@/lib/projections";
 import { scoreIngredients } from "@/lib/scorer";
-import type { Ingredient, Product } from "@/lib/types";
+import type { Ingredient, PackagingSymbolId, Product } from "@/lib/types";
 
 export const ALL_INGREDIENTS = getAllIngredients();
 export const BLACKLIST_INGREDIENT_OPTIONS: BlacklistIngredientOption[] =
@@ -119,12 +119,24 @@ const POPULAR_PRODUCT_SLUGS = [
   "garnier-c-vitamini-parlaklik-verici-serum",
 ];
 
+export type HeroInputTab = "search" | "ocr" | "paste";
+
+function resolveTabParam(tabParam: string | null): HeroInputTab {
+  const normalized = tabParam?.trim().toLowerCase();
+  if (normalized === "ocr") return "ocr";
+  if (normalized === "paste") return "paste";
+  return "search";
+}
+
 export interface ActiveSourceMeta {
   title: string;
   exampleId?: string;
   productSlug?: string;
+  brandName?: string;
+  brandSlug?: string;
   categorySlug?: string;
   categoryLabel?: string;
+  symbols?: PackagingSymbolId[];
   sourceUrl?: string;
   sourceLabel?: string;
   verifiedAt?: string;
@@ -147,8 +159,11 @@ function resolveProductParamState(productParam: string | null) {
         title: `${found.brand} — ${found.name}`,
         exampleId: `product-${found.slug}`,
         productSlug: found.slug,
+        brandName: found.brand,
+        brandSlug: found.brandSlug,
         categorySlug: found.categorySlug,
         categoryLabel: found.category,
+        symbols: found.symbols,
         sourceUrl: found.sourceUrl,
         sourceLabel: found.sourceLabel,
         verifiedAt: found.verifiedAt,
@@ -168,9 +183,10 @@ export function useAnalyzer() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const productParam = searchParams.get("product");
+  const tabParam = searchParams.get("tab");
 
   const { profile, fragranceFree } = useUserPreferences();
-  const { blacklist } = useBlacklist();
+  const { blacklist, ready: blacklistReady } = useBlacklist();
 
   // Türkçe karakter (İ/I/ı/i) duyarlı canlı ürün arama indeksi
   const searchableProducts = useMemo(() => {
@@ -228,7 +244,10 @@ export function useAnalyzer() {
     [productParam]
   );
 
-  const [pasteOpen, setPasteOpen] = useState<boolean>(false);
+  const initialTab = resolveTabParam(tabParam);
+  const [activeInputTab, setActiveInputTab] =
+    useState<HeroInputTab>(initialTab);
+  const [pasteOpen, setPasteOpen] = useState<boolean>(initialTab === "paste");
   const [productQuery, setProductQuery] = useState<string>("");
   const [inciInput, setInciInput] = useState<string>(initialProductState.inci);
   const [analyzedInci, setAnalyzedInci] = useState<string>(
@@ -249,11 +268,46 @@ export function useAnalyzer() {
   const [mobileEditorOpen, setMobileEditorOpen] = useState<boolean>(false);
 
   const lastSyncedProductParamRef = useRef<string | null>(productParam);
+  const lastSyncedTabParamRef = useRef<string | null>(tabParam);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const pasteSectionRef = useRef<HTMLDivElement | null>(null);
   const reportAnchorRef = useRef<HTMLDivElement | null>(null);
   const pageTopRef = useRef<HTMLDivElement | null>(null);
+
+  const syncTabToUrl = useCallback(
+    (nextTab: HeroInputTab) => {
+      if (typeof window === "undefined") return;
+      const params = new URLSearchParams(window.location.search);
+      const nextTabParamValue = nextTab === "search" ? null : nextTab;
+      if (nextTabParamValue) {
+        params.set("tab", nextTabParamValue);
+      } else {
+        params.delete("tab");
+      }
+
+      const nextQuery = params.toString();
+      const nextUrl = nextQuery ? `/?${nextQuery}` : "/";
+      const currentUrl = `${window.location.pathname}${window.location.search}`;
+      lastSyncedTabParamRef.current = nextTabParamValue;
+
+      if (nextUrl !== currentUrl) {
+        router.replace(nextUrl, { scroll: false });
+      }
+    },
+    [router]
+  );
+
+  const handleSelectInputTab = useCallback(
+    (nextTab: HeroInputTab) => {
+      setActiveInputTab(nextTab);
+      if (nextTab === "paste") {
+        setPasteOpen(true);
+      }
+      syncTabToUrl(nextTab);
+    },
+    [syncTabToUrl]
+  );
 
   const {
     ocrRunning,
@@ -266,6 +320,7 @@ export function useAnalyzer() {
     handlePhotoSelect,
   } = useOcr({
     onBeforeStart: () => {
+      handleSelectInputTab("ocr");
       setInputError(null);
       setSearchError(null);
     },
@@ -273,7 +328,7 @@ export function useAnalyzer() {
       // Fotoğraf sonrası metin onayı akışı: okunan INCI metnini düzenlenebilir alana yerleştir
       setInciInput(cleanedText);
       setPendingOcrFileName(fileName);
-      setPasteOpen(true);
+      handleSelectInputTab("paste");
       setInputError(null);
       setSearchError(null);
       setNotFoundSlug(null);
@@ -313,6 +368,18 @@ export function useAnalyzer() {
     },
     []
   );
+
+  // URL ?tab=search|ocr|paste değiştiğinde giriş sekmesini senkronize et
+  useEffect(() => {
+    if (tabParam === lastSyncedTabParamRef.current) return;
+    lastSyncedTabParamRef.current = tabParam;
+
+    const resolvedTab = resolveTabParam(tabParam);
+    setActiveInputTab(resolvedTab);
+    if (resolvedTab === "paste") {
+      setPasteOpen(true);
+    }
+  }, [tabParam]);
 
   // URL ?product=<slug> değiştiğinde katalog ürününü yükle
   useEffect(() => {
@@ -382,8 +449,11 @@ export function useAnalyzer() {
         title: `${product.brand} — ${product.name}`,
         exampleId: `product-${product.slug}`,
         productSlug: product.slug,
+        brandName: product.brand,
+        brandSlug: product.brandSlug,
         categorySlug: product.categorySlug,
         categoryLabel: product.category,
+        symbols: product.symbols,
         sourceUrl: product.sourceUrl,
         sourceLabel: product.sourceLabel,
         verifiedAt: product.verifiedAt,
@@ -499,10 +569,12 @@ export function useAnalyzer() {
     setPendingOcrFileName(null);
     clearOcrError();
     setMobileEditorOpen(false);
+    setActiveInputTab("search");
     setPasteOpen(false);
 
-    if (productParam) {
+    if (productParam || tabParam) {
       lastSyncedProductParamRef.current = null;
+      lastSyncedTabParamRef.current = null;
       router.replace("/", { scroll: false });
     }
 
@@ -518,7 +590,7 @@ export function useAnalyzer() {
     setMobileEditorOpen((prev) => {
       const next = !prev;
       if (next) {
-        setPasteOpen(true);
+        handleSelectInputTab("paste");
         requestAnimationFrame(() => {
           textareaRef.current?.focus();
         });
@@ -528,14 +600,14 @@ export function useAnalyzer() {
   };
 
   const handleFocusDesktopEditor = () => {
-    setPasteOpen(true);
+    handleSelectInputTab("paste");
     requestAnimationFrame(() => {
       textareaRef.current?.focus();
     });
   };
 
   const handleOpenPastePanel = () => {
-    setPasteOpen(true);
+    handleSelectInputTab("paste");
     setSearchError(null);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -602,9 +674,12 @@ export function useAnalyzer() {
   return {
     profile,
     blacklist,
+    blacklistReady,
     quickSearchProducts,
     popularIngredients,
     popularProducts,
+    activeInputTab,
+    setActiveInputTab: handleSelectInputTab,
     pasteOpen,
     productQuery,
     setProductQuery,

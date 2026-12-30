@@ -36,6 +36,7 @@ describe("THEME_COLORS WCAG contrast verification", () => {
     ["ink / canvas", THEME_COLORS.ink, THEME_COLORS.canvas],
     ["stone / canvas", THEME_COLORS.stone, THEME_COLORS.canvas],
     ["stone / linen", THEME_COLORS.stone, THEME_COLORS.linen],
+    ["stone / surface (chip)", THEME_COLORS.stone, THEME_COLORS.surface],
     ["brand / surface", THEME_COLORS.brand.DEFAULT, THEME_COLORS.surface],
     ["brand / canvas", THEME_COLORS.brand.DEFAULT, THEME_COLORS.canvas],
     [
