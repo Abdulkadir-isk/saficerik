@@ -269,7 +269,7 @@ describe("scorer cap calibration (F)", () => {
 
 describe("scorer regulatory calibration", () => {
   it("prevents any high-risk-free catalog product from dropping below 30 due to fragrance allergen stacking", () => {
-    expect(products).toHaveLength(100);
+    expect(products).toHaveLength(125);
 
     for (const product of products) {
       const parsed = parseInci(product.inci, ingredients);
