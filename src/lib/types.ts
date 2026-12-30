@@ -244,3 +244,11 @@ export const ROUTINE_ACTIVES = [
 ] as const;
 
 export type RoutineActiveName = (typeof ROUTINE_ACTIVES)[number];
+
+export interface RoutineProductOption {
+  slug: string;
+  brand: string;
+  name: string;
+  category: string;
+  actives: RoutineActiveName[];
+}
