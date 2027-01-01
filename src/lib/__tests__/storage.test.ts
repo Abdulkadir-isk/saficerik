@@ -10,6 +10,7 @@ import {
   parseShelfEntries,
   saveStoredBlacklist,
   saveStoredPreferences,
+  saveStoredShelf,
   setStorageAdapter,
   subscribePreferences,
   subscribeShelf,
@@ -262,6 +263,86 @@ describe("storage blacklist presets and legacy migration (A & D)", () => {
     expect(getStoredBlacklist()).toHaveLength(1);
 
     unsub();
+    setStorageAdapter(null);
+  });
+
+  it("preserves optional shelf size cleanly, supports legacy records without size, and strips empty values", () => {
+    const map = new Map<string, string>();
+    const memoryAdapter: StorageAdapter = {
+      getItem: (key) => map.get(key) ?? null,
+      setItem: (key, value) => {
+        map.set(key, value);
+      },
+      removeItem: (key) => {
+        map.delete(key);
+      },
+    };
+
+    setStorageAdapter(memoryAdapter);
+
+    // Eski (size alanı olmayan) kayıt + geçerli size + boşluk/boş size birlikte yazılır
+    saveStoredShelf([
+      {
+        id: "with-size",
+        name: "Misellar Su",
+        brand: "Garnier",
+        category: "Makyaj Temizleme & Misellar",
+        size: "  400 ml  ",
+        openedAt: "2026-04-01",
+        paoMonths: 6,
+        createdAt: 1700000000001,
+      },
+      {
+        id: "legacy-no-size",
+        name: "Klasik Krem",
+        category: "Nemlendirici",
+        openedAt: "2026-04-02",
+        paoMonths: 12,
+        createdAt: 1700000000002,
+      },
+      {
+        id: "blank-size",
+        name: "Boş Boyutlu Serum",
+        category: "Serum",
+        size: "   ",
+        openedAt: "2026-04-03",
+        paoMonths: 6,
+        createdAt: 1700000000003,
+      },
+    ]);
+
+    const persistedRaw = JSON.parse(map.get(SHELF_STORAGE_KEY) ?? "[]") as Array<
+      Record<string, unknown>
+    >;
+    expect(persistedRaw[0]?.size).toBe("400 ml");
+    expect("size" in (persistedRaw[1] ?? {})).toBe(false);
+    expect("size" in (persistedRaw[2] ?? {})).toBe(false);
+
+    const loaded = getStoredShelf();
+    expect(loaded).toHaveLength(3);
+    expect(loaded[0]?.size).toBe("400 ml");
+    expect(loaded[1]?.size).toBeUndefined();
+    expect(loaded[2]?.size).toBeUndefined();
+
+    // Ham depolama verisinde boş string size varsa okurken de temizlenir
+    expect(
+      validateShelfEntry({
+        id: "raw-empty-size",
+        name: "Test",
+        category: "Serum",
+        size: "   ",
+        openedAt: "2026-04-05",
+        paoMonths: 12,
+      })
+    ).toEqual({
+      id: "raw-empty-size",
+      name: "Test",
+      category: "Serum",
+      openedAt: "2026-04-05",
+      paoMonths: 12,
+      createdAt: Date.parse("2026-04-05"),
+    });
+
     setStorageAdapter(null);
   });
 });

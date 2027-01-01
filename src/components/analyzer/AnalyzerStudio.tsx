@@ -237,6 +237,7 @@ export default function AnalyzerStudio({
               }
               result={analysisResult}
               sourceTitle={activeSource?.title ?? null}
+              sizes={activeSource?.sizes}
               sourceUrl={activeSource?.sourceUrl}
               sourceLabel={activeSource?.sourceLabel}
               verifiedAt={activeSource?.verifiedAt}

@@ -2363,5 +2363,926 @@
     "sourceUrl": "https://thepurestsolutions.com/products/the-purest-solutions-refine-glow-toner",
     "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
     "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-129",
+    "slug": "neutrogena-hydro-boost-water-gel-temizleyici",
+    "brand": "Neutrogena",
+    "brandSlug": "neutrogena",
+    "category": "Yüz Temizleme",
+    "categorySlug": "yuz-temizleme",
+    "name": "Hydro Boost Water Gel Yüz Temizleme Jeli",
+    "badge": "Hidrolize Hyaluronik Asit & Gliserin • Jel Köpük • Parfümlü",
+    "inci": "Aqua, Glycerin, Cocamidopropyl Hydroxysultaine, Sodium Cocoyl Isethionate, Sodium Methyl Cocoyl Taurate, Sodium Hydrolyzed Potato Starch Dodecenylsuccinate, Hydrolyzed Hyaluronic Acid, Ethylhexylglycerin, Linoleamidopropyl PG-Dimonium Chloride Phosphate, Polyquaternium-10, Polysorbate 20, Sodium Isethionate, Sodium Lauryl Sulfate, Sodium C14-16 Olefin Sulfonate, Potassium Acrylates Copolymer, Sodium Chloride, Propylene Glycol, Disodium EDTA, Citric Acid, Sodium Hydroxide, Hydroxyacetophenone, Tocopheryl Acetate, Phenoxyethanol, Parfum",
+    "sourceUrl": "https://www.neutrogena.co.uk/skincare/cleansers-washes/hydro-boost-water-gel-cleanser",
+    "sourceLabel": "Neutrogena Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-130",
+    "slug": "haruharu-wonder-black-rice-moisture-5-5-cleansing-gel",
+    "brand": "Haruharu Wonder",
+    "brandSlug": "haruharu-wonder",
+    "category": "Yüz Temizleme",
+    "categorySlug": "yuz-temizleme",
+    "name": "Black Rice Moisture 5.5 Soft Cleansing Gel",
+    "badge": "Parfümsüz • pH 5.5 Fermente Siyah Pirinç • Vegan",
+    "inci": "Water, Glycerin, Coco-Betaine, Propanediol, Pentylene Glycol, Sodium Chloride, 1,2-Hexanediol, Xanthan Gum, Hydroxyethylcellulose, Potassium Cocoyl Glycinate, Potassium Cocoate, Oryza Sativa (Rice) Extract, Phyllostachys Pubescens Shoot Bark Extract, Panax Ginseng Root Extract, Aspergillus Ferment Extract Filtrate, Beta-Glucan, Butylene Glycol, Trehalose, Citric Acid, Cyclodextrin, Zanthoxylum Piperitum Fruit Extract, Pulsatilla Koreana Extract, Usnea Barbata (Lichen) Extract, Ethylhexylglycerin",
+    "symbols": [
+      "cruelty-free",
+      "vegan"
+    ],
+    "sizes": [
+      "20 ml",
+      "100 ml"
+    ],
+    "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-moisture-5-5-soft-cleansing-gel-100ml",
+    "sourceLabel": "Haruharu Wonder Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-131",
+    "slug": "garnier-micellar-kusursuz-makyaj-temizleme-suyu-pembe",
+    "brand": "Garnier",
+    "brandSlug": "garnier",
+    "category": "Makyaj Temizleme & Misellar",
+    "categorySlug": "makyaj-temizleme",
+    "name": "Micellar Kusursuz Makyaj Temizleme Suyu (Pembe Kapak)",
+    "badge": "Parfümsüz • Hassas Ciltler • Panthenol & Gliserin • 9 Bileşen",
+    "inci": "Aqua / Water, Hexylene Glycol, Glycerin, Poloxamer 184, Disodium Cocoamphodiacetate, Disodium EDTA, Citric Acid, Panthenol, Myrtrimonium Bromide",
+    "sizes": [
+      "100 ml",
+      "200 ml",
+      "400 ml",
+      "700 ml"
+    ],
+    "sourceUrl": "https://www.garnier.co.uk/our-brands/skin-care/micellar/micellar-cleansing-water-sensitive-skin",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-132",
+    "slug": "banila-co-clean-it-zero-cleansing-balm-original",
+    "brand": "Banila Co",
+    "brandSlug": "banila-co",
+    "category": "Makyaj Temizleme & Misellar",
+    "categorySlug": "makyaj-temizleme",
+    "name": "Clean It Zero Cleansing Balm Original",
+    "badge": "Şerbet-Yağ Dokulu Balm • Aserola & Termal Su • Parfümlü",
+    "inci": "Ethylhexyl Palmitate, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Synthetic Wax, Onsen-Sui, Phenoxyethanol, Butylene Glycol, Lithospermum Erythrorhizon Root Extract, Tocopheryl Acetate, Fragrance, Ethylhexylglycerin, Water, 1,2-Hexanediol, Bambusa Vulgaris Leaf/Stem Extract, Aspalathus Linearis Extract, Angelica Archangelica Root Extract, Malpighia Glabra (Acerola) Fruit Extract, Polydiethyleneglycol Adipate/IPDI Copolymer, Acrylates/Ammonium Methacrylate Copolymer, Acrylates/Methoxy PEG-15 Methacrylate Copolymer",
+    "sizes": [
+      "25 ml",
+      "100 ml",
+      "180 ml"
+    ],
+    "sourceUrl": "https://banilausa.com/products/clean-it-zero-cleansing-balm-original",
+    "sourceLabel": "Banila Co Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-133",
+    "slug": "haruharu-wonder-black-rice-hyaluronic-toner-parfumsuz",
+    "brand": "Haruharu Wonder",
+    "brandSlug": "haruharu-wonder",
+    "category": "Tonik & Yüz Spreyi",
+    "categorySlug": "tonik",
+    "name": "Black Rice Hyaluronic Toner (Parfümsüz & Alkolsüz)",
+    "badge": "Parfümsüz & Alkolsüz • Fermente Siyah Pirinç & Hyaluronik Asit • Vegan",
+    "inci": "Water, Betaine, Glycerin, Propanediol, Scutellaria Baicalensis Root Extract, Oryza Sativa (Rice) Extract, Phyllostachys Pubescens Shoot Bark Extract, Xanthan Gum, Cellulose Gum, 1,2-Hexanediol, Butylene Glycol, Pulsatilla Koreana Extract, Zanthoxylum Piperitum Fruit Extract, Usnea Barbata (Lichen) Extract, Aspergillus Ferment, Sodium Gluconate, Hyaluronic Acid, Beta-Glucan, Tamarindus Indica Seed Gum, Panax Ginseng Root Extract, Glucose, Cyclodextrin",
+    "symbols": [
+      "cruelty-free",
+      "vegan"
+    ],
+    "sizes": [
+      "30 ml",
+      "150 ml",
+      "300 ml"
+    ],
+    "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-hyaluronic-toner-for-sensitive-skin",
+    "sourceLabel": "Haruharu Wonder Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-134",
+    "slug": "the-purest-solutions-glikolik-asit-5-mavi-tonik",
+    "brand": "The Purest Solutions",
+    "brandSlug": "the-purest-solutions",
+    "category": "Tonik & Yüz Spreyi",
+    "categorySlug": "tonik",
+    "name": "Gözenek Sıkılaştırıcı ve Arındırıcı Glikolik Asit %5 Mavi Tonik",
+    "badge": "%5 Glikolik Asit + AHA/BHA + Bakır Glukonat • Parfüm İçerir",
+    "inci": "Aqua, Glycolic Acid, Phenethyl Alcohol, Propylene Glycol, Panthenol, PPG-1-PEG-9 Lauryl Glycol Ether, Coceth-7, Inulin, 1,2-Hexanediol, Parfum, Triethanolamine, PEG-40 Hydrogenated Castor Oil, Fructose, Tetrasodium EDTA, Copper Gluconate, Citric Acid, Sodium Hyaluronate, Lactic Acid, Ascorbic Acid, Malic Acid, Gluconic Acid, Phenoxyethanol, Salicylic Acid, Tartaric Acid, Ethylhexylglycerin",
+    "symbols": [
+      "cruelty-free",
+      "vegan"
+    ],
+    "sizes": [
+      "50 ml",
+      "200 ml"
+    ],
+    "sourceUrl": "https://thepurestsolutions.com/products/glikolik-asit-mavi-tonik-gozenek-sikilasitirici-200ml",
+    "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-135",
+    "slug": "loreal-paris-revitalift-clinical-12-saf-c-vitamini-serumu",
+    "brand": "L'Oréal Paris",
+    "brandSlug": "loreal-paris",
+    "category": "Serum",
+    "categorySlug": "serum",
+    "name": "Revitalift Clinical %12 Saf C Vitamini Aydınlatıcı Serum",
+    "badge": "%12 Saf Askorbik Asit, E Vitamini & Salisilik Asit • Alkol ve Parfüm İçerir",
+    "inci": "Aqua / Water, Ascorbic Acid, Dimethicone, Glycerin, Alcohol Denat., Potassium Hydroxide, Polysilicone-11, Pentaerythrityl Tetraethylhexanoate, Acetyl Dipeptide-1 Cetyl Ester, Adenosine, Sodium Hyaluronate, Tocopherol, Silica, Ammonium Polyacryloyldimethyl Taurate, Butylene Glycol, Caprylyl Glycol, C13-14 Isoparaffin, Hydroxyethylcellulose, Laureth-7, PEG-20 Methyl Glucose Sesquistearate, Poloxamer 338, Polyacrylamide, Sorbitan Laurate, Xanthan Gum, Bis-PEG/PPG-16/16 PEG/PPG-16/16 Dimethicone, Caprylic/Capric Triglyceride, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Salicylic Acid, Parfum / Fragrance",
+    "sizes": [
+      "30 ml"
+    ],
+    "sourceUrl": "https://www.loreal-paris.de/revitalift/clinical-vitamin-c/serum",
+    "sourceLabel": "L'Oréal Paris Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-136",
+    "slug": "beauty-of-joseon-glow-serum-propolis-niacinamide",
+    "brand": "Beauty of Joseon",
+    "brandSlug": "beauty-of-joseon",
+    "category": "Serum",
+    "categorySlug": "serum",
+    "name": "Glow Serum: Propolis + Niacinamide Işıltı Serumu",
+    "badge": "Parfümsüz • %60 Propolis Özü, %2 Niacinamide & BHA",
+    "inci": "Water, Dipropylene Glycol, Glycerin, Butylene Glycol, Propolis Extract, Niacinamide, 1,2-Hexanediol, Betaine Salicylate, Sodium Polyacryloyldimethyl Taurate, Tromethamine, Polyglyceryl-10 Laurate, Xanthan Gum, Carbomer, Ethylhexylglycerin, Melia Azadirachta Flower Extract, Ocimum Sanctum Leaf Extract, Melia Azadirachta Leaf Extract, Sodium Hyaluronate, Curcuma Longa (Turmeric) Root Extract, Dextrin, Theobroma Cacao (Cocoa) Extract, Corallina Officinalis Extract, Melaleuca Alternifolia (Tea Tree) Extract, Centella Asiatica Extract, Methylpropanediol, Lotus Corniculatus Seed Extract, Pentylene Glycol, Octanediol, Calophyllum Inophyllum Seed Oil",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "30 ml",
+      "60 ml"
+    ],
+    "sourceUrl": "https://beautyofjoseon.com/products/glow-serum-propolis-niacinamide",
+    "sourceLabel": "Beauty of Joseon Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-137",
+    "slug": "axis-y-dark-spot-correcting-glow-serum",
+    "brand": "AXIS-Y",
+    "brandSlug": "axis-y",
+    "category": "Serum",
+    "categorySlug": "serum",
+    "name": "Dark Spot Correcting Glow Leke Karşıtı Serum",
+    "badge": "%5 Niacinamide, Skualan, Pirinç Kepeği & Glutatyon • Biberiye Yağı İçerir",
+    "inci": "Water, Glycerin, Niacinamide, Propanediol, Butylene Glycol, Erythritol, Squalane, Chlorphenesin, 1,2-Hexanediol, Carbomer, Arginine, Polyglyceryl-10 Laurate, Ethylhexylglycerin, Hydrogenated Olive Oil Unsaponifiables, Sodium Hyaluronate, Allantoin, Hydroxyethylcellulose, Oryza Sativa (Rice) Bran Extract, Calendula Officinalis Extract, Carica Papaya (Papaya) Fruit Extract, Hippophae Rhamnoides Fruit Extract, Malpighia Glabra (Acerola) Fruit Extract, Rosmarinus Officinalis (Rosemary) Leaf Oil, Hydroxypropyl Cyclodextrin, Glutathione, Disodium Phosphate, Polysorbate 60, Disodium EDTA, Sodium Phosphate",
+    "sizes": [
+      "20 ml",
+      "50 ml"
+    ],
+    "sourceUrl": "https://www.axis-y.com/products/dark-spot-correcting-glow-serum",
+    "sourceLabel": "AXIS-Y Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-138",
+    "slug": "beauty-of-joseon-glow-replenishing-rice-milk",
+    "brand": "Beauty of Joseon",
+    "brandSlug": "beauty-of-joseon",
+    "category": "Esans & Ampul",
+    "categorySlug": "esans-ampul",
+    "name": "Glow Replenishing Rice Milk Çift Fazlı Pirinç Sütü Esansı",
+    "badge": "Parfümsüz • Pirinç Özü, Pirinç Amino Asitleri, Kaolin & Seramid NP",
+    "inci": "Water, Methylpropanediol, Propanediol, 1,2-Hexanediol, Glycerin, Glycereth-26, Polymethyl Methacrylate, Panthenol, Hydroxyethyl Urea, Aluminum Chlorohydrate, Butylene Glycol, Kaolin, Sodium Citrate, Microcrystalline Cellulose, Oryza Sativa (Rice) Extract, Ethylhexylglycerin, Dipotassium Glycyrrhizate, Citric Acid, Hydrogenated Lecithin, Coptis Japonica Root Extract, Ulmus Davidiana Root Extract, Amaranthus Caudatus Seed Extract, Ficus Carica (Fig) Fruit Extract, Centella Asiatica Extract, Dextrin, Theobroma Cacao (Cocoa) Seed Extract, Ceramide NP, Tocopherol, Sodium Hyaluronate, Rice Amino Acids",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "150 ml"
+    ],
+    "sourceUrl": "https://beautyofjoseon.com/products/glow-replenishing-rice-milk",
+    "sourceLabel": "Beauty of Joseon Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-139",
+    "slug": "skin1004-madagascar-centella-tone-brightening-capsule-ampoule",
+    "brand": "SKIN1004",
+    "brandSlug": "skin1004",
+    "category": "Esans & Ampul",
+    "categorySlug": "esans-ampul",
+    "name": "Madagascar Centella Tone Brightening Kapsül Ampul",
+    "badge": "Parfümsüz • %4 Niacinamide, %2 Traneksamik Asit, Madecassoside & C Vitamini",
+    "inci": "Water, Butylene Glycol, Niacinamide, Glycerin, Tranexamic Acid, 1,2-Hexanediol, Betaine, Centella Asiatica Extract, Zea Mays (Corn) Starch, Xanthan Gum, Microcrystalline Cellulose, Mannitol, Panthenol, Pentylene Glycol, Ethylhexylglycerin, Hydroxyethylcellulose, Madecassoside, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Hydrogenated Lecithin, Xylitylglucoside, Anhydroxylitol, Xylitol, Glucose, 3-O-Ethyl Ascorbic Acid, Lactobacillus Ferment",
+    "sizes": [
+      "30 ml",
+      "50 ml",
+      "100 ml"
+    ],
+    "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-tone-brightening-capsule-ampoule",
+    "sourceLabel": "SKIN1004 Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-140",
+    "slug": "nivea-derma-skin-clear-sivilce-karsiti-peeling",
+    "brand": "Nivea",
+    "brandSlug": "nivea",
+    "category": "Peeling & Maske",
+    "categorySlug": "peeling-maske",
+    "name": "Derma Skin Clear Sivilce Karşıtı Peeling",
+    "badge": "Salisilik Asit, Niacinamide & Laktik Asit • SLES ve Parfüm İçerir",
+    "inci": "Aqua, Coco-Glucoside, Glycerin, Microcrystalline Cellulose, Xanthan Gum, Sodium Laureth Sulfate, Salicylic Acid, Maris Sal, Niacinamide, Lactic Acid, Citric Acid, Cellulose, Mannitol, Sodium Benzoate, Parfum, CI 77289",
+    "sizes": [
+      "150 ml"
+    ],
+    "sourceUrl": "https://www.nivea.co.uk/products/derma-skin-clear-anti-blemish-scrub-40059009727290045.html",
+    "sourceLabel": "Nivea Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-141",
+    "slug": "garnier-nem-bombasi-nar-ozlu-kagit-yuz-maskesi",
+    "brand": "Garnier",
+    "brandSlug": "garnier",
+    "category": "Peeling & Maske",
+    "categorySlug": "peeling-maske",
+    "name": "Nem Bombası Nar Özlü Kağıt Yüz Maskesi",
+    "badge": "Nar Özü & Hyaluronik Asit • Yoğun Nem Maskesi • Alkol ve Parfüm İçerir",
+    "inci": "Aqua / Water, Propylene Glycol, Glycerin, Alcohol, Dipotassium Glycyrrhizate, Glyceryl Acrylate/Acrylic Acid Copolymer, Hamamelis Virginiana Leaf Water / Witch Hazel Leaf Water, Hydrogenated Starch Hydrolysate, Hydroxyacetophenone, Hydroxyethylcellulose, Limonene, Mannose, p-Anisic Acid, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Potassium Hydroxide, Potassium Sorbate, Punica Granatum Fruit Extract, PVM/MA Copolymer, Sodium Benzoate, Sodium Hyaluronate, Sorbic Acid, Xanthan Gum, Parfum / Fragrance",
+    "sizes": [
+      "28 g"
+    ],
+    "sourceUrl": "https://www.garnier.de/gesichtspflege/gesichtspflege-marken/tuchmasken/tuchmaske-granatapfel",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-142",
+    "slug": "neutrogena-hydro-boost-water-gel-nemlendirici",
+    "brand": "Neutrogena",
+    "brandSlug": "neutrogena",
+    "category": "Nemlendirici",
+    "categorySlug": "nemlendirici",
+    "name": "Hydro Boost Water Gel Su Bazlı Nemlendirici",
+    "badge": "Hyaluronik Asit, Amino Asitler & Elektrolitler • Jel Doku • Parfümlü",
+    "inci": "Aqua, Glycerin, Dimethicone, Cetearyl Olivate, Sorbitan Olivate, Alanine, Glycine, Threonine, Lysine Hydrochloride, Serine, Arginine, Proline, Allantoin, Maltose, Ethylhexylglycerin, Caprylyl Glycol, Dimethiconol, Pentylene Glycol, Sodium Hyaluronate, Fructose, Betaine, PCA, Sodium PCA, Urea, Glucose, Trehalose, Sodium Lactate, Glutamic Acid, Synthetic Beeswax, Dimethicone Crosspolymer, Polyacrylate Crosspolymer-6, Sodium Chloride, t-Butyl Alcohol, Citric Acid, Sodium Hydroxide, Tocopherol, Parfum, CI 42090",
+    "sourceUrl": "https://www.neutrogena.co.uk/skincare/moisturisers/hydro-boost-water-gel",
+    "sourceLabel": "Neutrogena Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-143",
+    "slug": "skin1004-madagascar-centella-soothing-cream",
+    "brand": "SKIN1004",
+    "brandSlug": "skin1004",
+    "category": "Nemlendirici",
+    "categorySlug": "nemlendirici",
+    "name": "Madagascar Centella Soothing Jel Krem",
+    "badge": "Parfümsüz • %72 Centella, 4 Tip Seramid, Kolesterol & Traneksamik Asit",
+    "inci": "Water, Glycerin, Propanediol, Dipropylene Glycol, Cyclopentasiloxane, Centella Asiatica Extract, 1,2-Hexanediol, Cyclohexasiloxane, Trehalose, Caprylyl Methicone, C12-14 Pareth-12, Carbomer, Tromethamine, C30-45 Alkyl Cetearyl Dimethicone Crosspolymer, Ammonium Acryloyldimethyltaurate/VP Copolymer, Butylene Glycol, Xanthan Gum, Zingiber Officinale (Ginger) Root Extract, Mentha Piperita (Peppermint) Leaf Extract, Ethylhexylglycerin, Dipotassium Glycyrrhizate, Tranexamic Acid, Dextrin, Theobroma Cacao (Cocoa) Seed Extract, Leuconostoc/Radish Root Ferment Filtrate, Biosaccharide Gum-1, Disodium EDTA, Sodium Hyaluronate, Beta-Glucan, Hydrogenated Lecithin, Coptis Chinensis Root Extract, Cetearyl Alcohol, Stearic Acid, Ceramide NP, Ceramide NG, Cholesterol, Phytosphingosine, Ceramide AS, Ceramide AP, Ceramide EOP",
+    "sizes": [
+      "30 ml",
+      "75 ml"
+    ],
+    "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-soothing-cream",
+    "sourceLabel": "SKIN1004 Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-144",
+    "slug": "beauty-of-joseon-relief-sun-rice-probiotics-spf50",
+    "brand": "Beauty of Joseon",
+    "brandSlug": "beauty-of-joseon",
+    "category": "Güneş Kremi",
+    "categorySlug": "gunes-kremi",
+    "name": "Relief Sun: Rice + Probiotics SPF 50+ PA++++ Güneş Kremi",
+    "badge": "Parfümsüz & Alkolsüz • %30 Pirinç Özü, Niacinamide & Yeni Nesil UV Filtreleri",
+    "inci": "Aqua, Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Niacinamide, Coco-Caprylate/Caprate, Caprylyl Methicone, Diethylhexyl Butamido Triazone, Glycerin, 1,2-Hexanediol, Butylene Glycol, Pentylene Glycol, Behenyl Alcohol, Poly C10-30 Alkyl Acrylate, Polyglyceryl-3 Methylglucose Distearate, Decyl Glucoside, Oryza Sativa (Rice) Extract, Tromethamine, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Stearoyl Glutamate, Polyacrylate Crosspolymer-6, Ethylhexylglycerin, Adenosine, Xanthan Gum, t-Butyl Alcohol, Tocopherol, Oryza Sativa (Rice) Germ Extract, Camellia Sinensis Leaf Extract, Saccharum Officinarum (Sugarcane) Extract, Macrocystis Pyrifera (Kelp) Extract, Lactobacillus/Pumpkin Ferment Extract, Bacillus/Soybean Ferment Extract, Aspergillus Ferment, Cocos Nucifera (Coconut) Fruit Extract, Panax Ginseng Root Extract, Monascus/Rice Ferment, Lactobacillus/Rice Ferment, Saccharomyces/Rice Ferment Filtrate",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "50 ml"
+    ],
+    "sourceUrl": "https://beautyofjoseon.com/products/relief-sun-rice-probiotics?variant=43264254509221&country=NO&currency=USD",
+    "sourceLabel": "Beauty of Joseon Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-145",
+    "slug": "skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-spf50",
+    "brand": "SKIN1004",
+    "brandSlug": "skin1004",
+    "category": "Güneş Kremi",
+    "categorySlug": "gunes-kremi",
+    "name": "Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF 50+ PA++++",
+    "badge": "Parfümsüz & Alkolsüz • Hyalu-Cica, Niacinamide & Yeni Nesil UV Filtreleri",
+    "inci": "Water, Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Niacinamide, Coco-Caprylate/Caprate, Caprylyl Methicone, Diethylhexyl Butamido Triazone, Glycerin, 1,2-Hexanediol, Butylene Glycol, Pentylene Glycol, Behenyl Alcohol, Poly C10-30 Alkyl Acrylate, Polyglyceryl-3 Methylglucose Distearate, Decyl Glucoside, Tromethamine, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Stearoyl Glutamate, Polyacrylate Crosspolymer-6, Ethylhexylglycerin, Adenosine, Xanthan Gum, Centella Asiatica Extract, t-Butyl Alcohol, Sodium Hyaluronate, Betula Platyphylla Japonica Bark Extract, Tocopherol, Hydrolyzed Hyaluronic Acid, Camellia Sinensis Leaf Extract, Ginkgo Biloba Leaf Extract, Brassica Oleracea Italica (Broccoli) Sprout Extract, Camellia Japonica Leaf Extract, Eruca Sativa Leaf Extract, Medicago Sativa (Alfalfa) Extract, Triticum Vulgare (Wheat) Sprout Extract, Inositol, Hyaluronic Acid",
+    "sizes": [
+      "15 ml",
+      "50 ml",
+      "100 ml"
+    ],
+    "sourceUrl": "https://www.skin1004.com/products/hyalu-cica-water-fit-sun-serum-spf50-pa?country=DE",
+    "sourceLabel": "SKIN1004 Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-146",
+    "slug": "loreal-paris-revitalift-clinical-gunluk-uv-fluid-spf50",
+    "brand": "L'Oréal Paris",
+    "brandSlug": "loreal-paris",
+    "category": "Güneş Kremi",
+    "categorySlug": "gunes-kremi",
+    "name": "Revitalift Clinical C Vitamini Günlük UV Fluid SPF 50+",
+    "badge": "SPF 50+ Geniş Spektrum • C & E Vitamini + Hyaluronik Asit • Alkol & Parfümlü",
+    "inci": "Aqua / Water, Alcohol Denat., Diisopropyl Sebacate, Silica, Isopropyl Myristate, Ethylhexyl Salicylate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, Drometrizole Trisiloxane, Perlite, Caprylic/Capric Triglyceride, Tocopherol, Ascorbyl Glucoside, Hydroxyacetophenone, Hydroxyethylcellulose, Sodium Hyaluronate, Triethanolamine, Trisodium Ethylenediamine Disuccinate, Caprylyl Glycol, Terephthalylidene Dicamphor Sulfonic Acid, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Parfum / Fragrance",
+    "sizes": [
+      "50 ml"
+    ],
+    "sourceUrl": "https://www.loreal-paris.de/revitalift/clinical-vitamin-c/anti-uv-fluid",
+    "sourceLabel": "L'Oréal Paris Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-147",
+    "slug": "beauty-of-joseon-revive-eye-serum-ginseng-retinal",
+    "brand": "Beauty of Joseon",
+    "brandSlug": "beauty-of-joseon",
+    "category": "Göz Kremi",
+    "categorySlug": "goz-kremi",
+    "name": "Revive Eye Serum: Ginseng + Retinal Göz Çevresi Serumu",
+    "badge": "Parfümsüz • %10 Ginseng, %2 Retinal Lipozom & Niacinamide • Hamilelikte Uygun Değil",
+    "inci": "Water, Glycerin, Dipropylene Glycol, Caprylic/Capric Triglyceride, 1,2-Hexanediol, Butylene Glycol Dicaprylate/Dicaprate, Niacinamide, Pentaerythrityl Tetraethylhexanoate, Cetearyl Alcohol, Cetearyl Olivate, Sorbitan Olivate, Butylene Glycol, Hydrogenated Lecithin, Panax Ginseng Root Extract, Carbomer, Glyceryl Stearate, Tromethamine, Macadamia Ternifolia Seed Oil, Ethylhexylglycerin, Adenosine, Cholesterol, Dextrin, Polyglyceryl-10 Oleate, Theobroma Cacao (Cocoa) Extract, Disodium EDTA, Brassica Campestris (Rapeseed) Sterols, Phytosteryl/Behenyl/Octyldodecyl Lauroyl Glutamate, Retinal, Silica, Aluminum/Magnesium Hydroxide Stearate, Sodium Hyaluronate, Tocopherol, Potassium Cetyl Phosphate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Ceramide NP, Palmitoyl Tripeptide-5",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "30 ml"
+    ],
+    "sourceUrl": "https://beautyofjoseon.com/products/revive-eye-serum-ginseng-retinal",
+    "sourceLabel": "Beauty of Joseon Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-148",
+    "slug": "loreal-paris-revitalift-filler-hyaluronik-asit-kafein-goz-serumu",
+    "brand": "L'Oréal Paris",
+    "brandSlug": "loreal-paris",
+    "category": "Göz Kremi",
+    "categorySlug": "goz-kremi",
+    "name": "Revitalift Filler %2,5 Hyaluronik Asit + Kafein Göz Serumu",
+    "badge": "Parfümsüz • %1,5 Hyaluronik Asit, %1 Kafein & Niacinamide • 12 Bileşen",
+    "inci": "Aqua / Water, Glycerin, Hydroxyethylpiperazine Ethane Sulfonic Acid, Niacinamide, Sodium Hyaluronate, Caffeine, Citric Acid, Hydroxyacetophenone, Trisodium Ethylenediamine Disuccinate, Ascorbyl Glucoside, Caprylyl Glycol, Chlorphenesin",
+    "sourceUrl": "https://www.loreal-paris.de/revitalift/filler/augenserum",
+    "sourceLabel": "L'Oréal Paris Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-149",
+    "slug": "bepanthen-onarici-bakim-merhemi",
+    "brand": "Bepanthen",
+    "brandSlug": "bepanthen",
+    "category": "Bariyer & Onarıcı Krem",
+    "categorySlug": "bariyer-kremi",
+    "name": "Onarıcı Bakım Merhemi (%5 Dekspantenol)",
+    "badge": "Parfümsüz & Koruyucusuz • %5 Panthenol, Lanolin & Tatlı Badem Yağı",
+    "inci": "Aqua, Lanolin, Paraffinum Liquidum, Petrolatum, Panthenol, Prunus Amygdalus Dulcis Oil, Cera Alba, Cetyl Alcohol, Stearyl Alcohol, Ozokerite, Glyceryl Oleate, Lanolin Alcohol",
+    "sizes": [
+      "30 g",
+      "100 g"
+    ],
+    "sourceUrl": "https://www.bepanthen.co.uk/bepanthen-range/baby-and-parent/bepanthen-nappy-care-ointment",
+    "sourceLabel": "Bepanthen (Bayer) Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-150",
+    "slug": "cosrx-the-ceramide-skin-barrier-moisturizer",
+    "brand": "COSRX",
+    "brandSlug": "cosrx",
+    "category": "Bariyer & Onarıcı Krem",
+    "categorySlug": "bariyer-kremi",
+    "name": "The Ceramide Skin Barrier Bariyer Onarıcı Krem",
+    "badge": "Parfümsüz • 5 Seramid + Kolesterol + Skualan + 5 Tip Hyaluronik Asit",
+    "inci": "Water/Aqua, Butylene Glycol, Glycerin, Cetyl Ethylhexanoate, Butylene Glycol Dicaprylate/Dicaprate, Squalane, Pentaerythrityl Tetraisostearate, Dicaprylyl Carbonate, Behenyl Alcohol, Dimethicone, Betaine, Hydroxypropyl Bispalmitamide MEA, C14-22 Alcohols, Palmitic Acid, Stearic Acid, Hydroxypropyl Bislauramide MEA, Arachidyl Alcohol, Cholesterol, Polyacrylate-13, C12-20 Alkyl Glucoside, Allantoin, Arachidyl Glucoside, Caprylyl Glycol, Glyceryl Caprylate, Ethylhexylglycerin, Hydrogenated Polyisobutene, Carbomer, Tromethamine, Hydrogenated Lecithin, Dimethiconol, Cetearyl Alcohol, Polyglyceryl-10 Laurate, Ethylhexyl Palmitate, Sorbitan Isostearate, Phytosphingosine, Panthenol, Propanediol, Tocopherol, Ceramide NP, Sodium Hyaluronate, Ceramide NS, 1,2-Hexanediol, Hydrolyzed Hyaluronic Acid, Ceramide AP, Ceramide AS, Sodium Hyaluronate Crosspolymer, Hyaluronic Acid, Sodium Acetylated Hyaluronate, Ceramide EOP",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "40 ml",
+      "80 ml"
+    ],
+    "sourceUrl": "https://www.cosrx.com/products/the-ceramide-skin-barrier-moisturizer",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-151",
+    "slug": "blistex-medplus-stick-onarici-dudak-bakim-kremi",
+    "brand": "Blistex",
+    "brandSlug": "blistex",
+    "category": "Dudak Bakımı",
+    "categorySlug": "dudak-bakimi",
+    "name": "MedPlus Stick Onarıcı Dudak Bakım Kremi",
+    "badge": "Kafur, Mentol, Okaliptüs & Lanolin • Yoğun Serinletici • Uçucu Yağlı",
+    "inci": "Hydrogenated Coconut Oil, Cera Alba, Lanolin, Ricinus Communis (Castor) Seed Oil, Jojoba Esters, Vitis Vinifera (Grape) Seed Oil, Camphor, Menthol, Olea Europaea (Olive) Fruit Oil, Benzyl Alcohol, Beta-Carotene, Butyrospermum Parkii (Shea) Butter, Daucus Carota Sativa (Carrot) Root Extract, Eucalyptus Globulus Leaf Oil, Eugenia Caryophyllus (Clove) Flower Oil, Eugenol, Glycine Soja (Soybean) Oil, Limonene, Menthyl Lactate, Parfum, Saccharin, Thymol, Tocopherol, Zea Mays (Corn) Oil",
+    "sourceUrl": "https://www.blistex.co.uk/medplus-stick",
+    "sourceLabel": "Blistex Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-152",
+    "slug": "vaseline-lip-therapy-rosy-lips-dudak-balmi",
+    "brand": "Vaseline",
+    "brandSlug": "vaseline",
+    "category": "Dudak Bakımı",
+    "categorySlug": "dudak-bakimi",
+    "name": "Lip Therapy Rosy Lips Nemlendirici Dudak Balmı",
+    "badge": "Saf Vazelin Bazlı • Hafif Pembe Renk • 4 Bileşenli Minimal • Aroma İçerir",
+    "inci": "Petrolatum, Flavor (Aroma), Titanium Dioxide (CI 77891), Red 30 (CI 73360)",
+    "sizes": [
+      "7 g",
+      "17 g"
+    ],
+    "sourceUrl": "https://www.vaseline.com/us/en/p/vaseline-lip-therapy-rosy-lips-tin.html/00305210536494",
+    "sourceLabel": "Vaseline Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-153",
+    "slug": "nivea-creme-klasik-nemlendirici-krem",
+    "brand": "Nivea",
+    "brandSlug": "nivea",
+    "category": "Vücut & El Bakımı",
+    "categorySlug": "vucut-el-bakimi",
+    "name": "Creme Klasik Yoğun Nemlendirici Krem",
+    "badge": "Eucerit (Lanolin Alkolü) & Gliserin • İkonik Mavi Kutu • Çoklu Koku Alerjeni",
+    "inci": "Aqua, Paraffinum Liquidum, Cera Microcristallina, Glycerin, Lanolin Alcohol, Pantolactone, Tocopherol, Tocopheryl Acetate, Magnesium Sulfate, Decyl Oleate, Octyldodecanol, Aluminum Stearates, Citric Acid, Magnesium Stearate, BHT, Limonene, Linalyl Acetate, Geraniol, Citrus Aurantium Peel Oil, Hydroxycitronellal, Citrus Limon Peel Oil, Linalool, Citronellol, Beta-Caryophyllene, Pinene, Cinnamyl Alcohol, Cananga Odorata Oil/Extract, Terpineol, Citral, Parfum",
+    "sizes": [
+      "60 ml",
+      "100 ml",
+      "250 ml"
+    ],
+    "sourceUrl": "https://www.nivea.co.uk/products/nivea-creme-tin-250ml-40060001801510045.html",
+    "sourceLabel": "Nivea Resmi Ürün Sayfası",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "prod-154",
+    "slug": "sebamed-clear-face-antibakteriyel-temizleme-kopugu",
+    "brand": "Sebamed",
+    "brandSlug": "sebamed",
+    "category": "Yüz Temizleme",
+    "categorySlug": "yuz-temizleme",
+    "name": "Clear Face Antibakteriyel Temizleme Köpüğü",
+    "badge": "pH 5.5 • Montaline C40 & Panthenol • Akneye Eğilimli Ciltler • Parfümlü",
+    "inci": "Aqua, Cocamidopropyl Betainamide MEA Chloride, Hydroxypropyl Oxidized Starch PG-Trimonium Chloride, Panthenol, Sodium Hydroxide, Parfum, Phenoxyethanol, Sodium Benzoate",
+    "sizes": [
+      "150 ml"
+    ],
+    "sourceUrl": "https://sebamed.com/en/p/antibacterial-cleansing-foam/",
+    "sourceLabel": "Sebamed Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-155",
+    "slug": "cosrx-advanced-snail-mucin-gel-cleanser",
+    "brand": "COSRX",
+    "brandSlug": "cosrx",
+    "category": "Yüz Temizleme",
+    "categorySlug": "yuz-temizleme",
+    "name": "Advanced Snail Mucin Gel Cleanser",
+    "badge": "Salyangoz Salgısı Filtratı (10.000 ppm) & Nazik Jel Köpük • Parfümlü",
+    "inci": "Water, Acrylates Copolymer, Butylene Glycol, Glycerin, Disodium Laureth Sulfosuccinate, Sodium Cocoyl Isethionate, 1,2-Hexanediol, Coco-Glucoside, Lauryl Betaine, Snail Secretion Filtrate, Arginine, Tromethamine, Potassium Cocoyl Glycinate, Fragrance, Carbomer, Sodium Chloride, Ethylhexylglycerin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Polyacrylate, Disodium EDTA",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "50 ml",
+      "150 ml"
+    ],
+    "sourceUrl": "https://www.cosrx.com/products/advanced-snail-mucin-gel-cleanser",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-156",
+    "slug": "garnier-cift-fazli-micellar-kusursuz-makyaj-temizleme-suyu",
+    "brand": "Garnier",
+    "brandSlug": "garnier",
+    "category": "Makyaj Temizleme & Misellar",
+    "categorySlug": "makyaj-temizleme",
+    "name": "Çift Fazlı Micellar Kusursuz Makyaj Temizleme Suyu",
+    "badge": "Argan Yağı Destekli Çift Fazlı • Suya Dayanıklı Makyaj • Parfümlü",
+    "inci": "Aqua / Water, Cyclopentasiloxane, Isohexadecane, Potassium Phosphate, Sodium Chloride, Hexylene Glycol, Dipotassium Phosphate, Disodium EDTA, Decyl Glucoside, Polyaminopropyl Biguanide, Argania Spinosa Kernel Oil, Limonene, Linalool, Ethylhexyl Salicylate, Butyl Methoxydibenzoylmethane, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Geraniol, Haematococcus Pluvialis Extract, Caprylic/Capric Triglyceride, CI 60725 / Violet 2, Tocopherol, Parfum / Fragrance",
+    "sizes": [
+      "100 ml",
+      "400 ml"
+    ],
+    "sourceUrl": "https://www.garnier.co.uk/our-brands/skin-care/micellar/micellar-oil-infused-cleansing-water",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-157",
+    "slug": "nivea-yatistirici-micellar-makyaj-temizleme-suyu",
+    "brand": "Nivea",
+    "brandSlug": "nivea",
+    "category": "Makyaj Temizleme & Misellar",
+    "categorySlug": "makyaj-temizleme",
+    "name": "Yatıştırıcı Micellar Makyaj Temizleme Suyu",
+    "badge": "Parfümsüz • Hassas Ciltler • Meyan Kökü, Panthenol & Arjinin HCl",
+    "inci": "Aqua, Poloxamer 184, Glycerin, Arginine HCL, Glycyrrhiza Glabra Root Extract, Panthenol, Pantolactone, Disodium Cocoyl Glutamate, Sodium Cocoamphoacetate, Propylene Glycol, 1,2-Hexanediol, Citric Acid, Trisodium EDTA, Sodium Chloride, Phenoxyethanol, Cetrimonium Chloride",
+    "sizes": [
+      "400 ml"
+    ],
+    "sourceUrl": "https://www.nivea.co.uk/products/nivea-soothing-micellar-water-for-sensitive-skin-400ml-40059003392630045.html",
+    "sourceLabel": "Nivea Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-158",
+    "slug": "dr-althea-345-relief-cream-mist",
+    "brand": "Dr. Althea",
+    "brandSlug": "dr-althea",
+    "category": "Tonik & Yüz Spreyi",
+    "categorySlug": "tonik",
+    "name": "345 Relief Cream Mist",
+    "badge": "Parfümsüz • Pirinç Kepeği Suyu, Centella, Panthenol & Fermentler • Vegan",
+    "inci": "Oryza Sativa (Rice) Bran Water, 1,2-Hexanediol, Triethylhexanoin, Glycerin, Hydrogenated Poly(C6-14 Olefin), Tocopherol, Water, Butylene Glycol, Methylpropanediol, Pentylene Glycol, Streptococcus Thermophilus Ferment, Pyrus Malus (Apple) Juice, Panthenol, Hydrolyzed Hyaluronic Acid, Polyquaternium-51, Betaine, Trilaureth-4 Phosphate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Oryza Sativa (Rice) Extract, Sea Salt, Aspergillus Ferment, Sodium Phytate, Citric Acid, Madecassoside, Hydroxypropyltrimonium Hyaluronate, Centella Asiatica Leaf Extract, Houttuynia Cordata Extract, Aloe Barbadensis Leaf Water, Bifida Ferment Extract, Hyaluronic Acid, Silanetriol, Avena Sativa (Oat) Kernel Extract, Lactobacillus Ferment, Hydrolyzed Rice Protein, Rice Amino Acids",
+    "symbols": [
+      "vegan"
+    ],
+    "sizes": [
+      "60 ml",
+      "100 ml"
+    ],
+    "sourceUrl": "https://doctoraltheaglobal.com/products/345-relief-cream-mist",
+    "sourceLabel": "Dr. Althea Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-159",
+    "slug": "celimax-dual-barrier-creamy-toner",
+    "brand": "Celimax",
+    "brandSlug": "celimax",
+    "category": "Tonik & Yüz Spreyi",
+    "categorySlug": "tonik",
+    "name": "Dual Barrier Creamy Toner",
+    "badge": "Parfümsüz • 5 Tip Seramid, Aquatide Peptit, Panthenol & Kolesterol",
+    "inci": "Water, Dipropylene Glycol, Glycerin, Glycereth-26, 1,2-Hexanediol, Dipentaerythrityl Hexa C5-9 Acid Esters, Panthenol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Macadamia Integrifolia Seed Oil, Caprylic/Capric Triglyceride, Styrene/VP Copolymer, Phenyl Trimethicone, Ethylhexylglycerin, Phytosteryl/Octyldodecyl Lauroyl Glutamate, Allantoin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Hydrogenated Lecithin, Disodium EDTA, Sodium Hyaluronate, Sorbitan Isostearate, Heptasodium Hexacarboxymethyl Dipeptide-12, Sorbic Acid, Glyceryl Stearate, Phytosphingosine, Ceramide NP, 2,3-Butanediol, Tocopherol, Ceramide NS, Ceramide AS, Ceramide AP, Cholesterol, Ceramide EOP",
+    "sizes": [
+      "150 ml"
+    ],
+    "sourceUrl": "https://celimax.us/products/celimax-dual-barrier-creamy-toner",
+    "sourceLabel": "Celimax Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-160",
+    "slug": "loreal-paris-revitalift-filler-hyaluronik-asit-yuz-serumu",
+    "brand": "L'Oréal Paris",
+    "brandSlug": "loreal-paris",
+    "category": "Serum",
+    "categorySlug": "serum",
+    "name": "Revitalift Filler Hyalüronik Asit Yüz Serumu",
+    "badge": "Çok Moleküllü Hyaluronik Asit, PDRN+ & C Vitamini Türevi • Parfümlü",
+    "inci": "Aqua / Water, Glycerin, Hydroxyethylpiperazine Ethane Sulfonic Acid, Sodium Hyaluronate, Ascorbyl Glucoside, Citric Acid, PEG-60 Hydrogenated Castor Oil, Pentylene Glycol, Secale Cereale Seed Extract / Rye Seed Extract, Sodium Acetylated Hyaluronate, Sodium DNA, Sodium RNA, Trisodium Ethylenediamine Disuccinate, Carvone, Citronellol, Limonene, Linalool, Linalyl Acetate, Chlorphenesin, Phenoxyethanol, Parfum / Fragrance",
+    "sizes": [
+      "30 ml"
+    ],
+    "sourceUrl": "https://www.loreal-paris.co.uk/revitalift/filler-renew/hyaluronic-acid-anti-wrinkle-serum",
+    "sourceLabel": "L'Oréal Paris Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-161",
+    "slug": "the-purest-solutions-vitamin-c-serum",
+    "brand": "The Purest Solutions",
+    "brandSlug": "the-purest-solutions",
+    "category": "Serum",
+    "categorySlug": "serum",
+    "name": "Aydınlatıcı ve Cilt Tonu Eşitleyici C Vitamini Serumu",
+    "badge": "%10 Askorbik Asit, %0,5 Ferulik Asit & 4D Hyaluronik Asit • Parfümlü",
+    "inci": "Aqua, Ascorbic Acid, Glycerin, Hydroxyethylcellulose, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Sodium PCA, Erythritol, Chondrus Crispus, Xanthan Gum, Ferulic Acid, Camellia Sinensis Leaf Extract, Alpha-Glucan Oligosaccharide, Phenethyl Alcohol, 1,2-Hexanediol, Glycyrrhiza Glabra Root Extract, Parfum, Limonene, Linalool, Benzyl Salicylate, Alpha-Isomethyl Ionone",
+    "symbols": [
+      "cruelty-free",
+      "vegan"
+    ],
+    "sizes": [
+      "30 ml"
+    ],
+    "sourceUrl": "https://thepurestsolutions.com/products/aydinlatici-renk-tonu-esitleyici-vitaminc-serum-10-ascorbic-acid-ferulic-acid-0-5",
+    "sourceLabel": "The Purest Solutions Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-162",
+    "slug": "revolution-skincare-10-niacinamide-1-zinc-serum",
+    "brand": "Revolution Skincare",
+    "brandSlug": "revolution-skincare",
+    "category": "Serum",
+    "categorySlug": "serum",
+    "name": "%10 Niacinamide + %1 Zinc Leke ve Gözenek Arındırıcı Serum",
+    "badge": "Parfümsüz & Alkolsüz • %10 Niacinamide & %1 Zinc PCA • 10 Bileşen",
+    "inci": "Aqua (Water, Eau), Propanediol, Niacinamide, Glycerin, Butylene Glycol, Zinc PCA, Xanthan Gum, Sodium Benzoate, Potassium Sorbate, Disodium EDTA",
+    "symbols": [
+      "cruelty-free",
+      "vegan"
+    ],
+    "sourceUrl": "https://www.revolutionbeauty.com/products/revolution-skincare-10-niacinamide-1-zinc-blemish-pore-refining-serum",
+    "sourceLabel": "Revolution Beauty Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-163",
+    "slug": "skin1004-madagascar-centella-hyalu-cica-jelly-fit-ampul-ped",
+    "brand": "SKIN1004",
+    "brandSlug": "skin1004",
+    "category": "Esans & Ampul",
+    "categorySlug": "esans-ampul",
+    "name": "Madagascar Centella Hyalu-Cica Jelly-Fit Ampul Ped",
+    "badge": "Parfümsüz • Centella, 8 Tip Hyaluronik Asit, PHA, Ektoin & Seramid NP",
+    "inci": "Water, Butylene Glycol, Niacinamide, 1,2-Hexanediol, Centella Asiatica Extract, Sodium Hyaluronate, Allantoin, Gluconolactone, Panthenol, Polyglyceryl-10 Laurate, Arginine, Ethylhexylglycerin, Adenosine, Xanthan Gum, Sodium Phytate, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Sodium Polyacrylate, Coccinia Indica Fruit Extract, Glyceryl Glucoside, Xylitylglucoside, Glycerin, Musa Sapientum (Banana) Flower Extract, Anhydroxylitol, Rosa Damascena Flower Water, Solanum Melongena (Eggplant) Fruit Extract, Pyrus Communis (Pear) Fruit Extract, Prunus Domestica Fruit Extract, Xylitol, Hydroxypropyltrimonium Hyaluronate, Cucumis Melo (Melon) Fruit Extract, Squalane, Ocimum Sanctum Leaf Extract, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract, Glucose, Hedera Helix (Ivy) Leaf/Stem Extract, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Ectoin, Hyaluronic Acid, Caprylic/Capric Triglyceride, Gelidium Cartilagineum Extract, Hizikia Fusiforme Extract, Hydrogenated Lecithin, Laminaria Japonica Extract, Undaria Pinnatifida Extract, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Saussurea Involucrata Extract, Potassium Hyaluronate, Ceramide NP, Cholesterol, Pentylene Glycol",
+    "sizes": [
+      "60 ped"
+    ],
+    "sourceUrl": "https://www.skin1004.com/products/hyalu-cica-jelly-fit-ampoule-pad",
+    "sourceLabel": "SKIN1004 Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-164",
+    "slug": "vt-cosmetics-reedle-shot-100-booster-esans",
+    "brand": "VT Cosmetics",
+    "brandSlug": "vt-cosmetics",
+    "category": "Esans & Ampul",
+    "categorySlug": "esans-ampul",
+    "name": "Reedle Shot 100 Booster Esans",
+    "badge": "Parfümsüz • Cica Reedle (Silika + Centella), Niacinamide, Propolis & Amino Asitler",
+    "inci": "Water, Dipropylene Glycol, Glycerin, Niacinamide, Butylene Glycol, Macadamia Ternifolia Seed Oil, 1,2-Hexanediol, Ethylhexyl Palmitate, Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Polyisobutene, Silica, Glycereth-26, Ethylhexylglycerin, Caprylyl Glycol, Adenosine, Sodium Polyacrylate, Sodium Hyaluronate, Centella Asiatica Extract, Caprylyl/Capryl Glucoside, Sorbitan Oleate, Xanthan Gum, Propolis Extract, Asiaticoside, Madecassoside, Madecassic Acid, Asiatic Acid, Glycine, Serine, Glutamic Acid, Aspartic Acid, Leucine, Alanine, Lysine, Arginine, Tyrosine, Phenylalanine, Threonine, Proline, Valine, Isoleucine, Histidine, Methionine, Cysteine",
+    "sizes": [
+      "50 ml"
+    ],
+    "sourceUrl": "https://globalvt-cosmetics.com/products/vt-reedle-shot-100",
+    "sourceLabel": "VT Cosmetics Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-165",
+    "slug": "cosmed-alight-toz-enzim-peeling-arindirici",
+    "brand": "Cosmed",
+    "brandSlug": "cosmed",
+    "category": "Peeling & Maske",
+    "categorySlug": "peeling-maske",
+    "name": "Alight Toz Enzim Peeling Arındırıcı",
+    "badge": "Parfümsüz • Proteaz Enzimi, Allantoin & Çiğdem Özü • 11 Bileşenli Vegan",
+    "inci": "Zea Mays Starch, Sodium Cocoyl Isethionate, Sodium Lauroyl Glutamate, Sodium Palmitate, Diglycerin, Allantoin, Maltodextrin, Protease, Acacia Senegal Gum, Aqua, Crocus Chrysanthus Bulb Extract",
+    "symbols": [
+      "pao-12m",
+      "cruelty-free",
+      "vegan"
+    ],
+    "sizes": [
+      "19 g"
+    ],
+    "sourceUrl": "https://cosmed.com.tr/products/enzyme-peeling-powder-arindirici-ve-aydinlatici-toz-enzim-peeling-temizleyici-19-g",
+    "sourceLabel": "Cosmed Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-166",
+    "slug": "cosrx-ultimate-nourishing-rice-overnight-spa-mask",
+    "brand": "COSRX",
+    "brandSlug": "cosrx",
+    "category": "Peeling & Maske",
+    "categorySlug": "peeling-maske",
+    "name": "Ultimate Nourishing Rice Overnight Spa Mask",
+    "badge": "Parfümsüz • %68,9 Pirinç Özü, %2 Niacinamide & Ayçiçek Yağı • Gece Maskesi",
+    "inci": "Water, Butylene Glycol, Helianthus Annuus (Sunflower) Seed Oil, Glycerin, Niacinamide, Betaine, Cetearyl Olivate, 1,2-Hexanediol, Dimethicone, Sorbitan Olivate, Oryza Sativa (Rice) Extract, Elaeis Guineensis (Palm) Kernel Oil, Cetearyl Alcohol, Ethylhexylglycerin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ethyl Hexanediol, Elaeis Guineensis (Palm) Oil, Carbomer, Arginine, Xanthan Gum, Allantoin, Sorbitan Isostearate, Polysorbate 60, Tocopherol",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "60 ml"
+    ],
+    "sourceUrl": "https://www.cosrx.com/products/ultimate-nourishing-rice-overnight-spa-mask",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-167",
+    "slug": "sebamed-moisturizing-cream-nemlendirici-krem",
+    "brand": "Sebamed",
+    "brandSlug": "sebamed",
+    "category": "Nemlendirici",
+    "categorySlug": "nemlendirici",
+    "name": "Moisturizing Cream (Nemlendirici Krem)",
+    "badge": "pH 5.5 • %2 E Vitamini & Gliserin • Hassas Ciltler • Parfüm İçerir",
+    "inci": "Aqua, Caprylic/Capric Triglyceride, Glycerin, Tocopheryl Acetate, Glyceryl Stearate Citrate, Cetearyl Alcohol, Phenoxyethanol, Benzyl Alcohol, Carbomer, Sodium Hydroxide, Parfum, Citric Acid, Biosaccharide Gum-1, Acetyl Cedrene",
+    "sizes": [
+      "50 ml",
+      "100 ml"
+    ],
+    "sourceUrl": "https://sebamed.com/en/p/moisturizing-cream/",
+    "sourceLabel": "Sebamed Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-168",
+    "slug": "haruharu-wonder-black-rice-10-hyaluronic-krem",
+    "brand": "Haruharu Wonder",
+    "brandSlug": "haruharu-wonder",
+    "category": "Nemlendirici",
+    "categorySlug": "nemlendirici",
+    "name": "Black Rice 10 Hyaluronic Krem",
+    "badge": "Fermente Siyah Pirinç, Hyaluronik Asit & Çuha Çiçeği Yağı • Lavanta Yağı ve Alkol İçerir",
+    "inci": "Deionized Water, Propanediol, Cetearyl Olivate, Sorbitan Olivate, Glycerin, Carthamus Tinctorius Oil, Polyglyceryl-3 Stearate, Cetearyl Alcohol, Oryza Sativa (Rice) Extract, Heptyl Undecylenate, Caprylic/Capric Triglyceride, Oenothera Biennis (Evening Primrose) Oil, Phyllostachys Pubescens Shoot Bark Extract, Aspergillus Ferment, Panax Ginseng Root Extract, Cyclodextrin, Hyaluronic Acid, Pulsatilla Koreana Extract, Zanthoxylum Piperitum Fruit Extract, Usnea Barbata (Lichen) Extract, Cetyl Palmitate, Sodium Phytate, Sorbitan Palmitate, 1,2-Hexanediol, Alcohol, Butylene Glycol, Lavandula Angustifolia (Lavender) Oil",
+    "symbols": [
+      "cruelty-free",
+      "vegan"
+    ],
+    "sizes": [
+      "50 ml",
+      "90 ml"
+    ],
+    "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-10-hyaluronic-cream",
+    "sourceLabel": "Haruharu Wonder Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-169",
+    "slug": "garnier-c-vitamini-parlak-gunluk-gorunmez-gunes-koruyucu-spf50",
+    "brand": "Garnier",
+    "brandSlug": "garnier",
+    "category": "Güneş Kremi",
+    "categorySlug": "gunes-kremi",
+    "name": "C Vitamini Parlak Günlük Görünmez Güneş Koruyucu SPF 50+",
+    "badge": "SPF 50+ Görünmez Bitiş • C Vitamini Türevi & Peptitler • Alkol ve Parfüm İçerir",
+    "inci": "Aqua / Water, Alcohol Denat., Diisopropyl Sebacate, Silica, Isopropyl Myristate, Ethylhexyl Salicylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Glycerin, Phenylbenzimidazole Sulfonic Acid, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, Triethanolamine, Drometrizole Trisiloxane, Caprylic/Capric Triglyceride, Citrus Limon Fruit Extract / Lemon Fruit Extract, Carbomer, Sodium Hyaluronate, Sodium Lactate, Silica Silylate, Cellulose, Palmitoyl Tetrapeptide-7, Palmitoyl Tripeptide-1, Tromethamine, Adenosine, Ascorbyl Glucoside, Hydroxyacetophenone, Hydroxyethylcellulose, Capryloyl Salicylic Acid, Caprylyl Glycol, Trisodium Ethylenediamine Disuccinate, Polysorbate 20, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Butylene Glycol, Tocopherol, Linalool, Geraniol, Limonene, Citral, Parfum / Fragrance",
+    "sizes": [
+      "40 ml"
+    ],
+    "sourceUrl": "https://www.garnier.de/gesichtspflege/gesichtspflege-marken/vitamin-c-routine/uv-fluid-invisible",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-170",
+    "slug": "sebamed-sun-care-multi-protect-gunes-kremi-spf50",
+    "brand": "Sebamed",
+    "brandSlug": "sebamed",
+    "category": "Güneş Kremi",
+    "categorySlug": "gunes-kremi",
+    "name": "Sun Care Multi Protect Güneş Kremi SPF 50+",
+    "badge": "pH 5.5 • Suya Dayanıklı Hibrit UV Filtreleri, Panthenol & E Vitamini • Parfümlü",
+    "inci": "Aqua, Octocrylene, Dibutyl Adipate, Titanium Dioxide (Nano), C12-15 Alkyl Benzoate, Glycerin, Glyceryl Stearate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Butyl Methoxydibenzoylmethane, Dimethicone, VP/Eicosene Copolymer, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Lauryl Glucoside, Polyglyceryl-2 Dipolyhydroxystearate, Microcrystalline Cellulose, Panthenol, Tocopheryl Acetate, Diethylhexyl Butamido Triazone, Inulin, Lecithin, Bisabolol, Cetearyl Alcohol, Cetyl Palmitate, Cocoglycerides, Sodium Cetearyl Sulfate, Silica, Cellulose Gum, Xanthan Gum, Disodium EDTA, Citric Acid, Sodium Hydroxide, Parfum, Phenoxyethanol, Sorbic Acid",
+    "sizes": [
+      "75 ml"
+    ],
+    "sourceUrl": "https://sebamed.com/en/p/multi-protect-sun-cream-spf-50/",
+    "sourceLabel": "Sebamed Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-171",
+    "slug": "garnier-c-vitamini-parlak-aydinlatici-goz-kremi",
+    "brand": "Garnier",
+    "brandSlug": "garnier",
+    "category": "Göz Kremi",
+    "categorySlug": "goz-kremi",
+    "name": "C Vitamini Parlak Aydınlatıcı Göz Kremi",
+    "badge": "Parfümsüz • %4 Niacinamide + Kafein + C Vitamini + Muz Özü & Pro-Xylane",
+    "inci": "Aqua / Water, Glycerin, Dimethicone, Prunus Armeniaca Kernel Oil / Apricot Kernel Oil, Niacinamide, Acrylamide/Sodium Acryloyldimethyltaurate Copolymer, Silica, CI 77891 / Titanium Dioxide, Isohexadecane, Dimethicone/Vinyl Dimethicone Crosspolymer, Hydroxypropyl Tetrahydropyrantriol, Caffeine, Synthetic Fluorphlogopite, Propylene Glycol, Phenoxyethanol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tocopherol, Chlorphenesin, Polysorbate 80, Ascorbyl Glucoside, Triethanolamine, CI 77492 / Iron Oxides, Trisodium Ethylenediamine Disuccinate, Musa Sapientum Fruit Extract / Banana Fruit Extract, Adenosine, Hydrolyzed Hyaluronic Acid, Hydroxyethylpiperazine Ethane Sulfonic Acid, Mica, Sorbitan Oleate, Musa Paradisiaca Fruit Juice / Banana Fruit Juice, Ananas Sativus Fruit Extract / Pineapple Fruit Extract, Citric Acid, Sodium Benzoate, Disodium Stearoyl Glutamate, Lactic Acid, Tin Oxide, Potassium Sorbate, Aluminum Hydroxide",
+    "sizes": [
+      "15 ml"
+    ],
+    "sourceUrl": "https://www.garnier.co.uk/our-brands/skin-care/vitamin-c/eye-cream",
+    "sourceLabel": "Garnier Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-172",
+    "slug": "cosrx-advanced-snail-peptide-eye-cream",
+    "brand": "COSRX",
+    "brandSlug": "cosrx",
+    "category": "Göz Kremi",
+    "categorySlug": "goz-kremi",
+    "name": "Advanced Snail Peptide Eye Cream",
+    "badge": "Parfümsüz • %73,6 Salyangoz Filtratı, Niacinamide & 5 Peptit Kompleksi",
+    "inci": "Snail Secretion Filtrate, Butylene Glycol, Glycerin, Helianthus Annuus (Sunflower) Seed Oil, 1,2-Hexanediol, Niacinamide, Water, Palmitic Acid, Arginine, Carbomer, Stearic Acid, Betaine, Cetearyl Olivate, Sorbitan Olivate, Sodium Polyacrylate, Allantoin, Tocopheryl Acetate, Panthenol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Sodium Hyaluronate, Adenosine, Xanthan Gum, Myristic Acid, Copper Tripeptide-1, Acetyl Hexapeptide-8, Palmitoyl Pentapeptide-4, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7",
+    "symbols": [
+      "cruelty-free"
+    ],
+    "sizes": [
+      "25 ml"
+    ],
+    "sourceUrl": "https://www.cosrx.com/products/advanced-snail-peptide-eye-cream",
+    "sourceLabel": "COSRX Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-173",
+    "slug": "dr-althea-345-relief-krem",
+    "brand": "Dr. Althea",
+    "brandSlug": "dr-althea",
+    "category": "Bariyer & Onarıcı Krem",
+    "categorySlug": "bariyer-kremi",
+    "name": "345 Relief Krem",
+    "badge": "Parfümsüz • Niacinamide, Panthenol, Resveratrol, Centella, Seramid NP & PDRN • Vegan",
+    "inci": "Aqua (Water), Melaleuca Alternifolia (Tea Tree) Leaf Water, Propanediol, Glycerin, 1,2-Hexanediol, Hydrogenated Polydecene, Vinyl Dimethicone, C14-22 Alcohols, Niacinamide, Caprylic/Capric Triglyceride, Panthenol, Dicaprylyl Carbonate, Butylene Glycol, Ammonium Acryloyldimethyltaurate/VP Copolymer, Caprylyl Methicone, Polymethylsilsesquioxane, C12-20 Alkyl Glucoside, Hydroxyacetophenone, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Polyquaternium-51, Ethylhexylglycerin, Tromethamine, Sodium Hyaluronate, Sodium Stearoyl Glutamate, Coptis Japonica Root Extract, Centella Asiatica Leaf Water, Beta-Glucan, Resveratrol, Hydrolyzed Hyaluronic Acid, Camellia Sinensis Leaf Water, Tocopherol, Madecassoside, Sodium DNA, Centella Asiatica Extract, Ceramide NP, Tannic Acid, Disodium EDTA, Sodium Phytate",
+    "symbols": [
+      "vegan"
+    ],
+    "sizes": [
+      "50 ml"
+    ],
+    "sourceUrl": "https://doctoraltheaglobal.com/products/345-relief-cream",
+    "sourceLabel": "Dr. Althea Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-174",
+    "slug": "skin1004-madagascar-centella-probio-cica-enrich-cream",
+    "brand": "SKIN1004",
+    "brandSlug": "skin1004",
+    "category": "Bariyer & Onarıcı Krem",
+    "categorySlug": "bariyer-kremi",
+    "name": "Madagascar Centella Probio-Cica Enrich Cream",
+    "badge": "Parfümsüz • Fermente Centella, Seramid NP, Fitosteroller, Shea Yağı & Skualan",
+    "inci": "Water, Glycerin, Diglycerin, 1,2-Hexanediol, Butylene Glycol, Niacinamide, Polyglyceryl-3 Distearate, Caprylic/Capric Triglyceride, Neopentyl Glycol Diheptanoate, Hydrogenated Poly(C6-14 Olefin), Isostearyl Isostearate, Pentaerythrityl Tetraisostearate, Heptyl Undecylenate, Bis-Diglyceryl Polyacyladipate-2, Glyceryl Stearate, C14-22 Alcohols, Centella Asiatica Extract, Butyrospermum Parkii (Shea) Butter, Cetearyl Alcohol, Polyglyceryl-2 Stearate, Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Glyceryl Stearate Citrate, Arginine, Stearyl Alcohol, Polyisobutene, C12-20 Alkyl Glucoside, Squalane, Sodium Polyacrylate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Carbomer, Sodium Surfactin, Hydroxystearic Acid, Ethylhexylglycerin, Adenosine, Hydrogenated Lecithin, Sorbitan Oleate, Caprylyl/Capryl Glucoside, Macadamia Ternifolia Seed Oil, Sodium Hyaluronate, Moringa Oleifera Seed Oil, Sodium Phytate, Ceramide NP, Dextrin, Theobroma Cacao (Cocoa) Extract, Glyceryl Acrylate/Acrylic Acid Copolymer, Polyglyceryl-10 Myristate, Phytosphingosine, Stearic Acid, Lactobacillus Ferment, Madecassic Acid, Asiaticoside, Sucrose Distearate, Asiatic Acid, Phytosterols, Lauric Acid, Polyglutamic Acid",
+    "sizes": [
+      "15 ml",
+      "50 ml"
+    ],
+    "sourceUrl": "https://www.skin1004.com/products/probio-cica-enrich-cream",
+    "sourceLabel": "SKIN1004 Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-175",
+    "slug": "vaseline-lip-therapy-original-dudak-bakim-kremi",
+    "brand": "Vaseline",
+    "brandSlug": "vaseline",
+    "category": "Dudak Bakımı",
+    "categorySlug": "dudak-bakimi",
+    "name": "Lip Therapy Original Dudak Bakım Kremi",
+    "badge": "Parfümsüz & Koruyucusuz • %100 Üçlü Saflaştırılmış Vazelin • Tek Bileşen",
+    "inci": "Petrolatum",
+    "sizes": [
+      "20 g"
+    ],
+    "sourceUrl": "https://www.vaseline.com/uk/p/vaseline-lip-therapy-original.html/05099802150117",
+    "sourceLabel": "Vaseline Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-176",
+    "slug": "nivea-sun-protect-dudak-balmi-spf50",
+    "brand": "Nivea",
+    "brandSlug": "nivea",
+    "category": "Dudak Bakımı",
+    "categorySlug": "dudak-bakimi",
+    "name": "Sun Protect Yüksek Güneş Korumalı Dudak Balmı SPF 50",
+    "badge": "SPF 50 UVA/UVB Koruması • Seramid NP & NG + Shea Yağı • Narenciye Yağı & Aroma",
+    "inci": "Helianthus Annuus Hybrid Oil, Octyldodecanol, Cera Alba, Hydrogenated Rapeseed Oil, Butyl Methoxydibenzoylmethane, Butyrospermum Parkii Butter, Cetyl Palmitate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone, Ceramide NP, Ceramide NG, Tocopherol, Ascorbyl Palmitate, Helianthus Annuus Seed Oil, Ricinus Communis Seed Oil, Olea Europaea Fruit Oil, Lecithin, Citrus Aurantium Peel Oil, Linalyl Acetate, Linalool, Citronellol, Citral, Aroma",
+    "sizes": [
+      "4.8 g"
+    ],
+    "sourceUrl": "https://www.nivea.pl/produkty/sun-protect-pielegnujaca-pomadka-do-ust-40060002707840108.html",
+    "sourceLabel": "Nivea Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-177",
+    "slug": "vaseline-gluta-hya-serum-etkili-canlandirici-losyon-dewy-radiance",
+    "brand": "Vaseline",
+    "brandSlug": "vaseline",
+    "category": "Vücut & El Bakımı",
+    "categorySlug": "vucut-el-bakimi",
+    "name": "Gluta-Hya Serum Etkili Canlandırıcı Losyon (Dewy Radiance)",
+    "badge": "Niacinamide, Glutatyon & Hyaluronik Asit • Metilparaben & Parfüm İçerir",
+    "inci": "Aqua, Dimethicone, Isohexadecane, Glycerin, Niacinamide, Carbomer, Phenoxyethanol, Parfum, Methylparaben, Sodium Hydroxide, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Disodium EDTA, Cystine, Glycine, Sodium PCA, Petrolatum, Sodium Hyaluronate, Glutathione, Citronellol, Citrus Aurantium Peel Oil, Dimethyl Phenethyl Acetate, Geranyl Acetate, Hexyl Cinnamal, Limonene, Linalool, Linalyl Acetate, Rose Ketone, CI 77891",
+    "sizes": [
+      "75 ml"
+    ],
+    "sourceUrl": "https://www.vaseline.com/uk/p/vaseline-lotion-dewy-radiance.html/08720181797514",
+    "sourceLabel": "Vaseline Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "prod-178",
+    "slug": "neutrogena-hydro-boost-jel-vucut-losyonu",
+    "brand": "Neutrogena",
+    "brandSlug": "neutrogena",
+    "category": "Vücut & El Bakımı",
+    "categorySlug": "vucut-el-bakimi",
+    "name": "Hydro Boost Jel Vücut Losyonu",
+    "badge": "Hyaluronik Asit, Gliserin & Vazelin • Hafif Jel-Krem Doku • Parfümlü",
+    "inci": "Aqua, Glycerin, Isopropyl Palmitate, Petrolatum, Cetyl Alcohol, Dimethicone, Sodium Hyaluronate, Ethylhexylglycerin, Caprylyl Glycol, Cetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium Polyacrylate, Sodium Hydroxide, Tocopherol, Phenoxyethanol, Parfum, CI 42090",
+    "sizes": [
+      "400 ml"
+    ],
+    "sourceUrl": "https://www.neutrogena.co.uk/hand-and-body/hydro-boost-body/gel-cream",
+    "sourceLabel": "Neutrogena Resmi Ürün Sayfası",
+    "verifiedAt": "2027-01-01"
   }
 ]

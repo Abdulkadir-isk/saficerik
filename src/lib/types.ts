@@ -71,6 +71,7 @@ export interface Product {
   badge: string;
   inci: string;
   symbols?: PackagingSymbolId[];
+  sizes?: string[];
   sourceUrl?: string;
   sourceLabel?: string;
   verifiedAt?: string;
@@ -119,6 +120,7 @@ export interface ShelfProductEntry {
   brand?: string;
   category: string;
   productSlug?: string;
+  size?: string;
   openedAt: string;
   paoMonths: PaoMonths;
   createdAt: number;

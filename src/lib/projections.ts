@@ -118,14 +118,24 @@ export type ShelfIngredientTuple =
       flagsMask: number,
     ];
 
-export type ShelfProductTuple = [
-  slug: string,
-  brandIdx: number,
-  name: string,
-  categoryIdx: number,
-  paoMonths: 0 | 6 | 12,
-  ingredientIndices: number[],
-];
+export type ShelfProductTuple =
+  | [
+      slug: string,
+      brandIdx: number,
+      name: string,
+      categoryIdx: number,
+      paoMonths: 0 | 6 | 12,
+      ingredientIndices: number[],
+    ]
+  | [
+      slug: string,
+      brandIdx: number,
+      name: string,
+      categoryIdx: number,
+      paoMonths: 0 | 6 | 12,
+      ingredientIndices: number[],
+      sizes: string[],
+    ];
 
 export interface ShelfProjectionPayload {
   categories: string[];
@@ -142,6 +152,7 @@ export interface ShelfCatalogProduct {
   name: string;
   category: string;
   paoMonths?: PaoMonths;
+  sizes?: string[];
 }
 
 export function buildShelfPayload(
@@ -225,6 +236,18 @@ export function buildShelfPayload(
       }
     }
 
+    if (product.sizes && product.sizes.length > 0) {
+      return [
+        product.slug,
+        brandIdx,
+        product.name,
+        prodCatIdx,
+        paoMonths,
+        indices,
+        product.sizes,
+      ];
+    }
+
     return [
       product.slug,
       brandIdx,
@@ -279,7 +302,7 @@ export function unpackShelfPayload(payload: ShelfProjectionPayload): {
   const parsedBySlug = new Map<string, ParsedIngredientItem[]>();
 
   for (const tuple of payload.products) {
-    const [slug, brandIdx, name, prodCatIdx, paoRaw, indices] = tuple;
+    const [slug, brandIdx, name, prodCatIdx, paoRaw, indices, sizes] = tuple;
     catalogProducts.push({
       id: slug,
       slug,
@@ -287,6 +310,7 @@ export function unpackShelfPayload(payload: ShelfProjectionPayload): {
       name,
       category: payload.productCategories[prodCatIdx] ?? "",
       ...(paoRaw === 6 || paoRaw === 12 ? { paoMonths: paoRaw } : {}),
+      ...(Array.isArray(sizes) && sizes.length > 0 ? { sizes } : {}),
     });
     parsedBySlug.set(
       slug,

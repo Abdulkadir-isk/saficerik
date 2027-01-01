@@ -289,6 +289,9 @@ export function validateShelfEntry(item: unknown): ShelfProductEntry | null {
       ? record.createdAt
       : openedTimestamp;
 
+  const cleanSize =
+    typeof record.size === "string" ? record.size.trim() : "";
+
   return {
     id: record.id,
     name: record.name,
@@ -300,6 +303,7 @@ export function validateShelfEntry(item: unknown): ShelfProductEntry | null {
     ...(typeof record.productSlug === "string"
       ? { productSlug: record.productSlug }
       : {}),
+    ...(cleanSize ? { size: cleanSize } : {}),
   };
 }
 
@@ -415,7 +419,14 @@ export function getStoredShelf(): ShelfProductEntry[] {
  * Ürün rafı (PAO sayacı) kayıtlarını aktif depolama adaptörüne kaydeder.
  */
 export function saveStoredShelf(items: ShelfProductEntry[]): void {
-  shelfStore.save(items);
+  const sanitized = items.map((item) => {
+    const cleanSize =
+      typeof item.size === "string" ? item.size.trim() : "";
+    const { size: removedSize, ...rest } = item;
+    void removedSize;
+    return cleanSize ? { ...rest, size: cleanSize } : rest;
+  });
+  shelfStore.save(sanitized);
 }
 
 /**

@@ -137,6 +137,7 @@ export interface ActiveSourceMeta {
   categorySlug?: string;
   categoryLabel?: string;
   symbols?: PackagingSymbolId[];
+  sizes?: string[];
   sourceUrl?: string;
   sourceLabel?: string;
   verifiedAt?: string;
@@ -164,6 +165,7 @@ function resolveProductParamState(productParam: string | null) {
         categorySlug: found.categorySlug,
         categoryLabel: found.category,
         symbols: found.symbols,
+        sizes: found.sizes,
         sourceUrl: found.sourceUrl,
         sourceLabel: found.sourceLabel,
         verifiedAt: found.verifiedAt,
@@ -458,6 +460,7 @@ export function useAnalyzer(urlParams?: AnalyzerUrlParams) {
         categorySlug: product.categorySlug,
         categoryLabel: product.category,
         symbols: product.symbols,
+        sizes: product.sizes,
         sourceUrl: product.sourceUrl,
         sourceLabel: product.sourceLabel,
         verifiedAt: product.verifiedAt,

@@ -25,6 +25,18 @@ interface ShelfAddFormProps {
   onAddEntry: (entry: ShelfProductEntry) => void;
 }
 
+const CUSTOM_SIZE_OPTION = "__custom__";
+
+type SizeUnit = "ml" | "g";
+
+function formatCustomSize(amountRaw: string, unit: SizeUnit): string | undefined {
+  const normalized = amountRaw.trim().replace(",", ".");
+  if (!normalized) return undefined;
+  const numeric = Number(normalized);
+  if (!Number.isFinite(numeric) || numeric <= 0) return undefined;
+  return `${normalized} ${unit}`;
+}
+
 export default function ShelfAddForm({
   catalogProducts,
   blacklistOptions,
@@ -35,10 +47,21 @@ export default function ShelfAddForm({
   const [brandName, setBrandName] = useState<string>("");
   const [category, setCategory] = useState<string>("");
   const [categoryError, setCategoryError] = useState<string | null>(null);
+  const [selectedSizeOption, setSelectedSizeOption] = useState<string>("");
+  const [customSizeAmount, setCustomSizeAmount] = useState<string>("");
+  const [customSizeUnit, setCustomSizeUnit] = useState<SizeUnit>("ml");
   const [openedAt, setOpenedAt] = useState<string>("");
   const [todayValue, setTodayValue] = useState<string>("");
   const [paoMonths, setPaoMonths] = useState<PaoMonths>(12);
   const categorySelectRef = useRef<HTMLSelectElement | null>(null);
+
+  const selectedCatalogProduct = selectedCatalogSlug
+    ? catalogProducts.find((p) => p.slug === selectedCatalogSlug)
+    : undefined;
+  const catalogSizes = selectedCatalogProduct?.sizes ?? [];
+  const hasCatalogSizes = catalogSizes.length > 0;
+  const showCustomSizeInputs =
+    !hasCatalogSizes || selectedSizeOption === CUSTOM_SIZE_OPTION;
 
   useEffect(() => {
     const today = toLocalDateInputValue(new Date());
@@ -48,7 +71,11 @@ export default function ShelfAddForm({
 
   const handleCatalogQuickSelect = (slug: string) => {
     setSelectedCatalogSlug(slug);
-    if (!slug) return;
+    setCustomSizeAmount("");
+    if (!slug) {
+      setSelectedSizeOption("");
+      return;
+    }
 
     const found = catalogProducts.find((p) => p.slug === slug);
     if (!found) return;
@@ -57,6 +84,9 @@ export default function ShelfAddForm({
     setBrandName(found.brand);
     setCategory(found.category);
     setCategoryError(null);
+    setSelectedSizeOption(
+      found.sizes && found.sizes.length === 1 ? found.sizes[0] : ""
+    );
 
     if (found.paoMonths) {
       setPaoMonths(found.paoMonths);
@@ -76,12 +106,17 @@ export default function ShelfAddForm({
 
     setCategoryError(null);
 
+    const resolvedSize = showCustomSizeInputs
+      ? formatCustomSize(customSizeAmount, customSizeUnit)
+      : selectedSizeOption.trim() || undefined;
+
     const newEntry: ShelfProductEntry = {
       id: `shelf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       name: cleanName,
       brand: brandName.trim() || undefined,
       category,
       productSlug: selectedCatalogSlug || undefined,
+      ...(resolvedSize ? { size: resolvedSize } : {}),
       openedAt,
       paoMonths,
       createdAt: Date.now(),
@@ -93,6 +128,9 @@ export default function ShelfAddForm({
     setProductName("");
     setBrandName("");
     setCategory("");
+    setSelectedSizeOption("");
+    setCustomSizeAmount("");
+    setCustomSizeUnit("ml");
   };
 
   return (
@@ -232,6 +270,67 @@ export default function ShelfAddForm({
               placeholder="Örn: C Vitamini Aydınlatıcı Serum"
               className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor={
+                hasCatalogSizes
+                  ? "shelf-size-select"
+                  : "shelf-custom-size-amount"
+              }
+              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone"
+            >
+              Boyut (ml / g — İsteğe Bağlı)
+            </label>
+
+            {hasCatalogSizes && (
+              <select
+                id="shelf-size-select"
+                value={selectedSizeOption}
+                onChange={(e) => setSelectedSizeOption(e.target.value)}
+                className="min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
+              >
+                <option value="">Belirtilmedi</option>
+                {catalogSizes.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+                <option value={CUSTOM_SIZE_OPTION}>Özel boyut gir</option>
+              </select>
+            )}
+
+            {showCustomSizeInputs && (
+              <div
+                className={`grid grid-cols-3 gap-2.5 ${
+                  hasCatalogSizes ? "mt-2.5" : ""
+                }`}
+              >
+                <input
+                  id="shelf-custom-size-amount"
+                  type="text"
+                  inputMode="decimal"
+                  aria-label="Ürün boyut miktarı"
+                  value={customSizeAmount}
+                  onChange={(e) => setCustomSizeAmount(e.target.value)}
+                  placeholder="Örn: 50"
+                  className="col-span-2 min-h-[44px] w-full rounded-xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
+                />
+                <select
+                  id="shelf-custom-size-unit"
+                  aria-label="Ürün boyut birimi"
+                  value={customSizeUnit}
+                  onChange={(e) =>
+                    setCustomSizeUnit(e.target.value as SizeUnit)
+                  }
+                  className="min-h-[44px] w-full rounded-xl bg-surface px-3 py-2.5 text-sm font-medium text-ink ring-1 ring-inset ring-field transition-shadow focus:ring-brand lg:min-h-0"
+                >
+                  <option value="ml">ml</option>
+                  <option value="g">g</option>
+                </select>
+              </div>
+            )}
           </div>
 
           <div className="border-t border-hairline pt-4">

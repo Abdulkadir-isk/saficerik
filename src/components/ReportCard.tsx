@@ -18,6 +18,7 @@ import {
 interface ReportCardProps {
   result: ScoreResult;
   sourceTitle?: string | null;
+  sizes?: string[];
   sourceUrl?: string;
   sourceLabel?: string;
   verifiedAt?: string;
@@ -103,6 +104,7 @@ function formatPosition(pos: number): string {
 export default function ReportCard({
   result,
   sourceTitle,
+  sizes,
   sourceUrl,
   sourceLabel,
   verifiedAt,
@@ -284,6 +286,11 @@ export default function ReportCard({
             ) : (
               <span className="font-semibold uppercase tracking-[0.12em] text-stone">
                 İçerik Analiz Raporu
+              </span>
+            )}
+            {sizes && sizes.length > 0 && (
+              <span className="mt-1 block font-mono text-[11px] text-stone">
+                Mevcut boylar: {sizes.join(" · ")}
               </span>
             )}
           </div>

@@ -332,6 +332,22 @@ for (const product of products) {
     }
   }
 
+  if (product.sizes !== undefined) {
+    if (!Array.isArray(product.sizes) || product.sizes.length === 0) {
+      addError(
+        `products [${label}]: sizes tanımlıysa boş olmayan bir metin dizisi olmalı.`
+      );
+    } else {
+      for (const sizeValue of product.sizes) {
+        if (!isNonEmptyString(sizeValue)) {
+          addError(
+            `products [${label}]: sizes içinde boş veya geçersiz boyut değeri bulundu.`
+          );
+        }
+      }
+    }
+  }
+
   if (product.sourceUrl !== undefined && !isValidHttpUrl(product.sourceUrl)) {
     addError(
       `products [${label}]: sourceUrl geçerli http/https adresi olmalı ("${String(product.sourceUrl)}").`

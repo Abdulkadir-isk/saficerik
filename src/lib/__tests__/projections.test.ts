@@ -37,6 +37,10 @@ describe("RSC projections parity", () => {
     );
     expect(catalogProducts).toHaveLength(products.length);
 
+    for (let i = 0; i < products.length; i += 1) {
+      expect(catalogProducts[i]?.sizes).toEqual(products[i]?.sizes);
+    }
+
     for (const product of products) {
       const projectedParsed = parsedBySlug.get(product.slug);
       expect(projectedParsed, product.slug).toBeDefined();

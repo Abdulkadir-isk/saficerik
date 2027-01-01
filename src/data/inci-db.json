@@ -7420,7 +7420,8 @@
     "aliases": [
       "Lavender Oil",
       "Lavanta Uçucu Yağı",
-      "Lavanta Yağı"
+      "Lavanta Yağı",
+      "Lavandula Angustifolia (Lavender) Oil"
     ],
     "trName": "Lavanta Uçucu Yağı",
     "category": "Koku Verici",
@@ -7497,7 +7498,8 @@
     "aliases": [
       "Rosemary Leaf Oil",
       "Biberiye Uçucu Yağı",
-      "Biberiye Yağı"
+      "Biberiye Yağı",
+      "Rosmarinus Officinalis (Rosemary) Leaf Oil"
     ],
     "trName": "Biberiye Yaprağı Uçucu Yağı",
     "category": "Koku Verici",
@@ -7625,7 +7627,8 @@
     "inci": "Oryza Sativa Bran Extract",
     "aliases": [
       "Rice Bran Extract",
-      "Pirinç Kepeği Özü"
+      "Pirinç Kepeği Özü",
+      "Oryza Sativa (Rice) Bran Extract"
     ],
     "trName": "Pirinç Kepeği Özü",
     "category": "Antioksidan",
@@ -8050,7 +8053,8 @@
     "aliases": [
       "Grape Seed Oil",
       "Grapeseed Oil",
-      "Üzüm Çekirdeği Yağı"
+      "Üzüm Çekirdeği Yağı",
+      "Vitis Vinifera (Grape) Seed Oil"
     ],
     "trName": "Üzüm Çekirdeği Yağı",
     "category": "Yumuşatıcı",
@@ -8152,7 +8156,8 @@
     "inci": "Carthamus Tinctorius Seed Oil",
     "aliases": [
       "Safflower Seed Oil",
-      "Aspir Tohumu Yağı"
+      "Aspir Tohumu Yağı",
+      "Carthamus Tinctorius Oil"
     ],
     "trName": "Aspir Tohumu Yağı",
     "category": "Yumuşatıcı",
@@ -13753,7 +13758,8 @@
     "inci": "Saccharum Officinarum Extract",
     "aliases": [
       "Sugarcane Extract",
-      "Şeker Kamışı Özü"
+      "Şeker Kamışı Özü",
+      "Saccharum Officinarum (Sugarcane) Extract"
     ],
     "trName": "Şeker Kamışı Özü",
     "category": "Eksfoliyan",
@@ -14241,7 +14247,8 @@
     "inci": "Zea Mays Starch",
     "aliases": [
       "Corn Starch",
-      "Mısır Nişastası"
+      "Mısır Nişastası",
+      "Zea Mays (Corn) Starch"
     ],
     "trName": "Mısır Nişastası",
     "category": "Kıvam Artırıcı",
@@ -15228,7 +15235,8 @@
     "inci": "Oenothera Biennis Oil",
     "aliases": [
       "Evening Primrose Oil",
-      "Çuha Çiçeği Yağı"
+      "Çuha Çiçeği Yağı",
+      "Oenothera Biennis (Evening Primrose) Oil"
     ],
     "trName": "Çuha Çiçeği Yağı (Omega-6 GLA Kaynağı)",
     "category": "Bariyer Onarıcı",
@@ -16275,7 +16283,8 @@
     "inci": "Brassica Campestris Sterols",
     "aliases": [
       "Rapeseed Sterols",
-      "Kolza Fitosterolleri"
+      "Kolza Fitosterolleri",
+      "Brassica Campestris (Rapeseed) Sterols"
     ],
     "trName": "Kolza Fitosterolleri (Bariyer Sterolleri)",
     "category": "Bariyer Onarıcı",
@@ -16789,7 +16798,8 @@
     "inci": "Glycine Soja Oil",
     "aliases": [
       "Soybean Oil",
-      "Soya Yağı"
+      "Soya Yağı",
+      "Glycine Soja (Soybean) Oil"
     ],
     "trName": "Soya Fasulyesi Yağı (Besleyici Bitkisel Yağ)",
     "category": "Yumuşatıcı",
@@ -17032,6 +17042,7 @@
     "inci": "Lysine HCl",
     "aliases": [
       "L-Lysine Hydrochloride",
+      "Lysine Hydrochloride",
       "Lizin HCl"
     ],
     "trName": "Lizin HCl (Temel NMF Amino Asidi)",
@@ -17780,7 +17791,8 @@
       "Beta-Damascone",
       "Delta-Damascone",
       "Damascenone",
-      "Gül Ketonları"
+      "Gül Ketonları",
+      "Rose Ketone"
     ],
     "trName": "Gül Ketonları (Damaskon Grubu)",
     "category": "Koku Verici",
@@ -18266,7 +18278,8 @@
       "Eugenia Caryophyllus Leaf Oil",
       "Eugenia Caryophyllus Flower Oil",
       "Clove Oil",
-      "Karanfil Yağı"
+      "Karanfil Yağı",
+      "Eugenia Caryophyllus (Clove) Flower Oil"
     ],
     "trName": "Karanfil Uçucu Yağı (Koku Alerjeni)",
     "category": "Koku Verici",
@@ -20241,5 +20254,4263 @@
       }
     ],
     "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "linoleamidopropyl-pg-dimonium-chloride-phosphate",
+    "inci": "Linoleamidopropyl PG-Dimonium Chloride Phosphate",
+    "aliases": [
+      "Linoleamidopropil PG-Dimonyum Klorür Fosfat"
+    ],
+    "trName": "Linoleik Fosfolipit Temizleyici",
+    "category": "Yüzey Aktif",
+    "role": "Aspir yağı linoleik asidi türevi bariyer dostu fosfolipit yumuşatıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Temizleme jellerinde cildi kurutmadan yumuşak bir temizlik hissi sunan biyomimetik fosfolipit yapılı yüzey aktiftir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35027)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35027",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "sodium-isethionate",
+    "inci": "Sodium Isethionate",
+    "aliases": [
+      "Sodyum İzetiyonat"
+    ],
+    "trName": "Sodyum İzetiyonat (Nazik Yardımcı Temizleyici)",
+    "category": "Yüzey Aktif",
+    "role": "İzetiyonat bazlı temizleyicilerde köpük ve yumuşaklık destekleyici tuz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sodyum kokoil izetiyonat içeren nazik temizleme jellerinde dengeleyici ve yumuşatıcı olarak yer alan düşük tahrişli bileşendir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 37896)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/37896",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "potassium-acrylates-copolymer",
+    "inci": "Potassium Acrylates Copolymer",
+    "aliases": [
+      "Potasyum Akrilat Kopolimeri"
+    ],
+    "trName": "Potasyum Akrilat Kopolimeri (Jel Kıvam Artırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Temizleme jellerine şeffaf ve akışkan jel kıvamı veren polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Su bazlı yüz yıkama jellerinin viskozitesini dengeleyen ve cilde pürüzsüz dağılım sağlayan güvenli bir polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 86316)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/86316",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "potassium-cocoate",
+    "inci": "Potassium Cocoate",
+    "aliases": [
+      "Potasyum Kokoat"
+    ],
+    "trName": "Potasyum Kokoat (Hindistan Cevizi Sabunu)",
+    "category": "Yüzey Aktif",
+    "role": "Hindistan cevizi yağı yağ asitlerinin doğal köpürtücü potasyum tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hindistan cevizi yağından elde edilen bitkisel temizleyicidir; düşük pH formüllerde diğer nazik yüzey aktiflerle dengelenerek cildi arındırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 79516)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79516",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "phyllostachys-pubescens-shoot-bark-extract",
+    "inci": "Phyllostachys Pubescens Shoot Bark Extract",
+    "aliases": [
+      "Bamboo Shoot Bark Extract",
+      "Bambu Filizi Kabuğu Özü"
+    ],
+    "trName": "Bambu Filizi Kabuğu Özü (Antioksidan & Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Polifenol ve amino asit içeren yatıştırıcı bambu özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bambu filizi kabuğundan elde edilen antioksidan zengini bitkisel özüttür; hassas ciltleri sakinleştirmeye ve nem bariyerini desteklemeye yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 85914)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/85914",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "aspergillus-ferment-extract-filtrate",
+    "inci": "Aspergillus Ferment Extract Filtrate",
+    "aliases": [
+      "Aspergillus Fermenti Filtratı"
+    ],
+    "trName": "Aspergillus Ferment Filtratı (Koji Postbiyotik)",
+    "category": "Nemlendirici",
+    "role": "Fermantasyon kaynaklı nemlendirici ve aydınlatıcı postbiyotik filtrat",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Siyah pirinç gibi tahılların fermantasyonunda elde edilen, cildi nemlendiren ve antioksidan biyoyararlanımı artıran nazik filtrattır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 91763)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/91763",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "zanthoxylum-piperitum-fruit-extract",
+    "inci": "Zanthoxylum Piperitum Fruit Extract",
+    "aliases": [
+      "Japanese Pepper Fruit Extract",
+      "Japon Biberi Meyve Özü"
+    ],
+    "trName": "Japon Biberi Meyve Özü (Doğal Koruyucu Destek)",
+    "category": "Koruyucu",
+    "role": "Kore kozmetiğinde doğal antimikrobiyal koruyucu sistem parçası",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal kökenli antimikrobiyal ve antioksidan özellikli bitki özüdür; sentetik koruyucu oranını azaltmaya yardımcı olarak formül tazeliğini korur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 60261)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/60261",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "pulsatilla-koreana-extract",
+    "inci": "Pulsatilla Koreana Extract",
+    "aliases": [
+      "Korean Pasque Flower Extract",
+      "Kore Anemonu Özü"
+    ],
+    "trName": "Kore Anemonu Özü (Doğal Koruyucu & Yatıştırıcı)",
+    "category": "Koruyucu",
+    "role": "Bitkisel antimikrobiyal koruyucu kompleks bileşeni",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal koruyucu üçlüsünün (Usnea ve Zanthoxylum ile birlikte) parçası olan, düşük konsantrasyonda güvenli bitkisel özdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58767)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58767",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "usnea-barbata-extract",
+    "inci": "Usnea Barbata Extract",
+    "aliases": [
+      "Usnea Barbata (Lichen) Extract",
+      "Lichen Extract",
+      "Sakal Likeni Özü"
+    ],
+    "trName": "Sakal Likeni Özü (Doğal Antimikrobiyal)",
+    "category": "Koruyucu",
+    "role": "Usnik asit içeren bitkisel koruyucu ve arındırıcı liken özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kozmetik formüllerin mikrobiyolojik stabilitesini doğal yoldan desteklemek için düşük oranda kullanılan liken özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38847)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38847",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "lithospermum-erythrorhizon-root-extract",
+    "inci": "Lithospermum Erythrorhizon Root Extract",
+    "aliases": [
+      "Gromwell Root Extract",
+      "Taşkesen Otu Kökü Özü"
+    ],
+    "trName": "Taşkesen Otu Kökü Özü (Şikonin Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Doğal pembe tonlu antioksidan ve yatıştırıcı şikonin kaynağı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Şikonin pigmenti içeren yatıştırıcı bitki kökü özüdür; temizleme balmlarına doğal pembe renk verir ve cildi sakinleştirir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57373)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57373",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "bambusa-vulgaris-leaf-stem-extract",
+    "inci": "Bambusa Vulgaris Leaf/Stem Extract",
+    "aliases": [
+      "Bamboo Leaf/Stem Extract",
+      "Bambu Yaprak/Gövde Özü"
+    ],
+    "trName": "Bambu Yaprak ve Gövde Özü",
+    "category": "Yatıştırıcı",
+    "role": "Silika ve antioksidan içeren yatıştırıcı bambu ekstresi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildi yatıştırmaya ve temizleme sonrası nem dengesini korumaya yardımcı antioksidan bambu özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54808)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54808",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "aspalathus-linearis-extract",
+    "inci": "Aspalathus Linearis Extract",
+    "aliases": [
+      "Rooibos Extract",
+      "Rooibos Özü"
+    ],
+    "trName": "Rooibos Bitki Özü (Güçlü Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Aspalatin ve flavonoid zengini yatıştırıcı rooibos özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kızıl çalı (Rooibos) bitkisinden elde edilen yüksek antioksidan kapasiteli özüttür; çevresel strese karşı cildi destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54537)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54537",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "angelica-archangelica-root-extract",
+    "inci": "Angelica Archangelica Root Extract",
+    "aliases": [
+      "Melek Otu Kökü Özü"
+    ],
+    "trName": "Melek Otu Kökü Özü (Canlandırıcı Bitkisel Öz)",
+    "category": "Antioksidan",
+    "role": "Cildi canlandıran ve yatıştıran aromatik olmayan kök özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Geleneksel bitki özütüdür; temizleme ürünlerinde cilde ferah ve dengeli bir bakım desteği sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74303)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74303",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "malpighia-glabra-fruit-extract",
+    "inci": "Malpighia Glabra Fruit Extract",
+    "aliases": [
+      "Malpighia Glabra (Acerola) Fruit Extract",
+      "Acerola Fruit Extract",
+      "Aserola Kirazı Özü"
+    ],
+    "trName": "Aserola Kirazı Özü (Doğal C Vitamini Kaynağı)",
+    "category": "Antioksidan",
+    "role": "Doğal askorbik asit ve karotenoidlerce zengin aydınlatıcı meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yüksek doğal C vitamini içeriğiyle bilinen aserola meyvesi özüdür; cilt tonunu canlandırmaya ve antioksidan korumaya destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57608)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57608",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "polydiethyleneglycol-adipate-ipdi-copolymer",
+    "inci": "Polydiethyleneglycol Adipate/IPDI Copolymer",
+    "aliases": [
+      "Polidietilenglikol Adipat/IPDI Kopolimeri"
+    ],
+    "trName": "Polimerik Doku Stabilizatörü",
+    "category": "Kıvam Artırıcı",
+    "role": "Temizleme balmına şerbet dokusu kazandıran yapılandırıcı polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Katı temizleme balmlarının oda sıcaklığında formunu korumasına ve ciltte hızla yağa dönüşmesine yardımcı olan inert polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78645)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78645",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "acrylates-ammonium-methacrylate-copolymer",
+    "inci": "Acrylates/Ammonium Methacrylate Copolymer",
+    "aliases": [
+      "Akrilat/Amonyum Metakrilat Kopolimeri"
+    ],
+    "trName": "Akrilat/Metakrilat Film Yapılandırıcı",
+    "category": "Kıvam Artırıcı",
+    "role": "Balm dokusunu dengeleyen yardımcı film oluşturucu polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt yüzeyinden durulanan temizleme balmlarında doku bütünlüğünü ve homojenliği destekleyen güvenli sentetik polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 31651)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/31651",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "acrylates-methoxy-peg-15-methacrylate-copolymer",
+    "inci": "Acrylates/Methoxy PEG-15 Methacrylate Copolymer",
+    "aliases": [
+      "Akrilat/Metoksi PEG-15 Metakrilat Kopolimeri"
+    ],
+    "trName": "PEG-15 Akrilat Kıvam Dengeleyici",
+    "category": "Kıvam Artırıcı",
+    "role": "Yağ bazlı balmların pürüzsüz erimesini destekleyen polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Temizleme balmı formüllerinde kıvam kontrolü ve stabilite sağlamak amacıyla eser miktarda kullanılan güvenli polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54374)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54374",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "scutellaria-baicalensis-root-extract",
+    "inci": "Scutellaria Baicalensis Root Extract",
+    "aliases": [
+      "Baikal Skullcap Root Extract",
+      "Baykal Takkesi Kökü Özü"
+    ],
+    "trName": "Baykal Takkesi Kökü Özü (Baikalin Antioksidan)",
+    "category": "Yatıştırıcı",
+    "role": "Baikalin flavonoidi açısından zengin güçlü yatıştırıcı ve antioksidan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kızarıklık ve çevresel tahriş karşıtı güçlü flavonoidler içeren köklü bitkisel özüttür; hassas cilt toniklerinde sıkça tercih edilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58402)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58402",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "aspergillus-ferment",
+    "inci": "Aspergillus Ferment",
+    "aliases": [
+      "Aspergillus Fermenti"
+    ],
+    "trName": "Aspergillus Fermenti (Tahıl Biyofermenti)",
+    "category": "Nemlendirici",
+    "role": "Pirinç ve bitkisel özleri fermente ederek nem ve parlaklık sunan postbiyotik",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Koji fermantasyonuyla elde edilen besleyici postbiyotiktir; cilt bariyerini nazikçe nemlendirir ve donuk görünümü canlandırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 32017)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/32017",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "sodium-gluconate",
+    "inci": "Sodium Gluconate",
+    "aliases": [
+      "Sodyum Glukonat"
+    ],
+    "trName": "Sodyum Glukonat (Doğal Şelatlayıcı & Nem Destekleyici)",
+    "category": "Stabilizatör",
+    "role": "Biyobozunur metal iyon bağlayıcı (EDTA alternatifi) ve humektan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Glikoz fermantasyonuyla elde edilen nazik bir şelatlayıcıdır; suyun sertlik minerallerini bağlayarak formülü korur ve cilde hafif nem sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 79485)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79485",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "coceth-7",
+    "inci": "Coceth-7",
+    "aliases": [
+      "Koset-7"
+    ],
+    "trName": "Koset-7 (Suda Çözünür Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Toniklerde yağ bazlı bileşenleri berrak biçimde çözen emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hindistan cevizi yağ alkolü türevi iyonik olmayan çözündürücüdür; su bazlı asit toniklerinin homojen ve berrak kalmasını sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 32949)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/32949",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "sorbitan-laurate",
+    "inci": "Sorbitan Laurate",
+    "aliases": [
+      "Sorbitan Laurat"
+    ],
+    "trName": "Sorbitan Laurat (Nazik Bitkisel Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Sorbitol ve laurik asit türevi hafif emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Serum ve losyonlarda su-yağ fazlarını dengeli birleştiren, tahriş riski düşük klasik bir iyonik olmayan emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38180)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38180",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "bis-peg-ppg-16-16-peg-ppg-16-16-dimethicone",
+    "inci": "Bis-PEG/PPG-16/16 PEG/PPG-16/16 Dimethicone",
+    "aliases": [
+      "Silikon Bazlı Serum Emülgatörü"
+    ],
+    "trName": "PEG/PPG-16/16 Dimetikon (Silikon Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Saf C vitamini serumlarını pürüzsüz stabilize eden silikon emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Aktif serumlara ipeksi kayganlık veren ve su/silikon emülsiyonlarının ayrışmasını önleyen yüksek toleranslı emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54705)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54705",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "propolis-extract",
+    "inci": "Propolis Extract",
+    "aliases": [
+      "Black Bee Propolis Extract",
+      "Propolis Özü"
+    ],
+    "trName": "Propolis Özü (Yatıştırıcı & Antioksidan)",
+    "category": "Yatıştırıcı",
+    "role": "Flavonoid ve fenolik asitlerce zengin besleyici, yatıştırıcı arı reçinesi özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Antioksidan ve yatıştırıcı özellikleriyle cilde ışıltı ve konfor kazandıran propolis özüdür; arı ürünlerine bilinen alerjisi olanlar yama testi yapmalıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58394)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58394",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "sodium-polyacryloyldimethyl-taurate",
+    "inci": "Sodium Polyacryloyldimethyl Taurate",
+    "aliases": [
+      "Sodyum Poliakriloildimetil Taurat"
+    ],
+    "trName": "Poliakriloildimetil Taurat (Jel Kıvam Artırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Serumlara ferah, yapışkanlık bırakmayan jel kıvamı veren polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Düşük oranlarda bile pürüzsüz ve kolay emilen bir serum dokusu oluşturan güvenli, gözenek tıkamayan kıvam artırıcıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59549)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59549",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "melia-azadirachta-flower-extract",
+    "inci": "Melia Azadirachta Flower Extract",
+    "aliases": [
+      "Neem Flower Extract",
+      "Tesbih Ağacı Çiçeği Özü"
+    ],
+    "trName": "Neem Çiçeği Özü (Yatıştırıcı & Doğal Pigment)",
+    "category": "Yatıştırıcı",
+    "role": "Cildi yatıştıran ve serumlara doğal altın tonu veren neem çiçeği özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Antioksidan ve yatıştırıcı neem çiçeği özüdür; sentetik boya kullanmadan formüle doğal renk ve sakinleştirici destek sunar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57847)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57847",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "ocimum-sanctum-leaf-extract",
+    "inci": "Ocimum Sanctum Leaf Extract",
+    "aliases": [
+      "Holy Basil Leaf Extract",
+      "Tulsi Yaprağı Özü"
+    ],
+    "trName": "Tulsi / Kutsal Fesleğen Yaprağı Özü",
+    "category": "Yatıştırıcı",
+    "role": "Antioksidan ve kızarıklık yatıştırıcı bitkisel yaprak özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ayurvedik ve Kore bakımında cildi strese karşı desteklemek ve yatıştırmak için kullanılan nazik yaprak özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57511)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57511",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "melia-azadirachta-leaf-extract",
+    "inci": "Melia Azadirachta Leaf Extract",
+    "aliases": [
+      "Neem Leaf Extract",
+      "Neem Yaprağı Özü"
+    ],
+    "trName": "Neem Yaprağı Özü (Arındırıcı & Antioksidan)",
+    "category": "Yatıştırıcı",
+    "role": "Sebum dengesini ve akneye eğilimli cilt konforunu destekleyen bitkisel öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Antioksidan ve arındırıcı neem yaprağı özüdür; gözenek ve leke karşıtı serumlarda cildi yatıştırmaya yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78090)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78090",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "curcuma-longa-root-extract",
+    "inci": "Curcuma Longa Root Extract",
+    "aliases": [
+      "Curcuma Longa (Turmeric) Root Extract",
+      "Turmeric Root Extract",
+      "Zerdeçal Kökü Özü"
+    ],
+    "trName": "Zerdeçal Kökü Özü (Kurkumin Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Kurkuminoid zengini aydınlatıcı ve yatıştırıcı kök özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güçlü antioksidan ve sakinleştirici zerdeçal kökü özüdür; cilt tonunun daha parlak ve dengeli görünmesine katkı sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 75441)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/75441",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "corallina-officinalis-extract",
+    "inci": "Corallina Officinalis Extract",
+    "aliases": [
+      "Red Algae Extract",
+      "Mercan Yosunu Özü"
+    ],
+    "trName": "Kırmızı Yosun Özü (Mineral & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Deniz mineralleri ve antioksidanlar açısından zengin yosun özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kalsiyum ve iz mineraller içeren kırmızı alg özüdür; cildin nem dengesini ve esnekliğini destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 33034)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/33034",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "melaleuca-alternifolia-extract",
+    "inci": "Melaleuca Alternifolia Extract",
+    "aliases": [
+      "Melaleuca Alternifolia (Tea Tree) Extract",
+      "Tea Tree Extract",
+      "Çay Ağacı Özü"
+    ],
+    "trName": "Çay Ağacı Özü (Uçucu Yağsız Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Çay ağacı uçucu yağına göre daha nazik, akne eğilimli cildi yatıştıran su bazlı öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf çay ağacı uçucu yağının aksine tahriş ve koku riski çok düşük olan bitkisel özüttür; sebum ve gözenek bakımını nazikçe destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 100134)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/100134",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "lotus-corniculatus-seed-extract",
+    "inci": "Lotus Corniculatus Seed Extract",
+    "aliases": [
+      "Bird's Foot Trefoil Seed Extract",
+      "Gazal Boynuzu Tohumu Özü"
+    ],
+    "trName": "Gazal Boynuzu Tohumu Özü",
+    "category": "Antioksidan",
+    "role": "Cildi yumuşatan ve antioksidan koruma sağlayan bitkisel tohum özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Flavonoid içeren bitkisel tohum özüdür; serum ve bakım ürünlerinde cilt yüzeyini yatıştırmaya yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57388)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57388",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "octanediol",
+    "inci": "Octanediol",
+    "aliases": [
+      "Oktandiol"
+    ],
+    "trName": "Oktandiol (Nem Tutucu & Koruyucu Destek)",
+    "category": "Nemlendirici",
+    "role": "Nem tutucu ve antimikrobiyal stabilite destekleyici glikol",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildi nemlendirirken formülün mikrobiyolojik dayanıklılığını artırmaya yardımcı olan hafif yapılı bir dioldür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 83800)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/83800",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "calophyllum-inophyllum-seed-oil",
+    "inci": "Calophyllum Inophyllum Seed Oil",
+    "aliases": [
+      "Tamanu Oil",
+      "Tamanu Tohumu Yağı"
+    ],
+    "trName": "Tamanu Yağı (Bariyer & Leke Bakım Yağı)",
+    "category": "Bariyer Onarıcı",
+    "role": "Kalofilik asit ve yağ asitleri içeren onarıcı bitkisel tohum yağı",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Zengin yağ asidi profiliyle cilt bariyerini besleyen ve yatıştıran tamanu yağıdır; serumlarda düşük oranda esneklik desteği sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55202)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55202",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hydrogenated-olive-oil-unsaponifiables",
+    "inci": "Hydrogenated Olive Oil Unsaponifiables",
+    "aliases": [
+      "Hidrojene Zeytinyağı Sabunlaşmayanları"
+    ],
+    "trName": "Zeytinyağı Kaynaklı İpeksi Yumuşatıcı",
+    "category": "Yumuşatıcı",
+    "role": "Silikona doğal alternatif sunan hafif, yağsız hisli zeytinyağı fraksiyonu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Zeytinyağının hafif ve gözenek tıkamayan sterol/skualen fraksiyonudur; serumlara kadifemsi ve çabuk emilen bir bitiş kazandırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34366)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34366",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "calendula-officinalis-extract",
+    "inci": "Calendula Officinalis Extract",
+    "aliases": [
+      "Aynısefa Bitki Özü"
+    ],
+    "trName": "Aynısefa Özü (Calendula Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Hassas ve tahriş olmuş cildi rahatlatan klasik aynısefa özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Flavonoid ve triterpenoidler bakımından zengin aynısefa özüdür; kızarıklığı yatıştırmaya ve cilt konforunu artırmaya destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 83484)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/83484",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "carica-papaya-fruit-extract",
+    "inci": "Carica Papaya Fruit Extract",
+    "aliases": [
+      "Carica Papaya (Papaya) Fruit Extract",
+      "Papaya Fruit Extract",
+      "Papaya Meyve Özü"
+    ],
+    "trName": "Papaya Meyve Özü (Aydınlatıcı Enzim & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Doğal enzim ve vitamin içeriğiyle cilt tonunu canlandıran meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Leke ve matlık karşıtı serumlarda cilde daha pürüzsüz ve aydınlık bir görünüm kazandırmaya destek olan papaya meyvesi özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55079)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55079",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hippophae-rhamnoides-fruit-extract",
+    "inci": "Hippophae Rhamnoides Fruit Extract",
+    "aliases": [
+      "Sea Buckthorn Fruit Extract",
+      "Yabani İğde Meyve Özü"
+    ],
+    "trName": "Yabani İğde Meyve Özü (C & E Vitamini Antioksidan)",
+    "category": "Antioksidan",
+    "role": "C vitamini, karotenoid ve flavonoid zengini aydınlatıcı meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Deniz iğdesi meyvesinden elde edilen güçlü antioksidan özüttür; leke görünümünün azaltılmasına ve cildin canlanmasına destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56384)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56384",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hydroxypropyl-cyclodextrin",
+    "inci": "Hydroxypropyl Cyclodextrin",
+    "aliases": [
+      "Hidroksipropil Siklodekstrin"
+    ],
+    "trName": "Hidroksipropil Siklodekstrin (Aktif Taşıyıcı)",
+    "category": "Stabilizatör",
+    "role": "Aktif bileşenleri kapsülleyip stabiliteyi artıran şeker halkası",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Glutatyon veya antioksidan gibi hassas aktiflerin formül içinde kararlı kalmasına ve cilde dengeli salınmasına yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34534)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34534",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "sodium-phosphate",
+    "inci": "Sodium Phosphate",
+    "aliases": [
+      "Sodyum Fosfat"
+    ],
+    "trName": "Sodyum Fosfat (pH Tamponu)",
+    "category": "pH Düzenleyici",
+    "role": "Formül pH değerini ciltle uyumlu aralıkta sabit tutan mineral tampon",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Serum ve kremlerde pH dalgalanmalarını önleyen güvenli bir mineral tampon tuzudur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38030)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38030",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "glycereth-26",
+    "inci": "Glycereth-26",
+    "aliases": [
+      "Gliseret-26"
+    ],
+    "trName": "Gliseret-26 (İpeksi Nemlendirici)",
+    "category": "Nemlendirici",
+    "role": "Gliserin türevi hafif, yapışkanlık bırakmayan humektan ve kayganlaştırıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Esans ve süt toniklerde yoğun nem verirken cilde pürüzsüz, kadifemsi bir yayılım sağlayan güvenli bir nem tutucudur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 76277)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/76277",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "polymethyl-methacrylate",
+    "inci": "Polymethyl Methacrylate",
+    "aliases": [
+      "PMMA",
+      "Polimetil Metakrilat"
+    ],
+    "trName": "Polimetil Metakrilat (Sebum Emici & Matlaştırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Fazla sebumu emerek pürüzsüz, yumuşak odaklı bitiş sağlayan mikro küre",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "İki fazlı süt esanslarda ve losyonlarda fazla parlamayı dengeleyip ipeksi bir yüzey bırakan kimyasal olarak inert polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 79016)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79016",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "aluminum-chlorohydrate",
+    "inci": "Aluminum Chlorohydrate",
+    "aliases": [
+      "Alüminyum Klorohidrat"
+    ],
+    "trName": "Alüminyum Klorohidrat (Sebum & Gözenek Sıkılaştırıcı Tuz)",
+    "category": "Stabilizatör",
+    "role": "Fazla sebum ve parlamayı kontrol etmeye yardımcı mineral astrenjan tuz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yüz bakımında çok düşük oranda kil fazıyla birlikte fazla yağı dengelemek ve matlık desteği sunmak için kullanılan mineral tuzdur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 31452)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/31452",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "coptis-japonica-root-extract",
+    "inci": "Coptis Japonica Root Extract",
+    "aliases": [
+      "Japanese Goldthread Root Extract",
+      "Japon Altın İplik Kökü Özü"
+    ],
+    "trName": "Coptis Japonica Kökü Özü (Berberin Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Berberin alkaloidi içeren yatıştırıcı ve antioksidan kök özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Uzak Doğu dermokozmetiğinde kızarıklığı sakinleştirmek ve cilt bariyerini yatıştırmak için kullanılan köklü bitkisel özüttür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55691)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55691",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "ulmus-davidiana-root-extract",
+    "inci": "Ulmus Davidiana Root Extract",
+    "aliases": [
+      "Elm Root Extract",
+      "Karaağaç Kökü Özü"
+    ],
+    "trName": "Karaağaç Kökü Özü (Nem Tutucu Müsilaj)",
+    "category": "Nemlendirici",
+    "role": "Polisakkarit müsilajı ile uzun süreli nem ve yatıştırma sağlayan kök özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal nem bağlayıcı şekerler içeren karaağaç kökü özüdür; kuru ve hassas ciltlerde nem bariyerini destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59937)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59937",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "amaranthus-caudatus-seed-extract",
+    "inci": "Amaranthus Caudatus Seed Extract",
+    "aliases": [
+      "Amaranth Seed Extract",
+      "Horozibiği Tohumu Özü"
+    ],
+    "trName": "Amarant Tohumu Özü (Skualen & Amino Asit)",
+    "category": "Nemlendirici",
+    "role": "Bitkisel skualen ve amino asitlerce zengin besleyici tohum özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildi yumuşatan, nem kaybını azaltmaya yardımcı olan antioksidan ve amino asit kaynaklı tahıl tohumu özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54328)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54328",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "ficus-carica-fruit-extract",
+    "inci": "Ficus Carica Fruit Extract",
+    "aliases": [
+      "Ficus Carica (Fig) Fruit Extract",
+      "Fig Fruit Extract",
+      "İncir Meyve Özü"
+    ],
+    "trName": "İncir Meyve Özü (Antioksidan & Nem Destekleyici)",
+    "category": "Antioksidan",
+    "role": "Polifenol ve doğal şeker içeren nemlendirici incir meyvesi özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildin nem tutma kapasitesini artırmaya ve oksidatif strese karşı korumaya destek olan nazik meyve özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56261)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56261",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "theobroma-cacao-seed-extract",
+    "inci": "Theobroma Cacao Seed Extract",
+    "aliases": [
+      "Theobroma Cacao (Cocoa) Seed Extract",
+      "Cocoa Seed Extract",
+      "Kakao Tohumu Özü"
+    ],
+    "trName": "Kakao Tohumu Özü (Flavonol Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Flavonol ve teobromin içeren koruyucu kakao çekirdeği özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kakao çekirdeklerinden elde edilen polifenol zengini antioksidan özüttür; cildin çevresel etkenlere karşı direncini destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 83858)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/83858",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "rice-amino-acids",
+    "inci": "Rice Amino Acids",
+    "aliases": [
+      "Pirinç Amino Asitleri"
+    ],
+    "trName": "Pirinç Amino Asitleri (NMF Nem Desteği)",
+    "category": "Nemlendirici",
+    "role": "Pirinç proteininden elde edilen doğal nemlendirici faktör (NMF) amino asitleri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildin üst tabakasına hızla uyum sağlayan küçük moleküllü amino asit karışımıdır; elastikiyet ve uzun süreli nem sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59248)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59248",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "xylitylglucoside",
+    "inci": "Xylitylglucoside",
+    "aliases": [
+      "Ksilitilglukozit"
+    ],
+    "trName": "Ksilitilglukozit (Şeker Bazlı Nem Kompleksi)",
+    "category": "Nemlendirici",
+    "role": "Aquaxyl nem kompleksinin su rezervini artıran bitkisel şeker türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Anhidroksilitol ve ksilitol ile birlikte çalışan bitkisel nem kompleksi bileşenidir; su kaybını azaltır ve cilt pürüzsüzlüğünü artırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 60201)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/60201",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "anhydroxylitol",
+    "inci": "Anhydroxylitol",
+    "aliases": [
+      "Anhidroksilitol"
+    ],
+    "trName": "Anhidroksilitol (Bariyer Nem Şekeri)",
+    "category": "Nemlendirici",
+    "role": "Ksilitol türevi bariyer güçlendirici ve su bağlayıcı şeker bileşeni",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt bariyerindeki seramid sentezini ve su dolaşımını destekleyen bitkisel kökenli nemlendirici komplekstir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54477)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54477",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "ci-77289",
+    "inci": "CI 77289",
+    "aliases": [
+      "Chromium Hydroxide Green",
+      "Krom Hidroksit Yeşili"
+    ],
+    "trName": "CI 77289 (Mineral Yeşil Pigment)",
+    "category": "Stabilizatör",
+    "role": "Durulanan ürünlerde kullanılan inert mineral yeşil renklendirici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Avrupa Birliği kozmetik yönetmeliğine uygun, ciltte tahriş oluşturmayan mineral bazlı yeşil renk pigmentidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 32824)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/32824",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "p-anisic-acid",
+    "inci": "p-Anisic Acid",
+    "aliases": [
+      "Anisic Acid",
+      "p-Anisik Asit"
+    ],
+    "trName": "p-Anisik Asit (Doğal Kökenli Koruyucu Destek)",
+    "category": "Koruyucu",
+    "role": "Anason kökenli nazik antimikrobiyal koruyucu destekleyici ve pH dengeleyici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Geleneksel koruyucu yükünü azaltmak için kullanılan, hassas ciltlerle yüksek uyumlu nazik bir organik asittir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35837)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35837",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "punica-granatum-fruit-extract",
+    "inci": "Punica Granatum Fruit Extract",
+    "aliases": [
+      "Pomegranate Fruit Extract",
+      "Nar Meyve Özü"
+    ],
+    "trName": "Nar Meyve Özü (Polifenol & Nem Desteği)",
+    "category": "Antioksidan",
+    "role": "Punikalajin ve ellajik asit zengini canlandırıcı nar meyvesi özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güçlü antioksidan polifenoller içeren nar özüdür; nem maskelerinde cildi canlandırmaya ve nem bariyerini desteklemeye yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58770)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58770",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "pvm-ma-copolymer",
+    "inci": "PVM/MA Copolymer",
+    "aliases": [
+      "PVM/MA Kopolimeri"
+    ],
+    "trName": "PVM/MA Kopolimeri (Serum Jel Bağlayıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Kağıt maske serumlarının cilde tutunmasını ve nem bırakmasını sağlayan polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kağıt maske ve nem jellerinde sıvının damlamadan ciltle temas etmesini sağlayan güvenli kıvam ve film oluşturucu polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 79129)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79129",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "sorbic-acid",
+    "inci": "Sorbic Acid",
+    "aliases": [
+      "Sorbik Asit"
+    ],
+    "trName": "Sorbik Asit (Nazik Küf & Maya Koruyucusu)",
+    "category": "Koruyucu",
+    "role": "Gıda ve kozmetikte yaygın kullanılan nazik antimikrobiyal koruyucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Üvez meyvesinde doğal olarak da bulunan, su bazlı maske ve kremleri maya/küf oluşumuna karşı koruyan güvenli koruyucu asittir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38173)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38173",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "maltose",
+    "inci": "Maltose",
+    "aliases": [
+      "Maltoz"
+    ],
+    "trName": "Maltoz (Doğal Şeker Nemlendirici)",
+    "category": "Nemlendirici",
+    "role": "Cilt yüzeyinde su bağlayan nazik disakkarit şeker humektanı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "İki glikoz biriminden oluşan doğal şeker molekülüdü; su bazlı nemlendiricilerde ferah ve yapışkan olmayan bir nem tutulumu sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35143)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35143",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "t-butyl-alcohol",
+    "inci": "t-Butyl Alcohol",
+    "aliases": [
+      "tert-Butyl Alcohol",
+      "t-Bütil Alkol"
+    ],
+    "trName": "t-Bütil Alkol (Polimer Eser Çözücüsü)",
+    "category": "Çözücü",
+    "role": "Jel kıvam artırıcı polimerlerin üretiminden eser düzeyde gelen çözücü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Polyacrylate Crosspolymer-6 gibi kıvam artırıcılarla birlikte son sıralarda eser oranda bulunan stabilizatör/çözücüdür; kurutucu etanol gibi davranmaz.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38478)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38478",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "c12-14-pareth-12",
+    "inci": "C12-14 Pareth-12",
+    "aliases": [
+      "C12-14 Paret-12"
+    ],
+    "trName": "C12-14 Paret-12 (Hafif Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Su bazlı jel-kremlerde yağ ve aktif bileşenleri homojenleştiren emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hafif jel-krem ve esans formüllerinde berrak ve pürüzsüz karışım sağlayan iyonik olmayan yardımcı emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74711)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74711",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "c30-45-alkyl-cetearyl-dimethicone-crosspolymer",
+    "inci": "C30-45 Alkyl Cetearyl Dimethicone Crosspolymer",
+    "aliases": [
+      "C30-45 Alkil Setearil Dimetikon Çapraz Polimeri"
+    ],
+    "trName": "İpeksi Silikon Jel Çapraz Polimeri",
+    "category": "Kıvam Artırıcı",
+    "role": "Jel-kremlere kadifemsi, ağırlık yapmayan kaygan bitiş veren silikon polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yatıştırıcı jel kremlerde cilde nefes alan, pürüzsüz bir doku ve nem koruyucu tabaka kazandıran gözenek tıkamayan polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55035)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55035",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "zingiber-officinale-root-extract",
+    "inci": "Zingiber Officinale Root Extract",
+    "aliases": [
+      "Zingiber Officinale (Ginger) Root Extract",
+      "Ginger Root Extract",
+      "Zencefil Kökü Özü"
+    ],
+    "trName": "Zencefil Kökü Özü (Antioksidan Destek)",
+    "category": "Antioksidan",
+    "role": "Gingerol antioksidanları içeren canlandırıcı bitki kökü özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Uçucu yağından farklı olarak düşük oranda antioksidan ve yatıştırıcı destek sunan zencefil kökü özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 60316)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/60316",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "mentha-piperita-leaf-extract",
+    "inci": "Mentha Piperita Leaf Extract",
+    "aliases": [
+      "Mentha Piperita (Peppermint) Leaf Extract",
+      "Peppermint Leaf Extract",
+      "Nane Yaprağı Özü"
+    ],
+    "trName": "Nane Yaprağı Özü (Serinletici Bitkisel Öz)",
+    "category": "Yatıştırıcı",
+    "role": "Uçucu yağsız nane yaprağı özü ile hafif ferahlık ve yatıştırma desteği",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf nane uçucu yağının aksine mentol yükü çok düşük olan su bazlı yaprak özüdür; jel kremlerde ferahlatıcı etkiyi nazikçe destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57862)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57862",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "leuconostoc-radish-root-ferment-filtrate",
+    "inci": "Leuconostoc/Radish Root Ferment Filtrate",
+    "aliases": [
+      "Turp Kökü Fermenti Filtratı"
+    ],
+    "trName": "Turp Kökü Ferment Filtratı (Doğal Peptit Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Turp kökü fermantasyonundan elde edilen antimikrobiyal peptit koruyucu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal ve hassas cilt dostu formüllerde tercih edilen, hem koruyucu destek hem de hafif nem sağlayan fermente filtrattır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57171)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57171",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "coptis-chinensis-root-extract",
+    "inci": "Coptis Chinensis Root Extract",
+    "aliases": [
+      "Chinese Goldthread Root Extract",
+      "Çin Altın İplik Kökü Özü"
+    ],
+    "trName": "Coptis Chinensis Kökü Özü (Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Kızarıklık ve hassasiyeti yatıştıran antioksidan kök özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Asya dermokozmetiğinde yatıştırıcı ve antioksidan faydalarıyla öne çıkan geleneksel kök özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55688)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55688",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "ceramide-as",
+    "inci": "Ceramide AS",
+    "aliases": [
+      "Ceramide 5",
+      "Seramid AS"
+    ],
+    "trName": "Seramid AS (Bariyer Onarıcı Lipid)",
+    "category": "Bariyer Onarıcı",
+    "role": "Cilt bariyerini oluşturan temel çoklu seramid kompleksinin parçası",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltte doğal olarak bulunan lipid yapılı seramid türlerinden biridir; diğer seramidler ve kolesterolle birlikte bariyer bütünlüğünü onarır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 92565)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/92565",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "poly-c10-30-alkyl-acrylate",
+    "inci": "Poly C10-30 Alkyl Acrylate",
+    "aliases": [
+      "Poli C10-30 Alkil Akrilat"
+    ],
+    "trName": "Poli C10-30 Alkil Akrilat (Güneş Kremi Film Yapılandırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Güneş kremlerinde UV filtrelerinin ciltte eşit film oluşturmasını sağlayan polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hafif güneş kremlerinin topaklanmadan pürüzsüz yayılmasına ve UV koruma katmanının homojen kalmasına yardımcı olan güvenli polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58229)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58229",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "oryza-sativa-germ-extract",
+    "inci": "Oryza Sativa Germ Extract",
+    "aliases": [
+      "Oryza Sativa (Rice) Germ Extract",
+      "Rice Germ Extract",
+      "Pirinç Ruşeymi Özü"
+    ],
+    "trName": "Pirinç Ruşeymi Özü (E Vitamini & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Tokoferol ve ferulik asit içeren besleyici pirinç rüşeymi özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Pirinç tanesinin en besleyici çekirdek kısmından elde edilir; güneş kremlerinde antioksidan ve yatıştırıcı destek sunar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57976)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57976",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "macrocystis-pyrifera-extract",
+    "inci": "Macrocystis Pyrifera Extract",
+    "aliases": [
+      "Macrocystis Pyrifera (Kelp) Extract",
+      "Kelp Extract",
+      "Dev Kelp Yosunu Özü"
+    ],
+    "trName": "Kelp Deniz Yosunu Özü (Mineral & Nem Desteği)",
+    "category": "Nemlendirici",
+    "role": "Deniz polisakkaritleri ve minerallerce zengin nemlendirici yosun özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildi nemlendirmeye, yatıştırmaya ve çevresel stres faktörlerine karşı desteklemeye yardımcı deniz yosunu özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 88726)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/88726",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "bacillus-soybean-ferment-extract",
+    "inci": "Bacillus/Soybean Ferment Extract",
+    "aliases": [
+      "Fermente Soya Fasulyesi Özü"
+    ],
+    "trName": "Bacillus/Soya Ferment Özü (Postbiyotik Nem)",
+    "category": "Bariyer Onarıcı",
+    "role": "Poliglutamik asit ve amino asit zengini fermente soya özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Soya fasulyesinin biyoteknolojik fermantasyonuyla elde edilen, cilt bariyerini ve nem tutulumunu güçlendiren postbiyotik bileşendir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54794)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54794",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "cocos-nucifera-fruit-extract",
+    "inci": "Cocos Nucifera Fruit Extract",
+    "aliases": [
+      "Cocos Nucifera (Coconut) Fruit Extract",
+      "Coconut Fruit Extract",
+      "Hindistan Cevizi Meyve Özü"
+    ],
+    "trName": "Hindistan Cevizi Meyve Özü (Yağsız Nem Desteği)",
+    "category": "Nemlendirici",
+    "role": "Hindistan cevizi yağından farklı olarak gözenek tıkamayan su bazlı meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Saf hindistan cevizi yağının aksine komedojenik olmayan, elektrolit ve şeker içeriğiyle hafif nem sağlayan meyve özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55633)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55633",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "monascus-rice-ferment",
+    "inci": "Monascus/Rice Ferment",
+    "aliases": [
+      "Kırmızı Pirinç Fermenti"
+    ],
+    "trName": "Monascus/Pirinç Fermenti (Antioksidan Postbiyotik)",
+    "category": "Antioksidan",
+    "role": "Fermente pirinç kaynaklı antioksidan ve cilt tonu destekleyici postbiyotik",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Pirinç fermantasyonuyla elde edilen, serbest radikallere karşı destek sağlayan ve cildi yumuşatan Kore bakım bileşenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35392)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35392",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "lactobacillus-rice-ferment",
+    "inci": "Lactobacillus/Rice Ferment",
+    "aliases": [
+      "Laktobasil Pirinç Fermenti"
+    ],
+    "trName": "Laktobasil/Pirinç Fermenti (Bariyer Postbiyotiği)",
+    "category": "Bariyer Onarıcı",
+    "role": "Pirinç ve laktobasil fermantasyonuyla üretilen bariyer dostu postbiyotik",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt mikrobiyotasını ve nem bariyerini destekleyen, amino asit ve organik asitlerce zengin yatıştırıcı fermenttir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 92805)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/92805",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "saccharomyces-rice-ferment-filtrate",
+    "inci": "Saccharomyces/Rice Ferment Filtrate",
+    "aliases": [
+      "Sake Fermenti Filtratı",
+      "Pirinç Maya Fermenti Filtratı"
+    ],
+    "trName": "Saccharomyces/Pirinç Ferment Filtratı",
+    "category": "Nemlendirici",
+    "role": "Maya fermantasyonuyla zenginleştirilmiş aydınlatıcı ve nemlendirici pirinç filtratı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Vitamin, mineral ve amino asitlerce zengin geleneksel pirinç ferment filtratıdır; cilde canlılık ve yumuşaklık kazandırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59626)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59626",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "betula-platyphylla-japonica-bark-extract",
+    "inci": "Betula Platyphylla Japonica Bark Extract",
+    "aliases": [
+      "Birch Bark Extract",
+      "Japon Huş Ağacı Kabuğu Özü"
+    ],
+    "trName": "Huş Ağacı Kabuğu Özü (Betulin Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Betulin ve antioksidan içeren yatıştırıcı, nem destekleyici kabuk özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güneş koruyucu ve nemlendirici serumlarda cildi yatıştırmak ve nem kaybını azaltmak için kullanılan huş ağacı özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54759)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54759",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "brassica-oleracea-italica-sprout-extract",
+    "inci": "Brassica Oleracea Italica Sprout Extract",
+    "aliases": [
+      "Brassica Oleracea Italica (Broccoli) Sprout Extract",
+      "Broccoli Sprout Extract",
+      "Brokoli Filizi Özü"
+    ],
+    "trName": "Brokoli Filizi Özü (Sülforafan Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Sülforafan ve vitamin zengini çevresel stres karşıtı antioksidan öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "UV ve çevre kirliliği kaynaklı serbest radikallere karşı koruyucu antioksidan destek sağlayan brokoli filizi özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54962)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54962",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "camellia-japonica-leaf-extract",
+    "inci": "Camellia Japonica Leaf Extract",
+    "aliases": [
+      "Japon Kamelya Yaprağı Özü"
+    ],
+    "trName": "Japon Kamelyası Yaprağı Özü (Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Polifenol zengini yatıştırıcı ve koruyucu kamelya yaprağı özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güneş bakımında oksidatif stresi azaltmaya ve cildi nemli tutmaya yardımcı bitkisel kamelya yaprağı özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55210)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55210",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "eruca-sativa-leaf-extract",
+    "inci": "Eruca Sativa Leaf Extract",
+    "aliases": [
+      "Arugula Leaf Extract",
+      "Roka Yaprağı Özü"
+    ],
+    "trName": "Roka Yaprağı Özü (Glukozinolat Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Cildi yatıştıran ve antioksidan koruma sunan yeşil yaprak özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hassas ciltlerde çevresel stres kaynaklı kızarıklığı yatıştırmaya yardımcı antioksidan bitki özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56163)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56163",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "medicago-sativa-extract",
+    "inci": "Medicago Sativa Extract",
+    "aliases": [
+      "Medicago Sativa (Alfalfa) Extract",
+      "Alfalfa Extract",
+      "Yonca Özü"
+    ],
+    "trName": "Yonca Özü (Alfalfa Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Vitamin ve mineral içeren besleyici, canlandırıcı yonca özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildi çevresel yıpranmaya karşı destekleyen ve nem dengesini koruyan nazik bitkisel özüttür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 77995)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/77995",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "triticum-vulgare-sprout-extract",
+    "inci": "Triticum Vulgare Sprout Extract",
+    "aliases": [
+      "Triticum Vulgare (Wheat) Sprout Extract",
+      "Wheat Sprout Extract",
+      "Buğday Filizi Özü"
+    ],
+    "trName": "Buğday Filizi Özü (E Vitamini & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Amino asit ve antioksidan açısından zengin canlandırıcı filiz özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Güneş kremleri ve bakım serumlarında antioksidan koruma ve nem desteği sağlayan bitkisel filiz özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38793)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38793",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "inositol",
+    "inci": "Inositol",
+    "aliases": [
+      "İnozitol",
+      "Vitamin B8"
+    ],
+    "trName": "İnozitol (Hücresel Nem Dengeleyici)",
+    "category": "Nemlendirici",
+    "role": "Doğal şeker alkolü yapılı ozmolit nemlendirici ve cilt elastikiyet desteği",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Pirinç ve tahıllarda doğal olarak bulunan, hücre içi su dengesini ve cilt yumuşaklığını destekleyen yüksek toleranslı bir humektandır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34573)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34573",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "butylene-glycol-dicaprylate-dicaprate",
+    "inci": "Butylene Glycol Dicaprylate/Dicaprate",
+    "aliases": [
+      "Bütilen Glikol Dikaprilat/Dikaprat"
+    ],
+    "trName": "Bütilen Glikol Dikaprilat/Dikaprat (Hafif Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Krem ve göz serumlarına hafif, yağsız ipeksi sürülüm veren ester",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltte ağır veya parlak kalıntı bırakmadan hızla emilen, yüksek toleranslı modern bir yumuşatıcı esterdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74757)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74757",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "macadamia-ternifolia-seed-oil",
+    "inci": "Macadamia Ternifolia Seed Oil",
+    "aliases": [
+      "Macadamia Seed Oil",
+      "Makademya Yağı"
+    ],
+    "trName": "Makademya Fındığı Yağı (Palmitoleik Asit)",
+    "category": "Yumuşatıcı",
+    "role": "Cilt sebumuna benzeyen palmitoleik asitçe zengin besleyici bitkisel yağ",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kuru ve olgun ciltleri ağırlık yapmadan besleyen, cilt bariyeriyle uyumlu yağ asitleri içeren yumuşatıcı bitkisel yağdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 77513)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/77513",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "polyglyceryl-10-oleate",
+    "inci": "Polyglyceryl-10 Oleate",
+    "aliases": [
+      "Poligliseril-10 Oleat"
+    ],
+    "trName": "Poligliseril-10 Oleat (Nazik Bitkisel Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Lipozomal aktifleri (retinal vb.) stabilize eden PEG'siz yumuşak emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gliserin ve oleik asitten üretilen, hassas göz çevresi formüllerinde aktif maddeleri nazikçe dağıtan emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78764)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78764",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "phytosteryl-behenyl-octyldodecyl-lauroyl-glutamate",
+    "inci": "Phytosteryl/Behenyl/Octyldodecyl Lauroyl Glutamate",
+    "aliases": [
+      "Fitosteril Lauroil Glutamat"
+    ],
+    "trName": "Fitosteril Lauroil Glutamat (Seramid Benzeri Yumuşatıcı)",
+    "category": "Bariyer Onarıcı",
+    "role": "Amino asit ve bitkisel sterol bazlı, bariyer lipidlerini taklit eden yumuşatıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltteki doğal seramidlere benzer lamellar yapı oluşturarak göz çevresinde ve kuru ciltlerde nem kaybını azaltır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59397)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59397",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "aluminum-magnesium-hydroxide-stearate",
+    "inci": "Aluminum/Magnesium Hydroxide Stearate",
+    "aliases": [
+      "Alüminyum/Magnezyum Hidroksit Stearat"
+    ],
+    "trName": "Alüminyum/Magnezyum Hidroksit Stearat (Stabilizatör)",
+    "category": "Stabilizatör",
+    "role": "Lipozomal ve krem emülsiyonlarının kıvamını dengeleyen mineral stabilizatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Göz kremleri ve aktif serumlarda faz ayrışmasını önleyen güvenli bir mineral kıvam ve stabilite ajanıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74249)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74249",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hydroxyethylpiperazine-ethane-sulfonic-acid",
+    "inci": "Hydroxyethylpiperazine Ethane Sulfonic Acid",
+    "aliases": [
+      "HEPES",
+      "Hidroksietilpiperazin Etan Sülfonik Asit"
+    ],
+    "trName": "HEPES (Nazik Enzimatik Yenileyici & Tampon)",
+    "category": "Eksfoliyan",
+    "role": "Cilt pH'ını dengelerken doğal hücre yenilenmesini nazikçe destekleyen tampon",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hassas göz çevresi ve serumlarda sert asit tahrişi oluşturmadan pürüzsüzlük ve pH stabilitesi sağlayan nazik bir bileşendir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56812)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56812",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "lanolin",
+    "inci": "Lanolin",
+    "aliases": [
+      "Adeps Lanae",
+      "Yün Yağı"
+    ],
+    "trName": "Lanolin (Yoğun Bariyer & Nem Kilidi)",
+    "category": "Bariyer Onarıcı",
+    "role": "Cilt lipidlerine yakın yapısıyla çatlakları koruyan nefes alan oklüzif",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Koyun yününden elde edilen, çok kuru cilt ve dudaklarda nem kaybını güçlü biçimde azaltan geleneksel bariyer lipididir; yün/lanolin alerjisi olanlar kaçınmalıdır (vegan değildir).",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34857)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34857",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "lanolin-alcohol",
+    "inci": "Lanolin Alcohol",
+    "aliases": [
+      "Eucerit",
+      "Lanolin Alkolü"
+    ],
+    "trName": "Lanolin Alkolü (Klasik Bariyer Emülgatörü)",
+    "category": "Emülgatör",
+    "role": "Su-yağ merhemlerini stabilize eden kolesterolce zengin lanolin fraksiyonu",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kurutucu alkol değildir; klasik yoğun merhem ve kremlerde nemi cilde hapseden zengin emülgatördür (lanolin hassasiyeti olanlar dikkat etmelidir).",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78357)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78357",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "pentaerythrityl-tetraisostearate",
+    "inci": "Pentaerythrityl Tetraisostearate",
+    "aliases": [
+      "Pentaeritritil Tetraizostearat"
+    ],
+    "trName": "Pentaeritritil Tetraizostearat (Bariyer Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Kuru cilt bariyer kremlerine uzun süreli yumuşaklık veren yüksek viskoziteli ester",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt yüzeyinde nem buharlaşmasını azaltan pürüzsüz, yapışkanlık bırakmayan ve yüksek toleranslı bir yumuşatıcıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 36473)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/36473",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hydroxypropyl-bispalmitamide-mea",
+    "inci": "Hydroxypropyl Bispalmitamide MEA",
+    "aliases": [
+      "Pseudo-Ceramide PC-104",
+      "Hidroksipropil Bispalmitamid MEA"
+    ],
+    "trName": "Biyomimetik Psödo-Seramid (PC-104)",
+    "category": "Bariyer Onarıcı",
+    "role": "Doğal cilt seramidlerinin lamellar bariyer yapısını taklit eden onarıcı lipid",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bariyer kremlerinde gerçek seramidler ve kolesterolle sinerji içinde çalışarak hasarlı cilt bariyerinin onarılmasını hızlandırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56825)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56825",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hydroxypropyl-bislauramide-mea",
+    "inci": "Hydroxypropyl Bislauramide MEA",
+    "aliases": [
+      "Hidroksipropil Bislauramid MEA"
+    ],
+    "trName": "Biyomimetik Psödo-Seramid (Bariyer Lipid)",
+    "category": "Bariyer Onarıcı",
+    "role": "Bariyer onarıcı kremlerde lamellar lipid düzenini destekleyen psödo-seramid",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kuru ve hassas ciltlerin koruyucu lipid tabakasını takviye etmek için geliştirilen cilt dostu bir seramid analoğudur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56824)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56824",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "arachidyl-glucoside",
+    "inci": "Arachidyl Glucoside",
+    "aliases": [
+      "Araşidil Glukozit"
+    ],
+    "trName": "Araşidil Glukozit (Bitkisel Şeker Emülgatörü)",
+    "category": "Emülgatör",
+    "role": "Bitkisel yağ alkolü ve glikozdan elde edilen çok nazik emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hassas ve bariyeri zayıflamış cilt kremlerinde likit kristal emülsiyon oluşturan, tahriş riski son derece düşük doğal türevli emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54563)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54563",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "glyceryl-caprylate",
+    "inci": "Glyceryl Caprylate",
+    "aliases": [
+      "Gliseril Kaprilat"
+    ],
+    "trName": "Gliseril Kaprilat (Yumuşatıcı & Koruyucu Destek)",
+    "category": "Yumuşatıcı",
+    "role": "Bitkisel gliserin esteri bazlı yumuşatıcı ve antimikrobiyal destekleyici",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildin nem dengesini desteklerken geleneksel koruyuculara olan ihtiyacı azaltan çok işlevli bitkisel kökenli yumuşatıcıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34049)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34049",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "hydrogenated-coconut-oil",
+    "inci": "Hydrogenated Coconut Oil",
+    "aliases": [
+      "Hidrojene Hindistan Cevizi Yağı"
+    ],
+    "trName": "Hidrojene Hindistan Cevizi Yağı",
+    "category": "Yumuşatıcı",
+    "role": "Dudak balsamlarına katı kıvam ve nem kilidi veren yoğun bitkisel yağ",
+    "risk": "low",
+    "comedogenic": 4,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dudak balsamlarında yumuşatıcı ve yapılandırıcı olarak yaygın kullanılır; yüz cildinde komedojenik potansiyeli yüksektir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34340)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34340",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "jojoba-esters",
+    "inci": "Jojoba Esters",
+    "aliases": [
+      "Jojoba Esterleri"
+    ],
+    "trName": "Jojoba Esterleri (Biyomimetik Mumsu Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Jojoba yağından elde edilen, cilt sebumuyla uyumlu pürüzsüzleştirici ester",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dudak ve cilt ürünlerinde yağlı ağırlık bırakmadan uzun süreli yumuşaklık ve bariyer koruması sağlayan jojoba türevidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34778)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34778",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "beta-carotene",
+    "inci": "Beta-Carotene",
+    "aliases": [
+      "CI 40800",
+      "Beta-Karoten"
+    ],
+    "trName": "Beta-Karoten (Provitamin A Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Doğal turuncu-sarı karotenoid antioksidan ve renklendirici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Havuç ve bitkilerde doğal olarak bulunan karotenoid antioksidandır; düşük kozmetik oranlarda cildi serbest radikallere karşı destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 32173)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/32173",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "daucus-carota-sativa-root-extract",
+    "inci": "Daucus Carota Sativa Root Extract",
+    "aliases": [
+      "Daucus Carota Sativa (Carrot) Root Extract",
+      "Carrot Root Extract",
+      "Havuç Kökü Özü"
+    ],
+    "trName": "Havuç Kökü Özü (Karotenoid Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Beta-karoten ve antioksidanlar açısından zengin besleyici havuç özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dudak balsamları ve besleyici yağlarda antioksidan koruma ve yumuşaklık desteği sağlayan bitkisel kök özüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55585)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55585",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "menthyl-lactate",
+    "inci": "Menthyl Lactate",
+    "aliases": [
+      "Mentil Laktat"
+    ],
+    "trName": "Mentil Laktat (Yumuşak Serinletici)",
+    "category": "Yatıştırıcı",
+    "role": "Saf mentole kıyasla daha hafif ve uzun süreli serinlik hissi veren ester",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Mentol ve laktik asit esteridir; dudak ve vücut ürünlerinde saf mentolden daha düşük tahriş riskiyle serinletici etki sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78159)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78159",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "saccharin",
+    "inci": "Saccharin",
+    "aliases": [
+      "Sakarin"
+    ],
+    "trName": "Sakarin (Dudak Bakımı Tat Dengeleyici)",
+    "category": "Stabilizatör",
+    "role": "Dudak ürünlerinde acı bileşenlerin tadını maskeleyen eser tatlandırıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dudak balsamlarında kafur ve mentol gibi aktiflerin acı tadını dengelemek amacıyla çok düşük konsantrasyonda kullanılır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 37569)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/37569",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "thymol",
+    "inci": "Thymol",
+    "aliases": [
+      "Timol"
+    ],
+    "trName": "Timol (Kekik Fenolü · Antiseptik & Koku)",
+    "category": "Koku Verici",
+    "role": "Kekik yağında bulunan keskin aromatik ve antiseptik fenol bileşeni",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": true,
+    "dryingAlcohol": false,
+    "note": "Yoğun onarıcı dudak balsamlarında ferahlatıcı ve antimikrobiyal amaçla yer alır; hassas veya çatlak dudaklarda hafif yanma/duyarlılık yapabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38597)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38597",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "zea-mays-oil",
+    "inci": "Zea Mays Oil",
+    "aliases": [
+      "Zea Mays (Corn) Oil",
+      "Corn Oil",
+      "Mısır Özü Yağı"
+    ],
+    "trName": "Mısır Özü Yağı (Linoleik Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Linoleik asit ve E vitamini içeren yumuşatıcı bitkisel yağ",
+    "risk": "low",
+    "comedogenic": 3,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dudak balsamları ve besleyici kremlerde karotenoid/yağ çözücü yumuşatıcı olarak kullanılan bitkisel yağdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 80735)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/80735",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "ci-73360",
+    "inci": "CI 73360",
+    "aliases": [
+      "Red 30",
+      "Red 30 (CI 73360)",
+      "Red 30 Lake",
+      "Kırmızı 30 Pigmenti"
+    ],
+    "trName": "CI 73360 (Red 30 Pembe Dudak Pigmenti)",
+    "category": "Stabilizatör",
+    "role": "Dudak balsamlarına şeffaf pembe ton veren kozmetik renklendirici",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Dudak bakım ürünlerinde hafif pembe renk vermek amacıyla onaylı limitlerde kullanılan kozmetik pigmenttir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 32794)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/32794",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "decyl-oleate",
+    "inci": "Decyl Oleate",
+    "aliases": [
+      "Desil Oleat"
+    ],
+    "trName": "Desil Oleat (Klasik Yumuşatıcı Ester)",
+    "category": "Yumuşatıcı",
+    "role": "Krem sürülümünü kolaylaştıran ve cildi yumuşatan yağ asidi esteri",
+    "risk": "low",
+    "comedogenic": 3,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yoğun vücut ve el kremlerinde cildi yumuşatan, esneklik kazandıran bir yumuşatıcıdır; akneye eğilimli yüz cildinde komedojenik olabilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 75506)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/75506",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "aluminum-stearates",
+    "inci": "Aluminum Stearates",
+    "aliases": [
+      "Alüminyum Stearatlar"
+    ],
+    "trName": "Alüminyum Stearatlar (Klasik Krem Kıvam Artırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Su-içinde-yağ (W/O) yoğun kremlerin yapısını stabilize eden mineral sabun",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yoğun oklüzif kremlerin yağ fazını jelleştirerek pürüzsüz ve kararlı kalmasını sağlayan geleneksel kıvam artırıcıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 74235)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/74235",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "magnesium-stearate",
+    "inci": "Magnesium Stearate",
+    "aliases": [
+      "Magnezyum Stearat"
+    ],
+    "trName": "Magnezyum Stearat (Mineral Kıvam & Kayganlaştırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Kremlerin dokusunu yoğunlaştıran ve ciltte pürüzsüz dağılım sağlayan tuz",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Stearik asidin magnezyum tuzudur; yoğun kremlerde ve pudralarda kıvam dengeleyici olarak yaygın ve güvenli biçimde kullanılır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35120)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35120",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "onsen-sui",
+    "inci": "Onsen-Sui",
+    "aliases": [
+      "Hot Spring Water",
+      "Kaplıca Suyu"
+    ],
+    "trName": "Kaplıca Termal Suyu (Onsen-Sui)",
+    "category": "Yatıştırıcı",
+    "role": "Doğal mineraller açısından zengin yatıştırıcı termal su",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Japon ve Kore termal kaynaklarından elde edilen mineral zengini sudur; temizlik sırasında cildin gerginleşmeden sakin kalmasına yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 31959, US INCI: ONSEN-SUI)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/31959",
+        "accessedAt": "2026-12-31"
+      }
+    ],
+    "lastReviewed": "2026-12-31"
+  },
+  {
+    "slug": "dimethicone-vinyl-dimethicone-crosspolymer",
+    "inci": "Dimethicone/Vinyl Dimethicone Crosspolymer",
+    "aliases": [
+      "Dimetikon/Vinil Dimetikon Çapraz Polimeri"
+    ],
+    "trName": "Silikon Elastomer (Kadifemsi Pürüzsüzleştirici)",
+    "category": "Yumuşatıcı",
+    "role": "Gözenek ve ince çizgi görünümünü yumuşatan mat bitişli silikon elastomeri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltte yağlı his bırakmadan ipeksi, mat ve pürüzsüz bir doku oluşturan çapraz bağlı silikon polimeridir; göz kremlerinde ve serumlarda makyaj altına konforlu zemin hazırlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 33439)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/33439",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "cocamidopropyl-betainamide-mea-chloride",
+    "inci": "Cocamidopropyl Betainamide MEA Chloride",
+    "aliases": [
+      "Montaline C40",
+      "Kokamidopropil Betainamid MEA Klorür"
+    ],
+    "trName": "Hindistan Cevizi Türevi Nazik Antibakteriyel Temizleyici",
+    "category": "Yüzey Aktif",
+    "role": "Akneye eğilimli ciltler için pH 5.5 uyumlu nazik arındırıcı yüzey aktif",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hindistan cevizi yağ asitlerinden türetilen, akne karşıtı köpük temizleyicilerde cildi kurutmadan fazla sebumu ve yüzey bakterilerini arındırmaya yardımcı olan nazik bir yüzey aktiftir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55401)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55401",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "polyaminopropyl-biguanide",
+    "inci": "Polyaminopropyl Biguanide",
+    "aliases": [
+      "PHMB",
+      "Poliaminopropil Biguanid"
+    ],
+    "trName": "Poliaminopropil Biguanid (Misel Koruyucu)",
+    "category": "Koruyucu",
+    "role": "Makyaj temizleme sularında mikrobiyal üremeyi önleyen koruyucu",
+    "risk": "med",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "AB Kozmetik Yönetmeliği kapsamında düşük konsantrasyonlarda (%0,1’e kadar) izin verilen bir koruyucudur; çok hassas göz çevresi veya alerjik ciltlerde nadiren hassasiyet oluşturabileceğinden durulama önerilebilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 36692)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/36692",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "haematococcus-pluvialis-extract",
+    "inci": "Haematococcus Pluvialis Extract",
+    "aliases": [
+      "Astaxanthin Algae Extract",
+      "Mikroalg Özü"
+    ],
+    "trName": "Haematococcus Mikroalg Özü (Doğal Astaksantin)",
+    "category": "Antioksidan",
+    "role": "Doğal astaksantin karotenoidi açısından zengin güçlü antioksidan alg özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal astaksantin kaynağı olan mikroalg özütüdür; cildi oksidatif strese karşı korumaya ve canlı bir görünüm kazandırmaya destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56494)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56494",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "ci-60725",
+    "inci": "CI 60725",
+    "aliases": [
+      "CI 60725 / Violet 2",
+      "Violet 2",
+      "Solvent Violet 13"
+    ],
+    "trName": "CI 60725 / Violet 2 (Kozmetik Renklendirici)",
+    "category": "Stabilizatör",
+    "role": "Çift fazlı makyaj temizleyicilere hafif renk tonu veren kozmetik boyar madde",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kozmetik yönetmeliklerine uygun, çok düşük oranlarda kullanılan mor/menekşe tonlu kozmetik renklendiricidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 32783)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/32783",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "arginine-hcl",
+    "inci": "Arginine HCl",
+    "aliases": [
+      "Arginine HCL",
+      "L-Arginine HCl",
+      "Arjinin HCl"
+    ],
+    "trName": "Arjinin HCl (Amino Asit Nem & pH Desteği)",
+    "category": "Nemlendirici",
+    "role": "Cildin doğal nem faktörünü destekleyen arjinin amino asidi tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Arjinin amino asidinin suda kolay çözünen hidroklorür tuzudur; misel sularında ve bakım ürünlerinde cildi nemlendirirken pH dengesini nazikçe korur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 31985)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/31985",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "oryza-sativa-bran-water",
+    "inci": "Oryza Sativa Bran Water",
+    "aliases": [
+      "Oryza Sativa (Rice) Bran Water",
+      "Rice Bran Water",
+      "Pirinç Kepeği Suyu"
+    ],
+    "trName": "Pirinç Kepeği Suyu (Aydınlatıcı & Yatıştırıcı Baz)",
+    "category": "Nemlendirici",
+    "role": "Vitamin, mineral ve amino asit içeren yatıştırıcı pirinç kepeği distilatı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Pirinç kepeğinden elde edilen hafif su bazlı distilattır; hassas ve donuk ciltlere nem, dinginlik ve aydınlık görünüm kazandırmaya yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 84820)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/84820",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "hydrogenated-poly-c6-14-olefin",
+    "inci": "Hydrogenated Poly(C6-14 Olefin)",
+    "aliases": [
+      "Hidrojene Poli(C6-14 Olefin)"
+    ],
+    "trName": "Hidrojene Poliolefin (Hafif Bariyer Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Ciltte yağlı ağırlık bırakmadan nem kaybını azaltan stabil yumuşatıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Squalane benzeri hafif ve oksidasyona dirençli sentetik hidrokarbon yumuşatıcıdır; krem sprey ve bariyer kremlerinde ipeksi yayılım sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 84382)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/84382",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "streptococcus-thermophilus-ferment",
+    "inci": "Streptococcus Thermophilus Ferment",
+    "aliases": [
+      "Streptococcus Thermophilus Fermenti"
+    ],
+    "trName": "Probiyotik Ferment (Bariyer & Seramid Desteği)",
+    "category": "Bariyer Onarıcı",
+    "role": "Cilt mikrobiyomunu ve doğal seramid dengesini destekleyen postbiyotik ferment",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Faydalı laktik asit bakterisinin fermantasyon ürünüdür; kuruluk ve bariyer zayıflığı yaşayan ciltlerde nem tutma kapasitesini destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 85046)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/85046",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "pyrus-malus-juice",
+    "inci": "Pyrus Malus Juice",
+    "aliases": [
+      "Pyrus Malus (Apple) Juice",
+      "Apple Juice",
+      "Elma Suyu"
+    ],
+    "trName": "Elma Suyu (Doğal Polifenol & Nem)",
+    "category": "Nemlendirici",
+    "role": "Doğal organik asitler, şekerler ve antioksidanlar içeren tazeleyici meyve suyu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Elmadan elde edilen bitkisel özdür; cilde hafif nem ve antioksidan destek sunar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58865)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58865",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "trilaureth-4-phosphate",
+    "inci": "Trilaureth-4 Phosphate",
+    "aliases": [
+      "Trilaurate-4 Phosphate",
+      "Trilauret-4 Fosfat"
+    ],
+    "trName": "Trilauret-4 Fosfat (İnce Emülsiyon Emülgatörü)",
+    "category": "Emülgatör",
+    "role": "Krem sprey ve losyonlarda su-yağ fazını homojen birleştiren fosfat esteri emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Süt ve sprey kıvamlı kremsi toniklerde ince damlacıklı, hafif ve stabil emülsiyon oluşturan modern bir emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 80378)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/80378",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "cynanchum-atratum-extract",
+    "inci": "Cynanchum Atratum Extract",
+    "aliases": [
+      "Derma-Clera",
+      "Cynanchum Atratum Özü"
+    ],
+    "trName": "Cynanchum Atratum Özü (Kızarıklık Karşıtı Bitkisel Öz)",
+    "category": "Yatıştırıcı",
+    "role": "Hassas ve kızarıklığa eğilimli cildi sakinleştiren Uzak Doğu bitkisel özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kore dermokozmetik formüllerinde cilt hassasiyetini ve bariyer stresini yatıştırmak için yaygın kullanılan bitkisel kökenli sakinleştirici özüttür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 96439)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/96439",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "althaea-rosea-flower-extract",
+    "inci": "Althaea Rosea Flower Extract",
+    "aliases": [
+      "Hollyhock Flower Extract",
+      "Gülhatmi Çiçeği Özü"
+    ],
+    "trName": "Gülhatmi Çiçeği Özü (Yatıştırıcı & Nem Tutucu)",
+    "category": "Yatıştırıcı",
+    "role": "Doğal polisakkaritlerle cildi yumuşatan ve nemlendiren çiçek özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Müsilaj ve flavonoid içeriğiyle kuru ve tahriş olmuş cildi nazikçe sakinleştiren bitkisel çiçek özütüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54313)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54313",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "bifida-ferment-extract",
+    "inci": "Bifida Ferment Extract",
+    "aliases": [
+      "Bifida Ferment Özü"
+    ],
+    "trName": "Bifida Ferment Özü (Mikrobiyom & Bariyer Desteği)",
+    "category": "Bariyer Onarıcı",
+    "role": "Cilt bariyerinin direncini artıran probiyotik türevli ferment özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bifidobacterium fermantasyonundan elde edilen postbiyotik içeriktir; dış etkenlere karşı hassaslaşmış cildin toparlanmasına ve nem dengesine destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54763)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54763",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "silanetriol",
+    "inci": "Silanetriol",
+    "aliases": [
+      "Organik Silisyum",
+      "Silanetriol"
+    ],
+    "trName": "Silanetriol (Organik Silisyum & Nem Taşıyıcı)",
+    "category": "Nemlendirici",
+    "role": "Hyaluronik asit ve nem aktiflerinin etkinliğini destekleyen organik silisyum türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt elastikiyetini ve nem tutulumunu desteklemek amacıyla hyaluronik asit kompleksleriyle sık eşleştirilen güvenli organik silisyum bileşiğidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 37678)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/37678",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "dipentaerythrityl-hexa-c5-9-acid-esters",
+    "inci": "Dipentaerythrityl Hexa C5-9 Acid Esters",
+    "aliases": [
+      "Dipentaeritritil Hekza C5-9 Asit Esterleri"
+    ],
+    "trName": "Zengin Bariyer Esteri (Koruyucu Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Kuru ciltlerde nem kaybını azaltan yüksek tutunumlu yumuşatıcı ester",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kremsi tonik ve bariyer kremlerinde cildi yormadan koruyucu bir nem örtüsü oluşturan bitkisel/sentetik yağ asidi esteridir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55954)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55954",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "macadamia-integrifolia-seed-oil",
+    "inci": "Macadamia Integrifolia Seed Oil",
+    "aliases": [
+      "Macadamia Oil",
+      "Makadamya Tohumu Yağı"
+    ],
+    "trName": "Makadamya Tohumu Yağı (Palmitoleik Asit & Bariyer)",
+    "category": "Yumuşatıcı",
+    "role": "Cilt sebumuna benzer omega-7 yağ asidi içeren besleyici bitkisel yağ",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Palmitoleik asit (Omega-7) bakımından zengin olan bu bitkisel yağ, kuru ve yıpranmış cilt bariyerini hızla yumuşatır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 57478)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/57478",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "styrene-vp-copolymer",
+    "inci": "Styrene/VP Copolymer",
+    "aliases": [
+      "Stiren/VP Kopolimeri"
+    ],
+    "trName": "Stiren/VP Kopolimeri (Sütsü Doku Opaklaştırıcı)",
+    "category": "Kıvam Artırıcı",
+    "role": "Kremsi toniklere homojen süt görünümü kazandıran opaklaştırıcı polimer",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Süt kıvamlı tonik ve losyonlarda formüle pürüzsüz, homojen ve opak görünüm veren büyük moleküllü kozmetik polimerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58906)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58906",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "phytosteryl-octyldodecyl-lauroyl-glutamate",
+    "inci": "Phytosteryl/Octyldodecyl Lauroyl Glutamate",
+    "aliases": [
+      "Eldew PS-203",
+      "Fitosteril/Oktildodesil Lauroil Glutamat"
+    ],
+    "trName": "Seramid Benzeri Amino Asit Esteri (Bariyer Onarıcı)",
+    "category": "Bariyer Onarıcı",
+    "role": "Cilt lipitlerine yapısal olarak benzeyen, nem tutulumunu artıran biyomimetik ester",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel fitosteroller ve glutamik asitten elde edilen seramid benzeri bariyer bileşenidir; kuru ve hassas ciltlerin lipit tabakasını güçlendirir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59399)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59399",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "heptasodium-hexacarboxymethyl-dipeptide-12",
+    "inci": "Heptasodium Hexacarboxymethyl Dipeptide-12",
+    "aliases": [
+      "Aquatide",
+      "Heptasodyum Hekzakarboksimetil Dipeptit-12"
+    ],
+    "trName": "Aquatide Peptit (Bariyer & Otofaji Desteği)",
+    "category": "Aktif Bileşen",
+    "role": "Cilt bariyerinin yenilenmesini ve antioksidan direncini destekleyen sentetik peptit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bariyer onarıcı Kore dermokozmetik formüllerinde kullanılan patentli peptit kompleksidir; nem kaybını azaltmaya ve cildi dış strese karşı korumaya destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 95601)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/95601",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "2-3-butanediol",
+    "inci": "2,3-Butanediol",
+    "aliases": [
+      "2,3-Bütandiol"
+    ],
+    "trName": "2,3-Bütandiol (Nazik Humektan & Çözücü)",
+    "category": "Nemlendirici",
+    "role": "Aktif bileşenlerin çözünürlüğünü artıran, yapışkanlık bırakmayan modern humektan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Biyofermantasyonla da elde edilebilen nazik bir diol çözücüdür; nem tutucu özellik sunar ve hassas ciltlerde iyi tolere edilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54180)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54180",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "secale-cereale-seed-extract",
+    "inci": "Secale Cereale Seed Extract",
+    "aliases": [
+      "Secale Cereale Seed Extract / Rye Seed Extract",
+      "Rye Seed Extract",
+      "Çavdar Tohumu Özü"
+    ],
+    "trName": "Çavdar Tohumu Özü (Sıkılaştırıcı Bitkisel Öz)",
+    "category": "Aktif Bileşen",
+    "role": "Cildin dolgunluk ve elastikiyet görünümünü destekleyen arabinoksilan zengini tahıl özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çavdar tohumlarından elde edilen polisakkarit ve peptit zengini bitkisel özüttür; ince çizgi bakım serumlarında cilt gerginliğini ve pürüzsüzlüğünü destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58411)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58411",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "sodium-dna",
+    "inci": "Sodium DNA",
+    "aliases": [
+      "PDRN",
+      "Sodyum DNA"
+    ],
+    "trName": "Sodyum DNA / PDRN (Cilt Yenilenme Desteği)",
+    "category": "Aktif Bileşen",
+    "role": "Cilt bariyerinin toparlanmasını, nem ve parlaklık görünümünü destekleyen polinükleotid",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kozmetikte PDRN olarak da bilinen nükleik asit tuzudur; hassaslaşmış veya yorgun ciltlerin bariyer onarımını ve canlı görünümünü desteklemek için kullanılır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 79472)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79472",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "sodium-rna",
+    "inci": "Sodium RNA",
+    "aliases": [
+      "Sodyum RNA"
+    ],
+    "trName": "Sodyum RNA (Cilt Canlandırıcı Nükleotid)",
+    "category": "Aktif Bileşen",
+    "role": "Cilt bakım serumlarında nem ve cilt kalitesini destekleyen ribonükleik asit tuzu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sodyum DNA ve hyaluronik asit ile birlikte cilt bariyerinin esnekliğini ve canlılığını desteklemek amacıyla kullanılan güvenli bir cilt bakım bileşenidir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38050)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38050",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "ferulic-acid",
+    "inci": "Ferulic Acid",
+    "aliases": [
+      "Ferulik Asit"
+    ],
+    "trName": "Ferulik Asit (C Vitamini Destekleyici Antioksidan)",
+    "category": "Antioksidan",
+    "role": "C ve E vitaminlerinin stabilitesini ve serbest radikal korumasını güçlendiren bitkisel antioksidan",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Pirinç kepeği ve tahıllarda doğal bulunan güçlü bir fenolik antioksidandır; özellikle saf C vitamini (Ascorbic Acid) serumlarında formülün kararlılığını ve etkinliğini artırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 33935)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/33935",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "coccinia-indica-fruit-extract",
+    "inci": "Coccinia Indica Fruit Extract",
+    "aliases": [
+      "Ivy Gourd Fruit Extract",
+      "Coccinia Indica Meyve Özü"
+    ],
+    "trName": "Coccinia Indica Meyve Özü (Doğal Renk & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Doğal bitkisel pigment ve antioksidan desteği sunan meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kore cilt bakımında yapay boya yerine doğal ton ve hafif antioksidan bakım sağlamak için sık kullanılan bitkisel meyve özütüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55402)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55402",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "musa-sapientum-flower-extract",
+    "inci": "Musa Sapientum Flower Extract",
+    "aliases": [
+      "Musa Sapientum (Banana) Flower Extract",
+      "Banana Flower Extract",
+      "Muz Çiçeği Özü"
+    ],
+    "trName": "Muz Çiçeği Özü (Yatıştırıcı & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Flavonoid ve polifenol içeren cildi sakinleştirici çiçek özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Muz bitkisinin çiçeğinden elde edilen nazik bitkisel özüttür; ampul ve ped formüllerinde cildi nemlendirip yatıştırmaya yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56997)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56997",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "solanum-melongena-fruit-extract",
+    "inci": "Solanum Melongena Fruit Extract",
+    "aliases": [
+      "Solanum Melongena (Eggplant) Fruit Extract",
+      "Eggplant Fruit Extract",
+      "Patlıcan Meyve Özü"
+    ],
+    "trName": "Patlıcan Meyve Özü (Lupeol & Yatıştırıcı)",
+    "category": "Yatıştırıcı",
+    "role": "Antosiyanin ve doğal bileşikleriyle cildi sakinleştiren bitkisel öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kore cilt bakımında özellikle hassas ve akneye eğilimli ciltleri yatıştırmak amacıyla tercih edilen antioksidan zengini bitkisel özüttür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58217)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58217",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "prunus-domestica-fruit-extract",
+    "inci": "Prunus Domestica Fruit Extract",
+    "aliases": [
+      "Plum Fruit Extract",
+      "Erik Meyve Özü"
+    ],
+    "trName": "Erik Meyve Özü (Antioksidan & Nem Desteği)",
+    "category": "Antioksidan",
+    "role": "Polifenol ve vitamin içeren cildi canlandırıcı meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Erik meyvesinden elde edilen antioksidan özüttür; cildin nemli ve parlak görünmesine katkıda bulunur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58586)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58586",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "cucumis-melo-fruit-extract",
+    "inci": "Cucumis Melo Fruit Extract",
+    "aliases": [
+      "Cucumis Melo (Melon) Fruit Extract",
+      "Melon Fruit Extract",
+      "Kavun Meyve Özü"
+    ],
+    "trName": "Kavun Meyve Özü (Antioksidan & Nemlendirici)",
+    "category": "Nemlendirici",
+    "role": "Doğal antioksidanlar ve su bağlayıcı şekerler içeren ferahlatıcı meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kavun meyvesinden elde edilen cildi ferahlatıcı ve nem destekleyici bitkisel özüttür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55597)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55597",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "gelidium-cartilagineum-extract",
+    "inci": "Gelidium Cartilagineum Extract",
+    "aliases": [
+      "Kırmızı Deniz Yosunu (Gelidium) Özü"
+    ],
+    "trName": "Gelidium Kırmızı Yosun Özü (Deniz Mineralleri)",
+    "category": "Nemlendirici",
+    "role": "Deniz polisakkaritleri ile cildi nemlendiren kırmızı alg özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kırmızı deniz yosunundan elde edilen nem tutucu ve yatıştırıcı polisakkarit kaynağıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 33987)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/33987",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "hizikia-fusiforme-extract",
+    "inci": "Hizikia Fusiforme Extract",
+    "aliases": [
+      "Hijiki Seaweed Extract",
+      "Hizikia Deniz Yosunu Özü"
+    ],
+    "trName": "Hijiki Kahverengi Yosun Özü (Mineral & Yatıştırıcı)",
+    "category": "Nemlendirici",
+    "role": "Fukoidan ve deniz mineralleri içeren nemlendirici alg özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kahverengi deniz yosunundan elde edilen, cildi nemlendirmeye ve bariyeri yumuşatmaya yardımcı doğal alg özütüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 83189)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/83189",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "laminaria-japonica-extract",
+    "inci": "Laminaria Japonica Extract",
+    "aliases": [
+      "Kombu Seaweed Extract",
+      "Japon Yosunu Özü"
+    ],
+    "trName": "Japon Yosunu / Kelp Özü (Yoğun Deniz Nemi)",
+    "category": "Nemlendirici",
+    "role": "Aljinat, mineral ve amino asitlerce zengin nemlendirici kahverengi alg özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ciltte ferahlatıcı nem filmi oluşturarak kuruluk ve hassasiyet hissini yatıştırmaya yardımcı deniz yosunu özütüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78339)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78339",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "undaria-pinnatifida-extract",
+    "inci": "Undaria Pinnatifida Extract",
+    "aliases": [
+      "Wakame Extract",
+      "Wakame Deniz Yosunu Özü"
+    ],
+    "trName": "Wakame Yosunu Özü (Fukoidan & Antioksidan)",
+    "category": "Antioksidan",
+    "role": "Cilt elastikiyetini ve nem dengesini destekleyen wakame deniz yosunu özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Fukoidan polisakkaritleri ve mineraller açısından zengin kahverengi deniz yosunu özütüdür; cildi yatıştırır ve oksidatif strese karşı destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 80490)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/80490",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "saussurea-involucrata-extract",
+    "inci": "Saussurea Involucrata Extract",
+    "aliases": [
+      "Snow Lotus Extract",
+      "Kar Lotusu Özü"
+    ],
+    "trName": "Kar Lotusu Özü (Yatıştırıcı & Bariyer Desteği)",
+    "category": "Yatıştırıcı",
+    "role": "Hassas cildi sakinleştiren ve antioksidan koruma sunan nadir alpin bitki özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yüksek rakımlı bölgelerde yetişen kar lotusu bitkisinin özütüdür; cildin kızarıklık hissini yatıştırmaya ve parlaklığını desteklemeye yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58290)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58290",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "potassium-hyaluronate",
+    "inci": "Potassium Hyaluronate",
+    "aliases": [
+      "Potasyum Hyaluronat"
+    ],
+    "trName": "Potasyum Hyaluronat (Çoklu Katman Hyaluronik Asit)",
+    "category": "Nemlendirici",
+    "role": "Çoklu hyaluronik asit komplekslerinde nem tutan potasyum tuzu formu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hyaluronik asidin potasyum tuzudur; çok moleküllü nemlendirici komplekslerde cildin su tutma kapasitesini ve dolgunluğunu destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 79543)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79543",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "leucine",
+    "inci": "Leucine",
+    "aliases": [
+      "L-Leucine",
+      "Lösin"
+    ],
+    "trName": "Lösin (Temel Amino Asit)",
+    "category": "Nemlendirici",
+    "role": "Cildin doğal nem faktörünü (NMF) ve kolajen sentezini destekleyen amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cilt yapısında doğal olarak bulunan temel bir amino asittir; nem bariyerinin esnekliğini ve pürüzsüzlüğünü destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35003)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35003",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "lysine",
+    "inci": "Lysine",
+    "aliases": [
+      "L-Lysine",
+      "Lizin"
+    ],
+    "trName": "Lizin (Kolajen & NMF Amino Asidi)",
+    "category": "Nemlendirici",
+    "role": "Cilt sıkılığını ve doğal nem faktörünü destekleyen temel amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Cildin yapısal proteinlerinin temel taşlarından biri olan esansiyel amino asittir; cildi nemlendirmeye ve bariyeri desteklemeye yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35064)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35064",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "tyrosine",
+    "inci": "Tyrosine",
+    "aliases": [
+      "L-Tyrosine",
+      "Tirozin"
+    ],
+    "trName": "Tirozin (Cilt Bakım Amino Asidi)",
+    "category": "Nemlendirici",
+    "role": "Amino asit komplekslerinde cildi besleyen ve nem dengesini destekleyen amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal nem faktörü (NMF) ve çoklu amino asit komplekslerinde yer alan, cilt kondisyonunu destekleyici bir amino asittir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38806)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38806",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "methionine",
+    "inci": "Methionine",
+    "aliases": [
+      "L-Methionine",
+      "Metiyonin"
+    ],
+    "trName": "Metiyonin (Kükürtlü Antioksidan Amino Asit)",
+    "category": "Nemlendirici",
+    "role": "Cilt bariyerini ve antioksidan savunmayı destekleyen kükürt içeren amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Esansiyel kükürtlü amino asittir; amino asit komplekslerinde cildin nem ve elastikiyetini korumaya yardımcı olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 35259)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/35259",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "cysteine",
+    "inci": "Cysteine",
+    "aliases": [
+      "L-Cysteine",
+      "Sistein"
+    ],
+    "trName": "Sistein (Antioksidan Amino Asit)",
+    "category": "Antioksidan",
+    "role": "Glutatyon öncüsü ve cilt yapısal proteinlerini destekleyen kükürtlü amino asit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Keratin ve antioksidan glutatyon sentezinde rol oynayan doğal amino asittir; cildi nemlendirir ve canlandırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 75422)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/75422",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "protease",
+    "inci": "Protease",
+    "aliases": [
+      "Proteaz Enzimi"
+    ],
+    "trName": "Proteaz (Nazik Enzimatik Peeling)",
+    "category": "Eksfoliyan",
+    "role": "Ölü deri hücrelerini tutan protein bağlarını nazikçe çözen peeling enzimi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Toz enzim temizleyicilerde suyla aktive olarak fiziksel aşındırma yapmadan ölü deriyi arındıran biyoteknolojik eksfoliyan enzimdir; asitlere hassas ciltlerde iyi bir alternatiftir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 37316)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/37316",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "crocus-chrysanthus-bulb-extract",
+    "inci": "Crocus Chrysanthus Bulb Extract",
+    "aliases": [
+      "DermCom",
+      "Altın Çiğdem Soğanı Özü"
+    ],
+    "trName": "Altın Çiğdem Soğanı Özü (Yenileyici Bitkisel Aktif)",
+    "category": "Aktif Bileşen",
+    "role": "Cilt elastikiyetini ve yenilenme sürecini destekleyen bitkisel soğan özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çiğdem çiçeği soğanından elde edilen, cildin daha sıkı ve pürüzsüz görünmesine destek olan yenilikçi bitkisel aktif bileşendir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 90274)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/90274",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "polyglyceryl-3-stearate",
+    "inci": "Polyglyceryl-3 Stearate",
+    "aliases": [
+      "Poligliseril-3 Stearat"
+    ],
+    "trName": "Poligliseril-3 Stearat (Bitkisel Emülgatör)",
+    "category": "Emülgatör",
+    "role": "PEG içermeyen, cilt dostu bitkisel kaynaklı krem emülgatörü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gliserin ve bitkisel stearik asitten üretilen nazik, PEG-free emülgatördür; hassas cilt kremlerinde hafif ve nemlendirici bir doku sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78904)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78904",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "heptyl-undecylenate",
+    "inci": "Heptyl Undecylenate",
+    "aliases": [
+      "Heptil Undesilenat"
+    ],
+    "trName": "Heptil Undesilenat (Silikon Alternatifi Hafif Yağ)",
+    "category": "Yumuşatıcı",
+    "role": "Hint yağından türetilen, ciltte kuru ve ipeksi bitiş bırakan doğal ester",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel kökenli hafif bir yumuşatıcı esterdir; doğal içerikli nemlendiricilerde silikon benzeri kayganlık ve yağsız bitiş sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 86719)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/86719",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "sorbitan-palmitate",
+    "inci": "Sorbitan Palmitate",
+    "aliases": [
+      "Sorbitan Palmitat"
+    ],
+    "trName": "Sorbitan Palmitat (Nazik Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Krem ve losyonlarda su-yağ dengesini sağlayan bitkisel türevli emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Sorbitol ve palmitik asitten elde edilen iyonik olmayan yardımcı emülgatördür; cilde yumuşaklık kazandırır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38183)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38183",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "hydroxypropyl-tetrahydropyrantriol",
+    "inci": "Hydroxypropyl Tetrahydropyrantriol",
+    "aliases": [
+      "Pro-Xylane",
+      "Hidroksipropil Tetrahidropirantriol"
+    ],
+    "trName": "Pro-Xylane (Sıkılık & Dolgunluk Aktifi)",
+    "category": "Aktif Bileşen",
+    "role": "Cildin nem dolgunluğunu ve elastikiyetini destekleyen kayın ağacı ksiloz türevi",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Kayın ağacından elde edilen ksiloz şekerinden sentezlenen, yaşlanma karşıtı ve göz çevresi bakımında cilt yoğunluğunu destekleyen patentli bir aktiftir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56835)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56835",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "synthetic-fluorphlogopite",
+    "inci": "Synthetic Fluorphlogopite",
+    "aliases": [
+      "Sentetik Mika",
+      "Sentetik Florflogopit"
+    ],
+    "trName": "Sentetik Mika (Işık Yansıtıcı Aydınlatıcı Mineral)",
+    "category": "Stabilizatör",
+    "role": "Göz çevresine anında canlı ve aydınlık görünüm veren saf sentetik mineral",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal mikaya kıyasla yüksek saflıkta üretilen, ışık yansıtarak göz altı morluğu ve yorgun görünümü optik olarak yumuşatan güvenli mineral pigmenttir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 80520)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/80520",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "musa-sapientum-fruit-extract",
+    "inci": "Musa Sapientum Fruit Extract",
+    "aliases": [
+      "Musa Sapientum Fruit Extract / Banana Fruit Extract",
+      "Musa Sapientum (Banana) Fruit Extract",
+      "Banana Fruit Extract",
+      "Muz Meyve Özü"
+    ],
+    "trName": "Muz Meyve Özü (Aydınlatıcı & Besleyici)",
+    "category": "Antioksidan",
+    "role": "Potasyum, vitamin ve antioksidanlarla cildi canlandıran meyve özü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Göz çevresi ve aydınlatıcı bakım ürünlerinde cildi yumuşatmak ve daha dinlenmiş bir ton kazandırmak için kullanılan bitkisel meyve özütüdür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 56994)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/56994",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "musa-paradisiaca-fruit-juice",
+    "inci": "Musa Paradisiaca Fruit Juice",
+    "aliases": [
+      "Musa Paradisiaca Fruit Juice / Banana Fruit Juice",
+      "Banana Fruit Juice",
+      "Muz Meyve Suyu"
+    ],
+    "trName": "Muz Meyve Suyu (Nem & Canlılık Desteği)",
+    "category": "Nemlendirici",
+    "role": "Doğal şeker ve minerallerle cildi nemlendiren bitkisel meyve suyu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Aydınlatıcı göz kremi ve bakım formüllerinde cilde hafif nem ve yumuşaklık desteği sağlayan muz meyvesi suyudur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 88049)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/88049",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "ananas-sativus-fruit-extract",
+    "inci": "Ananas Sativus Fruit Extract",
+    "aliases": [
+      "Ananas Sativus Fruit Extract / Pineapple Fruit Extract",
+      "Pineapple Fruit Extract",
+      "Ananas Meyve Özü"
+    ],
+    "trName": "Ananas Meyve Özü (Aydınlatıcı & Nazik Yenileyici)",
+    "category": "Antioksidan",
+    "role": "Doğal meyve enzimleri ve C vitamini ile cildi canlandıran öz",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Ananas meyvesinden elde edilen bitkisel özüttür; cilt tonunun daha parlak ve canlı görünmesine destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 54454)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/54454",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "disodium-stearoyl-glutamate",
+    "inci": "Disodium Stearoyl Glutamate",
+    "aliases": [
+      "Disodyum Stearoil Glutamat"
+    ],
+    "trName": "Disodyum Stearoil Glutamat (Amino Asit Emülgatörü)",
+    "category": "Emülgatör",
+    "role": "Mineral pigmentlerin ve kremlerin cilde homojen dağılmasını sağlayan amino asit emülgatörü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Glutamik asit ve stearik asit bazlı nazik bir emülgatör ve pigment kaplayıcıdır; hassas göz çevresi ürünlerinde yüksek uyumluluk gösterir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 33659)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/33659",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "tin-oxide",
+    "inci": "Tin Oxide",
+    "aliases": [
+      "Kalay Oksit",
+      "CI 77861"
+    ],
+    "trName": "Kalay Oksit (Mineral Işıltı Stabilizatörü)",
+    "category": "Stabilizatör",
+    "role": "Mika ve mineral pigmentlerde parlaklığı ve opaklığı düzenleyen mineral oksit",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Aydınlatıcı kremlerde ışık yansıtan mineral pigmentlerle birlikte çok düşük oranlarda kullanılan inert mineral bileşendir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 80260)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/80260",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "melaleuca-alternifolia-leaf-water",
+    "inci": "Melaleuca Alternifolia Leaf Water",
+    "aliases": [
+      "Melaleuca Alternifolia (Tea Tree) Leaf Water",
+      "Tea Tree Leaf Water",
+      "Çay Ağacı Yaprağı Suyu"
+    ],
+    "trName": "Çay Ağacı Yaprağı Suyu (Nazik Yatıştırıcı Hidrolat)",
+    "category": "Yatıştırıcı",
+    "role": "Akneye ve kızarıklığa eğilimli cildi uçucu yağ tahrişi olmadan yatıştıran çay ağacı suyu",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Çay ağacı uçucu yağından farklı olarak su buharı distilasyonuyla elde edilen çok daha nazik bir hidrolattır; akne sonrası kızarıklık ve hassasiyet bakımında cildi ferahlatıp sakinleştirir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 83326)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/83326",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "hydrogenated-polydecene",
+    "inci": "Hydrogenated Polydecene",
+    "aliases": [
+      "Hidrojene Polidesen"
+    ],
+    "trName": "Hidrojene Polidesen (İpeksi Bariyer Yumuşatıcı)",
+    "category": "Yumuşatıcı",
+    "role": "Ciltte yapışkanlık bırakmadan nemi hapseden hafif hidrokarbon yumuşatıcı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Skualan benzeri hafif ve komedojenik olmayan yapısıyla akneye eğilimli ciltlere uygun bariyer kremlerinde konforlu bir yumuşaklık sunar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 76642)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/76642",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "vinyl-dimethicone",
+    "inci": "Vinyl Dimethicone",
+    "aliases": [
+      "Vinil Dimetikon"
+    ],
+    "trName": "Vinil Dimetikon (Hafif Pürüzsüzleştirici Silikon)",
+    "category": "Yumuşatıcı",
+    "role": "Krem ve jel-kremlere su gibi kolay yayılan ipeksi doku veren silikon",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Gözenek tıkamadan cilt yüzeyini pürüzsüzleştiren ve nem kaybını azaltan hafif bir silikon yumuşatıcıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 84211)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/84211",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "camellia-sinensis-leaf-water",
+    "inci": "Camellia Sinensis Leaf Water",
+    "aliases": [
+      "Green Tea Leaf Water",
+      "Yeşil Çay Yaprağı Suyu"
+    ],
+    "trName": "Yeşil Çay Yaprağı Suyu (Antioksidan Hidrolat)",
+    "category": "Antioksidan",
+    "role": "Polifenol ve kateşin desteğiyle cildi yatıştıran yeşil çay distilatı",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Yeşil çay yapraklarından elde edilen nazik su bazlı distilattır; sebum dengesi ve kızarıklık yatıştırma konusunda hassas ciltlerde çok iyi tolere edilir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 55223)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/55223",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "tannic-acid",
+    "inci": "Tannic Acid",
+    "aliases": [
+      "Tanik Asit"
+    ],
+    "trName": "Tanik Asit (Sıkılaştırıcı Bitkisel Polifenol)",
+    "category": "Antioksidan",
+    "role": "Gözenek ve kızarıklık görünümünü dengelemeye yardımcı bitkisel polifenol",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel kaynaklı antioksidan ve hafif büzücü (astringent) polifenoldür; formüllerde düşük oranlarda cildi dengelemek ve korumak amacıyla kullanılır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 38472)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/38472",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "isostearyl-isostearate",
+    "inci": "Isostearyl Isostearate",
+    "aliases": [
+      "İzostearil İzostearat"
+    ],
+    "trName": "İzostearil İzostearat (Bariyer Güçlendirici Ester)",
+    "category": "Yumuşatıcı",
+    "role": "Transepidermal su kaybını azaltmaya yardımcı zengin yumuşatıcı ester",
+    "risk": "low",
+    "comedogenic": 2,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Stratum corneum lipit organizasyonunu destekleyerek kuru ciltlerde nem kaybını azaltan zengin bir yumuşatıcıdır; çok yağlı ve akneye eğilimli ciltlerde yoğun formüllerde dikkatli kullanılmalıdır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34765)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34765",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "polyglyceryl-2-stearate",
+    "inci": "Polyglyceryl-2 Stearate",
+    "aliases": [
+      "Poligliseril-2 Stearat"
+    ],
+    "trName": "Poligliseril-2 Stearat (Doğal Türevli Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Zengin bariyer kremlerinde stabil ve nazik emülsiyon kuran PEG-free emülgatör",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Bitkisel kökenli gliserin ve stearik asitten elde edilen, hassas cilt bariyerine uyumlu yumuşak bir emülgatördür.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 78788)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/78788",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "sodium-surfactin",
+    "inci": "Sodium Surfactin",
+    "aliases": [
+      "Sodyum Sürfaktin"
+    ],
+    "trName": "Sodyum Sürfaktin (Biyofermente Nazik Emülgatör)",
+    "category": "Emülgatör",
+    "role": "Biyofermantasyonla elde edilen ultra nazik mikro-emülsiyon emülgatörü",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Doğal lipopeptit yapılı biyosürfaktandır; çok düşük oranlarda bile bariyer kremlerinde ince, kolay emilen ve tahrişsiz emülsiyonlar oluşturur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59657)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59657",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "hydroxystearic-acid",
+    "inci": "Hydroxystearic Acid",
+    "aliases": [
+      "12-Hydroxystearic Acid",
+      "Hidroksistearik Asit"
+    ],
+    "trName": "Hidroksistearik Asit (Kıvam & Bariyer Yağ Asidi)",
+    "category": "Kıvam Artırıcı",
+    "role": "Hint yağı türevi krem dokusu ve stabilite destekleyici yağ asidi",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Hint yağından elde edilen bu yağ asidi, zengin bariyer kremlerinde yapısal stabilite ve yumuşak sürülebilirlik sağlar.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 34555)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34555",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "moringa-oleifera-seed-oil",
+    "inci": "Moringa Oleifera Seed Oil",
+    "aliases": [
+      "Moringa Seed Oil",
+      "Moringa Tohumu Yağı"
+    ],
+    "trName": "Moringa Tohumu Yağı (Oleik Asit & Antioksidan)",
+    "category": "Yumuşatıcı",
+    "role": "Cilt bariyerini besleyen ve oksidasyona dirençli hafif bitkisel yağ",
+    "risk": "low",
+    "comedogenic": 1,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Oleik asit, behenik asit ve antioksidan tokoferoller açısından zengin moringa tohumu yağıdır; kuru ciltleri yumuşatır ve nem kaybını azaltır.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 85909)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/85909",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "phytosterols",
+    "inci": "Phytosterols",
+    "aliases": [
+      "Bitkisel Steroller",
+      "Fitosteroller"
+    ],
+    "trName": "Fitosteroller (Biyomimetik Bariyer Lipitleri)",
+    "category": "Bariyer Onarıcı",
+    "role": "Cildin doğal kolesterol yapısını taklit ederek bariyer onarımını hızlandıran bitkisel lipitler",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Seramid ve yağ asitleriyle birlikte çalıştığında zayıflamış cilt bariyerinin toparlanmasını ve kızarıklığın yatışmasını destekleyen bitkisel sterollerdir.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 59386)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/59386",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "polyglutamic-acid",
+    "inci": "Polyglutamic Acid",
+    "aliases": [
+      "PGA",
+      "Poliglutamik Asit"
+    ],
+    "trName": "Poliglutamik Asit (Yoğun Nem Kilitleyici)",
+    "category": "Nemlendirici",
+    "role": "Cilt yüzeyinde nefes alan nem kalkanı oluşturan yüksek su tutma kapasiteli peptit polimeri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "Fermente soya fasulyesinden (natto) türetilen güçlü bir humektandır; hyaluronik asitle birlikte kullanıldığında cildin dolgun ve uzun süre nemli kalmasına destek olur.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 58365)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/58365",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
+  },
+  {
+    "slug": "cystine",
+    "inci": "Cystine",
+    "aliases": [
+      "L-Cystine",
+      "Sistin"
+    ],
+    "trName": "Sistin (Glutatyon Öncüsü Amino Asit)",
+    "category": "Antioksidan",
+    "role": "Cildin antioksidan glutatyon sentezini destekleyen kükürtlü amino asit dimeri",
+    "risk": "low",
+    "comedogenic": 0,
+    "pregnancySafe": true,
+    "fragrance": false,
+    "dryingAlcohol": false,
+    "note": "İki sistein molekülünden oluşan doğal amino asittir; aydınlatıcı vücut ve cilt bakım losyonlarında cildin canlı ve eşit tonlu görünümünü destekler.",
+    "sources": [
+      {
+        "title": "EU CosIng — Cosmetic Ingredient Database (Ref. 75424)",
+        "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/75424",
+        "accessedAt": "2027-01-01"
+      }
+    ],
+    "lastReviewed": "2027-01-01"
   }
 ]

@@ -62,6 +62,7 @@ export default function ShelfItemCard({
               )}
               <span className="rounded-full bg-linen px-2.5 py-0.5 text-[11px] font-medium text-stone">
                 {entry.category}
+                {entry.size ? ` · ${entry.size}` : ""}
               </span>
             </div>
 

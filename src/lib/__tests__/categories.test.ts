@@ -9,8 +9,8 @@ import { getAllProducts } from "@/lib/data";
 describe("2-level category hierarchy and faceted catalog counts", () => {
   const products = getAllProducts();
 
-  it("contains exactly 125 cosmetic & dermocosmetic products mapped across all 4 groups and 12/12 subcategories", () => {
-    expect(products).toHaveLength(125);
+  it("contains exactly 175 cosmetic & dermocosmetic products mapped across all 4 groups and 12/12 subcategories", () => {
+    expect(products).toHaveLength(175);
 
     for (const product of products) {
       const parentGroup = getMainCategoryForSubcategory(product.categorySlug);
@@ -21,11 +21,11 @@ describe("2-level category hierarchy and faceted catalog counts", () => {
     }
 
     const initial = computeCatalogFacets(products);
-    expect(initial.categoryPoolCount).toBe(125);
-    expect(initial.filteredProducts).toHaveLength(125);
+    expect(initial.categoryPoolCount).toBe(175);
+    expect(initial.filteredProducts).toHaveLength(175);
 
     const groupSum = initial.groups.reduce((acc, g) => acc + g.count, 0);
-    expect(groupSum).toBe(125);
+    expect(groupSum).toBe(175);
     expect(CATEGORY_GROUPS.map((g) => g.slug)).toEqual([
       "temizleme-tonik",
       "aktif-bakim",
@@ -52,41 +52,41 @@ describe("2-level category hierarchy and faceted catalog counts", () => {
     // 12/12 alt kategorinin tamamında ürün bulunmalı
     const allSubFacets = initial.groups.flatMap((g) => g.subcategories);
     expect(allSubFacets).toHaveLength(12);
-    expect(allSubFacets.every((s) => s.count >= 9)).toBe(true);
+    expect(allSubFacets.every((s) => s.count >= 13)).toBe(true);
 
     const countBySub = new Map(allSubFacets.map((s) => [s.slug, s.count]));
-    expect(countBySub.get("yuz-temizleme")).toBe(12);
-    expect(countBySub.get("makyaj-temizleme")).toBe(10);
-    expect(countBySub.get("tonik")).toBe(10);
-    expect(countBySub.get("serum")).toBe(12);
-    expect(countBySub.get("esans-ampul")).toBe(10);
-    expect(countBySub.get("peeling-maske")).toBe(10);
-    expect(countBySub.get("nemlendirici")).toBe(12);
-    expect(countBySub.get("gunes-kremi")).toBe(11);
-    expect(countBySub.get("goz-kremi")).toBe(10);
-    expect(countBySub.get("bariyer-kremi")).toBe(9);
-    expect(countBySub.get("dudak-bakimi")).toBe(9);
-    expect(countBySub.get("vucut-el-bakimi")).toBe(10);
+    expect(countBySub.get("yuz-temizleme")).toBe(16);
+    expect(countBySub.get("makyaj-temizleme")).toBe(14);
+    expect(countBySub.get("tonik")).toBe(14);
+    expect(countBySub.get("serum")).toBe(18);
+    expect(countBySub.get("esans-ampul")).toBe(14);
+    expect(countBySub.get("peeling-maske")).toBe(14);
+    expect(countBySub.get("nemlendirici")).toBe(16);
+    expect(countBySub.get("gunes-kremi")).toBe(16);
+    expect(countBySub.get("goz-kremi")).toBe(14);
+    expect(countBySub.get("bariyer-kremi")).toBe(13);
+    expect(countBySub.get("dudak-bakimi")).toBe(13);
+    expect(countBySub.get("vucut-el-bakimi")).toBe(13);
 
     const dudakVucut = initial.groups.find((g) => g.slug === "dudak-vucut")!;
-    expect(dudakVucut.count).toBe(19);
+    expect(dudakVucut.count).toBe(26);
   });
 
   it("handles selecting a filled subcategory or an empty brand+category combination cleanly", () => {
     const dudakVucutFacets = computeCatalogFacets(products, {
       groupSlug: "dudak-vucut",
     });
-    expect(dudakVucutFacets.filteredProducts).toHaveLength(19);
-    expect(dudakVucutFacets.categoryPoolCount).toBe(125);
+    expect(dudakVucutFacets.filteredProducts).toHaveLength(26);
+    expect(dudakVucutFacets.categoryPoolCount).toBe(175);
     expect(
       dudakVucutFacets.brands.filter((b) => b.count > 0).length
-    ).toBeGreaterThanOrEqual(8);
+    ).toBeGreaterThanOrEqual(10);
 
     const bariyerFacets = computeCatalogFacets(products, {
       groupSlug: "kremler",
       subcategorySlug: "bariyer-kremi",
     });
-    expect(bariyerFacets.filteredProducts).toHaveLength(9);
+    expect(bariyerFacets.filteredProducts).toHaveLength(13);
     expect(
       bariyerFacets.filteredProducts.some(
         (p) => p.slug === "maruderm-panthenol-6-bariyer-onarici-ceramide-krem"
@@ -229,5 +229,19 @@ describe("2-level category hierarchy and faceted catalog counts", () => {
 
     expect(unknownSymbolFacets.filteredProducts).toHaveLength(products.length);
     expect(unknownSymbolFacets.categoryPoolCount).toBe(products.length);
+  });
+
+  it("validates optional product sizes as non-empty string arrays", () => {
+    const productsWithSizes = products.filter((p) => p.sizes !== undefined);
+    expect(productsWithSizes.length).toBeGreaterThanOrEqual(15);
+
+    for (const product of productsWithSizes) {
+      expect(Array.isArray(product.sizes), product.slug).toBe(true);
+      expect(product.sizes!.length, product.slug).toBeGreaterThan(0);
+      for (const size of product.sizes!) {
+        expect(typeof size, product.slug).toBe("string");
+        expect(size.trim().length, `${product.slug} empty size`).toBeGreaterThan(0);
+      }
+    }
   });
 });
